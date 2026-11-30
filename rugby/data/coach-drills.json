@@ -4,6 +4,2046 @@
   "drills": [
     {
       "version": 1,
+      "id": "mx346e7u3g1fa2",
+      "title": "Pass before contact",
+      "age": "U10",
+      "category": "Attack",
+      "length": 20,
+      "width": 15,
+      "objective": "Develop accurate backward passing before contact in BOTH directions while running in three lanes: draw/fix a passive defender, keep support depth, evade obstacles, then rotate neatly from the front to the rear of each queue.",
+      "safety": "Unopposed passing and evasion only. Soft/flexible poles represent imaginary defenders and must never be tackled, charged into, or used for contact. Allow clearance around poles and turning cones; keep each lane and queue separate so runners returning to the back do not collide with the waiting group. Start at walk/jog pace, and coach players to carry and pass safely in both directions. Passes go backwards relative to the CURRENT direction of travel on the outward and return legs. Any later defended/contact progression must follow the current RFU U10 Rules of Play, club safety procedures and suitably qualified supervision.",
+      "frames": [
+        {
+          "name": "Setup · three lanes and two tidy queues",
+          "seconds": 0,
+          "notes": "A1, A2 and A3 form the FRONT row in three precisely aligned lanes. A4, A5 and A6 form the BACK row in those same lanes. A1 starts with the ball; each pole is a passive defender reference. One runner per lane.",
+          "objects": [
+            {
+              "id": "mx346liilb1ssd",
+              "type": "attacker",
+              "label": "A1",
+              "x": 667.6,
+              "y": 421.45,
+              "rot": 0
+            },
+            {
+              "id": "mx346pxmce76t5",
+              "type": "attacker",
+              "label": "A2",
+              "x": 450,
+              "y": 421.45,
+              "rot": 0
+            },
+            {
+              "id": "mx346qt6labdxe",
+              "type": "attacker",
+              "label": "A3",
+              "x": 232.4,
+              "y": 421.45,
+              "rot": 0
+            },
+            {
+              "id": "mx347jtm2l9acb",
+              "type": "attacker",
+              "label": "A4",
+              "x": 667.6,
+              "y": 456.40000000000003,
+              "rot": 0
+            },
+            {
+              "id": "mx347mdubqff9l",
+              "type": "attacker",
+              "label": "A5",
+              "x": 450,
+              "y": 456.40000000000003,
+              "rot": 0
+            },
+            {
+              "id": "mx347n82vjju7m",
+              "type": "attacker",
+              "label": "A6",
+              "x": 232.4,
+              "y": 456.40000000000003,
+              "rot": 0
+            },
+            {
+              "id": "mx3480icljk6kr",
+              "type": "slalomPole",
+              "label": "",
+              "x": 232.4,
+              "y": 240.875,
+              "rot": 0
+            },
+            {
+              "id": "mx348jycxykz7i",
+              "type": "slalomPole",
+              "label": "",
+              "x": 450,
+              "y": 270,
+              "rot": 0,
+              "drawLayer": "back",
+              "drawOrder": -1
+            },
+            {
+              "id": "mx348mqczw6fva",
+              "type": "slalomPole",
+              "label": "",
+              "x": 667.6,
+              "y": 299.125,
+              "rot": 0
+            },
+            {
+              "id": "mx34dt4ffe3cgl",
+              "type": "cone",
+              "label": "",
+              "x": 191.6,
+              "y": 415.625,
+              "rot": 0,
+              "coneColor": "yellow"
+            },
+            {
+              "id": "mx34dvlz68ijq4",
+              "type": "cone",
+              "label": "",
+              "x": 273.2,
+              "y": 415.625,
+              "rot": 0,
+              "coneColor": "yellow"
+            },
+            {
+              "id": "mx34dy274tmfvj",
+              "type": "cone",
+              "label": "",
+              "x": 626.8,
+              "y": 415.625,
+              "rot": 0,
+              "coneColor": "yellow"
+            },
+            {
+              "id": "mx34dzunguft47",
+              "type": "cone",
+              "label": "",
+              "x": 708.4,
+              "y": 415.625,
+              "rot": 0,
+              "coneColor": "yellow"
+            },
+            {
+              "id": "mx34e1djwhzh1g",
+              "type": "cone",
+              "label": "",
+              "x": 409.2,
+              "y": 415.625,
+              "rot": 0,
+              "coneColor": "yellow"
+            },
+            {
+              "id": "mx34e2uv171jvc",
+              "type": "cone",
+              "label": "",
+              "x": 490.8,
+              "y": 415.625,
+              "rot": 0,
+              "coneColor": "yellow"
+            },
+            {
+              "id": "mx34l19marx22t",
+              "type": "cone",
+              "label": "",
+              "x": 409.2,
+              "y": 112.72500000000001,
+              "rot": 0,
+              "coneColor": "yellow"
+            },
+            {
+              "id": "mx34l39ej7hl4i",
+              "type": "cone",
+              "label": "",
+              "x": 191.6,
+              "y": 112.72500000000001,
+              "rot": 0,
+              "coneColor": "yellow"
+            },
+            {
+              "id": "mx34lcf6xwe0xo",
+              "type": "cone",
+              "label": "",
+              "x": 626.8,
+              "y": 112.72500000000001,
+              "rot": 0,
+              "coneColor": "yellow"
+            },
+            {
+              "id": "mx34lsv6983q17",
+              "type": "cone",
+              "label": "",
+              "x": 273.2,
+              "y": 112.72500000000001,
+              "rot": 0,
+              "coneColor": "yellow"
+            },
+            {
+              "id": "mx34luiq1h5bd1",
+              "type": "cone",
+              "label": "",
+              "x": 490.8,
+              "y": 112.72500000000001,
+              "rot": 0,
+              "coneColor": "yellow"
+            },
+            {
+              "id": "mx34lwcquheurg",
+              "type": "cone",
+              "label": "",
+              "x": 708.4,
+              "y": 112.72500000000001,
+              "rot": 0,
+              "coneColor": "yellow"
+            },
+            {
+              "id": "mx34wkmzvv44ta",
+              "type": "ball",
+              "label": "",
+              "x": 658.624,
+              "y": 417.25600000000003,
+              "rot": 0,
+              "ownerId": "mx346liilb1ssd",
+              "carrySide": "left"
+            },
+            {
+              "id": "mx34ynb0nrx1ia",
+              "type": "coach",
+              "label": "Coach",
+              "x": 803.6,
+              "y": 264.175,
+              "rot": 211
+            }
+          ],
+          "timing": {},
+          "paths": {},
+          "teachingGuides": []
+        },
+        {
+          "name": "Outward 1 · A1 draws, passes back to A2",
+          "seconds": 2.2,
+          "notes": "All three start upfield with the coach’s GO. A1 fixes the right-hand pole and releases a backward pass across to A2 (middle lane); A2 and A3 retain support depth. A1 keeps running and prepares to evade their pole.",
+          "objects": [
+            {
+              "id": "mx346liilb1ssd",
+              "type": "attacker",
+              "label": "A1",
+              "x": 667.6,
+              "y": 328.25,
+              "rot": 0
+            },
+            {
+              "id": "mx346pxmce76t5",
+              "type": "attacker",
+              "label": "A2",
+              "x": 450,
+              "y": 357.375,
+              "rot": 0
+            },
+            {
+              "id": "mx346qt6labdxe",
+              "type": "attacker",
+              "label": "A3",
+              "x": 232.4,
+              "y": 386.5,
+              "rot": 0
+            },
+            {
+              "id": "mx347jtm2l9acb",
+              "type": "attacker",
+              "label": "A4",
+              "x": 667.6,
+              "y": 456.40000000000003,
+              "rot": 0
+            },
+            {
+              "id": "mx347mdubqff9l",
+              "type": "attacker",
+              "label": "A5",
+              "x": 450,
+              "y": 456.40000000000003,
+              "rot": 0
+            },
+            {
+              "id": "mx347n82vjju7m",
+              "type": "attacker",
+              "label": "A6",
+              "x": 232.4,
+              "y": 456.40000000000003,
+              "rot": 0
+            },
+            {
+              "id": "mx3480icljk6kr",
+              "type": "slalomPole",
+              "label": "",
+              "x": 232.4,
+              "y": 240.875,
+              "rot": 0
+            },
+            {
+              "id": "mx348jycxykz7i",
+              "type": "slalomPole",
+              "label": "",
+              "x": 450,
+              "y": 270,
+              "rot": 0,
+              "drawLayer": "back",
+              "drawOrder": -1
+            },
+            {
+              "id": "mx348mqczw6fva",
+              "type": "slalomPole",
+              "label": "",
+              "x": 667.6,
+              "y": 299.125,
+              "rot": 0
+            },
+            {
+              "id": "mx34dt4ffe3cgl",
+              "type": "cone",
+              "label": "",
+              "x": 191.6,
+              "y": 415.625,
+              "rot": 0,
+              "coneColor": "yellow"
+            },
+            {
+              "id": "mx34dvlz68ijq4",
+              "type": "cone",
+              "label": "",
+              "x": 273.2,
+              "y": 415.625,
+              "rot": 0,
+              "coneColor": "yellow"
+            },
+            {
+              "id": "mx34dy274tmfvj",
+              "type": "cone",
+              "label": "",
+              "x": 626.8,
+              "y": 415.625,
+              "rot": 0,
+              "coneColor": "yellow"
+            },
+            {
+              "id": "mx34dzunguft47",
+              "type": "cone",
+              "label": "",
+              "x": 708.4,
+              "y": 415.625,
+              "rot": 0,
+              "coneColor": "yellow"
+            },
+            {
+              "id": "mx34e1djwhzh1g",
+              "type": "cone",
+              "label": "",
+              "x": 409.2,
+              "y": 415.625,
+              "rot": 0,
+              "coneColor": "yellow"
+            },
+            {
+              "id": "mx34e2uv171jvc",
+              "type": "cone",
+              "label": "",
+              "x": 490.8,
+              "y": 415.625,
+              "rot": 0,
+              "coneColor": "yellow"
+            },
+            {
+              "id": "mx34l19marx22t",
+              "type": "cone",
+              "label": "",
+              "x": 409.2,
+              "y": 112.72500000000001,
+              "rot": 0,
+              "coneColor": "yellow"
+            },
+            {
+              "id": "mx34l39ej7hl4i",
+              "type": "cone",
+              "label": "",
+              "x": 191.6,
+              "y": 112.72500000000001,
+              "rot": 0,
+              "coneColor": "yellow"
+            },
+            {
+              "id": "mx34lcf6xwe0xo",
+              "type": "cone",
+              "label": "",
+              "x": 626.8,
+              "y": 112.72500000000001,
+              "rot": 0,
+              "coneColor": "yellow"
+            },
+            {
+              "id": "mx34lsv6983q17",
+              "type": "cone",
+              "label": "",
+              "x": 273.2,
+              "y": 112.72500000000001,
+              "rot": 0,
+              "coneColor": "yellow"
+            },
+            {
+              "id": "mx34luiq1h5bd1",
+              "type": "cone",
+              "label": "",
+              "x": 490.8,
+              "y": 112.72500000000001,
+              "rot": 0,
+              "coneColor": "yellow"
+            },
+            {
+              "id": "mx34lwcquheurg",
+              "type": "cone",
+              "label": "",
+              "x": 708.4,
+              "y": 112.72500000000001,
+              "rot": 0,
+              "coneColor": "yellow"
+            },
+            {
+              "id": "mx34wkmzvv44ta",
+              "type": "ball",
+              "label": "",
+              "x": 441.02400000000006,
+              "y": 353.18100000000004,
+              "rot": 0,
+              "ownerId": "mx346pxmce76t5",
+              "carrySide": "left",
+              "transferKind": "pass"
+            },
+            {
+              "id": "mx34ynb0nrx1ia",
+              "type": "coach",
+              "label": "Coach",
+              "x": 803.6,
+              "y": 264.175,
+              "rot": 211
+            }
+          ],
+          "timing": {
+            "mx34wkmzvv44ta": {
+              "start": 45,
+              "end": 70
+            }
+          },
+          "paths": {},
+          "teachingGuides": [],
+          "signal": {
+            "kind": "whistle",
+            "coachId": "mx34ynb0nrx1ia",
+            "label": "GO",
+            "duration": 0.5
+          }
+        },
+        {
+          "name": "Outward 2 · A2 draws, passes back to A3",
+          "seconds": 2.2,
+          "notes": "A2 carries square towards the middle pole and passes BACKWARDS across to A3 on the left. A1 moves around the first pole while A3 takes possession before reaching the left-hand pole.",
+          "objects": [
+            {
+              "id": "mx346liilb1ssd",
+              "type": "attacker",
+              "label": "A1",
+              "x": 667.6,
+              "y": 205.925,
+              "rot": 340
+            },
+            {
+              "id": "mx346pxmce76t5",
+              "type": "attacker",
+              "label": "A2",
+              "x": 450,
+              "y": 299.125,
+              "rot": 0
+            },
+            {
+              "id": "mx346qt6labdxe",
+              "type": "attacker",
+              "label": "A3",
+              "x": 232.4,
+              "y": 304.95,
+              "rot": 0
+            },
+            {
+              "id": "mx347jtm2l9acb",
+              "type": "attacker",
+              "label": "A4",
+              "x": 667.6,
+              "y": 456.40000000000003,
+              "rot": 0
+            },
+            {
+              "id": "mx347mdubqff9l",
+              "type": "attacker",
+              "label": "A5",
+              "x": 450,
+              "y": 456.40000000000003,
+              "rot": 0
+            },
+            {
+              "id": "mx347n82vjju7m",
+              "type": "attacker",
+              "label": "A6",
+              "x": 232.4,
+              "y": 456.40000000000003,
+              "rot": 0
+            },
+            {
+              "id": "mx3480icljk6kr",
+              "type": "slalomPole",
+              "label": "",
+              "x": 232.4,
+              "y": 240.875,
+              "rot": 0
+            },
+            {
+              "id": "mx348jycxykz7i",
+              "type": "slalomPole",
+              "label": "",
+              "x": 450,
+              "y": 270,
+              "rot": 0,
+              "drawLayer": "back",
+              "drawOrder": -1
+            },
+            {
+              "id": "mx348mqczw6fva",
+              "type": "slalomPole",
+              "label": "",
+              "x": 667.6,
+              "y": 299.125,
+              "rot": 0
+            },
+            {
+              "id": "mx34dt4ffe3cgl",
+              "type": "cone",
+              "label": "",
+              "x": 191.6,
+              "y": 415.625,
+              "rot": 0,
+              "coneColor": "yellow"
+            },
+            {
+              "id": "mx34dvlz68ijq4",
+              "type": "cone",
+              "label": "",
+              "x": 273.2,
+              "y": 415.625,
+              "rot": 0,
+              "coneColor": "yellow"
+            },
+            {
+              "id": "mx34dy274tmfvj",
+              "type": "cone",
+              "label": "",
+              "x": 626.8,
+              "y": 415.625,
+              "rot": 0,
+              "coneColor": "yellow"
+            },
+            {
+              "id": "mx34dzunguft47",
+              "type": "cone",
+              "label": "",
+              "x": 708.4,
+              "y": 415.625,
+              "rot": 0,
+              "coneColor": "yellow"
+            },
+            {
+              "id": "mx34e1djwhzh1g",
+              "type": "cone",
+              "label": "",
+              "x": 409.2,
+              "y": 415.625,
+              "rot": 0,
+              "coneColor": "yellow"
+            },
+            {
+              "id": "mx34e2uv171jvc",
+              "type": "cone",
+              "label": "",
+              "x": 490.8,
+              "y": 415.625,
+              "rot": 0,
+              "coneColor": "yellow"
+            },
+            {
+              "id": "mx34l19marx22t",
+              "type": "cone",
+              "label": "",
+              "x": 409.2,
+              "y": 112.72500000000001,
+              "rot": 0,
+              "coneColor": "yellow"
+            },
+            {
+              "id": "mx34l39ej7hl4i",
+              "type": "cone",
+              "label": "",
+              "x": 191.6,
+              "y": 112.72500000000001,
+              "rot": 0,
+              "coneColor": "yellow"
+            },
+            {
+              "id": "mx34lcf6xwe0xo",
+              "type": "cone",
+              "label": "",
+              "x": 626.8,
+              "y": 112.72500000000001,
+              "rot": 0,
+              "coneColor": "yellow"
+            },
+            {
+              "id": "mx34lsv6983q17",
+              "type": "cone",
+              "label": "",
+              "x": 273.2,
+              "y": 112.72500000000001,
+              "rot": 0,
+              "coneColor": "yellow"
+            },
+            {
+              "id": "mx34luiq1h5bd1",
+              "type": "cone",
+              "label": "",
+              "x": 490.8,
+              "y": 112.72500000000001,
+              "rot": 0,
+              "coneColor": "yellow"
+            },
+            {
+              "id": "mx34lwcquheurg",
+              "type": "cone",
+              "label": "",
+              "x": 708.4,
+              "y": 112.72500000000001,
+              "rot": 0,
+              "coneColor": "yellow"
+            },
+            {
+              "id": "mx34wkmzvv44ta",
+              "type": "ball",
+              "label": "",
+              "x": 223.424,
+              "y": 300.756,
+              "rot": 0,
+              "ownerId": "mx346qt6labdxe",
+              "carrySide": "left",
+              "transferKind": "pass"
+            },
+            {
+              "id": "mx34ynb0nrx1ia",
+              "type": "coach",
+              "label": "Coach",
+              "x": 803.6,
+              "y": 264.175,
+              "rot": 211
+            }
+          ],
+          "timing": {
+            "mx34wkmzvv44ta": {
+              "start": 39,
+              "end": 63
+            }
+          },
+          "paths": {
+            "mx346liilb1ssd": {
+              "mode": "smooth",
+              "points": [
+                {
+                  "x": 633,
+                  "y": 315
+                },
+                {
+                  "x": 615,
+                  "y": 297
+                },
+                {
+                  "x": 632,
+                  "y": 261
+                },
+                {
+                  "x": 660,
+                  "y": 231
+                }
+              ],
+              "follow": false
+            }
+          },
+          "teachingGuides": []
+        },
+        {
+          "name": "Far end · avoid poles, curve around together",
+          "seconds": 3.4,
+          "notes": "A3 beats the final pole without contact. All three pass beyond their far gates, turn in their own lanes and arc naturally onto the return route—no jumping to the start and no cutting through the poles.",
+          "objects": [
+            {
+              "id": "mx346liilb1ssd",
+              "type": "attacker",
+              "label": "A1",
+              "x": 667.6,
+              "y": 106.9,
+              "rot": 180
+            },
+            {
+              "id": "mx346pxmce76t5",
+              "type": "attacker",
+              "label": "A2",
+              "x": 450,
+              "y": 106.9,
+              "rot": 180
+            },
+            {
+              "id": "mx346qt6labdxe",
+              "type": "attacker",
+              "label": "A3",
+              "x": 232.4,
+              "y": 106.9,
+              "rot": 180
+            },
+            {
+              "id": "mx347jtm2l9acb",
+              "type": "attacker",
+              "label": "A4",
+              "x": 667.6,
+              "y": 456.40000000000003,
+              "rot": 0
+            },
+            {
+              "id": "mx347mdubqff9l",
+              "type": "attacker",
+              "label": "A5",
+              "x": 450,
+              "y": 456.40000000000003,
+              "rot": 0
+            },
+            {
+              "id": "mx347n82vjju7m",
+              "type": "attacker",
+              "label": "A6",
+              "x": 232.4,
+              "y": 456.40000000000003,
+              "rot": 0
+            },
+            {
+              "id": "mx3480icljk6kr",
+              "type": "slalomPole",
+              "label": "",
+              "x": 232.4,
+              "y": 240.875,
+              "rot": 0
+            },
+            {
+              "id": "mx348jycxykz7i",
+              "type": "slalomPole",
+              "label": "",
+              "x": 450,
+              "y": 270,
+              "rot": 0,
+              "drawLayer": "back",
+              "drawOrder": -1
+            },
+            {
+              "id": "mx348mqczw6fva",
+              "type": "slalomPole",
+              "label": "",
+              "x": 667.6,
+              "y": 299.125,
+              "rot": 0
+            },
+            {
+              "id": "mx34dt4ffe3cgl",
+              "type": "cone",
+              "label": "",
+              "x": 191.6,
+              "y": 415.625,
+              "rot": 0,
+              "coneColor": "yellow"
+            },
+            {
+              "id": "mx34dvlz68ijq4",
+              "type": "cone",
+              "label": "",
+              "x": 273.2,
+              "y": 415.625,
+              "rot": 0,
+              "coneColor": "yellow"
+            },
+            {
+              "id": "mx34dy274tmfvj",
+              "type": "cone",
+              "label": "",
+              "x": 626.8,
+              "y": 415.625,
+              "rot": 0,
+              "coneColor": "yellow"
+            },
+            {
+              "id": "mx34dzunguft47",
+              "type": "cone",
+              "label": "",
+              "x": 708.4,
+              "y": 415.625,
+              "rot": 0,
+              "coneColor": "yellow"
+            },
+            {
+              "id": "mx34e1djwhzh1g",
+              "type": "cone",
+              "label": "",
+              "x": 409.2,
+              "y": 415.625,
+              "rot": 0,
+              "coneColor": "yellow"
+            },
+            {
+              "id": "mx34e2uv171jvc",
+              "type": "cone",
+              "label": "",
+              "x": 490.8,
+              "y": 415.625,
+              "rot": 0,
+              "coneColor": "yellow"
+            },
+            {
+              "id": "mx34l19marx22t",
+              "type": "cone",
+              "label": "",
+              "x": 409.2,
+              "y": 112.72500000000001,
+              "rot": 0,
+              "coneColor": "yellow"
+            },
+            {
+              "id": "mx34l39ej7hl4i",
+              "type": "cone",
+              "label": "",
+              "x": 191.6,
+              "y": 112.72500000000001,
+              "rot": 0,
+              "coneColor": "yellow"
+            },
+            {
+              "id": "mx34lcf6xwe0xo",
+              "type": "cone",
+              "label": "",
+              "x": 626.8,
+              "y": 112.72500000000001,
+              "rot": 0,
+              "coneColor": "yellow"
+            },
+            {
+              "id": "mx34lsv6983q17",
+              "type": "cone",
+              "label": "",
+              "x": 273.2,
+              "y": 112.72500000000001,
+              "rot": 0,
+              "coneColor": "yellow"
+            },
+            {
+              "id": "mx34luiq1h5bd1",
+              "type": "cone",
+              "label": "",
+              "x": 490.8,
+              "y": 112.72500000000001,
+              "rot": 0,
+              "coneColor": "yellow"
+            },
+            {
+              "id": "mx34lwcquheurg",
+              "type": "cone",
+              "label": "",
+              "x": 708.4,
+              "y": 112.72500000000001,
+              "rot": 0,
+              "coneColor": "yellow"
+            },
+            {
+              "id": "mx34wkmzvv44ta",
+              "type": "ball",
+              "label": "",
+              "x": 241.376,
+              "y": 111.094,
+              "rot": 0,
+              "ownerId": "mx346qt6labdxe",
+              "carrySide": "left"
+            },
+            {
+              "id": "mx34ynb0nrx1ia",
+              "type": "coach",
+              "label": "Coach",
+              "x": 803.6,
+              "y": 264.175,
+              "rot": 211
+            }
+          ],
+          "timing": {},
+          "paths": {
+            "mx346liilb1ssd": {
+              "mode": "smooth",
+              "points": [
+                {
+                  "x": 712,
+                  "y": 174
+                },
+                {
+                  "x": 744,
+                  "y": 136
+                },
+                {
+                  "x": 739,
+                  "y": 100
+                },
+                {
+                  "x": 706,
+                  "y": 84
+                },
+                {
+                  "x": 668,
+                  "y": 83
+                }
+              ],
+              "follow": false
+            },
+            "mx346pxmce76t5": {
+              "mode": "smooth",
+              "points": [
+                {
+                  "x": 412,
+                  "y": 276
+                },
+                {
+                  "x": 405,
+                  "y": 246
+                },
+                {
+                  "x": 430,
+                  "y": 190
+                },
+                {
+                  "x": 484,
+                  "y": 142
+                },
+                {
+                  "x": 501,
+                  "y": 108
+                },
+                {
+                  "x": 477,
+                  "y": 83
+                },
+                {
+                  "x": 451,
+                  "y": 83
+                }
+              ],
+              "follow": false
+            },
+            "mx346qt6labdxe": {
+              "mode": "smooth",
+              "points": [
+                {
+                  "x": 196,
+                  "y": 283
+                },
+                {
+                  "x": 188,
+                  "y": 244
+                },
+                {
+                  "x": 191,
+                  "y": 184
+                },
+                {
+                  "x": 209,
+                  "y": 133
+                },
+                {
+                  "x": 212,
+                  "y": 102
+                },
+                {
+                  "x": 230,
+                  "y": 83
+                }
+              ],
+              "follow": false
+            }
+          },
+          "teachingGuides": []
+        },
+        {
+          "name": "Return 1 · A3 draws, passes back to A2",
+          "seconds": 2.3,
+          "notes": "Now travelling DOWNFIELD, A3 is the first ball carrier. Before reaching the left-hand pole on the return, A3 fixes it and passes BACKWARDS to A2 in the centre; A2 is behind the ball in this direction.",
+          "objects": [
+            {
+              "id": "mx346liilb1ssd",
+              "type": "attacker",
+              "label": "A1",
+              "x": 667.6,
+              "y": 147.675,
+              "rot": 179
+            },
+            {
+              "id": "mx346pxmce76t5",
+              "type": "attacker",
+              "label": "A2",
+              "x": 450,
+              "y": 188.45000000000002,
+              "rot": 178
+            },
+            {
+              "id": "mx346qt6labdxe",
+              "type": "attacker",
+              "label": "A3",
+              "x": 232.4,
+              "y": 211.75,
+              "rot": 180
+            },
+            {
+              "id": "mx347jtm2l9acb",
+              "type": "attacker",
+              "label": "A4",
+              "x": 667.6,
+              "y": 456.40000000000003,
+              "rot": 0
+            },
+            {
+              "id": "mx347mdubqff9l",
+              "type": "attacker",
+              "label": "A5",
+              "x": 450,
+              "y": 456.40000000000003,
+              "rot": 0
+            },
+            {
+              "id": "mx347n82vjju7m",
+              "type": "attacker",
+              "label": "A6",
+              "x": 232.4,
+              "y": 456.40000000000003,
+              "rot": 0
+            },
+            {
+              "id": "mx3480icljk6kr",
+              "type": "slalomPole",
+              "label": "",
+              "x": 232.4,
+              "y": 240.875,
+              "rot": 0
+            },
+            {
+              "id": "mx348jycxykz7i",
+              "type": "slalomPole",
+              "label": "",
+              "x": 450,
+              "y": 270,
+              "rot": 0,
+              "drawLayer": "back",
+              "drawOrder": -1
+            },
+            {
+              "id": "mx348mqczw6fva",
+              "type": "slalomPole",
+              "label": "",
+              "x": 667.6,
+              "y": 299.125,
+              "rot": 0
+            },
+            {
+              "id": "mx34dt4ffe3cgl",
+              "type": "cone",
+              "label": "",
+              "x": 191.6,
+              "y": 415.625,
+              "rot": 0,
+              "coneColor": "yellow"
+            },
+            {
+              "id": "mx34dvlz68ijq4",
+              "type": "cone",
+              "label": "",
+              "x": 273.2,
+              "y": 415.625,
+              "rot": 0,
+              "coneColor": "yellow"
+            },
+            {
+              "id": "mx34dy274tmfvj",
+              "type": "cone",
+              "label": "",
+              "x": 626.8,
+              "y": 415.625,
+              "rot": 0,
+              "coneColor": "yellow"
+            },
+            {
+              "id": "mx34dzunguft47",
+              "type": "cone",
+              "label": "",
+              "x": 708.4,
+              "y": 415.625,
+              "rot": 0,
+              "coneColor": "yellow"
+            },
+            {
+              "id": "mx34e1djwhzh1g",
+              "type": "cone",
+              "label": "",
+              "x": 409.2,
+              "y": 415.625,
+              "rot": 0,
+              "coneColor": "yellow"
+            },
+            {
+              "id": "mx34e2uv171jvc",
+              "type": "cone",
+              "label": "",
+              "x": 490.8,
+              "y": 415.625,
+              "rot": 0,
+              "coneColor": "yellow"
+            },
+            {
+              "id": "mx34l19marx22t",
+              "type": "cone",
+              "label": "",
+              "x": 409.2,
+              "y": 112.72500000000001,
+              "rot": 0,
+              "coneColor": "yellow"
+            },
+            {
+              "id": "mx34l39ej7hl4i",
+              "type": "cone",
+              "label": "",
+              "x": 191.6,
+              "y": 112.72500000000001,
+              "rot": 0,
+              "coneColor": "yellow"
+            },
+            {
+              "id": "mx34lcf6xwe0xo",
+              "type": "cone",
+              "label": "",
+              "x": 626.8,
+              "y": 112.72500000000001,
+              "rot": 0,
+              "coneColor": "yellow"
+            },
+            {
+              "id": "mx34lsv6983q17",
+              "type": "cone",
+              "label": "",
+              "x": 273.2,
+              "y": 112.72500000000001,
+              "rot": 0,
+              "coneColor": "yellow"
+            },
+            {
+              "id": "mx34luiq1h5bd1",
+              "type": "cone",
+              "label": "",
+              "x": 490.8,
+              "y": 112.72500000000001,
+              "rot": 0,
+              "coneColor": "yellow"
+            },
+            {
+              "id": "mx34lwcquheurg",
+              "type": "cone",
+              "label": "",
+              "x": 708.4,
+              "y": 112.72500000000001,
+              "rot": 0,
+              "coneColor": "yellow"
+            },
+            {
+              "id": "mx34wkmzvv44ta",
+              "type": "ball",
+              "label": "",
+              "x": 459.31226793503424,
+              "y": 192.5072740134453,
+              "rot": 0,
+              "ownerId": "mx346pxmce76t5",
+              "carrySide": "left",
+              "transferKind": "pass"
+            },
+            {
+              "id": "mx34ynb0nrx1ia",
+              "type": "coach",
+              "label": "Coach",
+              "x": 803.6,
+              "y": 264.175,
+              "rot": 211
+            }
+          ],
+          "timing": {
+            "mx34wkmzvv44ta": {
+              "start": 59,
+              "end": 83
+            }
+          },
+          "paths": {},
+          "teachingGuides": []
+        },
+        {
+          "name": "Return 2 · A2 draws, passes back to A1",
+          "seconds": 2.3,
+          "notes": "A2 carries towards the central pole, fixes the imaginary defender and passes BACKWARDS to A1 on the right. A3 continues around the outside of the left pole, staying in their own lane.",
+          "objects": [
+            {
+              "id": "mx346liilb1ssd",
+              "type": "attacker",
+              "label": "A1",
+              "x": 667.6,
+              "y": 211.75,
+              "rot": 179
+            },
+            {
+              "id": "mx346pxmce76t5",
+              "type": "attacker",
+              "label": "A2",
+              "x": 450,
+              "y": 240.875,
+              "rot": 178
+            },
+            {
+              "id": "mx346qt6labdxe",
+              "type": "attacker",
+              "label": "A3",
+              "x": 232.4,
+              "y": 310.77500000000003,
+              "rot": 180
+            },
+            {
+              "id": "mx347jtm2l9acb",
+              "type": "attacker",
+              "label": "A4",
+              "x": 667.6,
+              "y": 456.40000000000003,
+              "rot": 0
+            },
+            {
+              "id": "mx347mdubqff9l",
+              "type": "attacker",
+              "label": "A5",
+              "x": 450,
+              "y": 456.40000000000003,
+              "rot": 0
+            },
+            {
+              "id": "mx347n82vjju7m",
+              "type": "attacker",
+              "label": "A6",
+              "x": 232.4,
+              "y": 456.40000000000003,
+              "rot": 0
+            },
+            {
+              "id": "mx3480icljk6kr",
+              "type": "slalomPole",
+              "label": "",
+              "x": 232.4,
+              "y": 240.875,
+              "rot": 0
+            },
+            {
+              "id": "mx348jycxykz7i",
+              "type": "slalomPole",
+              "label": "",
+              "x": 450,
+              "y": 270,
+              "rot": 0,
+              "drawLayer": "back",
+              "drawOrder": -1
+            },
+            {
+              "id": "mx348mqczw6fva",
+              "type": "slalomPole",
+              "label": "",
+              "x": 667.6,
+              "y": 299.125,
+              "rot": 0
+            },
+            {
+              "id": "mx34dt4ffe3cgl",
+              "type": "cone",
+              "label": "",
+              "x": 191.6,
+              "y": 415.625,
+              "rot": 0,
+              "coneColor": "yellow"
+            },
+            {
+              "id": "mx34dvlz68ijq4",
+              "type": "cone",
+              "label": "",
+              "x": 273.2,
+              "y": 415.625,
+              "rot": 0,
+              "coneColor": "yellow"
+            },
+            {
+              "id": "mx34dy274tmfvj",
+              "type": "cone",
+              "label": "",
+              "x": 626.8,
+              "y": 415.625,
+              "rot": 0,
+              "coneColor": "yellow"
+            },
+            {
+              "id": "mx34dzunguft47",
+              "type": "cone",
+              "label": "",
+              "x": 708.4,
+              "y": 415.625,
+              "rot": 0,
+              "coneColor": "yellow"
+            },
+            {
+              "id": "mx34e1djwhzh1g",
+              "type": "cone",
+              "label": "",
+              "x": 409.2,
+              "y": 415.625,
+              "rot": 0,
+              "coneColor": "yellow"
+            },
+            {
+              "id": "mx34e2uv171jvc",
+              "type": "cone",
+              "label": "",
+              "x": 490.8,
+              "y": 415.625,
+              "rot": 0,
+              "coneColor": "yellow"
+            },
+            {
+              "id": "mx34l19marx22t",
+              "type": "cone",
+              "label": "",
+              "x": 409.2,
+              "y": 112.72500000000001,
+              "rot": 0,
+              "coneColor": "yellow"
+            },
+            {
+              "id": "mx34l39ej7hl4i",
+              "type": "cone",
+              "label": "",
+              "x": 191.6,
+              "y": 112.72500000000001,
+              "rot": 0,
+              "coneColor": "yellow"
+            },
+            {
+              "id": "mx34lcf6xwe0xo",
+              "type": "cone",
+              "label": "",
+              "x": 626.8,
+              "y": 112.72500000000001,
+              "rot": 0,
+              "coneColor": "yellow"
+            },
+            {
+              "id": "mx34lsv6983q17",
+              "type": "cone",
+              "label": "",
+              "x": 273.2,
+              "y": 112.72500000000001,
+              "rot": 0,
+              "coneColor": "yellow"
+            },
+            {
+              "id": "mx34luiq1h5bd1",
+              "type": "cone",
+              "label": "",
+              "x": 490.8,
+              "y": 112.72500000000001,
+              "rot": 0,
+              "coneColor": "yellow"
+            },
+            {
+              "id": "mx34lwcquheurg",
+              "type": "cone",
+              "label": "",
+              "x": 708.4,
+              "y": 112.72500000000001,
+              "rot": 0,
+              "coneColor": "yellow"
+            },
+            {
+              "id": "mx34wkmzvv44ta",
+              "type": "ball",
+              "label": "",
+              "x": 676.7455268755576,
+              "y": 215.87626545693774,
+              "rot": 0,
+              "ownerId": "mx346liilb1ssd",
+              "carrySide": "left",
+              "transferKind": "pass"
+            },
+            {
+              "id": "mx34ynb0nrx1ia",
+              "type": "coach",
+              "label": "Coach",
+              "x": 803.6,
+              "y": 264.175,
+              "rot": 211
+            }
+          ],
+          "timing": {
+            "mx34wkmzvv44ta": {
+              "start": 58,
+              "end": 83
+            }
+          },
+          "paths": {
+            "mx346qt6labdxe": {
+              "mode": "smooth",
+              "points": [
+                {
+                  "x": 195,
+                  "y": 232
+                },
+                {
+                  "x": 190,
+                  "y": 257
+                },
+                {
+                  "x": 206,
+                  "y": 282
+                },
+                {
+                  "x": 232,
+                  "y": 310
+                }
+              ],
+              "follow": false
+            }
+          },
+          "teachingGuides": []
+        },
+        {
+          "name": "Return home · evade poles, next trio steps up",
+          "seconds": 2.65,
+          "notes": "A1 carries down the right lane and evades the right-hand pole. A2 curves around the centre pole. Meanwhile A4, A5 and A6 move one position FORWARD together to the head of the waiting queues.",
+          "objects": [
+            {
+              "id": "mx346liilb1ssd",
+              "type": "attacker",
+              "label": "A1",
+              "x": 667.6,
+              "y": 345.725,
+              "rot": 179
+            },
+            {
+              "id": "mx346pxmce76t5",
+              "type": "attacker",
+              "label": "A2",
+              "x": 450,
+              "y": 357.375,
+              "rot": 178
+            },
+            {
+              "id": "mx346qt6labdxe",
+              "type": "attacker",
+              "label": "A3",
+              "x": 232.4,
+              "y": 363.2,
+              "rot": 180
+            },
+            {
+              "id": "mx347jtm2l9acb",
+              "type": "attacker",
+              "label": "A4",
+              "x": 667.6,
+              "y": 427.27500000000003,
+              "rot": 0
+            },
+            {
+              "id": "mx347mdubqff9l",
+              "type": "attacker",
+              "label": "A5",
+              "x": 450,
+              "y": 427.27500000000003,
+              "rot": 0
+            },
+            {
+              "id": "mx347n82vjju7m",
+              "type": "attacker",
+              "label": "A6",
+              "x": 232.4,
+              "y": 427.27500000000003,
+              "rot": 0
+            },
+            {
+              "id": "mx3480icljk6kr",
+              "type": "slalomPole",
+              "label": "",
+              "x": 232.4,
+              "y": 240.875,
+              "rot": 0
+            },
+            {
+              "id": "mx348jycxykz7i",
+              "type": "slalomPole",
+              "label": "",
+              "x": 450,
+              "y": 270,
+              "rot": 0,
+              "drawLayer": "back",
+              "drawOrder": -1
+            },
+            {
+              "id": "mx348mqczw6fva",
+              "type": "slalomPole",
+              "label": "",
+              "x": 667.6,
+              "y": 299.125,
+              "rot": 0
+            },
+            {
+              "id": "mx34dt4ffe3cgl",
+              "type": "cone",
+              "label": "",
+              "x": 191.6,
+              "y": 415.625,
+              "rot": 0,
+              "coneColor": "yellow"
+            },
+            {
+              "id": "mx34dvlz68ijq4",
+              "type": "cone",
+              "label": "",
+              "x": 273.2,
+              "y": 415.625,
+              "rot": 0,
+              "coneColor": "yellow"
+            },
+            {
+              "id": "mx34dy274tmfvj",
+              "type": "cone",
+              "label": "",
+              "x": 626.8,
+              "y": 415.625,
+              "rot": 0,
+              "coneColor": "yellow"
+            },
+            {
+              "id": "mx34dzunguft47",
+              "type": "cone",
+              "label": "",
+              "x": 708.4,
+              "y": 415.625,
+              "rot": 0,
+              "coneColor": "yellow"
+            },
+            {
+              "id": "mx34e1djwhzh1g",
+              "type": "cone",
+              "label": "",
+              "x": 409.2,
+              "y": 415.625,
+              "rot": 0,
+              "coneColor": "yellow"
+            },
+            {
+              "id": "mx34e2uv171jvc",
+              "type": "cone",
+              "label": "",
+              "x": 490.8,
+              "y": 415.625,
+              "rot": 0,
+              "coneColor": "yellow"
+            },
+            {
+              "id": "mx34l19marx22t",
+              "type": "cone",
+              "label": "",
+              "x": 409.2,
+              "y": 112.72500000000001,
+              "rot": 0,
+              "coneColor": "yellow"
+            },
+            {
+              "id": "mx34l39ej7hl4i",
+              "type": "cone",
+              "label": "",
+              "x": 191.6,
+              "y": 112.72500000000001,
+              "rot": 0,
+              "coneColor": "yellow"
+            },
+            {
+              "id": "mx34lcf6xwe0xo",
+              "type": "cone",
+              "label": "",
+              "x": 626.8,
+              "y": 112.72500000000001,
+              "rot": 0,
+              "coneColor": "yellow"
+            },
+            {
+              "id": "mx34lsv6983q17",
+              "type": "cone",
+              "label": "",
+              "x": 273.2,
+              "y": 112.72500000000001,
+              "rot": 0,
+              "coneColor": "yellow"
+            },
+            {
+              "id": "mx34luiq1h5bd1",
+              "type": "cone",
+              "label": "",
+              "x": 490.8,
+              "y": 112.72500000000001,
+              "rot": 0,
+              "coneColor": "yellow"
+            },
+            {
+              "id": "mx34lwcquheurg",
+              "type": "cone",
+              "label": "",
+              "x": 708.4,
+              "y": 112.72500000000001,
+              "rot": 0,
+              "coneColor": "yellow"
+            },
+            {
+              "id": "mx34wkmzvv44ta",
+              "type": "ball",
+              "label": "",
+              "x": 676.7455268755576,
+              "y": 349.8512654569378,
+              "rot": 0,
+              "ownerId": "mx346liilb1ssd",
+              "carrySide": "left"
+            },
+            {
+              "id": "mx34ynb0nrx1ia",
+              "type": "coach",
+              "label": "Coach",
+              "x": 803.6,
+              "y": 264.175,
+              "rot": 211
+            }
+          ],
+          "timing": {
+            "mx347jtm2l9acb": {
+              "start": 19,
+              "end": 78
+            },
+            "mx347mdubqff9l": {
+              "start": 19,
+              "end": 78
+            },
+            "mx347n82vjju7m": {
+              "start": 19,
+              "end": 78
+            }
+          },
+          "paths": {
+            "mx346liilb1ssd": {
+              "mode": "smooth",
+              "points": [
+                {
+                  "x": 709,
+                  "y": 253
+                },
+                {
+                  "x": 723,
+                  "y": 291
+                },
+                {
+                  "x": 705,
+                  "y": 322
+                },
+                {
+                  "x": 669,
+                  "y": 345
+                }
+              ],
+              "follow": false
+            },
+            "mx346pxmce76t5": {
+              "mode": "smooth",
+              "points": [
+                {
+                  "x": 414,
+                  "y": 267
+                },
+                {
+                  "x": 405,
+                  "y": 296
+                },
+                {
+                  "x": 420,
+                  "y": 331
+                },
+                {
+                  "x": 448,
+                  "y": 356
+                }
+              ],
+              "follow": false
+            }
+          },
+          "teachingGuides": []
+        },
+        {
+          "name": "Back of the queue · pass to A4 for next turn",
+          "seconds": 3,
+          "notes": "A1, A2 and A3 swing OUTSIDE the waiting players and settle neatly in line BEHIND A4, A5 and A6. A1 returns the ball backwards to A4 near the end of the run. Next repetition: A4→A5→A6 outward, then A6→A5→A4 back.",
+          "objects": [
+            {
+              "id": "mx346liilb1ssd",
+              "type": "attacker",
+              "label": "A1",
+              "x": 667.6,
+              "y": 456.40000000000003,
+              "rot": 0
+            },
+            {
+              "id": "mx346pxmce76t5",
+              "type": "attacker",
+              "label": "A2",
+              "x": 450,
+              "y": 456.40000000000003,
+              "rot": 0
+            },
+            {
+              "id": "mx346qt6labdxe",
+              "type": "attacker",
+              "label": "A3",
+              "x": 232.4,
+              "y": 456.40000000000003,
+              "rot": 0
+            },
+            {
+              "id": "mx347jtm2l9acb",
+              "type": "attacker",
+              "label": "A4",
+              "x": 667.6,
+              "y": 427.27500000000003,
+              "rot": 0
+            },
+            {
+              "id": "mx347mdubqff9l",
+              "type": "attacker",
+              "label": "A5",
+              "x": 450,
+              "y": 427.27500000000003,
+              "rot": 0
+            },
+            {
+              "id": "mx347n82vjju7m",
+              "type": "attacker",
+              "label": "A6",
+              "x": 232.4,
+              "y": 427.27500000000003,
+              "rot": 0
+            },
+            {
+              "id": "mx3480icljk6kr",
+              "type": "slalomPole",
+              "label": "",
+              "x": 232.4,
+              "y": 240.875,
+              "rot": 0
+            },
+            {
+              "id": "mx348jycxykz7i",
+              "type": "slalomPole",
+              "label": "",
+              "x": 450,
+              "y": 270,
+              "rot": 0,
+              "drawLayer": "back",
+              "drawOrder": -1
+            },
+            {
+              "id": "mx348mqczw6fva",
+              "type": "slalomPole",
+              "label": "",
+              "x": 667.6,
+              "y": 299.125,
+              "rot": 0
+            },
+            {
+              "id": "mx34dt4ffe3cgl",
+              "type": "cone",
+              "label": "",
+              "x": 191.6,
+              "y": 415.625,
+              "rot": 0,
+              "coneColor": "yellow"
+            },
+            {
+              "id": "mx34dvlz68ijq4",
+              "type": "cone",
+              "label": "",
+              "x": 273.2,
+              "y": 415.625,
+              "rot": 0,
+              "coneColor": "yellow"
+            },
+            {
+              "id": "mx34dy274tmfvj",
+              "type": "cone",
+              "label": "",
+              "x": 626.8,
+              "y": 415.625,
+              "rot": 0,
+              "coneColor": "yellow"
+            },
+            {
+              "id": "mx34dzunguft47",
+              "type": "cone",
+              "label": "",
+              "x": 708.4,
+              "y": 415.625,
+              "rot": 0,
+              "coneColor": "yellow"
+            },
+            {
+              "id": "mx34e1djwhzh1g",
+              "type": "cone",
+              "label": "",
+              "x": 409.2,
+              "y": 415.625,
+              "rot": 0,
+              "coneColor": "yellow"
+            },
+            {
+              "id": "mx34e2uv171jvc",
+              "type": "cone",
+              "label": "",
+              "x": 490.8,
+              "y": 415.625,
+              "rot": 0,
+              "coneColor": "yellow"
+            },
+            {
+              "id": "mx34l19marx22t",
+              "type": "cone",
+              "label": "",
+              "x": 409.2,
+              "y": 112.72500000000001,
+              "rot": 0,
+              "coneColor": "yellow"
+            },
+            {
+              "id": "mx34l39ej7hl4i",
+              "type": "cone",
+              "label": "",
+              "x": 191.6,
+              "y": 112.72500000000001,
+              "rot": 0,
+              "coneColor": "yellow"
+            },
+            {
+              "id": "mx34lcf6xwe0xo",
+              "type": "cone",
+              "label": "",
+              "x": 626.8,
+              "y": 112.72500000000001,
+              "rot": 0,
+              "coneColor": "yellow"
+            },
+            {
+              "id": "mx34lsv6983q17",
+              "type": "cone",
+              "label": "",
+              "x": 273.2,
+              "y": 112.72500000000001,
+              "rot": 0,
+              "coneColor": "yellow"
+            },
+            {
+              "id": "mx34luiq1h5bd1",
+              "type": "cone",
+              "label": "",
+              "x": 490.8,
+              "y": 112.72500000000001,
+              "rot": 0,
+              "coneColor": "yellow"
+            },
+            {
+              "id": "mx34lwcquheurg",
+              "type": "cone",
+              "label": "",
+              "x": 708.4,
+              "y": 112.72500000000001,
+              "rot": 0,
+              "coneColor": "yellow"
+            },
+            {
+              "id": "mx34wkmzvv44ta",
+              "type": "ball",
+              "label": "",
+              "x": 658.624,
+              "y": 423.081,
+              "rot": 0,
+              "ownerId": "mx347jtm2l9acb",
+              "carrySide": "left",
+              "transferKind": "pass"
+            },
+            {
+              "id": "mx34ynb0nrx1ia",
+              "type": "coach",
+              "label": "Coach",
+              "x": 803.6,
+              "y": 264.175,
+              "rot": 211
+            }
+          ],
+          "timing": {
+            "mx34wkmzvv44ta": {
+              "start": 27,
+              "end": 45
+            }
+          },
+          "paths": {
+            "mx346liilb1ssd": {
+              "mode": "smooth",
+              "points": [
+                {
+                  "x": 701,
+                  "y": 374
+                },
+                {
+                  "x": 731,
+                  "y": 410
+                },
+                {
+                  "x": 725,
+                  "y": 457
+                },
+                {
+                  "x": 699,
+                  "y": 481
+                }
+              ],
+              "follow": false
+            },
+            "mx346pxmce76t5": {
+              "mode": "smooth",
+              "points": [
+                {
+                  "x": 474,
+                  "y": 381
+                },
+                {
+                  "x": 498,
+                  "y": 418
+                },
+                {
+                  "x": 490,
+                  "y": 462
+                },
+                {
+                  "x": 471,
+                  "y": 480
+                }
+              ],
+              "follow": false
+            },
+            "mx346qt6labdxe": {
+              "mode": "smooth",
+              "points": [
+                {
+                  "x": 209,
+                  "y": 389
+                },
+                {
+                  "x": 180,
+                  "y": 431
+                },
+                {
+                  "x": 193,
+                  "y": 474
+                },
+                {
+                  "x": 216,
+                  "y": 480
+                }
+              ],
+              "follow": false
+            }
+          },
+          "teachingGuides": []
+        }
+      ],
+      "attackDirection": "up",
+      "showAttack": true,
+      "boundary": "line",
+      "pitchContext": {
+        "mode": "training",
+        "age": "U10"
+      },
+      "players": "Six U10 players, arranged as three two-player queues: A1 ahead of A4 (right), A2 ahead of A5 (middle), A3 ahead of A6 (left). Three work at once; three wait their turn. The outgoing trio returns with two more passes and then joins the BACK of the same queues. The waiting trio moves to the front for the next repetition.",
+      "equipment": "One size-4 rugby ball, three flexible slalom poles (passive defenders), twelve yellow cones marking three start gates and three far gates, and a clear 20 × 15 m practice area with safe run-offs.",
+      "instructions": "SETUP — Lay out the three lanes exactly as shown, with one soft pole in each and pairs of cones for the near and far gates. Use two aligned rows: A1/A2/A3 at the front, A4/A5/A6 at the back, one queue per lane. The right-hand front player A1 starts with the ball.\n\nOUTWARD (towards the far gates)\n1. Coach calls GO. All three front players run upfield, holding their lanes; receivers keep depth behind the ball.\n2. A1 runs towards the right-hand pole, draws the imaginary defender, and passes backwards to middle-lane A2 BEFORE contact. A1 evades the pole and continues.\n3. A2 straightens towards the middle pole and passes backwards to A3 in the left lane BEFORE contact; A3 carries onwards, evading the last pole.\n4. At the far gates, all three follow smooth outside arcs to turn round in their own lanes. No player runs into a pole or cuts across another lane.\n\nRETURN (now travelling towards the starting gates)\n5. A3 leads with the ball, draws the left pole and passes backwards to A2 (in the direction of return).\n6. A2 fixes the middle pole and passes backwards to A1; A3 and A2 run around their poles as appropriate.\n7. A1 carries towards the start, evading the right-hand pole. A4/A5/A6 step forward to the front of their queues.\n8. A1/A2/A3 arc around the OUTSIDE of the waiting players, ending in a straight rear row behind A4/A5/A6. A1 passes the ball backwards to A4 to prepare the next turn.\n\nNEXT REPETITION — A4 passes to A5 then A6 on the way out; on return A6 passes to A5 then A4. The same three queues keep rotating front-to-back with everyone getting regular ball-carrying and receiving turns.\n\nCoach calls: “Eyes up”, “Fix first”, “Pass BACK”, “Turn safely”, “Same on the way home”, “Join the BACK”.",
+      "coaching": "• RUN STRAIGHT FIRST — Attack the defender/pole without drifting across your team-mate’s lane; change line only to safely evade the pole.\n• TWO HANDS & EYES UP — Carry the ball ready to pass or continue. Scan the next passive defender and receiver.\n• FIX THEN PASS — Wait until the defender would commit, but release before reaching the pole. Do not throw the ball at a player who is level or ahead.\n• SUPPORT DEPTH — Receivers stay behind the carrier relative to the DIRECTION OF PLAY; on the return leg the backward direction reverses.\n• PASS AND KEEP RUNNING — Every passer stays active; all three work upfield, safely turn, and make the two return passes.\n• EVASIVE FOOTWORK — Run around the pole with a clear buffer; no contact. Use rounded turns at the far gates.\n• QUEUE DISCIPLINE — A4/A5/A6 step to the front together. A1/A2/A3 travel around the outside and rejoin BEHIND their matching team-mates, not through the queue. The last ball goes to A4.\n• BRIEF FEEDBACK — Ask about the two passes going out, the two coming back, and whether everyone returned to the right place. Coach one priority per repetition.",
+      "regression": "First work with the outward pass only: A1→A2→A3 at walking pace and return without a ball, keeping queues and safe turning arcs. Next add the return pair of passes (A3→A2→A1) at walking speed. Finally add the short pass to A4 and repeat continuously. Widen lanes or remove poles for children still mastering timing.",
+      "progression": "Keep the exact same queue rotation, but let a coach gently point left/right as an imaginary defender so the ball carrier must decide “pass or keep”. Replace a flexible pole with a passive defender who can only hold position or give an agreed two-handed touch (no live tackles in this exercise). Vary the distance between poles, then challenge players to keep four clean passes per round trip without stopping. Rotate children through all three queues between rounds.",
+      "questions": "Which player receives each outward pass? Which player receives each return pass? Why is “backwards” reversed when you turn around? Did the ball travel backwards relative to the carrier at release? How did each runner avoid the poles? Where should A1/A2/A3 go when A4/A5/A6 step forward? Who receives the last pass, and who starts the next turn?",
+      "notes": "Coach-authored THREE-LANE TWO-WAY RELAY preserved: original six-player roster, all 12 cones and three slalom poles, original three aligned pairs at the start, original outward and RETURN ball ownership (A1→A2→A3→A2→A1→A4), and original final queue positions. The active trio returns via rounded routes around the poles and the outside of the queues while the next trio takes the front. Changes only: smoothing of route waypoints, more legible pass timing, less abrupt player turning, steady coach orientation, restrained captions, and complete coaching literature. Paths are stored in ordinary editable Studio frame format; no special renderer. Review the animation after importing.",
+      "provenance": "Coach-created original retained, with original ID and original queue rotation; timing/routes/literature enhanced from uploaded JSON.",
+      "review": "Round-trip drill preserved. Automated checks cover unchanged roster/props, precise first and final queue placement, six ball possession stages, legal four before-contact passes, and legible timings. Browser rendering should be reviewed after import.",
+      "ageMin": 10,
+      "ageMax": 10,
+      "minutes": 8,
+      "links": [
+        {
+          "label": "RFU — Under 10 Rules of Play (age-grade rules)",
+          "url": "https://www.englandrugby.com/run/rules-governance/rfu-rules-and-regulations/regulation-15-age-grade-rugby/regulation-15-appendix-4-u10-rules-of-play",
+          "kind": "Rules"
+        },
+        {
+          "label": "World Rugby Passport — Open field play",
+          "url": "https://passport.world.rugby/injury-prevention-and-risk-management/rugby-ready/open-field-play/",
+          "kind": "Coaching / safety"
+        },
+        {
+          "label": "World Rugby Passport — Evasive running",
+          "url": "https://passport.world.rugby/coaching/key-factor-analysis/running/",
+          "kind": "Coaching technique"
+        },
+        {
+          "label": "Rugby Coach Weekly — Draw and pass",
+          "url": "https://www.rugbycoachweekly.net/rugby-drills-and-skills/passing-handling/draw-and-pass/",
+          "kind": "Coaching practice"
+        },
+        {
+          "label": "World Rugby Passport — Coaching examples of practices",
+          "url": "https://passport.world.rugby/injury-prevention-and-risk-management/rugby-ready/physical-conditioning/examples-of-practices/",
+          "kind": "Progressions"
+        }
+      ],
+      "revision": 1,
+      "savedAt": "2026-11-30T14:39:34.709Z"
+    },
+    {
+      "version": 1,
       "id": "u10-3v2-overload-to-try-v1",
       "title": "U10 | 3 vs 2 overload · Create space and score",
       "age": "U10",
