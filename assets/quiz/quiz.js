@@ -896,12 +896,7 @@
     const card = el('div','tqc-qcard');
 
     card.appendChild(el('div','tqc-qnum',`Question ${state.idx+1}`));
-    if(state.mode==='topics'){
-      const item=w.items[state.idx];
-      const tag=el('p','tqc-question-tag');
-      tag.textContent=item.origin+' · '+skillLabels[item.meta.skill]+' · '+item.meta.difficulty;
-      card.appendChild(tag);
-    }
+    // Topic metadata remains available to filters and the learning pathway, not on student question cards.
     card.appendChild(el('div','tqc-qtext', q.question));
 
     if (q.code) appendProgram(card,q);

@@ -2485,7 +2485,7 @@
         {
           "id": "w13-q2",
           "type": "block-choice",
-          "question": "The goal is to draw three adjacent LEDs across the top row. Which of the four instructions is wrong? Select the faulty block.",
+          "question": "A signal should light three adjacent LEDs across the top row. The current program creates the wrong pattern. Which instruction is responsible for the mistake?",
           "code": "ON START\n    CLEAR SCREEN\n    PLOT 0 0\n    PLOT 1 0\n    PLOT 2 1\nEND ON START",
           "makecode": "basic.clearScreen()\nled.plot(0, 0)\nled.plot(1, 0)\nled.plot(2, 1)",
           "options": [
@@ -2501,7 +2501,7 @@
             "led.plot(1, 0)"
           ],
           "correct": 2,
-          "hint": "The top row is y = 0; compare the y values.",
+          "hint": "Plot the coordinates on a 5 × 5 grid and compare with the target pattern.",
           "explanation": "PLOT 2 1 lights a pixel in the second row. It should be PLOT 2 0.",
           "difficulty": "medium",
           "preferredView": "blocks"
@@ -2545,7 +2545,7 @@
         {
           "id": "w13-q4",
           "type": "block-choice",
-          "question": "Each time button A is clicked, this programme waits half a second before displaying a heart. Replace only the pause block so the heart appears after one and a half seconds. Which block should replace it?",
+          "question": "A player clicks button A and expects a heart to appear after one and a half seconds. The current program displays it too soon. Which replacement pause block will make it work?",
           "code": "WHEN BUTTON A PRESSED DO\n    PAUSE 500 ms\n    SHOW ICON heart\nEND WHEN",
           "makecode": "input.onButtonPressed(Button.A, function () {\n    basic.pause(500)\n    basic.showIcon(IconNames.Heart)\n})",
           "options": [
@@ -2561,7 +2561,7 @@
             "basic.pause(500)"
           ],
           "correct": 0,
-          "hint": "One second equals 1000 milliseconds.",
+          "hint": "Convert the requested delay into the units used by the pause block.",
           "explanation": "1500 milliseconds is 1.5 seconds, so replacing the pause with 1500 ms produces the requested delay.",
           "difficulty": "medium",
           "preferredView": "blocks"
@@ -2586,7 +2586,7 @@
         {
           "id": "w13-q6",
           "type": "block-choice",
-          "question": "The two pause blocks must keep their current durations. After one button A click, the explicit pauses must total 1.6 seconds, excluding display-update time. Which replacement repeat block produces this duration?",
+          "question": "A player clicks A to start a flashing heart sequence, but its total pause time is too short. Keeping both pause blocks unchanged, which replacement repeat block will provide exactly 1.6 seconds of explicit pauses, excluding display-update time?",
           "code": "WHEN BUTTON A PRESSED DO\n    REPEAT 2 TIMES\n        SHOW ICON heart\n        PAUSE 200 ms\n        CLEAR SCREEN\n        PAUSE 200 ms\n    END REPEAT\nEND WHEN",
           "makecode": "input.onButtonPressed(Button.A, function () {\n    for (let index = 0; index < 2; index++) {\n        basic.showIcon(IconNames.Heart)\n        basic.pause(200)\n        basic.clearScreen()\n        basic.pause(200)\n    }\n})",
           "options": [
