@@ -28,3 +28,5 @@
  .world[data-mode=inspect] .layout{grid-template-areas:"tabs" "map" "inspector"}.world[data-mode=inspect] #inspect{grid-area:inspector;border:1px solid #426169;border-radius:7px;background:#10252b}.world[data-mode=inspect] .map-return{display:none}
 }
 @media(max-width:480px){.bridge nav{width:100%;justify-content:space-between}.bridge nav a,.bridge nav button{flex:1;text-align:center}.bridge h1{font-size:22px}.missionbar .steps{flex-basis:100%}.missionbar>div:last-child{display:none}.map-toolbar>div{flex:1 1 100%}.map-toolbar button{flex:1}.map-return{padding:2px 8px}.mission-brief #objective{font-size:22px}}
+
+@media(max-width:900px){.viewport{grid-area:map}}
