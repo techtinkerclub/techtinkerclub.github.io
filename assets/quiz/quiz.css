@@ -443,3 +443,23 @@ button.tqc-block-choice { width:100%; font:inherit; }
 /* Full replacement repeat stacks have room to read, still bounded. */
 .tqc-block-choices .tqc-mini-block img { max-height:150px; }
 @media(max-width:640px) { .tqc-block-choices .tqc-mini-block img { max-height:125px; } }
+
+/* Topic practice reuses the weekly quiz's wood/leaf palette. */
+.tqc-mode-bar { display:flex; justify-content:center; gap:8px; flex-wrap:wrap; align-items:center; margin:8px 0 14px; }
+.tqc-mode-bar .tqc-btn[aria-pressed="true"] { background:#ef6c00; border-color:#d35400; box-shadow:3px 3px 0 #b34700; }
+.tqc-mode-status { color:#fff1c9; font-size:12px; }
+.tqc-topic-panel { background:#f5e3c4; border:3px solid #D2B48C; box-shadow:4px 4px 0 #CD853F; color:var(--ink); padding:14px; margin:10px 0 16px; }
+.tqc-topic-heading { margin:0 0 8px; font:700 18px/1.3 'Minecraft','Courier New',monospace; color:var(--ink); }
+.tqc-topic-note,.tqc-topic-coverage,.tqc-question-tag { margin:6px 0; font:13px/1.4 system-ui,sans-serif; }
+.tqc-topic-fields { display:grid; grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr); gap:10px; margin:12px 0 8px; }
+.tqc-topic-field label { display:block; font-size:13px; font-weight:700; margin:0 0 4px; }
+.tqc-topic-field select { width:100%; max-width:100%; padding:8px; background:#fffaf2; color:var(--ink); border:2px solid var(--panel-edge); border-radius:4px; font:14px/1.3 system-ui,sans-serif; }
+.tqc-topic-field select:focus-visible,.tqc-pathway-topic:focus-visible { outline:3px solid var(--option-edge); outline-offset:2px; }
+.tqc-topic-start { margin-top:4px; }
+.tqc-pathway { border-top:2px solid #D2B48C; margin-top:14px; padding-top:10px; }
+.tqc-pathway summary { font-size:14px; font-weight:700; cursor:pointer; }
+.tqc-pathway-group { margin:10px 0; }
+.tqc-pathway-group h3 { margin:8px 0 4px; font-size:14px; color:var(--ink); }
+.tqc-pathway-topic { margin:4px; font-size:12px; padding:6px 9px; }
+.tqc-question-tag { color:#5c493c; font-weight:600; }
+@media(max-width:640px){ .tqc-topic-fields { grid-template-columns:1fr; } .tqc-topic-field select { min-height:44px; } }
