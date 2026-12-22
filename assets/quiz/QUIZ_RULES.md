@@ -14,7 +14,7 @@ It is designed so the quiz can be used by **any school or club**, not only by pa
 
 ## 1. Allowed Question Types
 
-Each question has a `type`. Only these three are supported by the current quiz engine. Future interactive types must be implemented and tested before publishing:
+Each question has a `type`. The following types are supported by the current quiz engine. Future interactive types must be implemented and tested before publishing:
 
 1. `multiple-choice`  
    - Standard 1‑correct‑answer MCQ.  
@@ -29,9 +29,11 @@ Each question has a `type`. Only these three are supported by the current quiz e
    - Options are possible replacement lines.  
    - ONE correct line.
 
-**Not allowed** (for this quiz engine):
+4. `order` — arrange authentic rendered MakeCode instructions into one correct sequence, using drag or Up/Down controls.
+5. `block-choice` — choose one authentic MakeCode instruction or replacement (debugging and behaviour changes).
+6. `led-grid` — draw the expected final 5 × 5 display by toggling LEDs.
 
-- Parsons problems (reordering code lines)  
+**Not allowed** (for this quiz engine):  
 - Multi‑select (more than one correct option)  
 - Free‑text / open answers  
 - True/False *unless* wrapped as a 2‑option MCQ  
@@ -45,7 +47,7 @@ Every question **must** include:
 
 - `id` — unique, format: `wX-qY` (e.g. `"w11-q3"`).  
 - `question` — the main prompt text.  
-- `type` — `"multiple-choice"`, `"drag-drop"`, or `"missing-line"`.  
+- `type` — `"multiple-choice"`, `"drag-drop"`, `"missing-line"`, `"order"`, `"block-choice"`, or `"led-grid"`.  
 - `hint` — shown before answering, 1–2 short helpful sentences.  
 - `explanation` — shown after answering, explaining *why* the correct answer is right.  
 - `difficulty` — one of: `"easy"`, `"medium"`, `"medium-hard"`, `"hard"`.
@@ -135,13 +137,21 @@ Type‑specific requirements:
 - `options`: candidate lines to replace the blank.  
 - `correct`: index of the correct line.
 
+### 2.4 Real MakeCode source and question types
+
+- Optional `makecode` is the reviewed, executable MakeCode micro:bit JavaScript equivalent of a complete `code` pseudocode program. The renderer uses Microsoft's official block rendering service (not generated images); the original text remains accessible and usable if the service is unavailable. Never derive an answer automatically from untested source.
+- `order`: `pieces` is an array of objects `{"id":"unique-piece","label":"TTC PSEUDOCODE","makecode":"basic.pause(1000)"}` in a deliberately scrambled initial order. `correctOrder` lists every piece ID exactly once in the unique valid order. All pieces must be independent renderable MakeCode snippets that fit the requested program context. Make the sequence unambiguous and avoid identical pieces or alternate valid orders. Each answer is scored as a whole.
+- `block-choice`: like multiple-choice, but `blockOptions` contains one valid MakeCode source snippet for each `options` text label in the same order; `correct` is the zero-based index. State whether the learner should identify a faulty instruction or choose a replacement. Use authentic compilable source even for deliberately wrong behaviour.
+- `led-grid`: include complete `code` and `makecode` and `lit`, a list of unique integers 0–24 representing the final lit LEDs. Index = y × 5 + x, with x increasing rightward and y downward. The empty answer is valid when the expected screen is blank. Compare the complete set, not the selection sequence.
+- Use the native render service's snippet mode for isolated instruction images. Avoid extensions, external assets or incomplete expressions unless explicitly supported and verified. Rendered diagrams are read-only images; the quiz does not claim to execute an arbitrary assembled program in the browser.
+
 ---
 
 ## 3. TTC Pseudocode Style (Strict)
 
 Use the v3 core profile in the [Micro:bit Pseudocode Specification](/tools/microbit-pseudocode-reference/).
 It supersedes v2 examples for the live quiz. Use explicit closure, uppercase statement/control/operation words, snake_case variables and bracketed device readings. Separate event syntax (WHEN BUTTON A PRESSED DO) from the held-state Boolean. State setup, time and input assumptions for any partial snippet; a source-only snippet must not imply a sprite actually moved. Close all structures; e.g. END WHEN, END IF, END REPEAT, END FOR, END WHILE, END FUNCTION, END FOREVER.
-For a future real-block question, the correct completion must be traceable and its executable MakeCode equivalent verified; TTC pseudocode is not automatically executable.
+For a real-block question, the correct completion must be traceable and its executable MakeCode equivalent verified; TTC pseudocode is not automatically executable.
 
 ---
 
@@ -293,7 +303,10 @@ Plus:
 
 - `options` and `correct` for `multiple-choice` and `missing-line`.  
 - `terms`, `definitions`, `correctMatches` for `drag-drop`.  
-- Optional `codeLabel`, `code`, `definition`.
+- `pieces` and `correctOrder` for `order`.
+- `options`, `blockOptions`, `correct` for `block-choice`.
+- `lit`, `code`, `makecode` for `led-grid`.
+- Optional `codeLabel`, `code`, `makecode`, `definition`.
 
 Do **not** introduce new fields unless the quiz engine is updated accordingly.
 
@@ -322,7 +335,7 @@ Before committing a new week’s quiz, go through this checklist:
 
 ### 10.1 Content
 
-- [ ] Uses only allowed types: multiple‑choice, drag‑drop, missing‑line.  
+- [ ] Uses only documented types.  
 - [ ] Includes several questions on this week’s main concepts.  
 - [ ] Includes genuine revision questions from earlier weeks.  
 - [ ] No **project‑specific** questions (no requirement to know our named games).  
