@@ -900,6 +900,291 @@
       "topic": "state",
       "skill": "trace/predict",
       "difficulty": "medium"
+    },
+    "cs-q7": {
+      "topic": "radio",
+      "skill": "arrange",
+      "difficulty": "medium"
+    },
+    "cs-q8": {
+      "topic": "sensors",
+      "skill": "arrange",
+      "difficulty": "medium"
+    },
+    "cs-q9": {
+      "topic": "events",
+      "skill": "arrange",
+      "difficulty": "medium"
+    },
+    "cs-q10": {
+      "topic": "sequence",
+      "skill": "arrange",
+      "difficulty": "easy"
+    },
+    "cs-q11": {
+      "topic": "functions",
+      "skill": "arrange",
+      "difficulty": "medium-hard"
+    },
+    "cs-q12": {
+      "topic": "arrays",
+      "skill": "arrange",
+      "difficulty": "medium-hard"
+    },
+    "cs-q13": {
+      "topic": "logic",
+      "skill": "arrange",
+      "difficulty": "medium"
+    },
+    "cs-q14": {
+      "topic": "timing",
+      "skill": "arrange",
+      "difficulty": "medium"
+    },
+    "cs-q15": {
+      "topic": "events",
+      "skill": "modify",
+      "difficulty": "medium"
+    },
+    "cs-q16": {
+      "topic": "variables",
+      "skill": "debug",
+      "difficulty": "medium",
+      "secondary": [
+        "testing"
+      ]
+    },
+    "cs-q17": {
+      "topic": "logic",
+      "skill": "modify",
+      "difficulty": "medium"
+    },
+    "cs-q18": {
+      "topic": "timing",
+      "skill": "modify",
+      "difficulty": "medium"
+    },
+    "cs-q19": {
+      "topic": "functions",
+      "skill": "modify",
+      "difficulty": "medium"
+    },
+    "cs-q20": {
+      "topic": "arrays",
+      "skill": "debug",
+      "difficulty": "medium",
+      "secondary": [
+        "testing"
+      ]
+    },
+    "cs-q21": {
+      "topic": "radio",
+      "skill": "debug",
+      "difficulty": "medium",
+      "secondary": [
+        "testing"
+      ]
+    },
+    "cs-q22": {
+      "topic": "sensors",
+      "skill": "debug",
+      "difficulty": "medium",
+      "secondary": [
+        "testing"
+      ]
+    },
+    "cs-q23": {
+      "topic": "loops",
+      "skill": "debug",
+      "difficulty": "medium",
+      "secondary": [
+        "testing"
+      ]
+    },
+    "cs-q24": {
+      "topic": "display",
+      "skill": "debug",
+      "difficulty": "medium",
+      "secondary": [
+        "testing"
+      ]
+    },
+    "cs-q25": {
+      "topic": "events",
+      "skill": "debug",
+      "difficulty": "medium-hard",
+      "secondary": [
+        "testing"
+      ]
+    },
+    "cs-q26": {
+      "topic": "functions",
+      "skill": "debug",
+      "difficulty": "medium",
+      "secondary": [
+        "testing"
+      ]
+    },
+    "cs-q27": {
+      "topic": "display",
+      "skill": "output-drawing",
+      "difficulty": "easy"
+    },
+    "cs-q28": {
+      "topic": "logic",
+      "skill": "output-drawing",
+      "difficulty": "medium-hard"
+    },
+    "cs-q29": {
+      "topic": "events",
+      "skill": "output-drawing",
+      "difficulty": "medium"
+    },
+    "cs-q30": {
+      "topic": "sensors",
+      "skill": "output-drawing",
+      "difficulty": "medium"
+    },
+    "cs-q31": {
+      "topic": "arrays",
+      "skill": "output-drawing",
+      "difficulty": "medium"
+    },
+    "cs-q32": {
+      "topic": "functions",
+      "skill": "output-drawing",
+      "difficulty": "medium-hard"
+    },
+    "cs-q33": {
+      "topic": "radio",
+      "skill": "output-drawing",
+      "difficulty": "medium"
+    },
+    "cs-q34": {
+      "topic": "loops",
+      "skill": "output-drawing",
+      "difficulty": "medium-hard"
+    },
+    "cs-q35": {
+      "topic": "events",
+      "skill": "trace/predict",
+      "difficulty": "medium"
+    },
+    "cs-q36": {
+      "topic": "sensors",
+      "skill": "trace/predict",
+      "difficulty": "medium"
+    },
+    "cs-q37": {
+      "topic": "radio",
+      "skill": "trace/predict",
+      "difficulty": "medium-hard"
+    },
+    "cs-q38": {
+      "topic": "functions",
+      "skill": "trace/predict",
+      "difficulty": "medium-hard"
+    },
+    "cs-q101": {
+      "topic": "algorithms",
+      "skill": "complete",
+      "difficulty": "medium-hard",
+      "secondary": [
+        "functions"
+      ]
+    },
+    "cs-q102": {
+      "topic": "algorithms",
+      "skill": "output-drawing",
+      "difficulty": "medium-hard",
+      "secondary": [
+        "functions",
+        "display"
+      ]
+    },
+    "cs-q103": {
+      "topic": "algorithms",
+      "skill": "arrange",
+      "difficulty": "medium",
+      "secondary": [
+        "sequence",
+        "testing"
+      ]
+    },
+    "cs-q104": {
+      "topic": "search-sort",
+      "skill": "arrange",
+      "difficulty": "hard"
+    },
+    "cs-q105": {
+      "topic": "search-sort",
+      "skill": "debug",
+      "difficulty": "hard",
+      "secondary": [
+        "arrays",
+        "testing"
+      ]
+    },
+    "cs-q106": {
+      "topic": "search-sort",
+      "skill": "output-drawing",
+      "difficulty": "hard",
+      "secondary": [
+        "arrays",
+        "display"
+      ]
+    },
+    "cs-q107": {
+      "topic": "data",
+      "skill": "output-drawing",
+      "difficulty": "hard",
+      "secondary": [
+        "display"
+      ]
+    },
+    "cs-q108": {
+      "topic": "data",
+      "skill": "complete",
+      "difficulty": "medium-hard",
+      "secondary": [
+        "display"
+      ]
+    },
+    "cs-q109": {
+      "topic": "data",
+      "skill": "output-drawing",
+      "difficulty": "medium-hard",
+      "secondary": [
+        "arrays",
+        "logic",
+        "display"
+      ]
+    },
+    "cs-q110": {
+      "topic": "state",
+      "skill": "output-drawing",
+      "difficulty": "hard",
+      "secondary": [
+        "events",
+        "display"
+      ]
+    },
+    "cs-q111": {
+      "topic": "state",
+      "skill": "complete",
+      "difficulty": "medium-hard",
+      "secondary": [
+        "logic",
+        "events"
+      ]
+    },
+    "cs-q112": {
+      "topic": "state",
+      "skill": "arrange",
+      "difficulty": "medium-hard",
+      "secondary": [
+        "events"
+      ]
     }
   }
 }
