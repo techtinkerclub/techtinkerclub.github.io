@@ -1,0 +1,121 @@
+[
+  {
+    "id": "w2-q1",
+    "kind": "main",
+    "snippetMode": false,
+    "source": "let count = 0\ncount = 0\ninput.onButtonPressed(Button.A, function () {\n    count += 1\n})"
+  },
+  {
+    "id": "w8-q10",
+    "kind": "main",
+    "snippetMode": false,
+    "source": "let c = 0\nc = 0\nfor (let index = 0; index < 4; index++) {\n    c += 2\n    if (c > 3) {\n        c = 1\n    }\n}\nbasic.showNumber(c)"
+  },
+  {
+    "id": "w9-q2",
+    "kind": "main",
+    "snippetMode": false,
+    "source": "let clock = 0\nclock = 0\nwhile (clock < 6) {\n    basic.pause(100)\n    clock += 1\n}"
+  },
+  {
+    "id": "w9-q7",
+    "kind": "main",
+    "snippetMode": false,
+    "source": "let counter = 0\ncounter = 0\nlet readings = [70, 45, 30, 60]\nfor (let r of readings) {\n    if (r < 60) {\n        counter += 1\n    }\n}\nbasic.showNumber(counter)"
+  },
+  {
+    "id": "w10-q7",
+    "kind": "main",
+    "snippetMode": false,
+    "source": "let score = 0\nscore = 0\nfor (let i = 0; i <= 4; i++) {\n    if (i % 2 == 0) {\n        score += 1\n    }\n}\nbasic.showNumber(score)"
+  },
+  {
+    "id": "w10-q12",
+    "kind": "main",
+    "snippetMode": false,
+    "source": "let arr = [2, 4, 6]\nlet total = 0\ntotal = 0\nfor (let n of arr) {\n    total += n\n}\nbasic.showNumber(total)"
+  },
+  {
+    "id": "w12-q3",
+    "kind": "main",
+    "snippetMode": false,
+    "source": "let total = 0\ntotal = 0\nfor (let i = 0; i <= 3; i++) {\n    total = total + (i + 1)\n}\nbasic.showNumber(total)"
+  },
+  {
+    "id": "cs-q3",
+    "kind": "main",
+    "snippetMode": false,
+    "source": "let items = [12, 5, 9, 3]\nlet i = 0\ni = 0\nlet checks = 0\nchecks = 0\nwhile (i < items.length) {\n    checks += 1\n    if (items[i] == 9) {\n        i = items.length\n    } else {\n        i += 1\n    }\n}\nbasic.showNumber(checks)"
+  },
+  {
+    "id": "cs-q6",
+    "kind": "main",
+    "snippetMode": false,
+    "source": "let mode = 0\nmode = 0\ninput.onButtonPressed(Button.A, function () {\n    mode = (mode + 1) % 3\n    basic.showNumber(mode)\n})"
+  },
+  {
+    "id": "cs-q37",
+    "kind": "main",
+    "snippetMode": false,
+    "source": "let total = 0\ntotal = 0\nradio.setGroup(6)\nradio.onReceivedNumber(function (n) {\n    if (n >= 5) {\n        total += n\n        basic.showNumber(total)\n    }\n})"
+  },
+  {
+    "id": "cs-q104",
+    "kind": "main",
+    "snippetMode": false,
+    "source": "let tags = [1, 3, 5, 7, 9, 11, 13, 15, 17]\nlet low = 0\nlow = 0\nlet high = 8\nlet found = false\nfound = false\nwhile (low <= high && !found) {\n    let middle = Math.floor((low + high) / 2)\n    basic.showNumber(tags[middle])\n    if (tags[middle] == 17) {\n        found = true\n    } else if (tags[middle] < 17) {\n        low = middle + 1\n    } else {\n        high = middle - 1\n    }\n}"
+  },
+  {
+    "id": "cs-q105",
+    "kind": "option",
+    "index": 1,
+    "snippetMode": true,
+    "source": "let values = [7, 2, 7, 4]\nlet position = 0\nposition = 0\nfor (let i = 0; i <= 3; i++) {\n    if (values[i] == 7 && position == -1) {\n        position = i\n    }\n}\nbasic.showNumber(position)"
+  },
+  {
+    "id": "cs-q106",
+    "kind": "main",
+    "snippetMode": false,
+    "source": "basic.clearScreen()\nlet values = [3, 4, 1, 2]\nlet smallest = 0\nsmallest = 0\nfor (let i = 0; i <= 3; i++) {\n    if (values[i] < values[smallest]) {\n        smallest = i\n    }\n}\nlet temporary = values[0]\nvalues[0] = values[smallest]\nvalues[smallest] = temporary\nfor (let i = 0; i <= 3; i++) {\n    led.plot(i, values[i])\n}"
+  },
+  {
+    "id": "cs-q109",
+    "kind": "main",
+    "snippetMode": false,
+    "source": "basic.clearScreen()\nlet bits = [1, 0, 1, 1]\nlet ones = 0\nones = 0\nfor (let x = 0; x <= 3; x++) {\n    if (bits[x] == 1) {\n        led.plot(x, 2)\n        ones += 1\n    }\n}\nif (ones % 2 == 1) {\n    led.plot(4, 2)\n}"
+  },
+  {
+    "id": "cs-q111",
+    "kind": "option",
+    "index": 0,
+    "snippetMode": true,
+    "source": "let state = 0\nstate = 0\ninput.onButtonPressed(Button.A, function () {\n    if (state < 2) {\n        state += 1\n    }\n    basic.showNumber(state)\n})"
+  },
+  {
+    "id": "cs-q111",
+    "kind": "option",
+    "index": 1,
+    "snippetMode": true,
+    "source": "let state = 0\nstate = 0\ninput.onButtonPressed(Button.A, function () {\n    state += 1\n    basic.showNumber(state)\n})"
+  },
+  {
+    "id": "cs-q111",
+    "kind": "option",
+    "index": 2,
+    "snippetMode": true,
+    "source": "let state = 0\nstate = 0\ninput.onButtonPressed(Button.A, function () {\n    if (state <= 2) {\n        state += 1\n    }\n    basic.showNumber(state)\n})"
+  },
+  {
+    "id": "cs-q111",
+    "kind": "option",
+    "index": 3,
+    "snippetMode": true,
+    "source": "let state = 0\nstate = 0\ninput.onButtonPressed(Button.A, function () {\n    state = (state + 1) % 3\n    basic.showNumber(state)\n})"
+  },
+  {
+    "id": "cs-q112",
+    "kind": "main",
+    "snippetMode": false,
+    "source": "let state = 0\nstate = 0\ninput.onButtonPressed(Button.A, function () {\n    if (state < 2) {\n        state += 1\n    }\n    basic.showNumber(state)\n})\ninput.onButtonPressed(Button.B, function () {\n    if (state == 2) {\n        state = 3\n    } else {\n        state = 0\n    }\n    basic.showNumber(state)\n})"
+  }
+]

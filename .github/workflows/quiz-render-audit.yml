@@ -1,0 +1,42 @@
+name: Quiz MakeCode candidate render audit (explicit QA PR)
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - 'tools/quiz-render-audit/**'
+      - '.github/workflows/quiz-render-audit.yml'
+permissions:
+  contents: read
+concurrency:
+  group: quiz-render-audit-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  official-render-audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install pinned browser and parser
+        run: npm install --no-save --ignore-scripts playwright@1.54.2 typescript@5.7.3
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Audit exact quiz bank through official MakeCode iframe
+        env:
+          QUIZ_AUDIT_REF: accb1f3469ae70f8c8c0f3f4460472fdfecf7ee3
+        run: |
+          node --check tools/quiz-render-audit/run.mjs
+          node tools/quiz-render-audit/run.mjs
+      - name: Preserve actual renderer evidence
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: makecode-render-candidate-audit
+          path: quiz-render-audit-results/
+          retention-days: 14
+          if-no-files-found: warn
