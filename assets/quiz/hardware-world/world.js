@@ -1,0 +1,69 @@
+(()=>{'use strict';
+const M=window.TTCHardwareModel,V=window.TTCHardwareScene,$=x=>document.getElementById(x),scene=$('scene'),root=$('world');
+let model,state,history=[],view='rear',tab='mission',selected=null,zoom=1,pan={x:0,y:0},drag=null,moved=false;
+const STORE='ttc-hardware-expedition-v2.21-1';
+const el=(tag,text,cls)=>{let x=document.createElement(tag);if(text!==undefined)x.textContent=text;if(cls)x.className=cls;return x};
+const replace=(where,...children)=>where.replaceChildren(...children);
+const button=(text,fn,cls='mission-choice')=>{let b=el('button',text,cls);b.type='button';b.addEventListener('click',fn);return b};
+const name=id=>V.labels[id]||model.byId.get(id)?.label||id;
+const sourceUrl=id=>model.sources.find(s=>s.id===id)?.url;
+function sources(ids){let div=el('div',undefined,'node-meta');for(const id of new Set(ids||[])){let url=sourceUrl(id);if(typeof url!=='string'||!/^https:\/\//.test(url))continue;let a=el('a',id);a.href=url;a.target='_blank';a.rel='noopener';div.append(a,document.createTextNode(' '))}return div}
+function persist(){try{localStorage.setItem(STORE,JSON.stringify(history))}catch{}}
+function restore(){try{const h=JSON.parse(localStorage.getItem(STORE)||'[]');if(!Array.isArray(h)||h.length>100)return;for(const a of h){if(a&&typeof a.type==='string'){const next=M.step(model,state,a);if(!next.bad){state=next;history.push(a);}}}}catch{}}
+function setView(next,reset=true){if(!['front','rear','network','chip'].includes(next))return;view=next;if(reset){zoom=1;pan={x:0,y:0};if(window.innerWidth<600&&['network','chip'].includes(next)){const location=(next==='chip'?V.I:V.N)[state?.selected];if(location){zoom=1.55;pan={x:(500-location[0])*zoom,y:(370-location[1])*zoom};const max=350*(zoom-1);pan.x=Math.max(-max,Math.min(max,pan.x));pan.y=Math.max(-max,Math.min(max,pan.y));}}}renderMap()}
+function setTab(next){tab=next;$('mission').hidden=next!=='mission';$('inspect').hidden=next!=='inspect';$('mission-tab').setAttribute('aria-pressed',String(next==='mission'));$('inspect-tab').setAttribute('aria-pressed',String(next==='inspect'));if(next==='inspect')renderInspector();renderMap();}
+function apply(action){
+ const before=state,next=M.step(model,state,action);
+ if(action.type==='restart'){history=[];state=next;persist();setTab('mission');setView(M.mission(state).view);render();return}
+ state=next;if(!state.bad){history.push(action);persist();setView(M.mission(state).view)}
+ selected=null;render();
+ if(state.bad){$('feedback').focus({preventScroll:true});}else{const objective=$('objective');objective.tabIndex=-1;objective.focus({preventScroll:true});}
+}
+function routeTargets(){let m=M.mission(state);if(tab!=='mission')return new Set();if(m.choices)return new Set(m.choices.filter(x=>x.id).map(x=>x.id));if(m.pixel)return new Set(['board.leds']);if(m.expected)return new Set(M.options(model,state).filter(a=>a.to).map(a=>a.to));return new Set()}
+function renderMap(){if(!model)return;document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===view)));const caption={front:'Physical orientation · front view',rear:'Physical orientation · back view (system positions approximate)',network:'Verified functional signal paths · not PCB traces',chip:'Inside U2 · functional abstraction, not die geometry'};$('view-caption').textContent=caption[view];$('minus').disabled=zoom<=1;$('plus').disabled=zoom>=2.5;$('pan-controls').hidden=zoom<=1;scene.style.touchAction=zoom>1?'none':'pan-y';V.render(scene,view,{selected:tab==='mission'?(selected||state.selected):selected,targets:routeTargets(),activeEdges:new Set(state.activeEdges),power:state.power,programmed:state.programmed,lit:state.lit},model,zoom,pan);}
+function renderProgress(){replace($('mission-steps'),...M.chapters.map((x,i)=>{let n=el('span',(i+1).toString().padStart(2,'0')+' '+x,i<state.stage||state.completed?'done':i===state.stage?'current':'');if(i===state.stage&&!state.completed)n.setAttribute('aria-current','step');return n}));$('status').textContent=state.completed?'All five systems online':'Expedition '+String(state.stage+1)+' of 5';}
+function renderTelemetry(){let g=el('div',undefined,'telemetry-grid');for(let [label,value,on] of [['VREG rail',state.activeEdges.includes('p.reg')?'ONLINE':'OFF',state.activeEdges.includes('p.reg')],['MCUs',state.powerBranches.length+'/2',state.power],['Program flash',state.programmed?'LOADED':'EMPTY',state.programmed],['Live score',state.ramChecked?(state.stage<3?'7':'0'):'–',state.ramChecked],['LED matrix',state.lit!==null?'1 LIT':'DARK',state.lit!==null]]){let s=el('span',label,on?'on':'');s.append(el('b',value));g.append(s);}replace($('telemetry'),g);}
+function renderMission(){let m=M.mission(state);$('chapter').textContent=state.completed?'LOG / COMPLETE':('EXPEDITION '+(state.stage+1)+' / 5  ·  '+M.chapters[state.stage].toUpperCase());$('objective').textContent=m.title;$('instruction').textContent=m.text;
+ let content=$('mission-actions');replace(content);
+ if(m.from){let c=el('div','Current station · '+name(m.from),'route-caption');content.append(c);}
+ if(state.route.length){let log=el('div',undefined,'route-log');for(const id of state.route)log.append(el('span',name(id)));content.append(log)}
+ if(m.pixel){let pre=el('pre','WHEN BUTTON A PRESSED DO\n    SET x TO 1\n    SET y TO 3\n    CHANGE x BY 1\n    CHANGE y BY -1\n    PLOT x y\nEND WHEN');pre.style.cssText='font:13px/1.5 ui-monospace,monospace;background:#07191d;padding:12px;border:1px solid #35616a;white-space:pre-wrap;color:#c3e6d6';content.append(pre);let g=el('div',undefined,'pixel-grid');g.setAttribute('role','group');g.setAttribute('aria-label','Predict x and y LED');for(let y=0;y<5;y++)for(let x=0;x<5;x++){const i=y*5+x,b=button(x+','+y,()=>apply({type:'pixel',id:i}),state.prediction===i?'lit':'');b.dataset.pixel=i;b.setAttribute('aria-label','LED column '+x+', row '+y);g.append(b)}content.append(g);}
+ for(let action of M.options(model,state)){let label=action.type==='edge'?action.label+' → '+name(action.to):action.label;let b=button(label,()=>apply(action),action.type==='edge'?'mission-choice':'mission-choice primary');b.dataset.action=action.type;b.dataset.actionId=action.id||action.type;content.append(b)}
+ if(m.from&&!M.options(model,state).length)content.append(el('p','No outgoing routes recorded; check source data.'));
+ if(state.completed){let b=button('Explore every hardware system',()=>{selected='board.target';setTab('inspect')},'mission-choice');content.append(b);}
+ $('feedback').textContent=state.feedback;$('feedback').classList.toggle('bad',state.bad);$('feedback').tabIndex=-1;renderTelemetry();}
+function render(){renderProgress();renderMission();renderMap();if(tab==='inspect')renderInspector();}
+function renderInspector(){let q=$('node-filter').value.trim().toLowerCase(),nodelist=$('node-list');let ns=model.nodes.filter(n=>[n.label,n.id,n.description,n.placement,...(n.refs||[])].join(' ').toLowerCase().includes(q));replace(nodelist,...ns.map(n=>{let o=el('option',n.label);o.value=n.id;return o}));if(!ns.some(n=>n.id===selected))selected=ns[0]?.id||null;if(!selected){replace($('node-info'),el('p','No matching hardware system.'));return;}nodelist.value=selected;let n=model.byId.get(selected);let body=$('node-info');replace(body,el('h2',n.label,'node-title'),el('p',n.description||'See source-linked architecture entry.'),el('div',[n.placement,n.scope,n.sheet,n.layer].filter(Boolean).join(' · '),'node-meta'),el('p','References: '+((n.refs||[]).join(', ')||'Internal functional block; not a separate PCB part.'),'node-meta'),sources(n.sourceIds));
+ if(!['board.usb','board.battery','board.powerpath','board.regulator','board.interface','board.target','board.button_a','board.leds','target.cpu','target.flash','target.ram','target.bus','target.gpio'].includes(n.id))body.append(el('p','Inspectable now · playable mission planned','node-meta'));
+ let incident=model.edges.filter(e=>e.from===n.id||e.to===n.id);body.append(el('h3','Verified connections'));
+ for(let edge of incident){let from=edge.from===n.id,to=from?edge.to:edge.from,relation=el('div',undefined,'relation');relation.append(el('strong',edge.kind.toUpperCase()+' '+(edge.direction==='bidirectional'?'↔':from?'→':'←')+' '+name(to)),el('div',edge.path,'node-meta'),el('div',edge.condition,'node-meta'),sources(edge.sourceIds),button('Inspect '+name(to),()=>inspectNode(to),'mission-choice'));body.append(relation)}
+ if(!incident.length)body.append(el('p','No fitted external connection asserted for this capability.'));
+}
+function inspectNode(id){if(!model.byId.has(id))return;selected=id;$('node-filter').value='';setTab('inspect');if(id.startsWith('target.'))setView('chip');else if(V.N[id]){if(view==='front'&&['board.button_a','board.button_b','board.logo','board.leds','board.microphone','board.edge','board.usb'].includes(id))renderMap();else setView('network');}renderInspector();}
+function register(){let box=$('register');replace(box,el('h3','Fitted component register ('+model.components.length+' BOM identifiers)'));for(const row of model.components){let d=el('div',undefined,'register-row');d.append(el('strong',row.ref+' · '+row.item),el('div',[row.value,row.partNumber,row.fitStatus,row.sheet].filter(Boolean).join(' · ')),sources(row.sourceIds));box.append(d)}
+ box.append(el('h3','19 user signal identities'));for(const p of model.pins){let d=el('div',undefined,'register-row');d.append(el('strong',p.label+' · '+p.mcuPin),el('div',[...(p.functions||[]),...(Array.isArray(p.conditions)?p.conditions:[p.conditions])].filter(Boolean).join(' · ')),sources(p.sourceIds));box.append(d)}
+ box.append(el('h3','Architecture sources'));for(let s of model.sources)box.append(sources([s.id]));if(model.gaps?.length){box.append(el('h3','Open verification gaps'));for(let g of model.gaps)box.append(el('p',typeof g==='string'?g:(g.description||g.note||JSON.stringify(g))));}}
+function mapClick(id){if(!model.byId.has(id))return;if(tab==='inspect'){inspectNode(id);return}let m=M.mission(state),matching=M.options(model,state).filter(o=>o.to===id||o.id===id);
+ if(matching.length===1){apply(matching[0]);return}
+ if(matching.length>1){selected=id;state.feedback='Several real connections reach '+name(id)+'. Choose the signal type in the mission console.';state.bad=false;render();return}
+ if(m.pixel&&id==='board.leds'){let target=$('mission-actions').querySelector('[data-pixel]');target?.focus({preventScroll:true});$('mission').scrollIntoView({block:'nearest'});return}
+ inspectNode(id);}
+scene.addEventListener('click',e=>{if(moved){moved=false;return}let hit=e.target.closest('[data-node]');if(hit)mapClick(hit.dataset.node)});
+scene.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.dataset.node){e.preventDefault();mapClick(e.target.dataset.node)}});
+scene.addEventListener('pointerdown',e=>{moved=false;if(zoom<=1)return;drag={x:e.clientX,y:e.clientY,pan:{...pan},id:e.pointerId};});
+scene.addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId)return;let dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.hypot(dx,dy)>7){moved=true;let b=scene.getBoundingClientRect();let max=350*(zoom-1);pan={x:Math.max(-max,Math.min(max,drag.pan.x+dx*1000/b.width)),y:Math.max(-max,Math.min(max,drag.pan.y+dy*740/b.height))};renderMap();}});
+scene.addEventListener('pointerup',()=>drag=null);scene.addEventListener('pointercancel',()=>{drag=null;moved=false});
+document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.view)));
+$('plus').addEventListener('click',()=>{zoom=Math.min(2.5,zoom+.3);renderMap()});
+$('minus').addEventListener('click',()=>{zoom=Math.max(1,zoom-.3);if(zoom===1)pan={x:0,y:0};renderMap()});
+$('reset-view').addEventListener('click',()=>{zoom=1;pan={x:0,y:0};renderMap()});document.querySelectorAll('[data-pan]').forEach(b=>b.addEventListener('click',()=>{const max=350*(zoom-1),d=b.dataset.pan;pan.x=Math.max(-max,Math.min(max,pan.x+(d==='left'?100:d==='right'?-100:0)));pan.y=Math.max(-max,Math.min(max,pan.y+(d==='up'?100:d==='down'?-100:0)));renderMap()}));
+$('mission-tab').addEventListener('click',()=>{selected=null;setTab('mission');setView(M.mission(state).view)});
+$('inspect-tab').addEventListener('click',()=>{selected=state.selected;setTab('inspect')});
+$('node-list').addEventListener('change',e=>inspectNode(e.target.value));
+$('node-filter').addEventListener('input',()=>{selected=null;renderInspector();renderMap()});
+$('restart').addEventListener('click',()=>{if(confirm('Restart this virtual expedition?'))apply({type:'restart'});});
+$('full').addEventListener('click',async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(root.requestFullscreen)await root.requestFullscreen();else{root.classList.toggle('full-fallback');$('full').textContent=root.classList.contains('full-fallback')?'Exit fullscreen':'Fullscreen'}}catch{$('full').textContent='Fullscreen unavailable'}});
+document.addEventListener('fullscreenchange',()=>{$('full').textContent=document.fullscreenElement?'Exit fullscreen':'Fullscreen'});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&tab==='inspect'){setTab('mission');$('mission-tab').focus()}});
+(async()=>{try{const r=await fetch('/assets/quiz/hardware-world/architecture-v2.21.json');if(!r.ok)throw Error('Architecture could not load.');model=M.validate(await r.json());state=M.initial();restore();selected=null;setView(M.mission(state).view);render();$('inspect').querySelector('details').addEventListener('toggle',e=>{if(e.currentTarget.open&&!$('register').childNodes.length)register()});}catch(err){$('status').textContent='Architecture unavailable';$('objective').textContent='Connection interrupted';$('instruction').textContent=String(err.message||err);}})();
+})();

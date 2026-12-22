@@ -1,0 +1,26 @@
+name: Hardware world QA
+on:
+  pull_request:
+    paths:
+      - 'quiz/hardware-world/**'
+      - 'assets/quiz/hardware-world/**'
+      - 'tools/hardware-world-qa.cjs'
+      - '.github/workflows/hardware-world-qa.yml'
+  workflow_dispatch:
+jobs:
+  hardware-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-package-lock playwright
+      - run: npx playwright install chromium --with-deps
+      - run: node tools/hardware-world-qa.cjs
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hardware-world-visual-qa
+          path: hardware-*.png
