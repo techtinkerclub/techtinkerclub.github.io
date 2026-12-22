@@ -1,22 +1,24 @@
 <!doctype html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#07151b"><title>Micro:bit | Inside the Machine</title><link rel="stylesheet" href="/assets/quiz/hardware-world/world.css?v=1"></head>
-<body><main class="world" id="world">
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#07151b"><title>Micro:bit | Inside the Machine</title><link rel="stylesheet" href="/assets/quiz/hardware-world/world.css?v=2"></head>
+<body><main class="world" id="world" data-mode="mission" data-map-tools="closed" data-start="true">
 <header class="bridge"><div><div class="eyebrow">TECH TINKER CLUB / ELECTRONIC EXPLORER</div><h1>INSIDE THE MACHINE</h1><div class="sub">BBC micro:bit · revision V2.21 · expedition 01</div></div><nav><a href="/quiz/">Quiz home</a><button id="full">Fullscreen</button><button id="restart">Restart mission</button></nav></header>
 <div class="missionbar"><div id="mission-steps" class="steps" aria-label="Mission progress"></div><div><span class="live-dot"></span><span id="status" role="status">Synchronising architecture…</span></div></div>
 <section class="layout">
-<section class="viewport" aria-label="Interactive hardware world">
-  <div class="viewbar" role="group" aria-label="Map layers"><button data-view="front" aria-pressed="false">FRONT</button><button data-view="rear" aria-pressed="true">BACK</button><button data-view="network" aria-pressed="false">SIGNALS</button><button data-view="chip" aria-pressed="false">U2 INSIDE</button></div>
-  <div class="map" id="map"><svg id="scene" viewBox="0 0 1000 740" role="group" aria-label="Interactive micro:bit map"></svg></div>
-  <div class="scene-foot"><span id="view-caption"></span><div class="zoom-controls"><button id="minus" aria-label="Zoom out">−</button><button id="reset-view" aria-label="Reset camera">FIT</button><button id="plus" aria-label="Zoom in">+</button></div><div class="pan-controls" id="pan-controls" hidden><button data-pan="left" aria-label="Pan left">←</button><button data-pan="up" aria-label="Pan up">↑</button><button data-pan="down" aria-label="Pan down">↓</button><button data-pan="right" aria-label="Pan right">→</button></div></div>
-  <div class="legend" id="legend"><span class="key power">POWER</span><span class="key ground">GROUND RETURN (REFERENCE)</span><span class="key digital">DATA</span><span class="key control">CONTROL</span><span class="key debug">SWD</span><span class="key analog">ANALOGUE</span><span class="key rf">RADIO</span><span class="key conceptual">INTERNAL / LOGICAL</span></div>
-</section>
 <aside class="console">
-  <div class="tabs" role="group" aria-label="Console"><button id="mission-tab" aria-pressed="true">MISSION</button><button id="inspect-tab" aria-pressed="false">EXPLORER</button></div>
+  <div class="tabs" role="group" aria-label="Console"><button id="mission-tab" aria-pressed="true">Play mission</button><button id="inspect-tab" aria-pressed="false">Explore hardware</button></div>
   <section id="mission" class="panel">
-    <div class="eyebrow" id="chapter"></div><h2 id="objective"></h2><p id="instruction"></p><div id="mission-actions"></div><div id="telemetry" aria-label="Simulated board status"></div><p id="feedback" class="feedback" role="status" aria-live="polite"></p>
+    <div class="mission-brief"><div class="eyebrow" id="chapter"></div><h2 id="objective" tabindex="-1"></h2><p id="instruction"></p><div id="mission-actions" aria-label="Choose your next action"></div><p id="feedback" class="feedback" role="status" aria-live="polite"></p></div><div id="telemetry" class="mission-telemetry" aria-label="Simulated board status"></div>
   </section>
   <section id="inspect" class="panel" hidden><label for="node-filter">Find a hardware system</label><input type="search" id="node-filter" placeholder="e.g. RAM, radio, USB"><label for="node-list">Choose a component</label><select id="node-list"></select><div id="node-info"></div><details><summary>Component register, pinout and sources</summary><div id="register"></div></details></section>
-</aside></section>
+</aside><section class="viewport" aria-label="Interactive hardware world">
+  <div class="map-toolbar"><div><strong id="map-title">The board</strong><p id="map-hint">Tap a glowing part or use the choices.</p></div><button id="map-tools" aria-expanded="false" aria-controls="map-options">Map tools</button><button id="quick-explore">Explore hardware</button></div>
+  <div id="map-options" class="map-options">
+  <div class="viewbar" role="group" aria-label="Map layers"><button data-view="front" aria-pressed="false">FRONT</button><button data-view="rear" aria-pressed="true">BACK</button><button data-view="network" aria-pressed="false">SIGNALS</button><button data-view="chip" aria-pressed="false">U2 INSIDE</button></div></div>
+  <div class="map" id="map"><svg id="scene" viewBox="0 0 1000 740" role="group" aria-label="Interactive micro:bit map"></svg></div>
+  <div class="scene-foot map-advanced"><span id="view-caption"></span><div class="zoom-controls"><button id="minus" aria-label="Zoom out">−</button><button id="reset-view" aria-label="Reset camera">FIT</button><button id="plus" aria-label="Zoom in">+</button></div><div class="pan-controls" id="pan-controls" hidden><button data-pan="left" aria-label="Pan left">←</button><button data-pan="up" aria-label="Pan up">↑</button><button data-pan="down" aria-label="Pan down">↓</button><button data-pan="right" aria-label="Pan right">→</button></div></div>
+  <div class="legend map-advanced" id="legend"><span class="key power">POWER</span><span class="key ground">GROUND RETURN (REFERENCE)</span><span class="key digital">DATA</span><span class="key control">CONTROL</span><span class="key debug">SWD</span><span class="key analog">ANALOGUE</span><span class="key rf">RADIO</span><span class="key conceptual">INTERNAL / LOGICAL</span></div>
+<div class="map-return"><a href="#mission-actions">↑ Back to the mission choices</a></div></section>
+</section>
 <footer><span>Simulation only. No real wiring, voltage changes or hardware connection required.</span> <a href="https://tech.microbit.org/hardware/2-2-revision/" target="_blank" rel="noopener">Board reference</a> · <a href="https://github.com/microbit-foundation/microbit-v2-hardware/tree/main/V2.21" target="_blank" rel="noopener">V2.21 source</a></footer>
 </main>
-<script src="/assets/quiz/hardware-world/model.js?v=1"></script><script src="/assets/quiz/hardware-world/scene.js?v=1"></script><script src="/assets/quiz/hardware-world/world.js?v=1"></script></body></html>
+<script src="/assets/quiz/hardware-world/model.js?v=2"></script><script src="/assets/quiz/hardware-world/scene.js?v=2"></script><script src="/assets/quiz/hardware-world/world.js?v=2"></script></body></html>
