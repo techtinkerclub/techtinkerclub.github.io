@@ -126,18 +126,18 @@
         },
         {
           "id": "w1-q8",
-          "question": "The program below is running. You tap A, then leave the device untouched. What does the event handler do?",
+          "question": "A pupil taps A once on a micro:bit, then puts it down. When does this program show the happy face?",
           "type": "multiple-choice",
           "options": [
-            "It runs repeatedly while A is held down",
-            "It runs after a normal press and release of A",
-            "It runs once at power-on without input",
-            "It runs whenever either button is pressed"
+            "Repeatedly while A is held down",
+            "Once for that tap on A",
+            "As soon as the micro:bit is switched on",
+            "Every time A or B is tapped"
           ],
           "correct": 1,
-          "explanation": "The event runs for a normal press and release of button A; it does not run continuously.",
+          "explanation": "Tapping button A triggers the event once. Button B does not trigger it, and the program does not keep running this event by itself.",
           "difficulty": "hard",
-          "hint": "Think about what triggers the handler to run again after the first tap.",
+          "hint": "Look at which input starts the instructions.",
           "code": "WHEN BUTTON A PRESSED DO\n    SHOW ICON happy\nEND WHEN",
           "makecode": "input.onButtonPressed(Button.A, function () {\n    basic.showIcon(IconNames.Happy)\n})",
           "preferredView": "blocks"
@@ -212,7 +212,7 @@
       "questions": [
         {
           "id": "w2-q1",
-          "question": "A click counter starts at zero. You tap and release A in less than a second, then hold A for two seconds and release it, then make another short tap. Leave a short gap between actions. What value does count contain after all three actions?",
+          "question": "Three pupils vote using a micro:bit. After it starts, they tap A, B and A, one at a time. What number is stored in count at the end?",
           "type": "multiple-choice",
           "options": [
             "3",
@@ -221,9 +221,9 @@
             "0"
           ],
           "correct": 1,
-          "explanation": "The two short taps each trigger the event. The two-second hold does not satisfy the normal press-and-release event, so count becomes 2.",
+          "explanation": "Count starts at 0. The first A adds 1, B does not change count, and the last A adds another 1. The final value is 2.",
           "difficulty": "medium",
-          "hint": "Think about how this event defines a normal tap, and do not count a continuous reading of the held button.",
+          "hint": "Look at which button starts the counting instructions.",
           "code": "ON START\n    SET count TO 0\nEND ON START\nWHEN BUTTON A PRESSED DO\n    CHANGE count BY 1\nEND WHEN",
           "makecode": "let count = 0\ncount = 0\ninput.onButtonPressed(Button.A, function () {\n    count += 1\n})",
           "preferredView": "pseudo"
@@ -384,10 +384,10 @@
           "type": "multiple-choice",
           "code": "WHEN BUTTON A PRESSED DO\n    SHOW NUMBER [random number from 1 to 6]\n    SHOW NUMBER [random number from 1 to 6]\nEND WHEN",
           "options": [
-            "Because each call to 'random 1 to 6' generates a new value right away",
+            "Because each random-number block generates a new value",
             "Because the same random value is shown twice at high speed",
             "Because the micro:bit remembers the first number and repeats it",
-            "Because the button is pressed for too long"
+            "Because the second number is always one higher than the first"
           ],
           "correct": 0,
           "explanation": "The program asks for a new random number twice. The results can be different or the same; either is possible.",
@@ -396,7 +396,7 @@
         },
         {
           "id": "w2-q12",
-          "question": "After starting the program and pressing and releasing button A five separate times, allowing each display to finish, what number will the micro:bit show, and why?",
+          "question": "After the micro:bit starts, tap A five times. Wait for each number to finish showing before tapping again. Which number appears last, and why?",
           "type": "multiple-choice",
           "code": "ON START\n    SET count TO 0\nEND ON START\nWHEN BUTTON A PRESSED DO\n    CHANGE count BY 1\n    SHOW NUMBER count\nEND WHEN",
           "options": [
@@ -1408,7 +1408,7 @@
         },
         {
           "id": "w7-q10",
-          "question": "A game should attempt three moves of an existing sprite after a normal press and release of button A, regardless of how briefly the button was pressed. Which pair of loop boundaries fits the blanks?",
+          "question": "Each time a player taps A, the game should attempt three moves of an existing sprite. Which pair of loop boundaries fits the blanks?",
           "type": "multiple-choice",
           "codeLabel": "Pseudocode",
           "code": "WHEN BUTTON A PRESSED DO\n    ____\n        MOVE sprite BY 1\n        PAUSE 150 ms\n    ____\nEND WHEN",
