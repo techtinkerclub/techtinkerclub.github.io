@@ -176,6 +176,37 @@ try {
  assert.ok(md>=0);await page.locator('.dpad button[data-dir="'+md+'"]').click();
  await page.waitForFunction(({x,y})=>{const s=JSON.parse(localStorage.getItem('ttc-mine-adventure-v1'));return s.x===x&&s.y===y},{x:mp.x+mineGen.DIRS[md][0],y:mp.y+mineGen.DIRS[md][1]});
  await page.screenshot({path:'mine-mobile.png'});
+
+ // Tablet portrait and landscape touch contexts: a tap on the isometric floor,
+ // then held-direction equivalent touch taps and the embedded question controls.
+ for(const [width,height] of [[768,1024],[1024,768]]){
+   const tablet=await browser.newPage({viewport:{width,height},deviceScaleFactor:2,hasTouch:true});
+   try{
+     await tablet.emulateMedia({reducedMotion:'reduce'});
+     const tabletSeed='mine2-live-29',tb=mineGen.generate(tabletSeed),p=tb.start,target=tb.resources.find(r=>r.id==='cs-q111');
+     await tablet.goto(base+'/quiz/adventure/?seed='+tabletSeed,{waitUntil:'domcontentloaded'});
+     const saveTablet=()=>tablet.evaluate(()=>JSON.parse(localStorage.getItem('ttc-mine-adventure-v1')));
+     await tablet.locator('#explored').waitFor();await tablet.waitForFunction(()=>performance.getEntriesByType('resource').some(e=>e.name.includes('mine-materials.webp')&&e.decodedBodySize>0));
+     assert.ok(await tablet.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));for(const selector of ['#full','#guide','#interact','.dpad button'])for(const el of await tablet.locator(selector).all()){const b=await el.boundingBox();assert.ok(b&&b.x>=0&&b.y>=0&&b.x+b.width<=width+1&&b.y+b.height<=height+1,selector+' outside tablet '+width);}
+     const canvas=tablet.locator('#cave');assert.ok(await canvas.evaluate(c=>c.width>=c.clientWidth*2-1&&c.height>=c.clientHeight*2-1));
+     const r=await canvas.boundingBox(),route=mineGen.path(tb,p,target);assert.ok(route.length>3);
+     const a=route[1],dx=a.x-p.x,dy=a.y-p.y;const logicalWidth=Math.round(r.width/2),logicalHeight=Math.round(r.height/2);
+     // Actual pointer projection (46×24 tile); reduced motion makes camera fixed
+     // at player centre before the first move.
+     await tablet.touchscreen.tap(r.x+r.width/2+(dx-dy)*23*r.width/logicalWidth,r.y+r.height*.49+(dx+dy)*12*r.height/logicalHeight);
+     await tablet.waitForFunction(({x,y})=>{const s=JSON.parse(localStorage.getItem('ttc-mine-adventure-v1'));return s?.x===x&&s?.y===y},a,{timeout:4000});
+     await tablet.screenshot({path:'mine-tablet-'+width+'.png'});
+     for(let i=2;i<route.length;i++){const a=route[i-1],b=route[i],d=mineGen.DIRS.findIndex(([dx,dy])=>b.x-a.x===dx&&b.y-a.y===dy);await tablet.locator('.dpad button[data-dir="'+d+'"]').tap();await tablet.waitForFunction(({x,y})=>{const s=JSON.parse(localStorage.getItem('ttc-mine-adventure-v1'));return s.x===x&&s.y===y},b,{timeout:4000});}
+     await tablet.locator('#challenge').waitFor();const frame=tablet.frameLocator('#challenge-frame');await frame.locator('.tqc-qtext').waitFor({timeout:12000});assert.equal(await frame.locator('.tqc-qtext').innerText(),items.find(e=>e.q.id===target.id).q.question);
+     assert.ok(await tablet.evaluate(()=>{let f=document.querySelector('#challenge-frame'),d=f.contentDocument,win=f.contentWindow;return d.documentElement.scrollWidth<=win.innerWidth+1&&d.documentElement.scrollHeight>=win.innerHeight-1}));
+     await frame.locator('.tqc-option').nth(0).tap();
+     await frame.locator('.tqc-submit').scrollIntoViewIfNeeded();
+     await tablet.screenshot({path:'mine-tablet-question-'+width+'.png'});
+     await frame.locator('.tqc-submit').tap();await frame.locator('#tqc-fb').waitFor();assert.ok((await frame.locator('#tqc-fb').innerText()).includes('Correct'));
+     await frame.locator('.tqc-next').tap();await tablet.locator('#challenge').waitFor({state:'hidden'});assert.ok((await saveTablet()).collected.includes(target.id));
+   }finally{await tablet.close();}
+ }
+ console.log('MINE_TABLET_QA: 768×1024 and 1024×768 DPR2 touchscreen, actual canvas tap and dpad touch movement, no horizontal overflow, all controls in viewport, embedded question scroll and correct collection.');
  await open('?module=m11&activity=practice&level=core&count=3&embed=1&adventure=1&qid=w8-q1&attempt=bad-token-12345');await check('#tqc-root','must be opened from the Mine Adventure');
  console.log('MINE_QA: 1000 connected deterministic seeds and wall-blocked fog; genuine native-resolution rendering, exploration save/reload/v1 migration, guide and reduced-motion narrow display; real keyboard routes, incorrect/retry and three actual module question submissions, fullscreen return, exit and local persistence, narrow layout, direct-embed rejection.');
  console.log('MODULE_QA: '+tests+' deterministic cases; live Chromium quiz navigation, 12 modules, assignment completion, thin pool, empty extension, checkpoint, legacy week/topic and revised ordinary-tap counter verified.');
