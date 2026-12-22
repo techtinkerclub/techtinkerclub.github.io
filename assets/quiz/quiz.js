@@ -286,13 +286,27 @@
   // ---------- MakeCode Blocks pilot ----------
   // Only explicitly paired, author-reviewed programs are sent to the official
   // micro:bit renderer. Pseudocode stays available if rendering is unavailable.
+
   const makeCodeOrigin = 'https://makecode.microbit.org';
   const renderedBlocks = new Map();
   const pendingBlocks = new Map();
   let blockFrame = null, blockReady = false, blockSequence = 0;
+  let blockStartupTimer = null, activeBlockId = null;
   let preferredCodeView = 'blocks';
 
-  function sendBlockRequest(id, entry){
+  function pumpBlockQueue(){
+    if (!blockReady || !blockFrame || activeBlockId !== null || !pendingBlocks.size) return;
+    const [id,entry] = pendingBlocks.entries().next().value;
+    activeBlockId = id;
+    // The timeout starts when this request is actually sent, not while the
+    // iframe is starting or another snippet is being rendered.
+    entry.timer = setTimeout(()=>{
+      if (activeBlockId !== id) return;
+      pendingBlocks.delete(id);
+      activeBlockId = null;
+      entry.reject(new Error('MakeCode render timed out.'));
+      pumpBlockQueue();
+    },30000);
     blockFrame.contentWindow.postMessage({
       type:'renderblocks', id, code:entry.code, ...(entry.snippet?{options:{snippetMode:true}}:{})
     }, makeCodeOrigin);
@@ -304,19 +318,23 @@
     if (!msg || msg.source !== 'makecode') return;
     if (msg.type === 'renderready'){
       if (blockReady) return;
+      clearTimeout(blockStartupTimer);
+      blockStartupTimer = null;
       blockReady = true;
-      pendingBlocks.forEach((entry,id)=>sendBlockRequest(id,entry));
+      pumpBlockQueue();
       return;
     }
-    if (msg.type !== 'renderblocks' || !pendingBlocks.has(msg.id)) return;
+    if (msg.type !== 'renderblocks' || msg.id !== activeBlockId || !pendingBlocks.has(msg.id)) return;
     const entry = pendingBlocks.get(msg.id);
     clearTimeout(entry.timer);
     pendingBlocks.delete(msg.id);
+    activeBlockId = null;
     // Use only an image data URI in an <img>, never insert remote SVG markup.
     if (msg.error || typeof msg.uri !== 'string' ||
         !/^data:image\/(?:svg\+xml|png)(?:;[^,]*)?,/i.test(msg.uri) ||
         msg.uri.length > 2000000){
       entry.reject(new Error('MakeCode could not render these blocks.'));
+      pumpBlockQueue();
       return;
     }
     const result = {uri:msg.uri,
@@ -324,6 +342,7 @@
       height:Number.isFinite(msg.height) && msg.height > 0 ? msg.height : null};
     renderedBlocks.set(entry.key,result);
     entry.resolve(result);
+    pumpBlockQueue();
   }
 
   function requestBlocks(code,snippet=false){
@@ -337,15 +356,6 @@
     entry.promise = new Promise((resolve,reject)=>{
       entry.resolve = resolve;
       entry.reject = reject;
-      entry.timer = setTimeout(()=>{
-        pendingBlocks.delete(id);
-        reject(new Error('MakeCode renderer timed out.'));
-        if (!blockReady && blockFrame && pendingBlocks.size === 0){
-          blockFrame.remove();
-          blockFrame = null;
-          window.removeEventListener('message',onMakeCodeMessage);
-        }
-      },30000);
     });
     pendingBlocks.set(id,entry);
     if (!blockFrame){
@@ -357,9 +367,20 @@
       blockFrame.tabIndex = -1;
       blockFrame.style.cssText = 'position:absolute;width:1px;height:1px;border:0;left:-10000px;top:0;';
       blockFrame.src = makeCodeOrigin + '/--docs?render=1&lang=en';
+      // The official iframe may need to download its compiler and block
+      // definitions on a cold connection; give that startup its own limit.
+      blockStartupTimer = setTimeout(()=>{
+        if (blockReady) return;
+        pendingBlocks.forEach(item=>item.reject(new Error('MakeCode renderer startup timed out.')));
+        pendingBlocks.clear();
+        if (blockFrame) blockFrame.remove();
+        blockFrame = null;
+        blockStartupTimer = null;
+        window.removeEventListener('message',onMakeCodeMessage);
+      },75000);
       document.body.appendChild(blockFrame);
     }
-    if (blockReady) sendBlockRequest(id,entry);
+    pumpBlockQueue();
     return entry.promise;
   }
 

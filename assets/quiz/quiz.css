@@ -439,3 +439,7 @@ button.tqc-block-choice { width:100%; font:inherit; }
  .tqc-move-tools .tqc-btn { min-height:44px; }
  .tqc-mini-block img { max-height:96px; }
 }
+
+/* Full replacement repeat stacks have room to read, still bounded. */
+.tqc-block-choices .tqc-mini-block img { max-height:150px; }
+@media(max-width:640px) { .tqc-block-choices .tqc-mini-block img { max-height:125px; } }
