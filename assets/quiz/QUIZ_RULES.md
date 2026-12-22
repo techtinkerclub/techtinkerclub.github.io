@@ -305,7 +305,7 @@ Plus:
 - `options` and `correct` for `multiple-choice` and `missing-line`.  
 - `terms`, `definitions`, `correctMatches` for `drag-drop`.  
 - `pieces` and `correctOrder` for `order`.
-- `options`, `blockOptions`, `correct` for `block-choice`.
+- `options`, `blockOptions`, `correct` for `block-choice`. Optional `blockOptionModes` is a same-length array, each value `"snippet"` (default for bare replacement instructions) or `"program"` (complete alternative including its startup wrapper). Verify both source and rendered mode against the task.
 - `lit`, `code`, `makecode` for `led-grid`.
 - Optional `codeLabel`, `code`, `makecode`, `preferredView`, `definition`.
 
@@ -369,6 +369,7 @@ Before committing a new week’s quiz, go through this checklist:
 - [ ] All loops, conditions, and mappings have been traced manually to confirm the right answer.  
 - [ ] Arrays use 0‑based indexing consistently.  
 - [ ] No unreachable branches or logic that is too confusing for KS2.
+- [ ] For simulated sensor tests, explicitly state the injected reading (rather than assuming a physical sensor's first sample).
 - [ ] A reviewer solves the question without access to the answer key, using only information visible to a learner before submission (including hints, block labels, diagrams, and alternatives).
 - [ ] The stem and pre-answer materials do not repeat the exact answer, spell out the required sequence, expose a missing-line completion, or otherwise eliminate the need to reason. Specify the observable goal, constraints, or test cases rather than narrating the solution. Keep appropriate introductory questions, but avoid copying tasks.
 - [ ] Ordering tasks admit exactly one required order under the stated assumptions; check all permutations or explicitly support all equivalent orders. Confirm other answer types likewise have one valid answer or an intentional complete set.

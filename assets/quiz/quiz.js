@@ -724,7 +724,7 @@
 
 
   // ---------- Code Workshop interactive question types ----------
-  function miniBlock(label,source){
+  function miniBlock(label,source,snippetMode=true){
     const box = el('span','tqc-mini-block');
     const text = el('span','tqc-mini-label');
     text.textContent = label;
@@ -732,7 +732,7 @@
     if (typeof source !== 'string' || !source.trim()) return box;
     const status = el('span','tqc-mini-status','Loading blocks…');
     box.appendChild(status);
-    requestBlocks(source,true).then(async result=>{
+    requestBlocks(source,snippetMode).then(async result=>{
       const image = document.createElement('img');
       image.alt = ''; // The equivalent, always-visible text names the instruction.
       image.draggable = false;
@@ -860,7 +860,10 @@
       const button=el('button','tqc-option tqc-block-choice');
       button.type='button';
       button.setAttribute('aria-pressed','false');
-      button.appendChild(miniBlock(label,q.blockOptions[i]));
+      // A complete candidate program must retain its startup wrapper. Bare replacement
+      // instructions and assembly pieces continue to use the renderer's snippet mode.
+      const snippetMode = q.blockOptionModes?.[i] !== 'program';
+      button.appendChild(miniBlock(label,q.blockOptions[i],snippetMode));
       button.addEventListener('click',()=>{
         if (state.locked) return;
         qsa('.tqc-option',grid).forEach(x=>{
