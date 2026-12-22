@@ -371,7 +371,7 @@
       "id": "cs-q15",
       "difficulty": "medium",
       "type": "block-choice",
-      "question": "A two-button device uses A to request a sensor reading and the other individual button to acknowledge it with a heart. A combined button press and a shake must not trigger acknowledgement. Which replacement block handles acknowledgement?",
+      "question": "A two-button device uses A to request a sensor reading. The player should be able to acknowledge the reading with a heart using the other individual button. The current program responds to the wrong input. Which replacement event will make it work without triggering on a shake or a combined button press?",
       "code": "WHEN BUTTON A PRESSED DO\n    SHOW ICON heart\nEND WHEN",
       "makecode": "input.onButtonPressed(Button.A, function () {\n    basic.showIcon(IconNames.Heart)\n})",
       "options": [
@@ -387,7 +387,7 @@
         "input.onGesture(Gesture.Shake, function () {\n    basic.showIcon(IconNames.Heart)\n})"
       ],
       "correct": 1,
-      "hint": "Consider which input event is reserved for reading and test the remaining triggers.",
+      "hint": "Compare the input each event responds to.",
       "explanation": "Only the B-button event runs when B is clicked by itself; the heart instruction remains the same.",
       "preferredView": "blocks"
     },
@@ -395,7 +395,7 @@
       "id": "cs-q16",
       "difficulty": "medium",
       "type": "block-choice",
-      "question": "A correct answer raises the running score. In two tests, an initial score of 2 became 5 and an initial score of 7 became 10. The existing program incorrectly overwrites the accumulated score. Which replacement update works for both tests and any other starting score?",
+      "question": "A quiz game keeps a running score and awards three extra points for every correct answer. The current program sometimes displays the wrong total. Which replacement update will make it work for any non-negative starting score?",
       "code": "ON START\n    SET score TO 2\n    SET score TO 3\n    SHOW NUMBER score\nEND ON START",
       "makecode": "let score = 2\nscore = 3\nbasic.showNumber(score)",
       "options": [
@@ -419,7 +419,7 @@
       "id": "cs-q17",
       "difficulty": "medium",
       "type": "block-choice",
-      "question": "A light warning must appear at readings 49 and 50 but must not appear at 51. The same rule must work for all possible readings. Which replacement comparison meets these tests?",
+      "question": "A room monitor should warn when the light reading is 50 or when it is darker. It must not warn at higher readings. The current program fails one of these conditions. Which replacement comparison will make it work?",
       "code": "IF [light level] < 50 THEN\n    SHOW ICON sad\nELSE\n    SHOW ICON happy\nEND IF",
       "makecode": "if (input.lightLevel() < 50) {\n    basic.showIcon(IconNames.Sad)\n} else {\n    basic.showIcon(IconNames.Happy)\n}",
       "options": [
@@ -435,7 +435,7 @@
         "if (input.lightLevel() >= 50) {\n    basic.showIcon(IconNames.Sad)\n} else {\n    basic.showIcon(IconNames.Happy)\n}"
       ],
       "correct": 0,
-      "hint": "Test each condition at all three readings.",
+      "hint": "Test values on both sides of the threshold and at the threshold itself.",
       "explanation": "Less than or equal to 50 includes both 50 and lower values; the other comparisons miss some of the required readings.",
       "preferredView": "blocks"
     },
@@ -443,7 +443,7 @@
       "id": "cs-q18",
       "difficulty": "medium",
       "type": "block-choice",
-      "question": "The startup program uses two explicit pause blocks. The first must stay at 250 ms. Replace the second so their combined pause duration is exactly 1 second (exclude display and execution time).",
+      "question": "A startup animation uses two pauses, but testers find its combined pause time is too short. The first pause must remain 250 ms. Which replacement for the second pause gives a total of exactly one second, excluding display-update time?",
       "code": "ON START\n    SHOW ICON heart\n    PAUSE 250 ms\n    SHOW ICON happy\n    PAUSE 250 ms\nEND ON START",
       "makecode": "basic.showIcon(IconNames.Heart)\nbasic.pause(250)\nbasic.showIcon(IconNames.Happy)\nbasic.pause(250)",
       "options": [
@@ -459,7 +459,7 @@
         "basic.pause(1250)"
       ],
       "correct": 2,
-      "hint": "Subtract the first pause from 1000 milliseconds.",
+      "hint": "Convert the total time and first pause into the same unit, then compare them.",
       "explanation": "250 + 750 = 1000 ms. The second pause should be 750 ms.",
       "preferredView": "blocks"
     },
@@ -467,7 +467,7 @@
       "id": "cs-q19",
       "difficulty": "medium",
       "type": "block-choice",
-      "question": "The function displays twice the number it receives. Keep the function body unchanged and choose the call that displays 10.",
+      "question": "The startup display should show the number 10, but this program shows the wrong value. Without changing the reusable function, which replacement call will make the display behave as intended?",
       "code": "FUNCTION show_double(n)\n    SHOW NUMBER n * 2\nEND FUNCTION\nCALL show_double(3)",
       "makecode": "function show_double(n: number) {\n    basic.showNumber(n * 2)\n}\nshow_double(3)",
       "options": [
@@ -483,7 +483,7 @@
         "function show_double(n: number) {\n    basic.showNumber(n * 2)\n}\nshow_double(4)"
       ],
       "correct": 1,
-      "hint": "Work backwards from 10 to the number before doubling.",
+      "hint": "Trace what the function does with each possible argument.",
       "explanation": "The function doubles its argument. Passing 5 displays 10; the other arguments display different values.",
       "preferredView": "blocks"
     },
@@ -491,7 +491,7 @@
       "id": "cs-q20",
       "difficulty": "medium",
       "type": "block-choice",
-      "question": "The goal is to display the third recorded reading, 4. This code shows the second reading. Which revised program reads the correct item?",
+      "question": "A monitor has stored four measurements in the order they were taken. The display is meant to show the third measurement, but the current program selects the wrong one. Which replacement expression will make it work?",
       "code": "ON START\n    SET readings TO [6, 8, 4, 9]\n    SHOW NUMBER readings[1]\nEND ON START",
       "makecode": "let readings = [6, 8, 4, 9]\nbasic.showNumber(readings[1])",
       "options": [
@@ -507,7 +507,7 @@
         "let readings = [6, 8, 4, 9]\nbasic.showNumber(readings[2])"
       ],
       "correct": 3,
-      "hint": "Array indexes start at zero.",
+      "hint": "Consider how array positions are numbered in MakeCode.",
       "explanation": "The third item has index 2. The values at indexes 0, 1, 2 and 3 are 6, 8, 4 and 9 respectively.",
       "preferredView": "blocks"
     },
@@ -515,7 +515,7 @@
       "id": "cs-q21",
       "difficulty": "medium",
       "type": "block-choice",
-      "question": "The receiver's channel is set to twice its classroom number. It is in classroom 9. The sender currently transmits a reading of 6, which must stay unchanged. Which replacement channel setting gets that reading to the receiver?",
+      "question": "A classroom receiver is configured to use a radio channel equal to twice its classroom number. It is in classroom 9, but it never receives the sender's reading of 6. Which replacement channel setting will make the communication work without changing the transmitted number?",
       "code": "ON START\n    SET RADIO GROUP TO 8\n    RADIO SEND NUMBER 6\nEND ON START",
       "makecode": "radio.setGroup(8)\nradio.sendNumber(6)",
       "options": [
@@ -539,7 +539,7 @@
       "id": "cs-q22",
       "difficulty": "medium",
       "type": "block-choice",
-      "question": "The micro:bit is held upright with its front LEDs facing the player. A controller needs to measure acceleration along the horizontal line from its left edge to its right edge, rather than vertically. Which replacement reading should the controller use?",
+      "question": "A controller is held upright with the micro:bit LEDs facing the player. Button A should display acceleration along the horizontal line from its left edge to its right edge. The current program displays the wrong reading. Which replacement display instruction will make it work?",
       "code": "WHEN BUTTON A PRESSED DO\n    SHOW NUMBER [acceleration Y]\nEND WHEN",
       "makecode": "input.onButtonPressed(Button.A, function () {\n    basic.showNumber(input.acceleration(Dimension.Y))\n})",
       "options": [
@@ -563,7 +563,7 @@
       "id": "cs-q23",
       "difficulty": "medium",
       "type": "block-choice",
-      "question": "After clearing the screen, the aim is to light an entire horizontal row of the 5 × 5 LED display. The loop currently leaves a gap. Which replacement covers the row without addressing an invalid coordinate?",
+      "question": "A display should draw a complete horizontal line across one row of the micro:bit's 5 × 5 LED matrix. The current program does not draw the complete line. Which replacement loop will make it work without accessing an invalid coordinate?",
       "code": "ON START\n    CLEAR SCREEN\n    FOR i FROM 0 TO 3 DO\n        PLOT i 1\n    END FOR\nEND ON START",
       "makecode": "basic.clearScreen()\nfor (let i = 0; i < 4; i++) {\n    led.plot(i, 1)\n}",
       "options": [
@@ -579,7 +579,7 @@
         "for (let i = 0; i < 6; i++) {\n    led.plot(i, 1)\n}"
       ],
       "correct": 1,
-      "hint": "Sketch the row and mark the column numbers the loop visits.",
+      "hint": "Sketch the row and mark the column numbers each candidate loop would visit.",
       "explanation": "Five iterations produce x=0,1,2,3,4. Ending at 3 misses a pixel; ending at 5 asks for an invalid column.",
       "preferredView": "blocks"
     },
@@ -587,7 +587,7 @@
       "id": "cs-q24",
       "difficulty": "medium",
       "type": "block-choice",
-      "question": "This program starts with two lit pixels. The final display should contain just the upper-left pixel; the other must be extinguished without disturbing the first. Which replacement last instruction gives that result?",
+      "question": "A signal display starts by lighting two LEDs. At the end, only the upper-left LED should remain lit, but the program produces the wrong result. Which replacement for the final instruction will make it work?",
       "code": "ON START\n    CLEAR SCREEN\n    PLOT 0 0\n    PLOT 1 4\n    PAUSE 500 ms\n    UNPLOT 4 1\nEND ON START",
       "makecode": "basic.clearScreen()\nled.plot(0,0)\nled.plot(1,4)\nbasic.pause(500)\nled.unplot(4,1)",
       "options": [
@@ -603,7 +603,7 @@
         "led.unplot(1,4)"
       ],
       "correct": 3,
-      "hint": "Inspect where each plot occurs and calculate the effect of each candidate.",
+      "hint": "Inspect where each pixel is plotted and trace the effect of each candidate.",
       "explanation": "UNPLOT 1 4 switches off the requested pixel and leaves (0,0) lit. CLEAR SCREEN would switch off both pixels.",
       "preferredView": "blocks"
     },
@@ -611,7 +611,7 @@
       "id": "cs-q25",
       "difficulty": "medium-hard",
       "type": "block-choice",
-      "question": "A button is held down briefly, and the player wants one response for each normal press-and-release, not repeated responses while the button is held. Which complete replacement arrangement uses that event?",
+      "question": "A player should see a heart once for each normal press-and-release of button A. When A is briefly held down, the current program can respond repeatedly. Which replacement program will give the intended one response per click?",
       "code": "FOREVER\n    IF [button A is pressed] THEN\n        SHOW ICON heart\n    END IF\nEND FOREVER",
       "makecode": "basic.forever(function () {\n    if (input.buttonIsPressed(Button.A)) {\n        basic.showIcon(IconNames.Heart)\n    }\n})",
       "options": [
@@ -627,7 +627,7 @@
         "input.onButtonPressed(Button.B, function () {\n    basic.showIcon(IconNames.Heart)\n})"
       ],
       "correct": 0,
-      "hint": "Compare the behaviour when the player holds the button down versus clicking once.",
+      "hint": "Compare how each candidate behaves when A is clicked and when it is held.",
       "explanation": "The A-button click handler runs once per normal press-and-release. A forever loop may keep checking a held button, and on start runs only once when the program begins.",
       "preferredView": "blocks"
     },
@@ -635,7 +635,7 @@
       "id": "cs-q26",
       "difficulty": "medium",
       "type": "block-choice",
-      "question": "A square with side 2 needs 4 unit tiles; with side 3 it needs 9, and with side 4 it needs 16. Choose the corrected function body that returns the tile count for any positive side length.",
+      "question": "This program is meant to calculate how many square tiles are needed to cover a square floor, where each tile measures one unit by one unit. Unfortunately, it gives the wrong result. Which replacement function will make it work for any positive whole-number side length?",
       "code": "FUNCTION area(side)\n    RETURN side + side\nEND FUNCTION\nSHOW NUMBER area(3)",
       "makecode": "function area(side: number) {\n    return side + side\n}\nbasic.showNumber(area(3))",
       "options": [
@@ -651,7 +651,7 @@
         "function area(side: number) {\n    return side * 4\n}\nbasic.showNumber(area(3))"
       ],
       "correct": 2,
-      "hint": "Test each expression for all three sample sizes, not just one.",
+      "hint": "Sketch a square grid of tiles. Think about how the number of tiles relates to the side length.",
       "explanation": "With side 3, the square area is 3 × 3 = 9. Doubling or multiplying by four calculates a different quantity.",
       "preferredView": "blocks"
     },
