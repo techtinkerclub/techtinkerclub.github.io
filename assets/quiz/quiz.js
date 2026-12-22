@@ -17,6 +17,8 @@
   const log = (...a)=>console.debug('[TTC-QUIZ]', ...a);
 
   // Read JSON URL from <script data-questions="...">
+  const embedMode = new URLSearchParams(location.search).get('embed')==='1';
+  if(embedMode)document.documentElement.classList.add('tqc-embed');
   const dataURL = document.currentScript.getAttribute('data-questions') || '/assets/quiz/questions.json';
 
   // ---------- state ----------
@@ -25,6 +27,10 @@
     currentWeek: null,
     mode: 'weeks',
     topics: null,
+    modules:null,
+    moduleSession:null,
+    moduleSettings:null,
+    moduleResults:[],
     topicSession: null,
     topicSettings: {topic:'all',skill:'all',length:'12'},
     idx: 0,
@@ -218,7 +224,7 @@
   let topicLoad = null;
 
   function currentSet(){
-    return state.mode==='topics' ? state.topicSession : state.weeks[state.currentWeek];
+    return state.mode==='topics' ? state.topicSession : state.mode==='modules' ? state.moduleSession : state.weeks[state.currentWeek];
   }
 
   async function loadTopicData(){
@@ -291,6 +297,7 @@
   function writePracticeURL(){
     try {
       const url=new URL(location.href);
+      cleanModuleURL(url);
       if (state.mode==='topics'){
         url.searchParams.delete('week');
         url.searchParams.set('topic',state.topicSettings.topic);
@@ -327,15 +334,108 @@
     return true;
   }
 
+  // ---------- teacher-facing curated course modules ----------
+  let moduleLoad=null;
+  async function loadModuleData(){
+    if(state.modules)return state.modules;
+    if(moduleLoad)return moduleLoad;
+    moduleLoad=(async()=>{
+      await loadTopicData();
+      const response=await fetch('/assets/quiz/module-index.json',{cache:'no-store'});
+      if(!response.ok)throw Error('Could not load module catalogue');
+      state.modules=TTCModuleAssignments.validate(await response.json(),state.topics.items);
+      return state.modules;
+    })();
+    try{return await moduleLoad;}finally{moduleLoad=null;}
+  }
+  function cleanModuleURL(url){
+    for(const key of ['module','activity','level','count','seed','view','embed'])url.searchParams.delete(key);
+  }
+  function showModuleCatalogue(container,updateURL=true){
+    state.mode='module-catalogue';
+    if(updateURL){
+      try{const url=new URL(location.href);cleanModuleURL(url);for(const k of ['week','topic','skill','length'])url.searchParams.delete(k);url.searchParams.set('view','modules');history.replaceState(null,'',url);}catch(e){log(e);}
+    }
+    container.replaceChildren();
+    const card=el('div','tqc-card ttc-quiz');
+    const header=el('div','tqc-header');header.appendChild(el('h1','tqc-title','Tech Tinker Club'));
+    header.appendChild(el('p','tqc-sub','Physical computing course · 12 modules'));card.appendChild(header);
+    modeBar(card,container);
+    const panel=el('section','tqc-module-catalogue');
+    panel.append(el('h2','tqc-topic-heading','Teaching modules'),el('p','tqc-topic-note','Choose a module, then open or share a fixed assignment. Core follows the taught sequence; extension is optional and never mixed in automatically. No account or pupil details are required.'));
+    const fields=el('div','tqc-topic-fields');
+    function field(label,id,tag){
+      const holder=el('div','tqc-topic-field'),l=el('label','');l.textContent=label;l.htmlFor=id;
+      const control=el(tag,'');control.id=id;holder.append(l,control);fields.appendChild(holder);return control;
+    }
+    const moduleSelect=field('Module','tqc-module-select','select');
+    for(const m of state.modules.mods.values()){const o=el('option','');o.value=m.id;o.textContent=m.id.toUpperCase()+' — '+m.title;moduleSelect.append(o);}
+    const level=field('Level','tqc-module-level','select');
+    for(const [v,label] of [['core','Core'],['extension','Optional extension only']]){const o=el('option','');o.value=v;o.textContent=label;level.append(o);}
+    const count=field('Question count','tqc-module-count','select');
+    for(const [v,label] of [['','Activity default'],...Array.from({length:10},(_,i)=>[String(i+3),String(i+3)])]){const o=el('option','');o.value=v;o.textContent=label;count.append(o);}
+    const seed=field('Assignment code (same code = same questions)','tqc-module-seed','input');seed.type='text';seed.maxLength=32;seed.value='ttc-course-v1';
+    seed.pattern='[A-Za-z0-9_-]{1,32}';seed.required=true;seed.title='1–32 letters, numbers, hyphens or underscores';
+    panel.append(fields);
+    const detail=el('div','tqc-module-detail');panel.append(detail);
+    function refresh(){
+      const m=state.modules.mods.get(moduleSelect.value);
+      detail.replaceChildren();
+      const title=el('h3','');title.textContent=m.id.toUpperCase()+' · '+m.title;
+      const summary=el('p','');summary.textContent=m.summary;detail.append(title,summary);
+      const objectives=el('ul','tqc-module-objectives');
+      m.objectives.forEach(o=>{const li=el('li','');li.textContent=o.label;objectives.append(li);});detail.append(objectives);
+      if(m.id==='m12')detail.append(el('p','tqc-topic-note','Cumulative review after the eleven teaching modules. The independent project and teacher observation are separate assessment evidence.'));
+      const lessons=el('p','tqc-module-lessons','Original project resources: ');
+      m.lessonLinks.forEach((l,i)=>{if(i)lessons.append(document.createTextNode(' · '));const a=el('a','');a.href=l.url;a.textContent=l.label;lessons.append(a);});detail.append(lessons);
+      const actions=el('div','tqc-module-activities');
+      for(const [activity,value] of Object.entries(TTCModuleAssignments.activities)){
+        const set=TTCModuleAssignments.assignment(state.modules,{module:m.id,activity,level:level.value,count:count.value,seed:seed.value});
+        const group=el('div','tqc-module-activity');const button=el('a','tqc-btn');button.textContent=value.label;
+        button.href=TTCModuleAssignments.url({module:m.id,activity,level:set.level,count:set.count,seed:set.seed});
+        const desc=el('span','');desc.textContent=set.chosen.length+' / '+set.count+' questions'+(set.shortfall?' · shortfall '+set.shortfall:'')+(activity==='practice'&&m.id!=='m12'?' · current module only':'');
+        if(!set.chosen.length||!seed.validity.valid){button.removeAttribute('href');button.setAttribute('aria-disabled','true');}
+        group.append(button,desc);actions.append(group);
+      }
+      detail.append(actions);
+      if(!seed.validity.valid)detail.append(el('p','tqc-topic-note','Use 1–32 letters, numbers, hyphens or underscores for the assignment code.'));
+      const note=el('p','tqc-topic-note','Copy an activity link to assign the same question order to every learner. If a pool is thin, the quiz reports its actual size rather than borrowing untaught questions.');detail.append(note);
+    }
+    for(const control of [moduleSelect,level,count,seed])control.addEventListener('input',refresh);
+    card.append(panel);container.append(card);refresh();
+  }
+  function startModule(settings,container,updateURL=true){
+    const set=TTCModuleAssignments.assignment(state.modules,settings);
+    if(!set)return false;
+    state.mode='modules';state.moduleSettings=set;state.moduleResults=[];
+    const activity=TTCModuleAssignments.activities[set.activity].label;
+    const scope=set.module.id==='m12'?'Cumulative taught modules.':set.activity==='practice'?'Current module only.':set.currentSelected+' current-module question(s); remaining questions are retrieval of earlier modules.';
+    const desc=scope+' '+set.chosen.length+' of '+set.count+' requested. '+(set.shortfall?'Shortfall: '+set.shortfall+'; no untaught questions added. ':'')+(set.level==='extension'?'Optional extension only.':'Core learning.');
+    state.moduleSession={title:set.module.id.toUpperCase()+' — '+set.module.title+' · '+activity,description:desc,questions:set.chosen.map(e=>e.q),items:set.chosen};
+    state.idx=0;state.score=0;state.selected=null;state.dragAnswers={};state.hintUsed=false;state.locked=false;
+    if(updateURL){try{history.replaceState(null,'',TTCModuleAssignments.url({module:set.module.id,activity:set.activity,level:set.level,count:set.count,seed:set.seed},embedMode));}catch(e){log(e);}}
+    if(!set.chosen.length){
+      container.replaceChildren();const card=el('div','tqc-card ttc-quiz');
+      card.append(el('h2','',escapeText(state.moduleSession.title)),el('p','',escapeText(desc)));
+      const back=el('a','tqc-btn','Try core learning');back.href=TTCModuleAssignments.url({module:set.module.id,activity:set.activity,level:'core',count:set.count,seed:set.seed},embedMode);
+      if(set.level==='extension')card.append(back);
+      if(!embedMode){const catalogue=el('a','tqc-btn','Module catalogue');catalogue.href='/quiz/?view=modules';card.append(catalogue);}
+      container.append(card);return true;
+    }
+    render(container);return true;
+  }
+
   function modeBar(card,container){
     const bar=el('div','tqc-mode-bar');
     bar.setAttribute('role','group');
     bar.setAttribute('aria-label','Quiz practice mode');
     const weekBtn=el('button','tqc-btn','By week');
     const topicBtn=el('button','tqc-btn','By topic');
-    weekBtn.type=topicBtn.type='button';
+    const moduleBtn=el('button','tqc-btn','By module');
+    weekBtn.type=topicBtn.type=moduleBtn.type='button';
     weekBtn.setAttribute('aria-pressed',String(state.mode==='weeks'));
     topicBtn.setAttribute('aria-pressed',String(state.mode==='topics'));
+    moduleBtn.setAttribute('aria-pressed',String(state.mode==='modules'||state.mode==='module-catalogue'));
     const status=el('span','tqc-mode-status');
     status.setAttribute('role','status');
     weekBtn.addEventListener('click',()=>{
@@ -353,7 +453,12 @@
         console.error(error);
       }finally{topicBtn.disabled=false;}
     });
-    bar.append(weekBtn,topicBtn,status);
+    moduleBtn.addEventListener('click',async()=>{
+      if(state.mode==='module-catalogue')return;
+      moduleBtn.disabled=true;status.textContent='Loading modules…';
+      try{await loadModuleData();if(bar.isConnected)showModuleCatalogue(container);}catch(e){status.textContent='Module catalogue unavailable. Use the topic or week quizzes.';console.error(e);}finally{moduleBtn.disabled=false;}
+    });
+    bar.append(moduleBtn,topicBtn,weekBtn,status);
     card.appendChild(bar);
   }
 
@@ -450,13 +555,11 @@
     // Header
     const header = el('div','tqc-header');
     header.appendChild(el('h1','tqc-title','Tech Tinker Club'));
-    header.appendChild(el('p','tqc-sub',state.mode==='topics'?'Micro:bit and computer science — practise by topic!':'Micro:bit learning adventures — choose a week!'));
-    card.appendChild(header);
-
-    // Insert the Instructions button (opens modal)
-    addInstructionsButtonTo(header);
-    modeBar(card,container);
-    if(state.mode==='topics'){
+    header.appendChild(el('p','tqc-sub',state.mode==='modules'?'Physical computing course':state.mode==='topics'?'Micro:bit and computer science — practise by topic!':'Micro:bit learning adventures — choose a week!'));
+    if(!embedMode){card.appendChild(header);addInstructionsButtonTo(header);modeBar(card,container);}
+    if(state.mode==='modules'){
+      if(!embedMode){const link=el('a','tqc-module-back','Module catalogue / change assignment');link.href='/quiz/?view=modules';card.append(link);}
+    }else if(state.mode==='topics'){
       topicControls(card,container);
     }else{
    // Weeks bar – show all 14; greyed if locked or no questions
@@ -987,7 +1090,7 @@
     // Actions: Hint (only if exists) + Submit
     const actions = el('div','tqc-actions');
 
-    if (q.hint && q.hint.trim().length){
+    if (q.hint && q.hint.trim().length && !(state.mode==='modules'&&state.moduleSettings.activity==='checkpoint')){
       const hintBtn = el('button','tqc-hint','💡 Hint');
       hintBtn.addEventListener('click', ()=>{
         if (state.hintUsed || state.locked) return;
@@ -1108,6 +1211,7 @@
     }
 
     if (isCorrect) state.score++;
+    if(state.mode==='modules')state.moduleResults.push({id:q.id,correct:isCorrect,objective:w.items[state.idx].course.objective});
     qs('#qscore').textContent = state.score;
 
     // ---- lock the UI so the user can’t change & resubmit ----
@@ -1194,15 +1298,19 @@
       <p><strong>You got ${state.score} out of ${w.questions.length} correct.</strong></p>
       <p><strong>${msg}</strong></p>
       <div class="tqc-final-actions">
-        <button class="tqc-restart">${state.mode==='topics'?'Try This Topic Again':'Try This Week Again'}</button>
+        <button class="tqc-restart">${state.mode==='modules'?'Try This Assignment Again':state.mode==='topics'?'Try This Topic Again':'Try This Week Again'}</button>
         ${state.mode==='weeks' && Number(state.currentWeek) < Math.max(...Object.keys(state.weeks).map(n=>Number(n)))
           ? '<button class="tqc-next-week">Next Week →</button>' : ''}
       </div>
     `;
+    if(state.mode==='modules'){
+      const counts=new Map();for(const result of state.moduleResults){const c=counts.get(result.objective)||{total:0,correct:0};c.total++;if(result.correct)c.correct++;counts.set(result.objective,c);}
+      const list=el('ul','tqc-module-results');for(const [objective,c] of counts){const li=el('li','');const m=state.modules.mods.get(objective.split('.')[0]);li.textContent=(m?.objectives.find(o=>o.id===objective)?.label||objective)+': '+c.correct+' / '+c.total;list.append(li);}card.append(el('h3','','Objectives practised'),list);
+    }
     box.appendChild(card);
 
     qs('.tqc-restart', card).addEventListener('click', ()=>{
-      state.idx = 0; state.score = 0; renderQuestion();
+      state.idx = 0; state.score = 0; state.moduleResults=[]; renderQuestion();
     });
     const nx = qs('.tqc-next-week', card);
     if (nx){
@@ -1215,7 +1323,7 @@
 
   // ---------- select week ----------
   function selectWeek(weekKey, container){
-    const leavingTopics=state.mode==='topics';
+    const leavingTopics=state.mode!=='weeks';
     state.mode='weeks';
     state.currentWeek = String(weekKey);
     if(leavingTopics)writePracticeURL();
@@ -1242,6 +1350,15 @@
       const weekKeys = Object.keys(state.weeks).sort((a,b)=>Number(a)-Number(b));
       let initial = wkParam && state.weeks[wkParam] ? wkParam : weekKeys.find(k => state.weeks[k].questions.length > 0 && !state.weeks[k].locked);
       if (!initial) initial = weekKeys[0]; // fallback
+      state.currentWeek=String(initial);
+      const requestedModule=getParam('module');
+      if(requestedModule!==null||getParam('view')==='modules'){
+        try{
+          await loadModuleData();
+          if(requestedModule!==null&&startModule({module:requestedModule,activity:getParam('activity'),level:getParam('level'),count:getParam('count'),seed:getParam('seed')},container,false))return;
+          showModuleCatalogue(container,false);return;
+        }catch(error){console.error(error);if(embedMode){container.textContent='The requested module is unavailable. Open the quiz again or try later.';return;}}
+      }
       selectWeek(initial, container);
       const requestedTopic=getParam('topic');
       if(requestedTopic!==null){

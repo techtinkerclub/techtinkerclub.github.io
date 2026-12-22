@@ -1,0 +1,24 @@
+name: TTC quiz module QA
+on:
+  pull_request:
+    paths:
+      - 'assets/quiz/**'
+      - '_pages/quiz.md'
+      - 'tools/quiz-module-qa.mjs'
+      - '.github/workflows/quiz-module-qa.yml'
+permissions:
+  contents: read
+jobs:
+  module-quiz:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --ignore-scripts playwright@1.54.2
+      - run: npx playwright install --with-deps chromium
+      - run: node tools/quiz-module-qa.mjs
