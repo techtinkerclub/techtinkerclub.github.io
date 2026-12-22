@@ -463,3 +463,6 @@ button.tqc-block-choice { width:100%; font:inherit; }
 .tqc-pathway-topic { margin:4px; font-size:12px; padding:6px 9px; }
 .tqc-question-tag { color:#5c493c; font-weight:600; }
 @media(max-width:640px){ .tqc-topic-fields { grid-template-columns:1fr; } .tqc-topic-field select { min-height:44px; } }
+
+/* Keep multiline pseudocode labels aligned in authentic block options. */
+.tqc-mini-label { white-space:pre-wrap; text-align:left; }
