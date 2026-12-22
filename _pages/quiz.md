@@ -22,6 +22,6 @@ header:
 <!-- Course assignment logic, then existing quiz engine -->
 <script src="/assets/quiz/module-assignment.js?v=20261222-modules1" defer></script>
 <script id="ttc-quiz-script"
-        src="/assets/quiz/quiz.js?v=20261222-modules1"
+        src="/assets/quiz/quiz.js?v=20261222-mine1"
         data-questions="/assets/quiz/questions.json?v=20261222-modules1"
         defer></script>

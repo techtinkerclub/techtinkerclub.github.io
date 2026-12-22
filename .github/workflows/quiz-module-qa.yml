@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - 'assets/quiz/**'
+      - 'quiz/adventure/**'
       - '_pages/quiz.md'
       - 'tools/quiz-module-qa.mjs'
       - '.github/workflows/quiz-module-qa.yml'
@@ -22,3 +23,9 @@ jobs:
       - run: npm install --no-save --ignore-scripts playwright@1.54.2
       - run: npx playwright install --with-deps chromium
       - run: node tools/quiz-module-qa.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mine-visual-qa
+          path: mine-*.png
+          if-no-files-found: ignore
