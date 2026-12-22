@@ -646,9 +646,12 @@
     status.setAttribute('role','status');
     pane.appendChild(status);
     card.append(controls,pane,code);
-    let view = preferredCodeView, ticket = 0;
-    async function show(next){
-      view = preferredCodeView = next;
+    let view = q.preferredView === 'pseudo' || q.preferredView === 'blocks'
+      ? q.preferredView : preferredCodeView;
+    let ticket = 0;
+    async function show(next,remember=false){
+      view = next;
+      if (remember) preferredCodeView = next;
       const current = ++ticket;
       blocksBtn.setAttribute('aria-pressed',String(next==='blocks'));
       pseudoBtn.setAttribute('aria-pressed',String(next==='pseudo'));
@@ -713,8 +716,8 @@
         code.hidden = false;
       }
     }
-    blocksBtn.addEventListener('click',()=>show('blocks'));
-    pseudoBtn.addEventListener('click',()=>show('pseudo'));
+    blocksBtn.addEventListener('click',()=>show('blocks',true));
+    pseudoBtn.addEventListener('click',()=>show('pseudo',true));
     // The question card is appended synchronously by the caller.
     queueMicrotask(()=>show(view));
   }

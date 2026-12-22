@@ -2322,8 +2322,9 @@
             "1"
           ],
           "correct": 0,
-          "hint": "Follow the clicks in order. Button B resets the variable.",
-          "explanation": "The values are 1 at startup, then 3, 5, 1 and finally 3."
+          "hint": "Record the score after each click, starting from its initial value.",
+          "explanation": "The values are 1 at startup, then 3, 5, 1 and finally 3.",
+          "preferredView": "blocks"
         },
         {
           "id": "w12-q2",
@@ -2339,8 +2340,9 @@
             "1"
           ],
           "correct": 2,
-          "hint": "The loop includes both 0 and 4, and the row number stays the same.",
-          "explanation": "The five coordinates are (0,2), (1,2), (2,2), (3,2) and (4,2). They form the middle row."
+          "hint": "Track the coordinates on each pass, then count the distinct LEDs.",
+          "explanation": "The five coordinates are (0,2), (1,2), (2,2), (3,2) and (4,2). They form the middle row.",
+          "preferredView": "blocks"
         },
         {
           "id": "w12-q3",
@@ -2356,8 +2358,9 @@
             "10"
           ],
           "correct": 3,
-          "hint": "Each iteration adds one more than the loop value (0, 1, 2, 3).",
-          "explanation": "The total changes to 1, 3, 6 and 10. It is displayed only after the loop has finished."
+          "hint": "Make a two-column table of the loop variable and the running total.",
+          "explanation": "The total changes to 1, 3, 6 and 10. It is displayed only after the loop has finished.",
+          "preferredView": "blocks"
         },
         {
           "id": "w12-q4",
@@ -2373,8 +2376,9 @@
             "Neither"
           ],
           "correct": 1,
-          "hint": "Is 100 strictly greater than 100?",
-          "explanation": "The condition uses >, not ≥. At exactly 100, the condition is false and the else branch displays the sad icon."
+          "hint": "Substitute the reading into the comparison and follow the resulting branch.",
+          "explanation": "The condition uses >, not ≥. At exactly 100, the condition is false and the else branch displays the sad icon.",
+          "preferredView": "blocks"
         },
         {
           "id": "w12-q5",
@@ -2391,13 +2395,14 @@
           ],
           "correct": 1,
           "hint": "On the 5 × 5 LED grid, x and y range from 0 to 4.",
-          "explanation": "The last LED is one row above the bottom-right corner. Plotting (4,4) completes the four corners."
+          "explanation": "The last LED is one row above the bottom-right corner. Plotting (4,4) completes the four corners.",
+          "preferredView": "blocks"
         },
         {
           "id": "w12-q6",
           "type": "multiple-choice",
           "difficulty": "medium",
-          "question": "After button A is clicked once, how many times does the happy icon appear? Assume no other input events occur.",
+          "question": "After button A is clicked once, how many times does the micro:bit change from the happy face to the sad face? Assume no other input events occur and the sequence completes.",
           "code": "WHEN BUTTON A PRESSED DO\n    REPEAT 3 TIMES\n        SHOW ICON happy\n        PAUSE 500 ms\n        SHOW ICON sad\n        PAUSE 500 ms\n    END REPEAT\nEND WHEN",
           "makecode": "input.onButtonPressed(Button.A, function () {\n    for (let index = 0; index < 3; index++) {\n        basic.showIcon(IconNames.Happy)\n        basic.pause(500)\n        basic.showIcon(IconNames.Sad)\n        basic.pause(500)\n    }\n})",
           "options": [
@@ -2407,8 +2412,9 @@
             "3"
           ],
           "correct": 3,
-          "hint": "Each repetition displays one happy icon and one sad icon.",
-          "explanation": "The sequence is happy, sad, happy, sad, happy, sad. The happy icon appears three times."
+          "hint": "Trace the two icon instructions on every pass, counting only transitions from happy to sad.",
+          "explanation": "Each of the three passes changes the display from happy to sad once, producing three such transitions.",
+          "preferredView": "blocks"
         }
       ]
     },
@@ -2420,7 +2426,7 @@
         {
           "id": "w13-q1",
           "type": "order",
-          "question": "Build a short number display. On startup, display 7, keep it visible for one second, then make the display blank. Arrange the three blocks from top to bottom.",
+          "question": "A test records the display during startup: immediately after the first display update it reads 7; 750 ms later it is unchanged; after 1.1 seconds it is blank. Starting blank, arrange the three blocks to pass the test. Ignore time spent updating the display.",
           "pieces": [
             {
               "id": "clear",
@@ -2443,7 +2449,7 @@
             "wait",
             "clear"
           ],
-          "hint": "Think about which instruction must happen before the one-second wait.",
+          "hint": "For each possible arrangement, check the display during the pause.",
           "explanation": "Show 7 first, pause for 1000 ms while it is visible, then clear the screen.",
           "difficulty": "easy"
         },
@@ -2468,12 +2474,13 @@
           "correct": 2,
           "hint": "The top row is y = 0; compare the y values.",
           "explanation": "PLOT 2 1 lights a pixel in the second row. It should be PLOT 2 0.",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "preferredView": "blocks"
         },
         {
           "id": "w13-q3",
           "type": "order",
-          "question": "Build a tiny signal light. Start with a clean display, light only the bottom-right LED, leave it lit for one second, then switch that LED off. Arrange the four blocks from top to bottom.",
+          "question": "A test starts with an unknown LED pattern. During the entire one-second pause, only the lower-right LED must be lit. The final display must be blank. Arrange the four blocks to guarantee that result.",
           "pieces": [
             {
               "id": "off",
@@ -2502,7 +2509,7 @@
             "wait",
             "off"
           ],
-          "hint": "The display must be blank before drawing; switch the dot off after waiting.",
+          "hint": "Trace the set of lit LEDs at the start and end of the pause, including any that could already be on.",
           "explanation": "Clear the screen, plot (4,4), wait for one second, then unplot the same coordinate. The dot is visible during the wait.",
           "difficulty": "medium"
         },
@@ -2527,7 +2534,8 @@
           "correct": 0,
           "hint": "One second equals 1000 milliseconds.",
           "explanation": "1500 milliseconds is 1.5 seconds, so replacing the pause with 1500 ms produces the requested delay.",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "preferredView": "blocks"
         },
         {
           "id": "w13-q5",
@@ -2543,12 +2551,13 @@
           ],
           "hint": "The loop draws the middle row. The last instruction changes one of those LEDs.",
           "explanation": "The loop lights all five middle-row LEDs. Unplotting (2,2) removes the centre, leaving four LEDs at (0,2), (1,2), (3,2) and (4,2).",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "preferredView": "blocks"
         },
         {
           "id": "w13-q6",
           "type": "block-choice",
-          "question": "When A is clicked, this programme flashes the heart once per repetition. To make exactly four flashes (and no other changes), which replacement repeat block should be used?",
+          "question": "The two pause blocks must keep their current durations. After one button A click, the explicit pauses must total 1.6 seconds, excluding display-update time. Which replacement repeat block produces this duration?",
           "code": "WHEN BUTTON A PRESSED DO\n    REPEAT 2 TIMES\n        SHOW ICON heart\n        PAUSE 200 ms\n        CLEAR SCREEN\n        PAUSE 200 ms\n    END REPEAT\nEND WHEN",
           "makecode": "input.onButtonPressed(Button.A, function () {\n    for (let index = 0; index < 2; index++) {\n        basic.showIcon(IconNames.Heart)\n        basic.pause(200)\n        basic.clearScreen()\n        basic.pause(200)\n    }\n})",
           "options": [
@@ -2564,9 +2573,10 @@
             "for (let index = 0; index < 4; index++) {\n    basic.showIcon(IconNames.Heart)\n    basic.pause(200)\n    basic.clearScreen()\n    basic.pause(200)\n}"
           ],
           "correct": 3,
-          "hint": "One repetition contains one complete flash, including clearing the screen.",
-          "explanation": "Four repetitions produce four complete flashes. The pause durations and other instructions remain unchanged.",
-          "difficulty": "medium"
+          "hint": "Calculate the combined pause duration per repetition, then find how many repetitions fit.",
+          "explanation": "Each complete repetition contains two 200 ms pauses, making 400 ms. Four repetitions give 1600 ms (1.6 seconds).",
+          "difficulty": "medium",
+          "preferredView": "blocks"
         }
       ]
     }

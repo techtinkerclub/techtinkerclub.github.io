@@ -12,7 +12,7 @@
         "Choose a warning icon first and never specify how it is triggered"
       ],
       "correct": 0,
-      "hint": "Think of distinct input, decision and output stages.",
+      "hint": "Consider which plan would let you test separate parts of the device before combining them.",
       "explanation": "Reading, deciding and displaying are separate tasks with clear responsibilities. Each can be tested independently before the complete monitor is put together.",
       "difficulty": "medium"
     },
@@ -27,7 +27,7 @@
         "A photograph of the whole playing area"
       ],
       "correct": 2,
-      "hint": "Which information decides whether the player is inside the area?",
+      "hint": "Two players in different places may have identical personal details. What must the program distinguish?",
       "explanation": "The x and y coordinates are enough for a boundary check. Abstraction keeps the details that affect the task and leaves unrelated ones out.",
       "difficulty": "easy"
     },
@@ -44,9 +44,10 @@
         "1"
       ],
       "correct": 1,
-      "hint": "Follow each comparison: first 12, then 5, then the next value.",
+      "hint": "Count a comparison each time the algorithm examines an item; stop when its condition succeeds.",
       "explanation": "It compares 12, 5 and 9, so checks is 3. The matching branch sets i beyond the last index, ending the loop before 3 is checked.",
-      "difficulty": "medium-hard"
+      "difficulty": "medium-hard",
+      "preferredView": "blocks"
     },
     {
       "id": "cs-q4",
@@ -91,15 +92,16 @@
         "0"
       ],
       "correct": 2,
-      "hint": "Trace the modes in order and wrap to zero after mode 2.",
+      "hint": "Keep a record of the mode after each click.",
       "explanation": "The modes after clicks are 1, 2, 0 and 1. The remainder operation keeps the stored state in the range 0–2.",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "preferredView": "blocks"
     },
     {
       "id": "cs-q7",
       "difficulty": "medium",
       "type": "order",
-      "question": "Arrange the instructions inside startup to send 12 to devices in radio group 4 first, then send 25 to devices in radio group 9. Assume both groups have listening devices.",
+      "question": "Two receivers record the numbers they get. Receiver A listens on group 4 and expects three times its group number. Receiver B listens on group 9 and expects twice its group number plus 7. A must receive its reading before B. Assume startup radio group is 0. Arrange all four blocks to produce exactly those two messages.",
       "pieces": [
         {
           "id": "send25",
@@ -128,14 +130,14 @@
         "group9",
         "send25"
       ],
-      "hint": "Set the receiving group before sending each number.",
-      "explanation": "Set group 4, send 12, switch to group 9, then send 25. Each number is sent using the active group."
+      "hint": "Trace the selected radio group and calculate what each receiver expects.",
+      "explanation": "A expects 4 × 3 = 12 and B expects 9 × 2 + 7 = 25. Sending delivers to the currently selected group, so choose group 4, send 12, choose group 9 and send 25."
     },
     {
       "id": "cs-q8",
       "difficulty": "medium",
       "type": "order",
-      "question": "A weather display should show the current temperature first, wait two seconds, then show the current light level. Arrange the three actions in the order they should run.",
+      "question": "During a controlled test the temperature reading is 23 and the light reading is 160. The display must show the lower reading at startup and the higher reading two seconds after it has finished displaying the first. Assume the readings stay unchanged. Arrange the three blocks.",
       "pieces": [
         {
           "id": "light",
@@ -158,14 +160,14 @@
         "wait",
         "light"
       ],
-      "hint": "Which sensor reading is requested first?",
-      "explanation": "Read and display temperature, pause for 2000 ms, then read and display light level. The two numbers describe different sensor readings."
+      "hint": "Identify which source provides each observed number; trace the pause between displays.",
+      "explanation": "Temperature returns 23, then the 2000 ms pause separates it from the light reading of 160."
     },
     {
       "id": "cs-q9",
       "difficulty": "medium",
       "type": "order",
-      "question": "These actions go inside an existing button A click handler. Show a happy icon, wait half a second, clear the screen, then send the number 1 to the existing radio group. Put the actions in the right order.",
+      "question": "A button A handler controls a local confirmation and a radio announcement. Starting with a blank display, a person must see a happy face for 500 ms. The remote receiver may receive the announcement only after that icon is no longer visible. Arrange the four blocks inside the handler.",
       "pieces": [
         {
           "id": "send",
@@ -194,14 +196,14 @@
         "clear",
         "send"
       ],
-      "hint": "The radio message should be the final action.",
-      "explanation": "The button click starts the handler. The icon is displayed during the pause, then cleared before the message is sent."
+      "hint": "Track what is visible at the time each block runs, especially when the message leaves the device.",
+      "explanation": "Show the icon, pause so it remains visible, clear the display, then send the announcement."
     },
     {
       "id": "cs-q10",
       "difficulty": "easy",
       "type": "order",
-      "question": "The device guides a player with a countdown: show 3, then 2, then 1, then show a tick. Assume each displayed number finishes before the next instruction. Arrange the four blocks.",
+      "question": "A startup code displays three different numbers and ends with a tick. The code's second number is two greater than the first; the third is one smaller than the second. Arrange the four blocks to produce that code.",
       "pieces": [
         {
           "id": "one",
@@ -225,34 +227,34 @@
         }
       ],
       "correctOrder": [
+        "one",
         "three",
         "two",
-        "one",
         "tick"
       ],
-      "hint": "A countdown goes from the larger number to the smaller one.",
-      "explanation": "The display sequence is 3, 2, 1 and then the tick icon."
+      "hint": "Try beginning with each available number and check both differences.",
+      "explanation": "Only 1 → 3 → 2 meets both differences; the tick marks the end of the three-number code."
     },
     {
       "id": "cs-q11",
       "difficulty": "medium-hard",
       "type": "order",
-      "question": "A startup program has three stages: show Ready, use a reusable pulse routine once, then show Done. The function definition and its call are supplied together as one piece. Arrange the three stages.",
+      "question": "Starting with every LED off, the finished display must contain exactly one lit LED at (2,1). The reusable function is included with its call. Arrange the three pieces so this end state is possible without editing any blocks.",
       "pieces": [
         {
           "id": "done",
-          "label": "SHOW TEXT \"Done\"",
-          "makecode": "basic.showString(\"Done\")"
+          "label": "UNPLOT 1 1",
+          "makecode": "led.unplot(1, 1)"
         },
         {
           "id": "pulse",
-          "label": "FUNCTION pulse()\n    SHOW ICON heart\n    PAUSE 300 ms\n    CLEAR SCREEN\nEND FUNCTION\nCALL pulse()",
-          "makecode": "function pulse() {\n    basic.showIcon(IconNames.Heart)\n    basic.pause(300)\n    basic.clearScreen()\n}\npulse()"
+          "label": "FUNCTION pulse()\n    IF [LED at (1,1) is lit] THEN\n        PLOT 2 1\n    END IF\nEND FUNCTION\nCALL pulse()",
+          "makecode": "function pulse() {\n    if (led.point(1, 1)) {\n        led.plot(2, 1)\n    }\n}\npulse()"
         },
         {
           "id": "ready",
-          "label": "SHOW TEXT \"Ready\"",
-          "makecode": "basic.showString(\"Ready\")"
+          "label": "PLOT 1 1",
+          "makecode": "led.plot(1, 1)"
         }
       ],
       "correctOrder": [
@@ -260,29 +262,29 @@
         "pulse",
         "done"
       ],
-      "hint": "The reusable routine belongs between the two messages.",
-      "explanation": "Ready is displayed first. Calling pulse runs its three instructions once; Done is displayed afterwards."
+      "hint": "Trace whether the condition inside the function is true when the function is called; track both LEDs.",
+      "explanation": "PLOT (1,1) makes the function's condition true. The call lights (2,1). UNPLOT (1,1) then leaves exactly the required LED. Calling too early skips the plot; clearing too early makes the condition false."
     },
     {
       "id": "cs-q12",
       "difficulty": "medium-hard",
       "type": "order",
-      "question": "The device should show Start, display each recorded number in order (2, 4, 6), and finally show End. The array and its loop belong together. Arrange the three program stages.",
+      "question": "The display may already contain other lit LEDs. A list of column readings builds a row of LEDs. The final display must contain exactly two lit LEDs: (0,1) and (4,1), regardless of the starting display. Arrange the three pieces; the array and its loop stay together.",
       "pieces": [
         {
           "id": "end",
-          "label": "SHOW TEXT \"End\"",
-          "makecode": "basic.showString(\"End\")"
+          "label": "UNPLOT 2 1",
+          "makecode": "led.unplot(2, 1)"
         },
         {
           "id": "numbers",
-          "label": "SET readings TO [2, 4, 6]\nFOR EACH value IN readings DO\n    SHOW NUMBER value\nEND FOR",
-          "makecode": "let readings = [2, 4, 6]\nfor (let value of readings) {\n    basic.showNumber(value)\n}"
+          "label": "SET readings TO [0, 2, 4]\nFOR EACH value IN readings DO\n    PLOT value 1\nEND FOR",
+          "makecode": "let readings = [0, 2, 4]\nfor (let value of readings) {\n    led.plot(value, 1)\n}"
         },
         {
           "id": "start",
-          "label": "SHOW TEXT \"Start\"",
-          "makecode": "basic.showString(\"Start\")"
+          "label": "CLEAR SCREEN",
+          "makecode": "basic.clearScreen()"
         }
       ],
       "correctOrder": [
@@ -290,14 +292,14 @@
         "numbers",
         "end"
       ],
-      "hint": "Display the first message before visiting the list.",
-      "explanation": "The sequence is Start, then 2, 4 and 6 from the array, then End."
+      "hint": "Track the set of lit coordinates after each instruction. What would happen if the clear screen ran later?",
+      "explanation": "Clearing first, then visiting the list produces (0,1), (2,1), (4,1). Removing (2,1) leaves the required pair."
     },
     {
       "id": "cs-q13",
       "difficulty": "medium",
       "type": "order",
-      "question": "On button B, the display should first choose a warning icon using the light level, leave that icon visible for a second and then clear it. Arrange the three actions inside the existing event handler.",
+      "question": "A light-level indicator is activated by B. It must show the correct icon immediately, still show it 750 ms later, then be blank after the supplied one-second pause. Arrange all three pieces inside the existing handler. Start with an empty display.",
       "pieces": [
         {
           "id": "clear",
@@ -320,14 +322,14 @@
         "wait",
         "clear"
       ],
-      "hint": "The condition must choose an icon before the display waits.",
-      "explanation": "The conditional chooses exactly one icon from the current light value. The pause keeps it visible, then the screen is cleared."
+      "hint": "Compare what would remain visible during the pause for each possible arrangement.",
+      "explanation": "The decision selects and shows the icon; the pause keeps it visible; clearing afterwards makes the display blank."
     },
     {
       "id": "cs-q14",
       "difficulty": "medium",
       "type": "order",
-      "question": "Create a two-stage signal: show a sad icon for 400 ms, then a happy icon for 800 ms, then blank the display. Arrange the five blocks in the required order (ignore any time used to update the LEDs).",
+      "question": "A status indicator begins with a sad face and finishes blank. Its happy face must be visible twice as long as the sad face; the combined explicit pause duration must be 1.2 seconds. Arrange the five blocks to meet these criteria. Ignore time spent updating the LEDs.",
       "pieces": [
         {
           "id": "happy",
@@ -362,14 +364,14 @@
         "wait800",
         "clear"
       ],
-      "hint": "Pair each icon with its requested pause before moving to the next stage.",
-      "explanation": "Sad is visible during the 400 ms pause, happy during the 800 ms pause, and then the display becomes blank."
+      "hint": "Split 1200 ms into two durations in a 1:2 ratio, and trace the icon visible during each.",
+      "explanation": "One third of 1200 ms is 400 ms; two thirds is 800 ms. Show sad for 400 ms, happy for 800 ms, then clear."
     },
     {
       "id": "cs-q15",
       "difficulty": "medium",
       "type": "block-choice",
-      "question": "The heart should appear when button B is clicked, not A. Which replacement event block changes only the trigger?",
+      "question": "A two-button device uses A to request a sensor reading and the other individual button to acknowledge it with a heart. A combined button press and a shake must not trigger acknowledgement. Which replacement block handles acknowledgement?",
       "code": "WHEN BUTTON A PRESSED DO\n    SHOW ICON heart\nEND WHEN",
       "makecode": "input.onButtonPressed(Button.A, function () {\n    basic.showIcon(IconNames.Heart)\n})",
       "options": [
@@ -385,14 +387,15 @@
         "input.onGesture(Gesture.Shake, function () {\n    basic.showIcon(IconNames.Heart)\n})"
       ],
       "correct": 1,
-      "hint": "Change the event trigger, not the instruction inside it.",
-      "explanation": "Only the B-button event runs when B is clicked by itself; the heart instruction remains the same."
+      "hint": "Consider which input event is reserved for reading and test the remaining triggers.",
+      "explanation": "Only the B-button event runs when B is clicked by itself; the heart instruction remains the same.",
+      "preferredView": "blocks"
     },
     {
       "id": "cs-q16",
       "difficulty": "medium",
       "type": "block-choice",
-      "question": "This program should add 3 to an existing score of 2 and show 5. The faulty update instead replaces the score. Choose the corrected complete program.",
+      "question": "A correct answer raises the running score. In two tests, an initial score of 2 became 5 and an initial score of 7 became 10. The existing program incorrectly overwrites the accumulated score. Which replacement update works for both tests and any other starting score?",
       "code": "ON START\n    SET score TO 2\n    SET score TO 3\n    SHOW NUMBER score\nEND ON START",
       "makecode": "let score = 2\nscore = 3\nbasic.showNumber(score)",
       "options": [
@@ -408,14 +411,15 @@
         "let score = 2\nscore += 3\nbasic.showNumber(score)"
       ],
       "correct": 3,
-      "hint": "Adding to a stored value is different from replacing it.",
-      "explanation": "The initial value is 2. Changing it by 3 gives 5; setting it to 3 discards the previous value."
+      "hint": "Try each choice with two different starting scores and compare the difference.",
+      "explanation": "The initial value is 2. Changing it by 3 gives 5; setting it to 3 discards the previous value.",
+      "preferredView": "blocks"
     },
     {
       "id": "cs-q17",
       "difficulty": "medium",
       "type": "block-choice",
-      "question": "A low-light warning should appear at light level 50 as well as below 50. Replace the comparison but keep both icons unchanged.",
+      "question": "A light warning must appear at readings 49 and 50 but must not appear at 51. The same rule must work for all possible readings. Which replacement comparison meets these tests?",
       "code": "IF [light level] < 50 THEN\n    SHOW ICON sad\nELSE\n    SHOW ICON happy\nEND IF",
       "makecode": "if (input.lightLevel() < 50) {\n    basic.showIcon(IconNames.Sad)\n} else {\n    basic.showIcon(IconNames.Happy)\n}",
       "options": [
@@ -431,8 +435,9 @@
         "if (input.lightLevel() >= 50) {\n    basic.showIcon(IconNames.Sad)\n} else {\n    basic.showIcon(IconNames.Happy)\n}"
       ],
       "correct": 0,
-      "hint": "Choose a comparison that includes the boundary and every smaller reading.",
-      "explanation": "Less than or equal to 50 includes both 50 and lower values; the other comparisons miss some of the required readings."
+      "hint": "Test each condition at all three readings.",
+      "explanation": "Less than or equal to 50 includes both 50 and lower values; the other comparisons miss some of the required readings.",
+      "preferredView": "blocks"
     },
     {
       "id": "cs-q18",
@@ -455,7 +460,8 @@
       ],
       "correct": 2,
       "hint": "Subtract the first pause from 1000 milliseconds.",
-      "explanation": "250 + 750 = 1000 ms. The second pause should be 750 ms."
+      "explanation": "250 + 750 = 1000 ms. The second pause should be 750 ms.",
+      "preferredView": "blocks"
     },
     {
       "id": "cs-q19",
@@ -478,7 +484,8 @@
       ],
       "correct": 1,
       "hint": "Work backwards from 10 to the number before doubling.",
-      "explanation": "The function doubles its argument. Passing 5 displays 10; the other arguments display different values."
+      "explanation": "The function doubles its argument. Passing 5 displays 10; the other arguments display different values.",
+      "preferredView": "blocks"
     },
     {
       "id": "cs-q20",
@@ -501,13 +508,14 @@
       ],
       "correct": 3,
       "hint": "Array indexes start at zero.",
-      "explanation": "The third item has index 2. The values at indexes 0, 1, 2 and 3 are 6, 8, 4 and 9 respectively."
+      "explanation": "The third item has index 2. The values at indexes 0, 1, 2 and 3 are 6, 8, 4 and 9 respectively.",
+      "preferredView": "blocks"
     },
     {
       "id": "cs-q21",
       "difficulty": "medium",
       "type": "block-choice",
-      "question": "The receiver listens on radio group 18. The sender sends the correct value but uses the wrong group. Which replacement group block is needed? Assume both devices are in range.",
+      "question": "The receiver's channel is set to twice its classroom number. It is in classroom 9. The sender currently transmits a reading of 6, which must stay unchanged. Which replacement channel setting gets that reading to the receiver?",
       "code": "ON START\n    SET RADIO GROUP TO 8\n    RADIO SEND NUMBER 6\nEND ON START",
       "makecode": "radio.setGroup(8)\nradio.sendNumber(6)",
       "options": [
@@ -523,14 +531,15 @@
         "radio.setGroup(0)"
       ],
       "correct": 0,
-      "hint": "The group must match the receiver, not the number being sent.",
-      "explanation": "The sender must use group 18 for this receiver to accept its message. The number 6 is the message payload."
+      "hint": "Separate the radio destination from the data being transmitted.",
+      "explanation": "The receiver is on radio group 2 × 9 = 18. The sender needs the same group; its transmitted reading remains 6.",
+      "preferredView": "blocks"
     },
     {
       "id": "cs-q22",
       "difficulty": "medium",
       "type": "block-choice",
-      "question": "A tilt controller should show the acceleration reading along the X axis when A is clicked. It currently shows a different reading. Choose the replacement display block.",
+      "question": "The micro:bit is held upright with its front LEDs facing the player. A controller needs to measure acceleration along the horizontal line from its left edge to its right edge, rather than vertically. Which replacement reading should the controller use?",
       "code": "WHEN BUTTON A PRESSED DO\n    SHOW NUMBER [acceleration Y]\nEND WHEN",
       "makecode": "input.onButtonPressed(Button.A, function () {\n    basic.showNumber(input.acceleration(Dimension.Y))\n})",
       "options": [
@@ -546,14 +555,15 @@
         "basic.showNumber(input.lightLevel())"
       ],
       "correct": 2,
-      "hint": "Look for the sensor axis named in the goal.",
-      "explanation": "The accelerometer reports readings along different axes. Use Dimension.X for the requested horizontal-axis reading."
+      "hint": "Think about the direction of the accelerometer axes when viewing the front of the board.",
+      "explanation": "The accelerometer reports readings along different axes. Use Dimension.X for the requested horizontal-axis reading.",
+      "preferredView": "blocks"
     },
     {
       "id": "cs-q23",
       "difficulty": "medium",
       "type": "block-choice",
-      "question": "After clearing the screen, the aim is to light all five LEDs in row y=1. The loop below omits the final column. Which replacement loop includes x=4 without an out-of-range coordinate?",
+      "question": "After clearing the screen, the aim is to light an entire horizontal row of the 5 × 5 LED display. The loop currently leaves a gap. Which replacement covers the row without addressing an invalid coordinate?",
       "code": "ON START\n    CLEAR SCREEN\n    FOR i FROM 0 TO 3 DO\n        PLOT i 1\n    END FOR\nEND ON START",
       "makecode": "basic.clearScreen()\nfor (let i = 0; i < 4; i++) {\n    led.plot(i, 1)\n}",
       "options": [
@@ -569,14 +579,15 @@
         "for (let i = 0; i < 6; i++) {\n    led.plot(i, 1)\n}"
       ],
       "correct": 1,
-      "hint": "Valid columns are 0 through 4, inclusive.",
-      "explanation": "Five iterations produce x=0,1,2,3,4. Ending at 3 misses a pixel; ending at 5 asks for an invalid column."
+      "hint": "Sketch the row and mark the column numbers the loop visits.",
+      "explanation": "Five iterations produce x=0,1,2,3,4. Ending at 3 misses a pixel; ending at 5 asks for an invalid column.",
+      "preferredView": "blocks"
     },
     {
       "id": "cs-q24",
       "difficulty": "medium",
       "type": "block-choice",
-      "question": "This program should leave the top-left LED lit while turning off only the pixel at (1,4). The final instruction currently switches off the wrong pixel. Choose the replacement last instruction.",
+      "question": "This program starts with two lit pixels. The final display should contain just the upper-left pixel; the other must be extinguished without disturbing the first. Which replacement last instruction gives that result?",
       "code": "ON START\n    CLEAR SCREEN\n    PLOT 0 0\n    PLOT 1 4\n    PAUSE 500 ms\n    UNPLOT 4 1\nEND ON START",
       "makecode": "basic.clearScreen()\nled.plot(0,0)\nled.plot(1,4)\nbasic.pause(500)\nled.unplot(4,1)",
       "options": [
@@ -592,8 +603,9 @@
         "led.unplot(1,4)"
       ],
       "correct": 3,
-      "hint": "The x and y coordinates must be the same as the lit pixel; do not clear every LED.",
-      "explanation": "UNPLOT 1 4 switches off the requested pixel and leaves (0,0) lit. CLEAR SCREEN would switch off both pixels."
+      "hint": "Inspect where each plot occurs and calculate the effect of each candidate.",
+      "explanation": "UNPLOT 1 4 switches off the requested pixel and leaves (0,0) lit. CLEAR SCREEN would switch off both pixels.",
+      "preferredView": "blocks"
     },
     {
       "id": "cs-q25",
@@ -615,14 +627,15 @@
         "input.onButtonPressed(Button.B, function () {\n    basic.showIcon(IconNames.Heart)\n})"
       ],
       "correct": 0,
-      "hint": "Choose an event that happens on an A-button click rather than polling the held state.",
-      "explanation": "The A-button click handler runs once per normal press-and-release. A forever loop may keep checking a held button, and on start runs only once when the program begins."
+      "hint": "Compare the behaviour when the player holds the button down versus clicking once.",
+      "explanation": "The A-button click handler runs once per normal press-and-release. A forever loop may keep checking a held button, and on start runs only once when the program begins.",
+      "preferredView": "blocks"
     },
     {
       "id": "cs-q26",
       "difficulty": "medium",
       "type": "block-choice",
-      "question": "The area of a square is side × side. This function currently doubles the side instead. Choose the corrected function body; the caller supplies side = 3.",
+      "question": "A square with side 2 needs 4 unit tiles; with side 3 it needs 9, and with side 4 it needs 16. Choose the corrected function body that returns the tile count for any positive side length.",
       "code": "FUNCTION area(side)\n    RETURN side + side\nEND FUNCTION\nSHOW NUMBER area(3)",
       "makecode": "function area(side: number) {\n    return side + side\n}\nbasic.showNumber(area(3))",
       "options": [
@@ -638,8 +651,9 @@
         "function area(side: number) {\n    return side * 4\n}\nbasic.showNumber(area(3))"
       ],
       "correct": 2,
-      "hint": "The area is calculated by multiplying the side by itself.",
-      "explanation": "With side 3, the square area is 3 × 3 = 9. Doubling or multiplying by four calculates a different quantity."
+      "hint": "Test each expression for all three sample sizes, not just one.",
+      "explanation": "With side 3, the square area is 3 × 3 = 9. Doubling or multiplying by four calculates a different quantity.",
+      "preferredView": "blocks"
     },
     {
       "id": "cs-q27",
@@ -655,14 +669,15 @@
         18,
         24
       ],
-      "hint": "Both coordinates are equal every time.",
-      "explanation": "The plotted coordinates are (0,0), (1,1), (2,2), (3,3) and (4,4), making the main diagonal."
+      "hint": "Trace the x and y arguments on each pass; mark the coordinates one at a time.",
+      "explanation": "The plotted coordinates are (0,0), (1,1), (2,2), (3,3) and (4,4), making the main diagonal.",
+      "preferredView": "blocks"
     },
     {
       "id": "cs-q28",
       "difficulty": "medium-hard",
       "type": "led-grid",
-      "question": "Predict the final LEDs. The condition uses OR, so a pixel is plotted whenever it is on any of the four outer edges.",
+      "question": "Predict the final LEDs after startup. Use the condition in the program to decide whether every coordinate is lit.",
       "code": "ON START\n    CLEAR SCREEN\n    FOR x FROM 0 TO 4 DO\n        FOR y FROM 0 TO 4 DO\n            IF x = 0 OR x = 4 OR y = 0 OR y = 4 THEN\n                PLOT x y\n            END IF\n        END FOR\n    END FOR\nEND ON START",
       "makecode": "basic.clearScreen()\nfor (let x = 0; x <= 4; x++) {\n    for (let y = 0; y <= 4; y++) {\n        if (x == 0 || x == 4 || y == 0 || y == 4) {\n            led.plot(x,y)\n        }\n    }\n}",
       "lit": [
@@ -683,8 +698,9 @@
         23,
         24
       ],
-      "hint": "A pixel is on an edge if at least one coordinate is 0 or 4.",
-      "explanation": "The two horizontal rows and two vertical columns make the outer border. The 3×3 interior remains off."
+      "hint": "Test a corner, a non-corner boundary position and an interior position before filling the display.",
+      "explanation": "The two horizontal rows and two vertical columns make the outer border. The 3×3 interior remains off.",
+      "preferredView": "blocks"
     },
     {
       "id": "cs-q29",
@@ -698,7 +714,8 @@
         24
       ],
       "hint": "Follow event A first, then the changes in event B.",
-      "explanation": "A lights (0,1) and (1,1). B switches off (0,1) and lights (4,4), leaving two lit pixels."
+      "explanation": "A lights (0,1) and (1,1). B switches off (0,1) and lights (4,4), leaving two lit pixels.",
+      "preferredView": "blocks"
     },
     {
       "id": "cs-q30",
@@ -713,13 +730,14 @@
         14
       ],
       "hint": "Check whether exactly 50 is less than 50.",
-      "explanation": "The condition is false at exactly 50, so the else branch lights three LEDs at x=4 and y=0,1,2."
+      "explanation": "The condition is false at exactly 50, so the else branch lights three LEDs at x=4 and y=0,1,2.",
+      "preferredView": "blocks"
     },
     {
       "id": "cs-q31",
       "difficulty": "medium",
       "type": "led-grid",
-      "question": "The array contains the x coordinates of LEDs to light along the bottom row. Predict the final display.",
+      "question": "The program uses an array and a loop to draw a pattern. Predict the final display.",
       "code": "ON START\n    CLEAR SCREEN\n    SET positions TO [0, 2, 4]\n    FOR EACH x IN positions DO\n        PLOT x 4\n    END FOR\nEND ON START",
       "makecode": "basic.clearScreen()\nlet positions = [0,2,4]\nfor (let x of positions) {\n    led.plot(x,4)\n}",
       "lit": [
@@ -727,14 +745,15 @@
         22,
         24
       ],
-      "hint": "The row stays at y=4. Only the x values come from the array.",
-      "explanation": "The program visits x=0, 2 and 4, lighting the corresponding LEDs along the bottom row."
+      "hint": "Follow one element at a time and record the two arguments to PLOT.",
+      "explanation": "The program visits x=0, 2 and 4, lighting the corresponding LEDs along the bottom row.",
+      "preferredView": "blocks"
     },
     {
       "id": "cs-q32",
       "difficulty": "medium-hard",
       "type": "led-grid",
-      "question": "This function draws an entire column at the supplied x position. Startup calls it twice. Which LEDs are lit at the end?",
+      "question": "Startup calls a reusable drawing function twice. Which LEDs are lit at the end?",
       "code": "FUNCTION draw_column(x)\n    FOR y FROM 0 TO 4 DO\n        PLOT x y\n    END FOR\nEND FUNCTION\nON START\n    CLEAR SCREEN\n    CALL draw_column(0)\n    CALL draw_column(4)\nEND ON START",
       "makecode": "function draw_column(x: number) {\n    for (let y = 0; y <= 4; y++) {\n        led.plot(x,y)\n    }\n}\nbasic.clearScreen()\ndraw_column(0)\ndraw_column(4)",
       "lit": [
@@ -749,8 +768,9 @@
         20,
         24
       ],
-      "hint": "Each call lights five LEDs with the same x value.",
-      "explanation": "The first call lights the left edge and the second lights the right edge. Neither call clears the other column."
+      "hint": "Trace the loop separately for each call's parameter.",
+      "explanation": "The first call lights the left edge and the second lights the right edge. Neither call clears the other column.",
+      "preferredView": "blocks"
     },
     {
       "id": "cs-q33",
@@ -764,13 +784,14 @@
         3
       ],
       "hint": "Plotting an already-lit LED does not switch it off or add another pixel.",
-      "explanation": "The first message lights (1,0), the second lights (3,0), and the third plots the same (1,0) again. Only two LEDs are lit."
+      "explanation": "The first message lights (1,0), the second lights (3,0), and the third plots the same (1,0) again. Only two LEDs are lit.",
+      "preferredView": "blocks"
     },
     {
       "id": "cs-q34",
       "difficulty": "medium-hard",
       "type": "led-grid",
-      "question": "Predict the final LED pattern. The program lights a pixel only when the sum of its row and column is even.",
+      "question": "Predict the final LED pattern after startup. Tap the LEDs that remain lit.",
       "code": "ON START\n    CLEAR SCREEN\n    FOR x FROM 0 TO 4 DO\n        FOR y FROM 0 TO 4 DO\n            IF REMAINDER OF (x + y) DIVIDED BY 2 = 0 THEN\n                PLOT x y\n            END IF\n        END FOR\n    END FOR\nEND ON START",
       "makecode": "basic.clearScreen()\nfor (let x = 0; x <= 4; x++) {\n    for (let y = 0; y <= 4; y++) {\n        if ((x + y) % 2 == 0) {\n            led.plot(x,y)\n        }\n    }\n}",
       "lit": [
@@ -788,8 +809,9 @@
         22,
         24
       ],
-      "hint": "Try the first row: x values 0, 2 and 4 make an even sum.",
-      "explanation": "Every other LED is lit, alternating the pattern on each row. The result is a checkerboard with the top-left LED lit."
+      "hint": "Choose a coordinate and evaluate the condition for it; repeat across each row.",
+      "explanation": "Every other LED is lit, alternating the pattern on each row. The result is a checkerboard with the top-left LED lit.",
+      "preferredView": "blocks"
     },
     {
       "id": "cs-q35",
@@ -806,7 +828,8 @@
       ],
       "correct": 0,
       "hint": "Write down the value after each event.",
-      "explanation": "The score changes 10 → 8 → 13 → 11. The last display is 11."
+      "explanation": "The score changes 10 → 8 → 13 → 11. The last display is 11.",
+      "preferredView": "blocks"
     },
     {
       "id": "cs-q36",
@@ -822,14 +845,15 @@
         "15"
       ],
       "correct": 3,
-      "hint": "75 is three quarters of 100; apply the same proportion to 20.",
-      "explanation": "Mapping gives 75/100 × 20 = 15. This program uses the stated scale endpoints, even though the sensor supports a wider range."
+      "hint": "Find the fraction of the input range represented by the reading and apply it to the output range.",
+      "explanation": "Mapping gives 75/100 × 20 = 15. This program uses the stated scale endpoints, even though the sensor supports a wider range.",
+      "preferredView": "blocks"
     },
     {
       "id": "cs-q37",
       "difficulty": "medium-hard",
       "type": "multiple-choice",
-      "question": "After startup, the receiver receives 4, 9, 7 and 2 in that order. Every handler and number display finishes. Only values at least 5 are added to total. What is the final displayed total?",
+      "question": "After startup, the receiver receives 4, 9, 7 and 2 in that order. Every handler and number display finishes. What is the final displayed total?",
       "code": "ON START\n    SET total TO 0\n    SET RADIO GROUP TO 6\nEND ON START\nWHEN RADIO RECEIVES NUMBER n DO\n    IF n >= 5 THEN\n        CHANGE total BY n\n        SHOW NUMBER total\n    END IF\nEND WHEN",
       "makecode": "let total = 0\nradio.setGroup(6)\nradio.onReceivedNumber(function (n) {\n    if (n >= 5) {\n        total += n\n        basic.showNumber(total)\n    }\n})",
       "options": [
@@ -839,8 +863,9 @@
         "7"
       ],
       "correct": 1,
-      "hint": "Only 9 and 7 meet the threshold.",
-      "explanation": "The values 4 and 2 are ignored. The program displays 9, then 16 after receiving 7."
+      "hint": "Trace the total after each incoming value; evaluate the condition each time.",
+      "explanation": "The values 4 and 2 are ignored. The program displays 9, then 16 after receiving 7.",
+      "preferredView": "blocks"
     },
     {
       "id": "cs-q38",
@@ -857,7 +882,8 @@
       ],
       "correct": 2,
       "hint": "The comparison is strictly greater than 4, not greater than or equal to 4.",
-      "explanation": "Only 5 and 8 exceed 4, so the function returns 2."
+      "explanation": "Only 5 and 8 exceed 4, so the function returns 2.",
+      "preferredView": "blocks"
     },
     {
       "id": "cs-q101",
@@ -896,7 +922,8 @@
       ],
       "hint": "Trace one corner at a time using its own x and y values. The second call does not clear the first corner.",
       "explanation": "The first call lights (0,0), (1,0), (0,1). The second lights (2,3), (3,3), (2,4). All six remain on because the screen was cleared only once.",
-      "difficulty": "medium-hard"
+      "difficulty": "medium-hard",
+      "preferredView": "blocks"
     },
     {
       "id": "cs-q103",
@@ -930,7 +957,7 @@
         "scaled",
         "result"
       ],
-      "hint": "Write down the reading after each operation; use that result as the input to the next.",
+      "hint": "Calculate the intermediate reading after each operation; use it as the next input.",
       "explanation": "Start at 8. Subtract 3 to obtain 5, double 5 to obtain 10, then add 1 to obtain 11. The display blocks reproduce this ordered trace, which helps locate an error in any stage.",
       "difficulty": "medium"
     },
@@ -1005,7 +1032,8 @@
       ],
       "hint": "First work out the new array after a single swap. Then convert each index and its corresponding value into a coordinate.",
       "explanation": "The smallest value is 1 at index 2. Swapping it with index 0 gives [1,4,3,2]. Plot (0,1), (1,4), (2,3), (3,2). The display is not a completely sorted array because only the first selection step has run.",
-      "difficulty": "hard"
+      "difficulty": "hard",
+      "preferredView": "blocks"
     },
     {
       "id": "cs-q107",
@@ -1020,7 +1048,8 @@
       ],
       "hint": "The first remainder describes the rightmost LED. Divide the current value by 2 and round down before the next step.",
       "explanation": "The successive values are 13, 6, 3, 1 and 0, with remainders 1,0,1,1,0. Reading the row from left to right gives 01101. The lit x coordinates on y = 1 are 1,2,4, representing 8 + 4 + 1 = 13.",
-      "difficulty": "hard"
+      "difficulty": "hard",
+      "preferredView": "blocks"
     },
     {
       "id": "cs-q108",
@@ -1057,7 +1086,8 @@
       ],
       "hint": "First plot and count the original on bits. The last LED lights only if that count is odd.",
       "explanation": "The original bits light x positions 0,2,3 on row 2, giving three ones. Three is odd, so the parity bit at x = 4 also lights. Four lit LEDs give an even total. The final row is 10111.",
-      "difficulty": "medium-hard"
+      "difficulty": "medium-hard",
+      "preferredView": "blocks"
     },
     {
       "id": "cs-q110",
@@ -1072,7 +1102,8 @@
       ],
       "hint": "Keep a small two-column trace showing the state and the tally. Button A never changes the tally.",
       "explanation": "The first A arms the device and two B presses give two hits. The next A disarms it, so the following B does not count. The last A arms it again and the final B makes three hits. The redraw plots (0,4), (1,4) and (2,4).",
-      "difficulty": "hard"
+      "difficulty": "hard",
+      "preferredView": "blocks"
     },
     {
       "id": "cs-q111",
@@ -1127,7 +1158,7 @@
         "s3",
         "s0"
       ],
-      "hint": "For each click, apply the transition to the state reached by the previous click. Do not restart at 0 each time.",
+      "hint": "Do not restart at 0. Record the state after each click using the transition rules.",
       "explanation": "The first A moves 0 to 1. The next A moves 1 to 2. B moves 2 to 3. B is then applied to state 3 and sends it to 0. The trace is 1,2,3,0.",
       "difficulty": "medium-hard"
     }

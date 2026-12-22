@@ -380,7 +380,7 @@
     },
     "w5-q2": {
       "topic": "loops",
-      "skill": "knowledge",
+      "skill": "trace/predict",
       "difficulty": "easy"
     },
     "w5-q3": {
@@ -644,7 +644,7 @@
     },
     "w9-q5": {
       "topic": "radio",
-      "skill": "knowledge",
+      "skill": "modify",
       "difficulty": "medium-hard"
     },
     "w9-q6": {
@@ -792,7 +792,7 @@
     },
     "w11-q10": {
       "topic": "sensors",
-      "skill": "knowledge",
+      "skill": "complete",
       "difficulty": "hard"
     },
     "w11-q11": {
