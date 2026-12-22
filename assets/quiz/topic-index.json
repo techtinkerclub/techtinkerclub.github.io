@@ -1180,7 +1180,7 @@
     },
     "cs-q112": {
       "topic": "state",
-      "skill": "arrange",
+      "skill": "trace/predict",
       "difficulty": "medium-hard",
       "secondary": [
         "events"
