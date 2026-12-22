@@ -38,9 +38,9 @@
         },
         {
           "id": "w1-q3",
-          "question": "Assuming no other input events occur, which block makes the greeting run only once, while the heart keeps flashing?",
+          "question": "A welcome message should appear once when the micro:bit powers up, while a separate flashing-heart animation can continue. Which existing block should contain the welcome message?",
           "type": "multiple-choice",
-          "code": "ON START\n    SHOW TEXT \"Hello!\"\nEND ON START\nFOREVER\n    SHOW ICON heart\n    PAUSE 500 ms\n    CLEAR SCREEN\n    PAUSE 500 ms\nEND FOREVER",
+          "code": "",
           "options": [
             "forever",
             "on start",
@@ -50,7 +50,7 @@
           "correct": 1,
           "explanation": "Anything inside 'on start' runs just once. The 'forever' loop repeats endlessly, but 'on start' finishes after its commands.",
           "difficulty": "medium-hard",
-          "hint": "Only one block type is designed for setup instructions that don’t repeat."
+          "hint": "Consider the difference between initialising a program and updating its display during normal operation."
         },
         {
           "id": "w1-q4",
@@ -70,7 +70,7 @@
         },
         {
           "id": "w1-q5",
-          "question": "The LED grid on a micro:bit can both show light and measure light levels. What type of device is it mostly considered?",
+          "question": "The LED matrix displays a warning icon, and the micro:bit also uses the matrix to estimate how bright the room is. Which description best classifies this hardware?",
           "type": "multiple-choice",
           "options": [
             "Both input and output, but mainly output",
@@ -81,7 +81,7 @@
           "correct": 0,
           "explanation": "While the LED matrix can detect light levels, its primary role is to display information — so it’s mainly an output device.",
           "difficulty": "medium-hard",
-          "hint": "It can sense light but that’s not its main purpose."
+          "hint": "Consider how information flows in each of those two uses."
         },
         {
           "id": "w1-q6",
@@ -104,7 +104,7 @@
           ],
           "explanation": "Event triggers code; sequence is order; debug means fix mistakes.",
           "difficulty": "medium",
-          "hint": "Cause → Event; order → Sequence; fixing → Debug."
+          "hint": "Think of a concrete example of each term before matching it."
         },
         {
           "id": "w1-q7",
@@ -120,22 +120,22 @@
           "explanation": "The MakeCode simulator runs your program virtually and lets you try buttons, shaking and LEDs on screen.",
           "definition": "SIMULATOR — a virtual version of the micro:bit you can test inside MakeCode.",
           "difficulty": "medium-hard",
-          "hint": "Which one shows a working virtual micro:bit on your screen?"
+          "hint": "Look for a tool that can run the code, rather than one that only stores or transfers it."
         },
         {
           "id": "w1-q8",
-          "question": "Which statement about 'on button A pressed' is true?",
+          "question": "A handler displays a smile when it receives the button A event. What behaviour should you expect from the handler?",
           "type": "multiple-choice",
           "options": [
-            "It runs in a loop automatically",
-            "It runs only when A is pressed",
-            "It runs only at start",
-            "It never runs"
+            "It runs repeatedly while A is held down",
+            "It runs after a normal press and release of A",
+            "It runs once at power-on without input",
+            "It runs whenever either button is pressed"
           ],
           "correct": 1,
           "explanation": "The event runs for a normal press and release of button A; it does not run continuously.",
           "difficulty": "hard",
-          "hint": "It waits for something to happen."
+          "hint": "Distinguish a momentary event from continuously reading a button’s state."
         },
         {
           "id": "w1-q9",
@@ -155,18 +155,18 @@
         },
         {
           "id": "w1-q10",
-          "question": "Why might your program fail to transfer to the micro:bit?",
+          "question": "You downloaded the correct program. The micro:bit lights up when plugged into USB, but its MICROBIT drive does not appear. Which explanation best fits both symptoms?",
           "type": "multiple-choice",
           "options": [
-            "Wrong cable (charge-only)",
-            "Didn’t click Download",
-            "Micro:bit not connected",
-            "Any of these"
+            "The downloaded program file is too large",
+            "The program file has not yet been copied",
+            "A separate battery must be attached to the micro:bit",
+            "The USB cable supplies power but cannot transfer data"
           ],
           "correct": 3,
-          "explanation": "All of these are common causes.",
+          "explanation": "A charge-only USB cable can provide power without a data connection. Try a known data-capable cable.",
           "difficulty": "hard",
-          "hint": "Check the obvious steps and connections."
+          "hint": "Consider whether the problem happens before or after a file can be copied."
         },
         {
           "id": "w1-q11",
@@ -257,15 +257,15 @@
           "type": "multiple-choice",
           "code": "WHEN BUTTON A PRESSED DO\n    SET roll TO [random number from 1 to 6]\n    SHOW NUMBER roll\nEND WHEN",
           "options": [
-            "It picks a new number from 1 to 6 and shows it",
-            "It keeps showing the same number every time",
+            "It makes one random draw from 1 to 6 and displays it; repeats are possible",
+            "It keeps showing the same stored number every time",
             "It adds 1 to the previous roll and shows that",
             "It shows all six numbers quickly one after another"
           ],
           "correct": 0,
-          "explanation": "Each button A press sets a new random value between 1 and 6, then displays that single number.",
+          "explanation": "Each click requests a fresh random value in the inclusive range 1–6 and displays that value. Two independent draws may still return the same number.",
           "difficulty": "medium-hard",
-          "hint": "Think about what the 'random 1 to 6' block does on each button press."
+          "hint": "Trace what runs inside the handler versus what might remain stored between clicks."
         },
         {
           "id": "w2-q5",
@@ -336,7 +336,7 @@
           ],
           "explanation": "Startup runs once, a button click and a shake are separate input events, and forever repeats.",
           "difficulty": "medium",
-          "hint": "Think: beginning, button, motion, always."
+          "hint": "Consider whether each behaviour is controlled by starting the program, a detected input, or repetition."
         },
         {
           "id": "w2-q9",
@@ -368,7 +368,7 @@
           "correct": 2,
           "explanation": "Random 0 to 1 maps perfectly to a fair coin.",
           "difficulty": "hard",
-          "hint": "Two possible values → two possible messages."
+          "hint": "Try the possible values of flip and trace the corresponding branch on each occasion."
         },
         {
           "id": "w2-q11",
@@ -426,19 +426,19 @@
         },
         {
           "id": "w3-q2",
-          "question": "Look at this code. Which symbol is checking if the score is exactly 10?",
+          "question": "Which comparison symbol fills the blank so the message appears for a score of exactly 10 but neither 9 nor 11?",
           "type": "multiple-choice",
-          "code": "IF score = 10 THEN\n    SHOW TEXT \"Winner!\"\nEND IF",
+          "code": "IF score ____ 10 THEN\n    SHOW TEXT \"Winner!\"\nEND IF",
           "options": [
             ">",
             "<",
             "=",
-            "≠"
+            "!="
           ],
           "correct": 2,
           "explanation": "The '=' sign checks equality.",
           "difficulty": "hard",
-          "hint": "It compares, not adds."
+          "hint": "Check each proposed comparison using all three example scores."
         },
         {
           "id": "w3-q3",
@@ -469,7 +469,7 @@
           "correct": 0,
           "explanation": "7 > 5 is true, so it shows “Big”.",
           "difficulty": "medium",
-          "hint": "Is 7 greater than 5?"
+          "hint": "Evaluate the comparison before deciding which branch runs."
         },
         {
           "id": "w3-q5",
@@ -516,7 +516,7 @@
           "correct": 1,
           "explanation": "A tie occurs when both choices are equal.",
           "difficulty": "medium",
-          "hint": "Same on both sides."
+          "hint": "Test the condition using two identical choices and two different choices."
         },
         {
           "id": "w3-q8",
@@ -590,7 +590,7 @@
           "correct": 0,
           "explanation": "The second branch is unreachable since it duplicates the first condition.",
           "difficulty": "hard",
-          "hint": "Look for a repeated test."
+          "hint": "Try following both conditions for a value below the threshold and for a value at or above it."
         },
         {
           "id": "w3-q12",
@@ -736,7 +736,7 @@
         },
         {
           "id": "w4-q8",
-          "question": "Which code correctly stores the current light sensor reading into a variable?",
+          "question": "A room monitor must take a fresh reading whenever the lamp is covered or uncovered. Which line should run before comparing the variable light against its threshold?",
           "type": "multiple-choice",
           "options": [
             "SET light TO [light level]",
@@ -747,11 +747,11 @@
           "correct": 0,
           "explanation": "The command stores the live sensor reading into the variable.",
           "difficulty": "medium-hard",
-          "hint": "Only one uses the actual light sensor reading."
+          "hint": "Check whether the value on the right could change when the room lighting changes."
         },
         {
           "id": "w4-q9",
-          "question": "Where does the temperature value come from in micro:bit projects?",
+          "question": "In a basic micro:bit program using the built-in temperature reading, where does that measurement come from?",
           "type": "multiple-choice",
           "options": [
             "Onboard temperature sensor",
@@ -762,11 +762,11 @@
           "correct": 0,
           "explanation": "We use the micro:bit’s onboard sensor.",
           "difficulty": "hard",
-          "hint": "No extra hardware this week."
+          "hint": "Think about which hardware is capable of supplying a reading directly."
         },
         {
           "id": "w4-q10",
-          "question": "You want your plant monitor to warn only when it’s cold and dark. Which line should fill the blank?",
+          "question": "A plant monitor should warn at 17°C and light level 49, but not at 18°C and light level 49, or at 17°C and light level 50. Which line goes in the blank?",
           "type": "multiple-choice",
           "code": "SET temp TO [temperature]\nSET light TO [light level]\nIF ____ THEN\n    SHOW TEXT \"Cold & Dark\"\nEND IF",
           "options": [
@@ -778,15 +778,15 @@
           "correct": 2,
           "explanation": "and requires both conditions to be true.",
           "difficulty": "hard",
-          "hint": "Which condition checks that both sensors are below their limits?"
+          "hint": "Try each choice against all three pairs of readings."
         },
         {
           "id": "w4-q11",
-          "question": "What’s the logic mistake?",
+          "question": "Both comparisons test the same variable with different thresholds. Which statement describes their combined effect?",
           "type": "multiple-choice",
           "code": "SET temp TO [temperature]\nIF temp > 30 AND temp > 40 THEN\n    SHOW TEXT \"Hot!\"\nELSE\n    SHOW TEXT \"OK\"\nEND IF",
           "options": [
-            "Nothing’s wrong",
+            "Both comparisons are required to preserve the result",
             "Use or instead of and",
             "The first comparison is redundant; effectively temp > 40",
             "Use = instead of >"
@@ -794,7 +794,7 @@
           "correct": 2,
           "explanation": "If both conditions are '>', the larger threshold dominates.",
           "difficulty": "hard",
-          "hint": "Which comparison is stricter?"
+          "hint": "Look for a temperature that makes one comparison true but the other false."
         },
         {
           "id": "w4-q12",
@@ -836,18 +836,21 @@
         },
         {
           "id": "w5-q2",
-          "question": "What does 'repeat 3 times' do?",
+          "question": "What number does this program display after the loop finishes?",
           "type": "multiple-choice",
           "options": [
-            "Runs forever",
-            "Runs exactly 3 times",
-            "Runs randomly",
-            "Runs until a condition is met"
+            "6",
+            "8",
+            "10",
+            "4"
           ],
           "correct": 1,
-          "explanation": "It iterates a fixed number of times.",
+          "explanation": "The fixed-count loop runs three times. The starting value is 2, then 4, 6 and 8; it displays 8.",
           "difficulty": "easy",
-          "hint": "Count the passes."
+          "hint": "Record the starting value, then record its value at the end of each pass.",
+          "code": "SET score TO 2\nREPEAT 3 TIMES\n    CHANGE score BY 2\nEND REPEAT\nSHOW NUMBER score",
+          "makecode": "let score = 2\nfor (let index = 0; index < 3; index++) {\n    score += 2\n}\nbasic.showNumber(score)",
+          "preferredView": "blocks"
         },
         {
           "id": "w5-q3",
@@ -894,7 +897,9 @@
           "correct": 0,
           "explanation": "It starts at 1 and increments after each display.",
           "difficulty": "medium",
-          "hint": "Check the starting value."
+          "hint": "Check the starting value.",
+          "makecode": "let counter = 1\nfor (let index = 0; index < 5; index++) {\n    basic.showNumber(counter)\n    counter += 1\n    basic.pause(500)\n}",
+          "preferredView": "blocks"
         },
         {
           "id": "w5-q6",
@@ -951,7 +956,7 @@
           ],
           "explanation": "‘forever’ never ends; ‘repeat N times’ stops after a set count; ‘while’ repeats while a test stays true; ‘for index’ steps through a counting range.",
           "difficulty": "medium-hard",
-          "hint": "Think: condition / endless / counting / fixed."
+          "hint": "For each loop, consider what controls whether another pass starts."
         },
         {
           "id": "w5-q9",
@@ -967,7 +972,9 @@
           "correct": 1,
           "explanation": "c takes values 10, 8, 6 then stops (3 passes).",
           "difficulty": "hard",
-          "hint": "Track c step by step."
+          "hint": "Track c step by step.",
+          "makecode": "let c = 10\nwhile (c > 5) {\n    basic.showNumber(c)\n    c += -2\n}",
+          "preferredView": "pseudo"
         },
         {
           "id": "w5-q10",
@@ -1053,7 +1060,7 @@
           "correct": 1,
           "explanation": "It moves from 2 to 1 to 0; on the third pass the condition is false, so x stays at the left edge. This code calculates the position; a separate sprite update would display it.",
           "difficulty": "medium",
-          "hint": "Imagine the sprite moving left one step each loop until it reaches the edge."
+          "hint": "Keep a record of x after each repetition and recheck the IF condition every time."
         },
         {
           "id": "w6-q3",
@@ -1088,7 +1095,7 @@
         },
         {
           "id": "w6-q5",
-          "question": "A micro:bit should play a warning tone only if it is dark and Button A is held down. When will the tone be played when this condition is checked?",
+          "question": "The program below checks the light level and the held state of button A. Which combination of readings will play the tone?",
           "type": "multiple-choice",
           "code": "IF [light level] < 50 AND [button A is pressed] THEN\n    PLAY TONE 440 Hz FOR 200 ms\nELSE\n    STOP ALL SOUNDS\nEND IF",
           "options": [
@@ -1100,7 +1107,7 @@
           "correct": 0,
           "explanation": "Both conditions must be true at the same time — dark and button pressed — for the alarm to play. The 'and' block joins two tests together.",
           "difficulty": "medium-hard",
-          "hint": "Both parts of the 'and' must be true together."
+          "hint": "Try each combination against the complete Boolean test."
         },
         {
           "id": "w6-q6",
@@ -1116,7 +1123,9 @@
           "correct": 2,
           "explanation": "c increases by 2 five times: 1 + 10 = 11.",
           "difficulty": "medium",
-          "hint": "Repeated addition."
+          "hint": "Repeated addition.",
+          "makecode": "let c = 1\nfor (let index = 0; index < 5; index++) {\n    c += 2\n}",
+          "preferredView": "blocks"
         },
         {
           "id": "w6-q7",
@@ -1180,7 +1189,7 @@
           "correct": 1,
           "explanation": "Even when button A is held down and score increases, it is reset to 0 before every iteration finishes.",
           "difficulty": "medium",
-          "hint": "Look at where 'set score = 0' is placed."
+          "hint": "Identify what happens after the conditional block has finished."
         },
         {
           "id": "w6-q11",
@@ -1234,7 +1243,7 @@
           "explanation": "Functions let you reuse the same instructions instead of repeating code, which makes programs easier to change later.",
           "definition": "FUNCTION — a named mini-program that does one clear job; you call it when you need it.",
           "difficulty": "medium-hard",
-          "hint": "Think: reuse the same instructions instead of repeating them."
+          "hint": "Imagine two parts of a program need to perform the same complex procedure. What happens if that procedure needs to be changed later?"
         },
         {
           "id": "w7-q2",
@@ -1251,7 +1260,9 @@
           "correct": 1,
           "explanation": "level: 2 → 3 → 4, then displayed.",
           "difficulty": "medium-hard",
-          "hint": "The helper runs twice."
+          "hint": "Keep track of level across successive calls to the helper.",
+          "makecode": "let level = 2\nfunction bump_level() {\n    level += 1\n}\nfor (let index = 0; index < 2; index++) {\n    bump_level()\n}\nbasic.showNumber(level)",
+          "preferredView": "pseudo"
         },
         {
           "id": "w7-q3",
@@ -1285,7 +1296,7 @@
           "correct": 0,
           "explanation": "The first condition is true, so the sprite's X coordinate increases by 1 (one column right if room remains).",
           "difficulty": "medium",
-          "hint": "Positive = right."
+          "hint": "Trace the comparisons in their stated order, then interpret the instruction in the chosen branch."
         },
         {
           "id": "w7-q5",
@@ -1302,7 +1313,7 @@
           "correct": 2,
           "explanation": "180 → 160 → 140 → 120 → 100 → 80 → (would be 60, but minimum is 80).",
           "difficulty": "medium-hard",
-          "hint": "Stop at the minimum."
+          "hint": "Track the speed after each of the six iterations, checking the condition as well as the subtraction."
         },
         {
           "id": "w7-q6",
@@ -1488,11 +1499,11 @@
           "correct": 1,
           "explanation": "Values < 60 are 59, 20, 58 → 3.",
           "difficulty": "medium",
-          "hint": "Watch strictly less than: 60 itself does not count."
+          "hint": "Check whether the reading on the threshold belongs to the counted set."
         },
         {
           "id": "w8-q4",
-          "question": "After startup, a radio message arrives with number 2 (equal to my_id). What will the micro:bit show?",
+          "question": "After startup, a radio message containing the number 2 arrives. What will the micro:bit show?",
           "type": "multiple-choice",
           "codeLabel": "Pseudocode",
           "code": "ON START\n    SET my_id TO 2\nEND ON START\nWHEN RADIO RECEIVES NUMBER n DO\n    IF n = my_id THEN\n        SHOW TEXT \"OK\"\n    ELSE\n        SHOW TEXT \"NO\"\n    END IF\nEND WHEN",
@@ -1505,7 +1516,7 @@
           "correct": 1,
           "explanation": "Because the message number equals myID, the first condition is true, so it shows 'OK'.",
           "difficulty": "medium",
-          "hint": "Check which branch runs when the test is true."
+          "hint": "Use the initial setting and received value to work out which branch runs."
         },
         {
           "id": "w8-q5",
@@ -1545,7 +1556,7 @@
           ],
           "explanation": "Accelerometer reads movement (input); scrolling text is an output; score is stored in a variable.",
           "difficulty": "medium",
-          "hint": "Read the world, tell the world, remember a value."
+          "hint": "Consider what job each item performs during a program, not its name."
         },
         {
           "id": "w8-q7",
@@ -1562,7 +1573,9 @@
           "correct": 1,
           "explanation": "Start 2 → +3 = 5 → clamp to 4 → -1 = 3 → still ≥ 0 → show 3.",
           "difficulty": "medium-hard",
-          "hint": "Clamp to the grid (0..4) before the next move."
+          "hint": "Clamp to the grid (0..4) before the next move.",
+          "makecode": "let x = 2\nx += 3\nif (x > 4) {\n    x = 4\n}\nx += -1\nif (x < 0) {\n    x = 0\n}\nbasic.showNumber(x)",
+          "preferredView": "pseudo"
         },
         {
           "id": "w8-q8",
@@ -1596,7 +1609,7 @@
           "correct": 2,
           "explanation": "The first branch (temp > 30) is true, so the later, stricter test is never reached.",
           "difficulty": "hard",
-          "hint": "Order of tests matters; first match wins."
+          "hint": "Evaluate the comparisons in program order; check whether each is actually reached."
         },
         {
           "id": "w8-q10",
@@ -1613,7 +1626,9 @@
           "correct": 0,
           "explanation": "Follow c step by step: start 0 → loop 1: c = 2 → loop 2: c becomes 4, then resets to 1 → loop 3: c becomes 3 (no reset) → loop 4: c becomes 5, then resets to 1. Final c = 1.",
           "difficulty": "hard",
-          "hint": "Apply the reset each time c passes 3."
+          "hint": "Apply the reset each time c passes 3.",
+          "makecode": "let c = 0\nfor (let index = 0; index < 4; index++) {\n    c += 2\n    if (c > 3) {\n        c = 1\n    }\n}\nbasic.showNumber(c)",
+          "preferredView": "pseudo"
         },
         {
           "id": "w8-q11",
@@ -1656,7 +1671,7 @@
           ],
           "explanation": "Sequence = ordered steps; Selection = choose by condition; Loop = repeated steps; Variable = stored value.",
           "difficulty": "medium",
-          "hint": "Think: order, choice, repeat, remember."
+          "hint": "Think of a short program and use it to identify what job each example performs."
         }
       ]
     },
@@ -1695,7 +1710,9 @@
           "correct": 1,
           "explanation": "clock starts at 0. Each loop adds 1. It stops when clock becomes 6, so it runs exactly 6 times.",
           "difficulty": "medium-hard",
-          "hint": "Trace clock: 0,1,2,3,4,5,6."
+          "hint": "Record clock after each completed pass and check whether the next pass starts.",
+          "makecode": "let clock = 0\nwhile (clock < 6) {\n    basic.pause(100)\n    clock += 1\n}",
+          "preferredView": "pseudo"
         },
         {
           "id": "w9-q3",
@@ -1721,7 +1738,7 @@
           ],
           "explanation": "Synchronisation is lining up timing; a local rule is the small behaviour each device follows; a radio group is the shared channel; a message is the data packet sent.",
           "difficulty": "medium-hard",
-          "hint": "Think: behaviour, overall pattern, channel, and data."
+          "hint": "Separate the behaviour of one device from the behaviour of the group, then consider how information is transmitted."
         },
         {
           "id": "w9-q4",
@@ -1742,16 +1759,18 @@
         },
         {
           "id": "w9-q5",
-          "question": "True or False: Two micro:bits on different radio groups can still receive each other’s messages if they are close together.",
+          "question": "A transmitter sends a number on radio group 6. A receiver on group 5 is next to it. Which change can make their messages reach each other without moving either device?",
           "type": "multiple-choice",
           "options": [
-            "True",
-            "False"
+            "Change the message number to 5 without altering either radio group",
+            "Set the receiver’s radio group to 6",
+            "Set a normal variable named group to 6 on each device without altering either radio setting",
+            "Move the transmitter’s variable named message into a different variable"
           ],
           "correct": 1,
-          "explanation": "Radio groups behave like separate channels. Devices must share the same group number to receive each other’s messages.",
+          "explanation": "The receiving device must use the same radio group as the transmitter. Changing the message number or ordinary variables does not change the radio group.",
           "difficulty": "medium-hard",
-          "hint": "Think of groups like different walkie-talkie channels."
+          "hint": "Distinguish the setting that selects a communication channel from the data being sent."
         },
         {
           "id": "w9-q6",
@@ -1768,7 +1787,7 @@
           "correct": 3,
           "explanation": "x starts at 1. It increases by 2 four times: 1 → 3 → 5 → 7 → 9. The final value is 9.",
           "difficulty": "medium-hard",
-          "hint": "Add 2 each time, four times in total."
+          "hint": "Start with the initial value and record it after each pass."
         },
         {
           "id": "w9-q7",
@@ -1785,7 +1804,9 @@
           "correct": 1,
           "explanation": "Values less than 60 are 45 and 30 → 2 increments. (70 and 60 are not counted.)",
           "difficulty": "medium-hard",
-          "hint": "Only count readings where r < 60."
+          "hint": "Only count readings where r < 60.",
+          "makecode": "let counter = 0\nlet readings = [70, 45, 30, 60]\nfor (let r of readings) {\n    if (r < 60) {\n        counter += 1\n    }\n}\nbasic.showNumber(counter)",
+          "preferredView": "pseudo"
         },
         {
           "id": "w9-q8",
@@ -1826,7 +1847,7 @@
           ],
           "explanation": "Event → starts code; Loop → repeats code; Variable → stores a changeable value; Condition → decides which branch runs.",
           "difficulty": "medium-hard",
-          "hint": "Think: when / repeat / remember / choose."
+          "hint": "Think of a small program and consider which role each example performs."
         },
         {
           "id": "w9-q10",
@@ -1843,7 +1864,7 @@
           "correct": 3,
           "explanation": "All branches are reachable for suitable values of temp: 30 → Hot, 22 → Warm, 15 → Mild and 10 → Cold. The most restrictive tests come first.",
           "difficulty": "medium-hard",
-          "hint": "Think about what happens for different values: 30, 22, 15, and 5."
+          "hint": "For each branch, try finding a temperature that reaches it without satisfying an earlier condition."
         },
         {
           "id": "w9-q11",
@@ -1860,7 +1881,9 @@
           "correct": 1,
           "explanation": "score = 7 is not >= 10, but it is >= 5, so level becomes 2.",
           "difficulty": "medium-hard",
-          "hint": "The tests are checked in order; the first true one wins."
+          "hint": "The tests are checked in order; the first true one wins.",
+          "makecode": "let level = 1\nlet score = 7\nif (score >= 10) {\n    level = 3\n} else if (score >= 5) {\n    level = 2\n}\nbasic.showNumber(level)",
+          "preferredView": "pseudo"
         },
         {
           "id": "w9-q12",
@@ -1946,7 +1969,9 @@
           "correct": 1,
           "explanation": "Each array element is divided by 3.",
           "difficulty": "medium-hard",
-          "hint": "Follow each element in order: 3 then 6 then 9 then 12."
+          "hint": "Visit the array in its stored order and calculate the output for each element before moving on.",
+          "makecode": "let nums = [9, 3, 6, 12]\nfor (let value of nums) {\n    basic.showNumber(value / 3)\n}",
+          "preferredView": "pseudo"
         },
         {
           "id": "w10-q5",
@@ -1978,7 +2003,7 @@
           "correct": 1,
           "explanation": "The loop runs once per element in the array arr.",
           "difficulty": "medium",
-          "hint": "FOR EACH takes one element from the array at a time."
+          "hint": "Imagine the array contains four values, including one zero. Consider how the body decides whether to visit each item."
         },
         {
           "id": "w10-q7",
@@ -1995,7 +2020,9 @@
           "correct": 2,
           "explanation": "i takes values 0, 1, 2, 3, 4. Even numbers have remainder 0 when divided by 2. The even values are 0, 2 and 4 → score increases 3 times.",
           "difficulty": "medium-hard",
-          "hint": "Count how many even values appear between 0 and 4."
+          "hint": "Count how many even values appear between 0 and 4.",
+          "makecode": "let score = 0\nfor (let i = 0; i <= 4; i++) {\n    if (i % 2 == 0) {\n        score += 1\n    }\n}\nbasic.showNumber(score)",
+          "preferredView": "pseudo"
         },
         {
           "id": "w10-q8",
@@ -2048,7 +2075,7 @@
         },
         {
           "id": "w10-q11",
-          "question": "Which statement about arrays is correct?",
+          "question": "Which statement about standard number or text arrays in MakeCode blocks is correct?",
           "type": "multiple-choice",
           "options": [
             "An array can only store numbers.",
@@ -2059,7 +2086,7 @@
           "correct": 2,
           "explanation": "In MakeCode, arrays must store values of one type (all numbers, all strings, etc.), even though some languages allow mixed types.",
           "difficulty": "medium",
-          "hint": "Think about the type of values a standard MakeCode number or text array is designed to hold."
+          "hint": "Think about why MakeCode distinguishes number arrays from text arrays."
         },
         {
           "id": "w10-q12",
@@ -2076,7 +2103,9 @@
           "correct": 3,
           "explanation": "We add 2 + 4 + 6, giving a total of 12.",
           "difficulty": "medium",
-          "hint": "Start at zero and add each of the three array elements."
+          "hint": "Start at zero and add each of the three array elements.",
+          "makecode": "let arr = [2, 4, 6]\nlet total = 0\nfor (let n of arr) {\n    total += n\n}\nbasic.showNumber(total)",
+          "preferredView": "pseudo"
         }
       ]
     },
@@ -2136,24 +2165,24 @@
         },
         {
           "id": "w11-q4",
-          "question": "Choose the condition that detects a valid distance reading of less than 20 cm.",
+          "question": "Assume an external sensor or extension supplies a reading in centimetres that is already confirmed valid. Choose the condition that reports a distance nearer than 20 cm, but not exactly 20 cm.",
           "type": "missing-line",
           "codeLabel": "Pseudocode",
           "code": "SET d TO [distance sensor reading cm]\nIF ____ THEN\n    SHOW TEXT \"Close!\"\nEND IF",
           "options": [
             "d < 20",
-            "d = 20 OR d = 30",
-            "d > 200 AND d < 10",
-            "REMAINDER OF d DIVIDED BY 2 = 0"
+            "d <= 20",
+            "d > 20",
+            "d >= 20"
           ],
           "correct": 0,
           "explanation": "The test d < 20 becomes true when the distance is less than 20 units (for example, centimetres), which is a good way to flag that something is very near.",
           "difficulty": "medium-hard",
-          "hint": "Which condition means “nearer than a limit” rather than “bigger than a limit”?"
+          "hint": "Try each comparison with readings 19, 20 and 21 cm."
         },
         {
           "id": "w11-q5",
-          "question": "When using an ultrasonic distance sensor in a program, why might you ignore readings where distance_cm is 0 or much bigger than the maximum range (for example, 300 cm)?",
+          "question": "An external ultrasonic sensor's specified valid range is 2–300 cm. Why should a program treat a reading of 0 or 500 cm as suspicious?",
           "type": "multiple-choice",
           "options": [
             "Because 0 and very big numbers are always the safest values",
@@ -2164,7 +2193,7 @@
           "correct": 3,
           "explanation": "Depending on the sensor and driver, these values can represent no echo or an out-of-range result. Check the sensor's specified valid range and error convention rather than assuming every 0 is valid.",
           "difficulty": "medium-hard",
-          "hint": "Think about what happens if the sound never comes back to the sensor."
+          "hint": "Would every number a sensor driver returns necessarily be a valid measured distance?"
         },
         {
           "id": "w11-q6",
@@ -2190,7 +2219,7 @@
           ],
           "explanation": "Mapping converts a value from one range into a matching value in another range; CONSTRAIN keeps a value between a minimum and a maximum; a variable stores a value that can change; a sensor reads data from the outside world.",
           "difficulty": "medium",
-          "hint": "Think: who rescales values, who squeezes them into a safe zone, who remembers them, and who senses the world."
+          "hint": "Think of a practical example of each term and match it to the job described."
         },
         {
           "id": "w11-q7",
@@ -2224,11 +2253,11 @@
           "correct": 3,
           "explanation": "350 is above the maximum of 300, so the constrained value becomes 300.",
           "difficulty": "medium",
-          "hint": "Values above the maximum boundary are clipped to that maximum."
+          "hint": "Locate the starting value relative to both bounds of the permitted range."
         },
         {
           "id": "w11-q9",
-          "question": "Which line correctly reads a sensor distance value into distance_cm before checking it?",
+          "question": "An external distance sensor or extension supplies a current reading in centimetres. Which line fills the blank so the code checks the latest measurement instead of an old or generated value?",
           "type": "missing-line",
           "codeLabel": "Pseudocode",
           "code": "____\nIF distance_cm < 40 THEN\n    SHOW ICON skull\nEND IF",
@@ -2241,22 +2270,22 @@
           "correct": 0,
           "explanation": "Copy the valid current distance reading into distance_cm before testing it. This is an external sensor or extension value, not a built-in micro:bit sensor block.",
           "difficulty": "medium",
-          "hint": "Which line brings information from the sensor into the variable we are testing?"
+          "hint": "Trace the data source and the destination variable in each possible assignment."
         },
         {
           "id": "w11-q10",
-          "question": "A program maps distance to LED brightness. Why is mapping needed here?",
+          "question": "A distance reading ranges from 0 to 100 cm. The display must be brightest (255) at 0 cm and darkest (0) at 100 cm. Which mapping gives the required behaviour throughout the range?",
           "type": "multiple-choice",
           "options": [
-            "Because the LED grid only accepts values from 0 to 9",
-            "Because mapping automatically plays sound at the same time",
-            "Because brightness uses a different value range than distance",
-            "Because mapping prevents the program from crashing"
+            "MAP distance FROM 0..100 TO 0..255",
+            "MAP distance FROM 0..255 TO 100..0",
+            "MAP distance FROM 0..100 TO 255..0",
+            "MAP distance FROM 0..100 TO 255..255"
           ],
           "correct": 2,
-          "explanation": "Distance is usually measured in centimetres, while LED brightness uses a range like 0–255. Mapping scales the distance values into a range that the brightness setting can use.",
+          "explanation": "The input range is 0–100 cm and the brightness decreases as distance increases. Mapping 0..100 to 255..0 produces the required endpoints and linearly scales the readings between them.",
           "difficulty": "hard",
-          "hint": "Think about how a value measured in centimetres can be turned into a brightness level."
+          "hint": "Use the two endpoint readings to test whether each mapping produces the required output."
         },
         {
           "id": "w11-q11",
