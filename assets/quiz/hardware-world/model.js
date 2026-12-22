@@ -21,32 +21,32 @@ function go(s,edge,to){s.selected=to;s.route.push(to);if(!s.activeEdges.includes
 function mission(s){
  if(s.completed)return {title:'Expedition complete',text:'The real architecture is awake. You followed power, a program download, working memory, a button event and an LED output. Explore the other hardware systems at your own pace.',view:'front',choices:[{type:'restart',label:'Play another expedition'}]};
  if(s.stage===0){
-  if(s.phase===0)return {title:'Restore the power rail',text:'The board is sleeping. Choose the virtual power source to start this expedition. USB also carries data; a battery only supplies electricity.',view:'rear',choices:[{type:'source',id:'board.usb',label:'Connect USB'},{type:'source',id:'board.battery',label:'Connect battery'}]};
-  if(s.phase===1)return {title:'Deliver the energy',text:'Find where the selected supply enters source selection and protection. Follow electricity, not information.',view:'network',from:s.source,expected:[s.source==='board.usb'?'p.usb':'p.bat']};
-  if(s.phase===2)return {title:'Regulate the supply',text:'Route the combined supply to the part which limits the supply voltage. A regulator cannot boost a low battery to 3.3 V.',view:'network',from:'board.powerpath',expected:['p.reg']};
-  return {title:'Power both processors',text:'The V2.21 board has two separate chips. Send energy to both from VREG before downloading the program. Their power supply is not the programming link.',view:'network',from:'board.regulator',expected:['p.target','p.if'].filter(x=>!s.powerBranches.includes(x))};
+  if(s.phase===0)return {title:'Bring the micro:bit to life',text:'The board is switched off. Your mission is to make its centre LED glow. Start by choosing a power source below, or tap a glowing connector on the board.',view:'rear',choices:[{type:'source',id:'board.usb',label:'Start with USB'},{type:'source',id:'board.battery',label:'Start with battery'}]};
+  if(s.phase===1)return {title:'Deliver the energy',text:'Power needs to reach the circuit that selects a supply. Follow the electricity, not the information.',view:'network',from:s.source,expected:[s.source==='board.usb'?'p.usb':'p.bat']};
+  if(s.phase===2)return {title:'Control the voltage',text:'Find the part that controls the supply voltage. A low battery cannot be boosted by this regulator.',view:'network',from:'board.powerpath',expected:['p.reg']};
+  return {title:'Wake the two chips',text:'Both processors need power from the regulator. Choose one chip, then the other.',view:'network',from:'board.regulator',expected:['p.target','p.if'].filter(x=>!s.powerBranches.includes(x))};
  }
  if(s.stage===1){
-  if(s.phase===0)return {title:'Send the program',text:'A computer has sent a program over USB. From the connector, take the path that carries the data, not the supply voltage.',view:'network',from:'board.usb',expected:['d.usb']};
-  if(s.phase===1)return {title:'Find the programming channel',text:'U5 is the USB interface. Deliver the program to the separate U2 target using its programming/debug connection, not ordinary serial or management messages.',view:'network',from:'board.interface',expected:['d.swd']};
-  if(s.phase===2)return {title:'Enter the target chip',text:'We reached U2. The remainder is INSIDE one chip, not another wire across the PCB. Enter the functional cutaway; it is not a physical die layout.',view:'rear',choices:[{type:'enter',label:'Zoom into U2'}]};
-  return {title:'Store the program',text:'Choose the memory where the downloaded firmware remains when power is removed.',view:'chip',from:'target.bus',expected:['d.bus_flash']};
+  if(s.phase===0)return {title:'Send the program',text:'The computer has sent a program. From USB, choose the path that carries data rather than power.',view:'network',from:'board.usb',expected:['d.usb']};
+  if(s.phase===1)return {title:'Send the code to the main chip',text:'The USB interface U5 has received the code. Which connection can write it into the separate main chip U2?',view:'network',from:'board.interface',expected:['d.swd']};
+  if(s.phase===2)return {title:'Look inside the main chip',text:'You reached U2. Zoom in to see its internal systems. This is a functional view, not a real die photograph.',view:'rear',choices:[{type:'enter',label:'Zoom into U2'}]};
+  return {title:'Store the program',text:'Which memory keeps the downloaded program even when the power is off?',view:'chip',from:'target.bus',expected:['d.bus_flash']};
  }
  if(s.stage===2){
-  if(s.phase===0)return {title:'Prepare working memory',text:'The program will keep a score that changes while it runs. Where should its live working value be stored?',view:'chip',from:'target.bus',expected:['d.bus_ram']};
+  if(s.phase===0)return {title:'Remember a changing score',text:'A score changes while the program runs. Which memory should hold its working value?',view:'chip',from:'target.bus',expected:['d.bus_ram']};
   return {title:'Test a power cycle',text:'The simulated score is now 7. Reboot the virtual board: the program will still exist, but its working score should restart at zero.',view:'chip',choices:[{type:'reboot',label:'Restart the simulated program'}]};
  }
  if(s.stage===3){
-  if(s.phase===0)return {title:'Wake an input',text:'Press physical button A on the front board (not B or the rear reset). This normal click generates a digital event.',view:'front',choices:[{type:'button',id:'board.button_a',label:'Press button A'}]};
-  if(s.phase===1)return {title:'Follow the input signal',text:'Button A is wired to a particular digital pin on the target. Follow that event into U2.',view:'network',from:'board.button_a',expected:['c.a']};
-  if(s.phase===2)return {title:'Inside the event route',text:'The GPIO signal is available to the target event/software system. Follow the functional internal pathway towards the processor; it is not an external PCB trace.',view:'chip',from:'target.gpio',expected:['functional.gpio']};
-  return {title:'Execute the user program',text:'Which internal destination executes the instructions for the event handler?',view:'chip',from:'target.bus',expected:['d.cpu_bus']};
+  if(s.phase===0)return {title:'Press button A',text:'The board is ready. Tap button A on the front, or use the large button below. What happens to its signal?',view:'front',choices:[{type:'button',id:'board.button_a',label:'Press button A'}]};
+  if(s.phase===1)return {title:'Follow the button signal',text:'Button A sends a digital signal into the main chip. Follow its real connection.',view:'network',from:'board.button_a',expected:['c.a']};
+  if(s.phase===2)return {title:'Follow the signal inside',text:'The input has reached GPIO. Follow the internal system that lets the processor access it. This is a functional view.',view:'chip',from:'target.gpio',expected:['functional.gpio']};
+  return {title:'Run the code',text:'Which part of the chip executes the instructions for the button event?',view:'chip',from:'target.bus',expected:['d.cpu_bus']};
  }
  if(s.stage===4){
-  if(s.phase===0)return {title:'Decode the LED command',text:'The normal A event runs the small program below. Predict which single LED it illuminates. Coordinates start at zero, x along columns and y down rows.',view:'front',pixel:true};
-  if(s.phase===1)return {title:'Route the output',text:'The processor must reach the peripheral that drives the external pins. Follow the internal bus to the GPIO interface.',view:'chip',from:'target.cpu',expected:['d.cpu_bus']};
-  if(s.phase===2)return {title:'Choose the output peripheral',text:'The LED matrix uses row and column digital signals. Which hardware peripheral controls these pins?',view:'chip',from:'target.bus',expected:['functional.gpio']};
-  return {title:'Light the matrix',text:'Deliver the row and column signals to the actual display. This is a simplified functional simulation, not exact LED scan timing.',view:'network',from:'target.gpio',expected:['d.display']};
+  if(s.phase===0)return {title:'Which LED will glow?',text:'Read these few instructions. Choose the LED they describe. x goes across the columns, y down the rows; both start at zero.',view:'front',pixel:true};
+  if(s.phase===1)return {title:'Send the light command',text:'The processor needs to reach the output pins. Find the internal route used to access the other hardware.',view:'chip',from:'target.cpu',expected:['d.cpu_bus']};
+  if(s.phase===2)return {title:'Choose the output pins',text:'The display uses digital row and column signals. Which part of the chip controls those pins?',view:'chip',from:'target.bus',expected:['functional.gpio']};
+  return {title:'Light the display',text:'Send the row and column signals to the LED matrix. This is a functional simulation, not exact scan timing.',view:'network',from:'target.gpio',expected:['d.display']};
  }
  throw Error('Unknown mission stage');
 }

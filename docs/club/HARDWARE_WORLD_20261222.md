@@ -20,3 +20,6 @@ New `tools/hardware-world-qa.cjs` exercises both power sources, both processor b
 The four original generated material swatches are decorative raster textures only (PCB substrate, graphite chip, metal deck, brass contacts), exported at 540×540 WebP; no wiring or illustrated architecture was generated.
 
 Game-feel detail: each successful route immediately shows a typed signal receipt naming the actual endpoints and path, with a restrained visual arrival and moving drone; reduced-motion mode remains still. Wrong paths provide explanatory feedback rather than penalty or random delay.
+
+## First-time onboarding iteration
+Based on real player feedback, the mission action now precedes the board in document order and on narrow displays. Both initial source actions and the scene appear within the first phone viewport. Technical views/legend are optional Map tools or Explore instead of initial clutter. Tapping an unrelated part during play leaves the current mission intact with a direct prompt. The first step states the tangible destination (make the centre LED glow), then each short prompt asks one action and reports its effect; no long tutorial/modal. Browser tests explicitly measure initial 360×640 and 390×844 action reachability without scrolling and replay the complete mission with touch or keyboard input.
