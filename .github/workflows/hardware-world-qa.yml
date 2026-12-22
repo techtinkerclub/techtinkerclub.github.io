@@ -6,12 +6,13 @@ on:
       - 'assets/quiz/hardware-world/**'
       - 'tools/hardware-world-qa.cjs'
       - 'tools/hardware-adventure-qa.cjs'
+      - 'tools/hardware-processor-qa.cjs'
       - '.github/workflows/hardware-world-qa.yml'
   workflow_dispatch:
 jobs:
   hardware-browser:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 18
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -22,6 +23,7 @@ jobs:
       - run: npx playwright install chromium --with-deps
       - run: node tools/hardware-world-qa.cjs
       - run: node tools/hardware-adventure-qa.cjs
+      - run: node tools/hardware-processor-qa.cjs
       - if: always()
         uses: actions/upload-artifact@v4
         with:
