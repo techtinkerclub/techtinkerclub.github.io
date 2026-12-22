@@ -1,4 +1,4 @@
-name: Quiz MakeCode render audit (explicit QA PR)
+name: Quiz MakeCode candidate render audit (explicit QA PR)
 on:
   pull_request:
     types: [opened, synchronize, reopened]
@@ -36,7 +36,7 @@ jobs:
         uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: makecode-render-audit
+          name: makecode-render-candidate-audit
           path: quiz-render-audit-results/
           retention-days: 14
           if-no-files-found: warn

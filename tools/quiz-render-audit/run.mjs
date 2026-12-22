@@ -28,21 +28,15 @@ for(const entry of questions){
  for(const [i,p] of (q.pieces||[]).entries())add(entry,p.makecode,true,'piece:'+(p.id??i),p.label);
  for(const [i,code] of (q.blockOptions||[]).entries())add(entry,code,true,'option:'+i,q.options?.[i]);
 }
-const primarySources=[...map.values()],occurrences=primarySources.reduce((s,x)=>s+x.occurrences.length,0);
+const primarySources=[],occurrences=0;
 const probes=[];
 const probe=(id,code,pseudo,field,reason,snippet=false)=>{
  if(typeof code!=='string'||!code.trim())return;
- probes.push({id:'p-'+crypto.createHash('sha256').update(id+field+code+snippet).digest('hex').slice(0,14),code,snippet,probe:true,reason,occurrences:[{id,bank:'probe',field,pseudo:pseudo||''}]});
+ probes.push({id:'p-'+crypto.createHash('sha256').update(id+field+code+snippet).digest('hex').slice(0,14),code,snippet,probe:true,reason,occurrences:[{id,bank:'candidate',field,pseudo:pseudo||''}]});
 };
-for(const id of ['cs-q19','cs-q26','cs-q105','cs-q108','cs-q111']){
- const q=topics.questions.find(x=>x.id===id);
- for(const [i,code] of (q?.blockOptions||[]).entries())probe(id,code,q.options?.[i],'full-mode option:'+i,'Compare whole-program option using full rather than snippet mode');
-}
-const q25=topics.questions.find(q=>q.id==='cs-q25');
-probe('cs-q25',q25?.blockOptions?.[2],q25?.options?.[2],'full-mode option:2','Compare bare-startup option with visible startup wrapper');
-try{const legacy=JSON.parse(git(['show','1030c0a7b578138b45897fa3f6dab228e2c37525:assets/quiz/topic-questions.json'])).questions.find(x=>x.id==='cs-q110');probe('cs-q110',legacy?.makecode,legacy?.code,'historical negative control','Known omitted zero and false initializers from old pre-fix source');}catch(e){console.warn('Historical negative control unavailable: '+e);}
-const prospective=JSON.parse(fs.readFileSync(new URL('./prospective-defaults.json',import.meta.url),'utf8'));
-for(const p of prospective){const q=questions.find(e=>e.q.id===p.id)?.q;const pseudo=p.kind==='main'?q?.code:q?.options?.[p.index];probe(p.id,p.source,pseudo,'prospective '+p.kind+(p.index===undefined?'':':'+p.index),'Explicit-default candidate (NOT deployed)',p.snippetMode);}
+const candidate=JSON.parse(fs.readFileSync(new URL('./candidate-pairs.json',import.meta.url),'utf8'));
+if(candidate.base!==ref)throw Error('Candidate baseline mismatch');
+for(const p of candidate.sources){const q=questions.find(e=>e.q.id===p.id)?.q;const pseudo=p.kind==='main'?q?.code:q?.options?.[p.index];probe(p.id,p.source,pseudo,'candidate '+p.kind+(p.index===undefined?'':':'+p.index),'Exact proposed source + mode (not deployed)',p.snippetMode);}
 const sources=[...primarySources,...probes];
 fs.mkdirSync(path.join(dir,'images'),{recursive:true});
 fs.writeFileSync(path.join(dir,'manifest.json'),JSON.stringify({ref,bankHashes,iframe,questions:questions.length,unique:primarySources.length,occurrences,probeRequests:probes.length,sources},null,2));
