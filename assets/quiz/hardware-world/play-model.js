@@ -45,7 +45,6 @@ function tileGeometry(board,x,y){
 }
 function projectVertex(v,cam,viewport,tw=46,th=25){return [Math.round((v[0]-v[1])*tw/4-cam.x+viewport.w/2),Math.round((v[0]+v[1])*th/4-cam.y+viewport.h*.43)]}
 function walkBoard(board,unlocked){if(unlocked)return board;let floors=new Set(board.floors);floors.delete(key(board.gate.x,board.gate.y));return {...board,floors}}
-const puzzle={question:'The supply is connected. Both processors need a suitable, stable voltage. Which device should the power pass through next?',options:['USB interface chip','Voltage regulator','LED matrix'],correct:1,feedback:'The regulator provides the supply rail for both processors. The interface chip handles USB; the LEDs are an output.'};
 function initial(){return{source:null,selector:false,regulator:false,target:false,interface:false,completed:false}}
 function count(s){return Number(!!s.source)+Number(s.selector)+Number(s.regulator)+Number(s.target)+Number(s.interface)}
 function goals(s){return s.completed?[]:!s.source?['board.usb','board.battery']:!s.selector?['board.powerpath']:!s.regulator?['board.regulator']:[...(!s.target?['board.target']:[]),...(!s.interface?['board.interface']:[])]}
@@ -60,5 +59,5 @@ function arrive(s,id){if(!goals(s).includes(id))return{state:s,ok:false};let nex
  next.completed=next.target&&next.interface;return{state:next,message,ok:true}}
 function objective(s){if(s.completed)return 'Board powered! Both processors are online.';if(!s.source)return'Tap a glowing USB or battery station to connect power.';if(!s.selector)return'Follow the amber light to the source selector.';if(!s.regulator)return'Follow the amber trail to the regulator.';return'Power both processors. Follow the glowing branches to each chip.'}
 function restore(ids){let s=initial();if(!Array.isArray(ids))return s;for(let id of ids.slice(0,5)){let r=arrive(s,id);if(r.ok)s=r.state}return s}
-return{generate,tileGeometry,projectVertex,WALL_HEIGHT,FRONT_LIP,walkBoard,puzzle,verify,initial,count,goals,powered,liveLinks,nextLinks,arrive,objective,restore,key,DIRS,path:mine.path,visibility:mine.visibility,reachable:mine.reachable,LINKS,names};
+return{generate,tileGeometry,projectVertex,WALL_HEIGHT,FRONT_LIP,walkBoard,verify,initial,count,goals,powered,liveLinks,nextLinks,arrive,objective,restore,key,DIRS,path:mine.path,visibility:mine.visibility,reachable:mine.reachable,LINKS,names};
 });

@@ -1,22 +1,29 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),http=require('node:http');
 const {chromium}=require('playwright'),root=path.resolve(__dirname,'..');
-const M=require('../assets/quiz/hardware-world/model.js'),manifest=JSON.parse(fs.readFileSync(path.join(root,'assets/quiz/hardware-world/architecture-v2.21.json'),'utf8')),data=M.validate(manifest);
+const M=require('../assets/quiz/hardware-world/model.js'),manifest=JSON.parse(fs.readFileSync(path.join(root,'assets/quiz/hardware-world/architecture-v2.21.json'),'utf8')),data=M.validate(manifest),B=require('../assets/quiz/hardware-world/question-bank.js'),bank=B.create(JSON.parse(fs.readFileSync(path.join(root,'assets/quiz/questions.json'),'utf8')),JSON.parse(fs.readFileSync(path.join(root,'assets/quiz/topic-questions.json'),'utf8'))),pixelQuestion=bank.get(B.IDS.pixel,'led-grid');
+// Every assessed question uses one canonical record and the shared grader.
+const canonicalWeekly=JSON.parse(fs.readFileSync(path.join(root,'assets/quiz/questions.json'),'utf8')),canonicalExtra=JSON.parse(fs.readFileSync(path.join(root,'assets/quiz/topic-questions.json'),'utf8')),topicIndex=JSON.parse(fs.readFileSync(path.join(root,'assets/quiz/topic-index.json'),'utf8')),moduleIndex=JSON.parse(fs.readFileSync(path.join(root,'assets/quiz/module-index.json'),'utf8'));
+const sourceFiles=['assets/quiz/hardware-world/play-model.js','assets/quiz/hardware-world/play.js','assets/quiz/hardware-world/processor-model.js','assets/quiz/hardware-world/processor.js','assets/quiz/hardware-world/model.js','assets/quiz/hardware-world/world.js','quiz/hardware-world/play/index.html','quiz/hardware-world/processor/index.html','quiz/hardware-world/index.html'].map(p=>fs.readFileSync(path.join(root,p),'utf8'));
+let original=new Map([...Object.values(canonicalWeekly.weeks).flatMap(w=>w.questions),...canonicalExtra.questions].map(q=>[q.id,q]));
+for(const [key,id] of Object.entries(B.IDS)){let type=key==='assembly'?'order':key==='pixel'?'led-grid':'multiple-choice',q=bank.get(id,type);assert.deepEqual(q,original.get(id));assert.ok(topicIndex.questions[id]&&moduleIndex.questions[id]);for(const f of sourceFiles){assert.ok(!f.includes(q.question),id+' question copied outside canonical bank');assert.ok(!f.includes(q.explanation),id+' explanation copied outside canonical bank');}if(type==='multiple-choice')q.options.forEach((_,i)=>assert.equal(B.grade(q,i),i===q.correct));}
+assert.ok(sourceFiles.every(s=>!(/\bcorrect\s*:\s*\d|\bcorrectOrder\s*:/.test(s))),'inline quiz answer key found');
+console.log('HARDWARE_CANONICAL_QUIZ: seven bank IDs, exact original records and metadata, no copied stems/explanations or inline answer keys.');
 assert.equal(data.components.length,143);assert.equal(data.pins.length,19);
 const expectedSequence=source=>[
  {type:'source',id:source},{type:'edge',id:source==='board.usb'?'p.usb':'p.bat'},{type:'edge',id:'p.reg'},{type:'edge',id:'p.target'},{type:'edge',id:'p.if'},
  {type:'edge',id:'d.usb'},{type:'edge',id:'d.swd'},{type:'enter'},{type:'edge',id:'d.bus_flash'},
  {type:'edge',id:'d.bus_ram'},{type:'reboot'},{type:'button',id:'board.button_a'},
- {type:'edge',id:'c.a'},{type:'edge',id:'functional.gpio'},{type:'edge',id:'d.cpu_bus'},{type:'pixel',id:12},
+ {type:'edge',id:'c.a'},{type:'edge',id:'functional.gpio'},{type:'edge',id:'d.cpu_bus'},{type:'pixel',id:pixelQuestion.lit[0]},
  {type:'edge',id:'d.cpu_bus'},{type:'edge',id:'functional.gpio'},{type:'edge',id:'d.display'}];
 let checked=0;
 for(let source of ['board.usb','board.battery'])for(let reversed of [false,true]){
  let seq=expectedSequence(source);if(reversed){[seq[3],seq[4]]=[seq[4],seq[3]]}let state=M.initial();
  for(let action of seq){const m=M.mission(state),options=M.options(data,state);
- if(m.pixel){for(let i=0;i<25;i++){let changed=M.step(data,state,{type:'pixel',id:i});assert.equal(changed.bad,i!==12);checked++}}
- else{assert.ok(options.some(o=>o.type===action.type&&o.id===action.id),JSON.stringify({m,action,options}));if(m.from)for(let alt of options){let result=M.step(data,state,alt);assert.equal(result.bad,!m.expected.includes(alt.id));if(result.bad){assert.equal(result.stage,state.stage);assert.equal(result.phase,state.phase);assert.deepEqual(result.activeEdges,state.activeEdges)}checked++;}}
- state=M.step(data,state,action);assert.equal(state.bad,false,JSON.stringify({action,state}));checked++;
+ if(m.pixel){for(let i=0;i<25;i++){let changed=M.step(data,state,{type:'pixel',id:i},pixelQuestion);assert.equal(changed.bad,!B.grade(pixelQuestion,[i]));checked++}}
+ else{assert.ok(options.some(o=>o.type===action.type&&o.id===action.id),JSON.stringify({m,action,options}));if(m.from)for(let alt of options){let result=M.step(data,state,alt,pixelQuestion);assert.equal(result.bad,!m.expected.includes(alt.id));if(result.bad){assert.equal(result.stage,state.stage);assert.equal(result.phase,state.phase);assert.deepEqual(result.activeEdges,state.activeEdges)}checked++;}}
+ state=M.step(data,state,action,pixelQuestion);assert.equal(state.bad,false,JSON.stringify({action,state}));checked++;
  }
- assert.ok(state.completed&&state.power&&state.programmed&&state.ramChecked&&state.button);assert.equal(state.lit,12);assert.equal(state.powerBranches.length,2);assert.ok(state.activeEdges.includes('d.usb')&&state.activeEdges.includes('d.swd')&&state.activeEdges.includes('d.display'));assert.equal(M.step(data,state,{type:'restart'}).completed,false);
+ assert.ok(state.completed&&state.power&&state.programmed&&state.ramChecked&&state.button);assert.equal(state.lit,pixelQuestion.lit[0]);assert.equal(state.powerBranches.length,2);assert.ok(state.activeEdges.includes('d.usb')&&state.activeEdges.includes('d.swd')&&state.activeEdges.includes('d.display'));assert.equal(M.step(data,state,{type:'restart'},pixelQuestion).completed,false);
 }
 console.log('HARDWARE_MODEL_QA:',checked,'assertions across both sources, both branch orders, every available distractor and every LED prediction.');
 const mime={'.html':'text/html; charset=utf-8','.js':'application/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8'};
@@ -43,7 +50,7 @@ const server=http.createServer((req,res)=>{try{const u=new URL(req.url,'http://l
  }
  if(i===0){const hotspot=page.locator('#scene [data-node="'+a.id+'"]');assert.ok(await hotspot.count()===1);if(width===1440){const first=page.locator('[data-action-id="'+a.id+'"]');await first.focus();await page.keyboard.press('Enter');}else await activate(hotspot);}
  else if(i===1&&width===1440){await page.waitForFunction(()=>performance.getEntriesByType('resource').some(e=>e.name.includes('material-deck.webp')&&e.decodedBodySize>0));await activate(page.locator('#scene [data-node="board.powerpath"]'));}
- else if(a.type==='pixel'){await activate(page.locator('[data-pixel="0"]'));assert.ok((await page.locator('#feedback').innerText()).includes('Not that LED'));await activate(page.locator('[data-pixel="12"]'));}
+ else if(a.type==='pixel'){assert.equal(await page.locator('#mission-actions').getAttribute('data-question-id'),pixelQuestion.id);assert.equal(await page.locator('#instruction').innerText(),pixelQuestion.question);assert.equal(await page.locator('#mission-actions pre').innerText(),pixelQuestion.code);await activate(page.locator('[data-pixel="'+[...Array(25).keys()].find(i=>!pixelQuestion.lit.includes(i))+'"]'));assert.ok((await page.locator('#feedback').innerText()).includes(pixelQuestion.hint));await activate(page.locator('[data-pixel="'+pixelQuestion.lit[0]+'"]'));assert.ok((await page.locator('#feedback').innerText()).includes(pixelQuestion.explanation));}
  else{const id=a.id||a.type,loc=page.locator('[data-action-id="'+id+'"]');await loc.waitFor();let box=await loc.boundingBox();assert.ok(box.height>=44,'touch target '+id);if(width===1440){await loc.focus();await page.keyboard.press('Enter');}else await activate(loc);}
  if(i===2){await page.locator('.signal-receipt').filter({hasText:'POWER LINK VERIFIED'}).waitFor();assert.ok((await page.locator('.signal-receipt').innerText()).includes('REGULATOR'));}if(screenshots&&i===5)await page.screenshot({path:'hardware-network-'+width+'.png',fullPage:true});if(screenshots&&i===11)await page.screenshot({path:'hardware-input-'+width+'.png',fullPage:true});
  if(screenshots&&i===8)await page.screenshot({path:'hardware-chip-'+width+'.png',fullPage:true});

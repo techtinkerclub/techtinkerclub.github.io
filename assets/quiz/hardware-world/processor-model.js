@@ -3,10 +3,7 @@ const W=63,H=63,DIRS=mine.DIRS,key=mine.key;
 const LINKS=[['d.usb','board.usb','board.interface','digital'],['d.swd','board.interface','board.target','debug'],['d.bus_flash','target.bus','target.flash','conceptual'],['d.bus_ram','target.bus','target.ram','conceptual'],['d.cpu_bus','target.cpu','target.bus','conceptual'],['functional.gpio','target.bus','target.gpio','conceptual'],['c.a','board.button_a','target.gpio','digital'],['d.display','target.gpio','board.leds','digital']];
 const names={'board.usb':'PROGRAM WORKSHOP','board.interface':'USB INTERFACE U5','board.target':'SWD ACCESS U2','target.bus':'INTERNAL BUS','target.flash':'FLASH ARCHIVE','target.ram':'RAM LAB','target.cpu':'CPU CORE','target.gpio':'GPIO HUB','board.button_a':'BUTTON A','board.leds':'DISPLAY TEST'};
 const TASKS=['board.usb','board.interface','board.target','target.flash','target.ram','target.cpu','board.button_a','board.leds'];
-const ORDER=['init','change','show'];const PARTS=[{id:'show',text:'SHOW NUMBER count'},{id:'init',text:'SET count TO 0'},{id:'change',text:'CHANGE count BY 1'}];
-const BANK_IDS=['w1-q10','w2-q1','w6-q10'];
 function verify(m){for(const [id,from,to,kind]of LINKS){const e=m.edges.find(e=>e.id===id);if(!e||e.from!==from||e.to!==to||e.kind!==kind)throw Error('Architecture mismatch '+id)}return m}
-function bank(raw){let all=Object.values(raw.weeks).flatMap(w=>w.questions);return Object.fromEntries(BANK_IDS.map(id=>{let q=all.find(x=>x.id===id);if(!q||q.type!=='multiple-choice'||!Array.isArray(q.options)||!Number.isInteger(q.correct)||q.correct<0||q.correct>=q.options.length||!q.explanation)throw Error('Quiz bank mismatch '+id);return[id,q]}))}
 function rng(seed){let n=2166136261;for(let c of String(seed))n=Math.imul(n^c.charCodeAt(0),16777619);return()=>{n+=0x6D2B79F5;let t=n;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296}}
 function generate(seed){
  let rnd=rng(seed),int=(a,b)=>a+Math.floor(rnd()*(b-a+1)),rotation=int(0,3),mirror=int(0,1);
@@ -41,11 +38,10 @@ const messages={'board.usb':'Program compiled. Your data cartridge is ready.','b
 function arrive(s,id){if(!goals(s).includes(id))return{ok:false,state:s};let next={...s,[flags[id]]:true};next.completed=next.display;return{ok:true,state:next,message:messages[id]}}
 function objective(s){if(s.completed)return'Program restored! Your micro:bit is running.';return {'board.usb':'Build a working button-counter program at the workshop.','board.interface':'Diagnose the USB data connection at interface U5.','board.target':'Use your access card to reach the SWD access terminal.','target.flash':'Explore the flash archive and RAM lab in either order.','target.ram':'Explore the RAM lab and flash archive in either order.','target.cpu':'Go to the CPU core and prepare to execute the program.','board.button_a':'Inspect the Button A input.','board.leds':'Run the display test, power cycle, and test again.'}[goals(s)[0]]}
 function restore(ids){let s=initial();for(let id of Array.isArray(ids)?ids.slice(0,TASKS.length):[]){let r=arrive(s,id);if(r.ok)s=r.state}return s}
-function orderValid(ids){return ids.length===ORDER.length&&ids.every((x,i)=>x===ORDER[i])}
 function newCounter(){return{flash:true,powered:true,value:0,phase:'initial',passed:false}}
 function counterAction(s,action){if(s.passed)return s;let n={...s};if(action==='press'&&n.powered&&['initial','restored'].includes(n.phase)){n.value+=1;if(n.phase==='initial'&&n.value>=2)n.phase='ready-cycle';else if(n.phase==='restored'&&n.value===1){n.phase='verified';n.passed=true}}
  else if(action==='off'&&n.phase==='ready-cycle'&&n.powered){n.powered=false;n.value=null;n.phase='off'}
  else if(action==='on'&&n.phase==='off'&&!n.powered){n.powered=true;n.value=0;n.phase='restored'}
  return n}
-return{generate,verify,bank,BANK_IDS,PARTS,orderValid,newCounter,counterAction,initial,count,goals,powered,liveLinks,nextLinks,arrive,objective,restore,walkBoard,key,DIRS,path:mine.path,visibility:mine.visibility,reachable:mine.reachable,tileGeometry:base.tileGeometry,projectVertex:base.projectVertex,LINKS,names,TASKS};
+return{generate,verify,newCounter,counterAction,initial,count,goals,powered,liveLinks,nextLinks,arrive,objective,restore,walkBoard,key,DIRS,path:mine.path,visibility:mine.visibility,reachable:mine.reachable,tileGeometry:base.tileGeometry,projectVertex:base.projectVertex,LINKS,names,TASKS};
 });

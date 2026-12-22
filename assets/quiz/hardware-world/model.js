@@ -1,4 +1,4 @@
-(function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.TTCHardwareModel=api;})(typeof globalThis==='object'?globalThis:this,()=>{'use strict';
+(function(root,factory){const api=factory(typeof module==='object'&&module.exports?require('./question-bank.js'):root.TTCHardwareQuiz);if(typeof module==='object'&&module.exports)module.exports=api;else root.TTCHardwareModel=api;})(typeof globalThis==='object'?globalThis:this,B=>{'use strict';
 const REQUIRED=['board.usb','board.battery','board.powerpath','board.regulator','board.interface','board.target','board.button_a','board.leds','target.bus','target.cpu','target.flash','target.ram','target.gpio'];
 const E=['p.usb','p.bat','p.reg','p.target','p.if','d.usb','d.swd','d.bus_flash','d.bus_ram','d.cpu_bus','c.a','functional.gpio','d.display'];
 const ROUTES={'p.usb':['board.usb','board.powerpath','power'],'p.bat':['board.battery','board.powerpath','power'],'p.reg':['board.powerpath','board.regulator','power'],'p.target':['board.regulator','board.target','power'],'p.if':['board.regulator','board.interface','power'],'d.usb':['board.usb','board.interface','digital'],'d.swd':['board.interface','board.target','debug'],'d.bus_flash':['target.bus','target.flash','conceptual'],'d.bus_ram':['target.bus','target.ram','conceptual'],'d.cpu_bus':['target.cpu','target.bus','conceptual',true],'c.a':['board.button_a','target.gpio','digital'],'functional.gpio':['target.bus','target.gpio','conceptual',true],'d.display':['target.gpio','board.leds','digital']};
@@ -60,14 +60,14 @@ function options(model,s){let m=mission(s);if(m.choices)return m.choices;if(m.pi
  list=chosen.sort((a,b)=>a.id.localeCompare(b.id));
  return list.map(e=>({type:'edge',id:e.id,to:e.to,kind:e.kind,label:edgeNames[e.id]||({conceptual:'Internal functional link',power:'Power supply',digital:'Digital signal',control:'Control signal',analog:'Analog signal',debug:'Debug connection',rf:'Radio link'}[e.kind]||'Verified connection')}));
 }
-function step(model,old,action){let s=copy(old),m=mission(s);
+function step(model,old,action,pixelQuestion){let s=copy(old),m=mission(s);
  if(action.type==='restart')return initial();
  if(s.completed)return s;
  if(action.type==='source'&&s.stage===0&&s.phase===0&&['board.usb','board.battery'].includes(action.id)){s.source=action.id;s.phase=1;s.selected=action.id;s.route=[action.id];return msg(s,'Source is connected. Follow its power path.');}
  if(action.type==='enter'&&s.stage===1&&s.phase===2){s.phase=3;s.selected='target.bus';s.route.push('target.bus');return msg(s,'Entered the functional U2 cutaway. Choose the persistent memory.');}
  if(action.type==='reboot'&&s.stage===2&&s.phase===1){s.stage=3;s.phase=0;s.selected='board.button_a';s.route=[];return msg(s,'Program retained in flash; its working score restarted at 0. Now press A.');}
  if(action.type==='button'&&s.stage===3&&s.phase===0&&action.id==='board.button_a'){s.button=true;s.phase=1;s.selected='board.button_a';s.route=['board.button_a'];return msg(s,'A was clicked. Its active-low digital input reaches U2.');}
- if(action.type==='pixel'&&m.pixel){if(action.id!==12)return msg(s,'Not that LED. Trace the two stored coordinate values after both changes.',true);s.prediction=12;s.phase=1;s.selected='target.cpu';s.route=['target.cpu'];return msg(s,'Correct prediction. Now transmit the command to the display.');}
+ if(action.type==='pixel'&&m.pixel){if(!pixelQuestion||pixelQuestion.id!==B.IDS.pixel)throw Error('Canonical LED question missing');if(!B.grade(pixelQuestion,[action.id]))return msg(s,'Not that LED. '+pixelQuestion.hint,true);s.prediction=action.id;s.phase=1;s.selected='target.cpu';s.route=['target.cpu'];return msg(s,pixelQuestion.explanation+' Now transmit the command to the display.');}
  if(action.type!=='edge'||!m.from)return msg(s,'Follow the current objective.',true);
  const edge=model.byEdge.get(action.id),to=edge&&destination(edge,m.from);
  if(!to)return msg(s,'That is not an outgoing connection from the current station.',true);

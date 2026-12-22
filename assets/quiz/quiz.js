@@ -862,7 +862,8 @@
   }
 
   function renderOrdering(card,q){
-    const intro = el('p','tqc-workshop-help','Drag a block to reorder it, or use Move up / Move down. The program runs from top to bottom.');
+    const slots=Array.isArray(q.orderSlots)&&q.orderSlots.length===q.pieces.length?q.orderSlots:null;
+    const intro = el('p','tqc-workshop-help',slots?'Drag or use Move up / Move down to put each instruction in its labelled program slot.':'Drag a block to reorder it, or use Move up / Move down. The program runs from top to bottom.');
     const list = el('ol','tqc-order-list');
     list.setAttribute('aria-label','Program block order');
     const live = el('p','tqc-workshop-status');
@@ -874,6 +875,7 @@
         const row = rows.get(id);
         list.appendChild(row);
         row.querySelector('.tqc-order-position').textContent = String(index+1);
+        const slot=row.querySelector('.tqc-order-slot');if(slot)slot.textContent=slots[index];
         row.querySelector('.tqc-move-up').disabled = state.locked || index===0;
         row.querySelector('.tqc-move-down').disabled = state.locked || index===state.order.length-1;
       });
@@ -900,6 +902,7 @@
       grip.setAttribute('aria-hidden','true');
       const pos = el('span','tqc-order-position');
       const content = miniBlock(piece.label,piece.makecode);
+      if(slots){const label=el('small','tqc-order-slot');label.style.cssText='display:block;font-weight:700;color:inherit;margin-bottom:.25rem';content.prepend(label);}
       const buttons = el('div','tqc-move-tools');
       const up = el('button','tqc-btn tqc-move-up','↑ Up');
       const down = el('button','tqc-btn tqc-move-down','↓ Down');

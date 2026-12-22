@@ -2656,6 +2656,45 @@
       ],
       "skill": "trace/predict",
       "source": "CS extension"
+    },
+    "hw-q1": {
+      "module": "m01",
+      "objective": "m01.device",
+      "level": "extension",
+      "prerequisites": [],
+      "skill": "knowledge",
+      "source": "Hardware adventure"
+    },
+    "hw-q2": {
+      "module": "m01",
+      "objective": "m01.program",
+      "level": "extension",
+      "prerequisites": [],
+      "skill": "knowledge",
+      "source": "Hardware adventure"
+    },
+    "hw-q3": {
+      "module": "m03",
+      "objective": "m03.events",
+      "level": "core",
+      "prerequisites": [
+        "m01",
+        "m02"
+      ],
+      "skill": "arrange",
+      "source": "Hardware adventure"
+    },
+    "hw-q4": {
+      "module": "m06",
+      "objective": "m06.grid",
+      "level": "core",
+      "prerequisites": [
+        "m01",
+        "m02",
+        "m03"
+      ],
+      "skill": "output-drawing",
+      "source": "Hardware adventure"
     }
   }
 }
