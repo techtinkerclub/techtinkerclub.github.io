@@ -16,8 +16,8 @@ function generate(seed){let rnd=rng(seed),int=(a,b)=>a+Math.floor(rnd()*(b-a+1))
  // protection→regulator→two processor supply graph. They are conceptual
  // walkways, not PCB copper layout. Seed never changes electrical edges.
  join(0,1,true);join(1,2,true);join(2,3,false);join(2,4,false);
- const c=rooms[0].c;for(let [id,x,y] of [['board.usb',c.x-2,c.y],['board.battery',c.x+2,c.y],['board.powerpath',rooms[1].c.x,rooms[1].c.y],['board.regulator',rooms[2].c.x,rooms[2].c.y],['board.target',rooms[3].c.x,rooms[3].c.y],['board.interface',rooms[4].c.x,rooms[4].c.y]])stations.push({id,...transform(x,y)});
- const start=transform(c.x,c.y+1),reserved=new Set([key(start.x,start.y),...stations.map(s=>key(s.x,s.y))]);
+ const c=rooms[0].c;for(let [id,x,y] of [['board.usb',c.x,c.y-2],['board.battery',c.x,c.y+2],['board.powerpath',rooms[1].c.x,rooms[1].c.y],['board.regulator',rooms[2].c.x,rooms[2].c.y],['board.target',rooms[3].c.x,rooms[3].c.y],['board.interface',rooms[4].c.x,rooms[4].c.y]])stations.push({id,...transform(x,y)});
+ const start=transform(c.x-1,c.y),reserved=new Set([key(start.x,start.y),...stations.map(s=>key(s.x,s.y))]);
  for(let r of rooms){let choices=[[r.x,r.y,'lamp'],[r.x+r.w-1,r.y,'lamp'],[r.x,r.y+r.h-1,'rack'],[r.x+r.w-1,r.y+r.h-1,'rack'],[r.x+1,r.y,'console']];for(let [x,y,type] of choices){let p=transform(x,y),k=key(p.x,p.y);if(floors.has(k)&&!reserved.has(k)&&!decor.some(d=>key(d.x,d.y)===k))decor.push({...p,type});}}
  let board={width:W,height:H,seed:String(seed),floors,start,stations,rooms:rooms.map(r=>({...r,c:transform(r.c.x,r.c.y)})),decor,track,links:LINKS.map(([id,from,to])=>({id,from,to}))};
  const at=id=>stations.find(s=>s.id===id);
