@@ -30,3 +30,5 @@
 @media(max-width:480px){.bridge nav{width:100%;justify-content:space-between}.bridge nav a,.bridge nav button{flex:1;text-align:center}.bridge h1{font-size:22px}.missionbar .steps{flex-basis:100%}.missionbar>div:last-child{display:none}.map-toolbar>div{flex:1 1 100%}.map-toolbar button{flex:1}.map-return{padding:2px 8px}.mission-brief #objective{font-size:22px}}
 
 @media(max-width:900px){.viewport{grid-area:map}}
+
+.bridge nav .adventure-link{background:#8bdfca;color:#08272b;border:1px solid #cbfce6;border-radius:4px;box-shadow:0 0 15px #66edb733;font-weight:800;padding:8px 10px}.bridge nav .adventure-link:hover{background:#b3f3dd}@media(max-width:480px){.bridge nav .adventure-link{flex:1 1 100%;justify-content:center;min-height:44px}.bridge nav a,.bridge nav button{flex:1;text-align:center}}
