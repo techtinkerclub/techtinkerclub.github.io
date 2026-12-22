@@ -1185,37 +1185,6 @@
       "secondary": [
         "events"
       ]
-    },
-    "hw-q1": {
-      "topic": "device",
-      "skill": "knowledge",
-      "difficulty": "medium"
-    },
-    "hw-q2": {
-      "topic": "device",
-      "skill": "knowledge",
-      "difficulty": "medium-hard",
-      "secondary": [
-        "testing"
-      ]
-    },
-    "hw-q3": {
-      "topic": "sequence",
-      "skill": "arrange",
-      "difficulty": "medium",
-      "secondary": [
-        "variables",
-        "events"
-      ]
-    },
-    "hw-q4": {
-      "topic": "display",
-      "skill": "output-drawing",
-      "difficulty": "medium",
-      "secondary": [
-        "events",
-        "variables"
-      ]
     }
   }
 }

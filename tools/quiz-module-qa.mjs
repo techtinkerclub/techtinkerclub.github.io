@@ -10,8 +10,7 @@ const extra=JSON.parse(read('assets/quiz/topic-questions.json')).questions;
 const items=[...Object.values(weekly).filter(w=>!w.locked).flatMap(w=>w.questions),...extra].map(q=>({q}));
 await import('../assets/quiz/module-assignment.js');
 const api=globalThis.TTCModuleAssignments,index=api.validate(catalog,items);
-assert.equal(items.length,198);
-const hw=Object.fromEntries(extra.filter(q=>/^hw-q[1-4]$/.test(q.id)).map(q=>[q.id,q]));assert.equal(Object.keys(hw).length,4);const hwTopic=JSON.parse(read('assets/quiz/topic-index.json'));for(const id of Object.keys(hw)){assert.ok(hwTopic.questions[id]&&catalog.questions[id],id+' should appear in standalone topic and module catalogues');}assert.equal(hw['hw-q1'].options[hw['hw-q1'].correct],'Voltage regulator');assert.equal(hw['hw-q2'].options[hw['hw-q2'].correct],'SWDIO and SWCLK');assert.deepEqual(hw['hw-q3'].correctOrder,['init','change','show']);assert.deepEqual(hw['hw-q4'].lit,[12]);
+assert.equal(items.length,194);
 // Ordinary-tap counter regression: the source and key must agree with the child-friendly A, B, A stem.
 const clickCounter=weekly['2'].questions.find(q=>q.id==='w2-q1');
 assert.equal(clickCounter.correct,1);
@@ -107,10 +106,7 @@ try {
  }
  await check('.tqc-final','Complete!');await check('.tqc-module-results','/');
  await open('?module=m11&activity=practice&embed=1');await check('#qtot','3');await check('.tqc-info','Shortfall: 3');
- await open('?module=m04&activity=practice&level=extension&embed=1');await check('#tqc-root','0 of 6 requested');assert.equal(await page.locator('.tqc-qcard').count(),0);
- await open('?module=m01&activity=practice&level=extension&embed=1');await check('#qtot','2');for(let i=0;i<2;i++){await page.locator('.tqc-qtext').waitFor();let stem=await page.locator('.tqc-qtext').innerText(),q=Object.values(hw).find(q=>q.question===stem);assert.ok(q&&['hw-q1','hw-q2'].includes(q.id));await page.locator('.tqc-option').nth(q.correct).click();await page.locator('.tqc-submit').click();await check('#tqc-fb','Correct');await page.locator('.tqc-next').click();}
- // New hardware questions are normal standalone topic records, not hidden game content.
- for(const [id,topic,skill] of [['hw-q3','sequence','arrange'],['hw-q4','display','output-drawing']]){let q=hw[id],available=Object.values(hwTopic.questions).filter(m=>(m.topic===topic||(m.secondary||[]).includes(topic))&&m.skill===skill).length;await open('?topic='+topic+'&skill='+encodeURIComponent(skill)+'&length=all');let found=false;for(let i=0;i<available;i++){await page.locator('.tqc-qtext').waitFor();let current=await page.locator('.tqc-qtext').innerText();if(current===q.question){found=true;if(id==='hw-q3'){assert.deepEqual(await page.locator('.tqc-order-slot').allTextContents(),q.orderSlots);for(let j=0;j<q.correctOrder.length;j++){let row=page.locator('.tqc-order-row[data-piece-id="'+q.correctOrder[j]+'"]');let pos=Number(await row.locator('.tqc-order-position').innerText());while(pos>j+1){await row.locator('.tqc-move-up').click();pos=Number(await row.locator('.tqc-order-position').innerText());}}}else{for(let led of q.lit)await page.locator('.tqc-led-cell[data-led="'+led+'"]').click();}await page.locator('.tqc-submit').click();await check('#tqc-fb','Correct');break;}await page.locator('.tqc-submit').click();await page.locator('.tqc-next').click();}assert.ok(found,id+' absent from standalone topic practice');}
+ await open('?module=m01&activity=practice&level=extension&embed=1');await check('#tqc-root','0 of 6 requested');assert.equal(await page.locator('.tqc-qcard').count(),0);
  await open('?module=m03&activity=checkpoint&embed=1');await check('.tqc-info','Checkpoint');assert.equal(await page.locator('.tqc-hint').count(),0);
  await open('?week=2');await check('.tqc-qtext',clickCounter.question);await page.locator('.tqc-option').filter({hasText:/^2$/}).click();await page.locator('.tqc-submit').click();await check('#qscore','1');await check('#tqc-fb','Correct!');
  await open('?week=1');await check('.tqc-info',weekly['1'].title);await page.getByRole('button',{name:'By topic',exact:true}).click();await check('.tqc-topic-panel','Computing learning pathway');
