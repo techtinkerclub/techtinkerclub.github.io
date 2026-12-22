@@ -43,7 +43,7 @@ function mission(s){
   return {title:'Run the code',text:'Which part of the chip executes the instructions for the button event?',view:'chip',from:'target.bus',expected:['d.cpu_bus']};
  }
  if(s.stage===4){
-  if(s.phase===0)return {title:'Which LED will glow?',text:'Read these few instructions. Choose the LED they describe. x goes across the columns, y down the rows; both start at zero.',view:'front',pixel:true};
+  if(s.phase===0)return {title:'Select the output LED',text:'Our repair target is the centre LED at column 2, row 2. Tap the highlighted location to select the destination for the output signal.',view:'front',pixel:true};
   if(s.phase===1)return {title:'Send the light command',text:'The processor needs to reach the output pins. Find the internal route used to access the other hardware.',view:'chip',from:'target.cpu',expected:['d.cpu_bus']};
   if(s.phase===2)return {title:'Choose the output pins',text:'The display uses digital row and column signals. Which part of the chip controls those pins?',view:'chip',from:'target.bus',expected:['functional.gpio']};
   return {title:'Light the display',text:'Send the row and column signals to the LED matrix. This is a functional simulation, not exact scan timing.',view:'network',from:'target.gpio',expected:['d.display']};
@@ -67,7 +67,7 @@ function step(model,old,action){let s=copy(old),m=mission(s);
  if(action.type==='enter'&&s.stage===1&&s.phase===2){s.phase=3;s.selected='target.bus';s.route.push('target.bus');return msg(s,'Entered the functional U2 cutaway. Choose the persistent memory.');}
  if(action.type==='reboot'&&s.stage===2&&s.phase===1){s.stage=3;s.phase=0;s.selected='board.button_a';s.route=[];return msg(s,'Program retained in flash; its working score restarted at 0. Now press A.');}
  if(action.type==='button'&&s.stage===3&&s.phase===0&&action.id==='board.button_a'){s.button=true;s.phase=1;s.selected='board.button_a';s.route=['board.button_a'];return msg(s,'A was clicked. Its active-low digital input reaches U2.');}
- if(action.type==='pixel'&&m.pixel){if(action.id!==12)return msg(s,'Not that LED. Trace the two stored coordinate values after both changes.',true);s.prediction=12;s.phase=1;s.selected='target.cpu';s.route=['target.cpu'];return msg(s,'Correct prediction. Now transmit the command to the display.');}
+ if(action.type==='pixel'&&m.pixel){if(action.id!==12)return msg(s,'Select the highlighted centre LED to route the output signal.',true);s.prediction=action.id;s.phase=1;s.selected='target.cpu';s.route=['target.cpu'];return msg(s,'Output destination selected. Now transmit the command to the display.');}
  if(action.type!=='edge'||!m.from)return msg(s,'Follow the current objective.',true);
  const edge=model.byEdge.get(action.id),to=edge&&destination(edge,m.from);
  if(!to)return msg(s,'That is not an outgoing connection from the current station.',true);
