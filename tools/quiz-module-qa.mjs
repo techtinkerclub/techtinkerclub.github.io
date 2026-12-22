@@ -70,7 +70,13 @@ for(let i=0;i<1000;i++){
  assert.equal(b.resources.length,3);assert.equal(new Set(b.resources.map(r=>r.id)).size,3);
  assert.equal(new Set([b.start,b.exit,...b.resources].map(p=>mineGen.key(p.x,p.y))).size,5);
  assert.ok([b.exit,...b.resources].every(p=>mineGen.path(b,b.start,p).length>0));assert.equal(b.connections.length,6);
+ const visible=mineGen.visibility(b,b.start);assert.ok(visible.has(mineGen.key(b.start.x,b.start.y)));assert.ok(visible.size<b.floors.size);assert.ok([...visible].every(k=>b.floors.has(k)));
 }
+// Orthogonal corridor can be seen; solid tile and diagonal corner block sight.
+const sightFixture={floors:new Set(['0,0','0,1','0,2','1,1','2,2'])};
+assert.equal(mineGen.lineOfSight(sightFixture,{x:0,y:0},{x:0,y:2}),true);
+assert.equal(mineGen.lineOfSight(sightFixture,{x:0,y:0},{x:1,y:1}),false);
+assert.equal(mineGen.lineOfSight(sightFixture,{x:0,y:0},{x:2,y:2}),false);
 const markup=read('_pages/quiz.md').replace(/^---[\s\S]*?---\s*/,'');
 const shell='<!doctype html><html><body><div class="masthead">Site navigation</div><div class="page__hero--overlay">Banner</div><main id="main"><article class="page__content">'+markup+'</article></main><footer class="page__footer">Footer</footer></body></html>';
 const server=http.createServer((req,res)=>{
@@ -78,7 +84,7 @@ const server=http.createServer((req,res)=>{
  if(p==='/quiz/adventure/'||p==='/quiz/adventure'){res.setHeader('Content-Type','text/html');res.end(read('quiz/adventure/index.html'));return;}
  if(p==='/quiz/'||p==='/quiz'){res.setHeader('Content-Type','text/html');res.end(shell);return;}
  if(!p.startsWith('/assets/quiz/')||p.includes('..')){res.statusCode=404;res.end('Not found');return;}
- try{res.setHeader('Content-Type',p.endsWith('.js')?'application/javascript':p.endsWith('.json')?'application/json':p.endsWith('.css')?'text/css':'text/html');res.end(fs.readFileSync('.'+p));}catch{res.statusCode=404;res.end();}
+ try{res.setHeader('Content-Type',p.endsWith('.js')?'application/javascript':p.endsWith('.json')?'application/json':p.endsWith('.css')?'text/css':p.endsWith('.webp')?'image/webp':'text/html');res.end(fs.readFileSync('.'+p));}catch{res.statusCode=404;res.end();}
 });
 await new Promise(r=>server.listen(0,'127.0.0.1',r));
 const base='http://127.0.0.1:'+server.address().port;
@@ -111,10 +117,11 @@ try {
  await page.goto(base+'/quiz/adventure/?place=mine&seed='+mineSeed,{waitUntil:'domcontentloaded'});
  await check('#seed-label',mineSeed);await check('#collected','0 / 3');
  const local=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('ttc-mine-adventure-v1')));
- const initial=await local();assert.equal(initial.x,mineBoard.start.x);assert.equal(initial.y,mineBoard.start.y);
+ const initial=await local();assert.equal(initial.x,mineBoard.start.x);assert.equal(initial.y,mineBoard.start.y);assert.equal(initial.version,2);assert.ok(initial.explored.length>0&&initial.explored.length<mineBoard.floors.size);assert.ok(initial.explored.every(k=>mineBoard.floors.has(k)));await check('#explored',Math.round(100*initial.explored.length/mineBoard.floors.size)+'%');
  assert.equal(await page.locator('#cave').isVisible(),true);
  if(await page.locator('#full').isVisible()){await page.locator('#full').click();await page.waitForFunction(()=>document.fullscreenElement?.id==='mine');}
- await page.locator('#guide').click();assert.equal(await page.locator('#guide').getAttribute('aria-pressed'),'true');
+ assert.ok(await page.locator('#cave').evaluate(c=>c.width>=Math.round(c.clientWidth*devicePixelRatio)-1&&c.height>=Math.round(c.clientHeight*devicePixelRatio)-1));await page.waitForFunction(()=>performance.getEntriesByType('resource').some(e=>e.name.includes('mine-materials.webp')&&e.decodedBodySize>0));await page.screenshot({path:'mine-fog.png'});
+ await page.locator('#guide').click();assert.equal(await page.locator('#guide').getAttribute('aria-pressed'),'true');assert.equal((await local()).explored.length,initial.explored.length);
  await page.screenshot({path:'mine-desktop.png'});
  const walk=async target=>{
    let state=await local(),route=mineGen.path(mineBoard,state,target);
@@ -150,22 +157,26 @@ try {
    if(i===0){await page.screenshot({path:'mine-crystal.png'});assert.equal((await local()).first[actual.id],false);}
    await challenge.locator('.tqc-next').click();await page.locator('#challenge').waitFor({state:'hidden'});
    resourceOrder.push(actual.id);
+   if(i===0){assert.ok((await local()).explored.length>initial.explored.length);await page.screenshot({path:'mine-cavern.png'});}
    if(await page.locator('#full').isVisible())assert.equal(await page.evaluate(()=>document.fullscreenElement?.id),'mine');
  }
  await check('#first-score','2 / 3');await walk(mineBoard.exit);await page.locator('#finish').waitFor();await check('#finish-title','Mine completed!');
  assert.equal((await local()).completed,true);
  await page.locator('#finish-close').click();if(await page.evaluate(()=>!!document.fullscreenElement))await page.locator('#full').click();
- await page.reload({waitUntil:'domcontentloaded'});await check('#collected','3 / 3');await check('#first-score','2 / 3');
+ const finishedSave=await local();assert.ok(finishedSave.explored.length>initial.explored.length);
+ await page.reload({waitUntil:'domcontentloaded'});await check('#collected','3 / 3');await check('#first-score','2 / 3');assert.equal((await local()).explored.length,finishedSave.explored.length);
+ // Version-one saved expeditions preserve answers, position and completion; fog starts at current sight.
+ await page.evaluate(()=>{const old=JSON.parse(localStorage.getItem('ttc-mine-adventure-v1'));old.version=1;delete old.explored;localStorage.setItem('ttc-mine-adventure-v1',JSON.stringify(old));});await page.reload({waitUntil:'domcontentloaded'});await check('#collected','3 / 3');let migrated=await local();assert.equal(migrated.version,2);assert.equal(migrated.completed,true);assert.deepEqual(migrated.first,finishedSave.first);assert.equal(migrated.x,finishedSave.x);assert.ok(migrated.explored.length>0);
  // Narrow-screen actual browser layout and touch movement controls.
- await page.setViewportSize({width:390,height:760});await page.goto(base+'/quiz/adventure/?seed=qa-mobile',{waitUntil:'domcontentloaded'});
+ await page.emulateMedia({reducedMotion:'reduce'});await page.setViewportSize({width:390,height:760});await page.goto(base+'/quiz/adventure/?seed=qa-mobile',{waitUntil:'domcontentloaded'});
  await page.locator('#seed-label').waitFor({state:'attached'});assert.equal(await page.locator('#seed-label').textContent(),'qa-mobile');assert.equal(await page.locator('#cave').isVisible(),true);
- assert.ok(await page.locator('.dpad button').count()===4);assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+ assert.ok(await page.locator('.dpad button').count()===4);assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);assert.ok(await page.locator('#cave').evaluate(c=>c.width>=c.clientWidth));assert.ok(await page.locator('#explored').isVisible());
  const mobileBoard=mineGen.generate('qa-mobile'),mp=mobileBoard.start;
  const md=mineGen.DIRS.findIndex(([dx,dy])=>mobileBoard.floors.has(mineGen.key(mp.x+dx,mp.y+dy)));
  assert.ok(md>=0);await page.locator('.dpad button[data-dir="'+md+'"]').click();
  await page.waitForFunction(({x,y})=>{const s=JSON.parse(localStorage.getItem('ttc-mine-adventure-v1'));return s.x===x&&s.y===y},{x:mp.x+mineGen.DIRS[md][0],y:mp.y+mineGen.DIRS[md][1]});
  await page.screenshot({path:'mine-mobile.png'});
  await open('?module=m11&activity=practice&level=core&count=3&embed=1&adventure=1&qid=w8-q1&attempt=bad-token-12345');await check('#tqc-root','must be opened from the Mine Adventure');
- console.log('MINE_QA: 1000 connected deterministic seeds; real keyboard routes, incorrect/retry and three actual module question submissions, fullscreen return, exit and local persistence, narrow layout, direct-embed rejection.');
+ console.log('MINE_QA: 1000 connected deterministic seeds and wall-blocked fog; genuine native-resolution rendering, exploration save/reload/v1 migration, guide and reduced-motion narrow display; real keyboard routes, incorrect/retry and three actual module question submissions, fullscreen return, exit and local persistence, narrow layout, direct-embed rejection.');
  console.log('MODULE_QA: '+tests+' deterministic cases; live Chromium quiz navigation, 12 modules, assignment completion, thin pool, empty extension, checkpoint, legacy week/topic and revised ordinary-tap counter verified.');
 }finally{await browser.close();await new Promise(r=>server.close(r));}
