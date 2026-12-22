@@ -15,7 +15,7 @@ async function checkFacing(browser,origin,game,A,width,height,touch){
  await page.waitForFunction(store=>!!localStorage.getItem(store),store);
  const read=()=>page.evaluate(k=>JSON.parse(localStorage.getItem(k)),store);
  const waitSaved=async(x,y,h)=>page.waitForFunction(({store,x,y,h})=>{const p=JSON.parse(localStorage.getItem(store));return p&&p.x===x&&p.y===y&&p.heading===h},{store,x,y,h});
- const install=async([x,y],h)=>{let value={version:1,seed,x,y,history:[],explored:[],guide:true,calm:true};if(h!==undefined)value.heading=h;await page.evaluate(({store,value})=>localStorage.setItem(store,JSON.stringify(value)),{store,value});await page.reload({waitUntil:'domcontentloaded'});await waitSaved(x,y,h===undefined?F.DEFAULT:h);};
+ const install=async([x,y],h)=>{let value={version:game==='power'?1:2,seed,x,y,history:[],explored:[],guide:true,calm:true};if(h!==undefined)value.heading=h;await page.evaluate(({store,value})=>localStorage.setItem(store,JSON.stringify(value)),{store,value});await page.reload({waitUntil:'domcontentloaded'});await waitSaved(x,y,h===undefined?F.DEFAULT:h);};
  const move=async(d,x,y)=>{if(touch)await page.locator('.dpad button[data-dir="'+d+'"]').tap();else{await page.locator('#scene').focus();await page.keyboard.press(['ArrowUp','ArrowRight','ArrowDown','ArrowLeft'][d])}await waitSaved(x,y,d);};
  const expectFrame=async(d)=>{const r=F.CUTS[d],expected=[r.x,r.y,r.w,r.h];await page.waitForFunction(expected=>window.__facingDraw&&expected.every((n,i)=>n===window.__facingDraw[i]),expected);};
  await install(center);await expectFrame(F.DEFAULT);
