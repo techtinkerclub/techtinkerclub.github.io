@@ -14,7 +14,7 @@ It is designed so the quiz can be used by **any school or club**, not only by pa
 
 ## 1. Allowed Question Types
 
-Each question has a `type`. The following types are supported by the current quiz engine. Future interactive types must be implemented and tested before publishing:
+Each question has a `type`. Weekly question IDs are stable and must never be changed for topic practice. The following types are supported by the current quiz engine. Future interactive types must be implemented and tested before publishing:
 
 1. `multiple-choice`  
    - Standard 1‑correct‑answer MCQ.  
@@ -45,7 +45,7 @@ Each question has a `type`. The following types are supported by the current qui
 
 Every question **must** include:
 
-- `id` — unique, format: `wX-qY` (e.g. `"w11-q3"`).  
+- `id` — unique and stable: weekly questions use `wX-qY` (e.g. `"w11-q3"`); standalone CS extension questions use `cs-qN`.  
 - `question` — the main prompt text.  
 - `type` — `"multiple-choice"`, `"drag-drop"`, `"missing-line"`, `"order"`, `"block-choice"`, or `"led-grid"`.  
 - `hint` — shown before answering, 1–2 short helpful sentences.  
@@ -311,6 +311,15 @@ Plus:
 Do **not** introduce new fields unless the quiz engine is updated accordingly.
 
 ---
+
+## Topic practice and CS extension
+
+- Keep all weekly questions in `questions.json` and preserve their IDs and original order. Topic practice uses them directly, not duplicate copies. Standalone original CS extension questions live in `topic-questions.json` (not a new week).
+- `topic-index.json` assigns each stable ID one primary topic, one skill, difficulty, and optional secondary topic tags. Every source question must have exactly one metadata record, and no orphan metadata IDs are allowed. Counts for cross-topic tracks such as testing/debugging may overlap; "All topics" includes each question once.
+- Skills: knowledge, trace/predict, debug, arrange, modify, complete, match, output-drawing. Topic practice offers 8, 12 or all available questions (where possible); short sets interleave different skills; All keeps every matching question accessible.
+- Pathway: Foundations → Decisions → Control → Sensing → Larger programs, plus introductory upper KS2 / early KS3 enrichment in algorithms, decomposition, abstraction, searching and sorting, data representation, state and testing. This is not a claim of full curriculum coverage.
+- Curriculum references for future expansion: [DfE statutory computing programmes](https://www.gov.uk/government/publications/national-curriculum-in-england-computing-programmes-of-study/national-curriculum-in-england-computing-programmes-of-study), [micro:bit first lessons](https://microbit.org/teach/lessons/first-lessons-with-makecode-and-the-microbit/), [Teach Computing sensing](https://teachcomputing.org/curriculum/key-stage-2/programming-b-sensing). These inform the topic progression; questions are original.
+- Weekly and topic exercises share the same renderer and answer keys; switching exercise starts a new session. New content should add metadata and be checked in both modes.
 
 ## 9. Recommended Question Mix (Per Week)
 

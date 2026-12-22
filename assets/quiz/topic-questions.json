@@ -1,0 +1,99 @@
+{
+  "version": 1,
+  "questions": [
+    {
+      "id": "cs-q1",
+      "type": "multiple-choice",
+      "question": "You are designing a micro:bit plant monitor. Which plan best decomposes the problem into smaller jobs that can be developed and tested separately?",
+      "options": [
+        "Read the light sensor, decide if a warning is needed, then show the warning",
+        "Write all the instructions at once, then try to find any bugs",
+        "Keep the display on forever and ignore the sensor",
+        "Choose a warning icon first and never specify how it is triggered"
+      ],
+      "correct": 0,
+      "hint": "Think of distinct input, decision and output stages.",
+      "explanation": "Reading, deciding and displaying are separate tasks with clear responsibilities. Each can be tested independently before the complete monitor is put together.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "cs-q2",
+      "type": "multiple-choice",
+      "question": "A micro:bit game needs to know whether a player is inside a marked 5×5 area. Which information is sufficient to represent the player for this check?",
+      "options": [
+        "Their favourite colour and name",
+        "Their clothing, height and birthday",
+        "Their x and y coordinates",
+        "A photograph of the whole playing area"
+      ],
+      "correct": 2,
+      "hint": "Which information decides whether the player is inside the area?",
+      "explanation": "The x and y coordinates are enough for a boundary check. Abstraction keeps the details that affect the task and leaves unrelated ones out.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "cs-q3",
+      "type": "multiple-choice",
+      "question": "This linear search visits values from the start of the list until it finds 9. How many values does it compare with 9, including the matching value?",
+      "code": "SET items TO [12, 5, 9, 3]\nSET i TO 0\nSET checks TO 0\nWHILE i < LENGTH OF items DO\n    CHANGE checks BY 1\n    IF items[i] = 9 THEN\n        SET i TO LENGTH OF items\n    ELSE\n        CHANGE i BY 1\n    END IF\nEND WHILE\nSHOW NUMBER checks",
+      "makecode": "let items = [12, 5, 9, 3]\nlet i = 0\nlet checks = 0\nwhile (i < items.length) {\n    checks += 1\n    if (items[i] == 9) {\n        i = items.length\n    } else {\n        i += 1\n    }\n}\nbasic.showNumber(checks)",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "1"
+      ],
+      "correct": 1,
+      "hint": "Follow each comparison: first 12, then 5, then the next value.",
+      "explanation": "It compares 12, 5 and 9, so checks is 3. The matching branch sets i beyond the last index, ending the loop before 3 is checked.",
+      "difficulty": "medium-hard"
+    },
+    {
+      "id": "cs-q4",
+      "type": "multiple-choice",
+      "question": "A simple ascending sort makes one left-to-right pass. It compares neighbouring values and swaps them whenever the left value is bigger. Starting with [4, 1, 3, 2], what is the list after one complete pass?",
+      "options": [
+        "[1, 2, 3, 4]",
+        "[1, 4, 3, 2]",
+        "[4, 3, 2, 1]",
+        "[1, 3, 2, 4]"
+      ],
+      "correct": 3,
+      "hint": "Compare the first pair, then the second pair in the changed list, then the third pair.",
+      "explanation": "Compare 4 and 1 → [1,4,3,2]; compare 4 and 3 → [1,3,4,2]; compare 4 and 2 → [1,3,2,4]. More passes are needed to finish sorting.",
+      "difficulty": "medium-hard"
+    },
+    {
+      "id": "cs-q5",
+      "type": "multiple-choice",
+      "question": "A five-LED row is stored as five bits from left to right, where 1 means on and 0 means off. Which bit pattern represents only the first, third and fifth LEDs lit?",
+      "options": [
+        "01010",
+        "10101",
+        "11100",
+        "10001"
+      ],
+      "correct": 1,
+      "hint": "Write one bit for each LED, in left-to-right order.",
+      "explanation": "The first, third and fifth positions are on, with the second and fourth off. That gives 10101. Each bit represents one of two possible states.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "cs-q6",
+      "type": "multiple-choice",
+      "question": "A device has three modes numbered 0, 1 and 2. It starts in mode 0. Each click advances to the next mode, wrapping from 2 back to 0. Wait for each click to complete. Which mode is shown after four clicks?",
+      "code": "ON START\n    SET mode TO 0\nEND ON START\nWHEN BUTTON A PRESSED DO\n    SET mode TO REMAINDER OF (mode + 1) DIVIDED BY 3\n    SHOW NUMBER mode\nEND WHEN",
+      "makecode": "let mode = 0\ninput.onButtonPressed(Button.A, function () {\n    mode = (mode + 1) % 3\n    basic.showNumber(mode)\n})",
+      "options": [
+        "2",
+        "4",
+        "1",
+        "0"
+      ],
+      "correct": 2,
+      "hint": "Trace the modes in order and wrap to zero after mode 2.",
+      "explanation": "The modes after clicks are 1, 2, 0 and 1. The remainder operation keeps the stored state in the range 0–2.",
+      "difficulty": "medium"
+    }
+  ]
+}
