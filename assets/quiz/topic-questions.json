@@ -620,7 +620,7 @@
       "id": "cs-q25",
       "difficulty": "medium-hard",
       "type": "block-choice",
-      "question": "A player should see a heart once for each normal press-and-release of button A. When A is held down long enough, the current program can respond repeatedly. Which replacement program will give the intended one response per click?",
+      "question": "A player makes a greeting badge that should show a heart once each time A is tapped. Which replacement program does this instead of repeatedly checking the button?",
       "code": "FOREVER\n    IF [button A is pressed] THEN\n        SHOW ICON heart\n    END IF\nEND FOREVER",
       "makecode": "basic.forever(function () {\n    if (input.buttonIsPressed(Button.A)) {\n        basic.showIcon(IconNames.Heart)\n    }\n})",
       "options": [
@@ -636,8 +636,8 @@
         "input.onButtonPressed(Button.B, function () {\n    basic.showIcon(IconNames.Heart)\n})"
       ],
       "correct": 0,
-      "hint": "Compare how each candidate behaves when A is clicked and when it is held.",
-      "explanation": "The A-button click handler runs once per normal press-and-release. A forever loop may keep checking a held button, and on start runs only once when the program begins.",
+      "hint": "Think about which programs react to a tap and which run by themselves.",
+      "explanation": "The A-button event runs once for an ordinary tap. A forever loop keeps checking whether A is down, so it may show the heart more than once. On start runs when the device starts; the B event reacts to the wrong button.",
       "preferredView": "blocks",
       "blockOptionModes": [
         "program",

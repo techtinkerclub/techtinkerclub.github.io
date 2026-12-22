@@ -11,6 +11,15 @@ const items=[...Object.values(weekly).filter(w=>!w.locked).flatMap(w=>w.question
 await import('../assets/quiz/module-assignment.js');
 const api=globalThis.TTCModuleAssignments,index=api.validate(catalog,items);
 assert.equal(items.length,194);
+// Ordinary-tap counter regression: the source and key must agree with the child-friendly A, B, A stem.
+const clickCounter=weekly['2'].questions.find(q=>q.id==='w2-q1');
+assert.equal(clickCounter.correct,1);
+assert.equal(clickCounter.options[clickCounter.correct],'2');
+assert.match(clickCounter.question,/tap A, B and A, one at a time/);
+assert.match(clickCounter.code,/SET count TO 0[\s\S]*WHEN BUTTON A PRESSED DO\s+CHANGE count BY 1/);
+assert.match(clickCounter.makecode,/count = 0[\s\S]*input\.onButtonPressed\(Button\.A,[\s\S]*count \+= 1/);
+assert.doesNotMatch(clickCounter.question+' '+clickCounter.hint+' '+clickCounter.explanation,/hold|second|duration/i);
+
 // Curriculum regression guard: titles, conceptual prerequisites and distinct objective mappings.
 assert.equal(catalog.modules[0].title,'Introduction to micro:bit hardware, inputs/outputs and first programs');
 assert.equal(catalog.modules[1].title,'Events, inputs and randomness');
@@ -83,7 +92,8 @@ try {
  await open('?module=m11&activity=practice&embed=1');await check('#qtot','3');await check('.tqc-info','Shortfall: 3');
  await open('?module=m01&activity=practice&level=extension&embed=1');await check('#tqc-root','0 of 6 requested');assert.equal(await page.locator('.tqc-qcard').count(),0);
  await open('?module=m03&activity=checkpoint&embed=1');await check('.tqc-info','Checkpoint');assert.equal(await page.locator('.tqc-hint').count(),0);
+ await open('?week=2');await check('.tqc-qtext',clickCounter.question);await page.locator('.tqc-option').filter({hasText:/^2$/}).click();await page.locator('.tqc-submit').click();await check('#qscore','1');await check('#tqc-fb','Correct!');
  await open('?week=1');await check('.tqc-info',weekly['1'].title);await page.getByRole('button',{name:'By topic',exact:true}).click();await check('.tqc-topic-panel','Computing learning pathway');
  assert.equal(await page.getByRole('button',{name:'By module',exact:true}).count(),1);
- console.log('MODULE_QA: '+tests+' deterministic cases; live Chromium quiz navigation, 12 modules, assignment completion, thin pool, empty extension, checkpoint, legacy week/topic verified.');
+ console.log('MODULE_QA: '+tests+' deterministic cases; live Chromium quiz navigation, 12 modules, assignment completion, thin pool, empty extension, checkpoint, legacy week/topic and revised ordinary-tap counter verified.');
 }finally{await browser.close();await new Promise(r=>server.close(r));}
