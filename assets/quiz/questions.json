@@ -2330,7 +2330,7 @@
           "type": "multiple-choice",
           "difficulty": "medium",
           "question": "After startup completes, how many LEDs are lit?",
-          "code": "ON START\n    CLEAR SCREEN\n    FOR x FROM 0 TO 4 DO\n        PLOT x, 2\n    END FOR\nEND ON START",
+          "code": "ON START\n    CLEAR SCREEN\n    FOR x FROM 0 TO 4 DO\n        PLOT x 2\n    END FOR\nEND ON START",
           "makecode": "basic.clearScreen()\nfor (let x = 0; x <= 4; x++) {\n    led.plot(x, 2)\n}",
           "options": [
             "4",
@@ -2347,8 +2347,8 @@
           "type": "multiple-choice",
           "difficulty": "medium",
           "question": "What number will eventually scroll across the display?",
-          "code": "ON START\n    SET total TO 0\n    FOR i FROM 1 TO 4 DO\n        SET total TO total + i\n    END FOR\n    SHOW NUMBER total\nEND ON START",
-          "makecode": "let total = 0\nfor (let i = 1; i <= 4; i++) {\n    total = total + i\n}\nbasic.showNumber(total)",
+          "code": "ON START\n    SET total TO 0\n    FOR i FROM 0 TO 3 DO\n        SET total TO total + (i + 1)\n    END FOR\n    SHOW NUMBER total\nEND ON START",
+          "makecode": "let total = 0\nfor (let i = 0; i <= 3; i++) {\n    total = total + (i + 1)\n}\nbasic.showNumber(total)",
           "options": [
             "4",
             "6",
@@ -2356,7 +2356,7 @@
             "10"
           ],
           "correct": 3,
-          "hint": "Add each loop value to the previous total.",
+          "hint": "Each iteration adds one more than the loop value (0, 1, 2, 3).",
           "explanation": "The total changes to 1, 3, 6 and 10. It is displayed only after the loop has finished."
         },
         {
@@ -2381,7 +2381,7 @@
           "type": "multiple-choice",
           "difficulty": "medium",
           "question": "The aim is to light exactly the four corner LEDs. Which statement best describes the mistake in this program?",
-          "code": "ON START\n    CLEAR SCREEN\n    PLOT 0, 0\n    PLOT 4, 0\n    PLOT 0, 4\n    PLOT 4, 3\nEND ON START",
+          "code": "ON START\n    CLEAR SCREEN\n    PLOT 0 0\n    PLOT 4 0\n    PLOT 0 4\n    PLOT 4 3\nEND ON START",
           "makecode": "basic.clearScreen()\nled.plot(0, 0)\nled.plot(4, 0)\nled.plot(0, 4)\nled.plot(4, 3)",
           "options": [
             "The first plot should be (1,1).",
@@ -2397,9 +2397,9 @@
           "id": "w12-q6",
           "type": "multiple-choice",
           "difficulty": "medium",
-          "question": "How many times does the program play the C tone after button A is clicked once? Assume the program has finished starting and no further buttons are clicked.",
-          "code": "WHEN BUTTON A PRESSED DO\n    REPEAT 3 TIMES\n        PLAY TONE C FOR 1 beat\n        PLAY TONE D FOR 1 beat\n    END REPEAT\nEND WHEN",
-          "makecode": "input.onButtonPressed(Button.A, function () {\n    for (let index = 0; index < 3; index++) {\n        music.playTone(262, music.beat(BeatFraction.Whole))\n        music.playTone(294, music.beat(BeatFraction.Whole))\n    }\n})",
+          "question": "After button A is clicked once, how many times does the happy icon appear? Assume no other input events occur.",
+          "code": "WHEN BUTTON A PRESSED DO\n    REPEAT 3 TIMES\n        SHOW ICON happy\n        PAUSE 500 ms\n        SHOW ICON sad\n        PAUSE 500 ms\n    END REPEAT\nEND WHEN",
+          "makecode": "input.onButtonPressed(Button.A, function () {\n    for (let index = 0; index < 3; index++) {\n        basic.showIcon(IconNames.Happy)\n        basic.pause(500)\n        basic.showIcon(IconNames.Sad)\n        basic.pause(500)\n    }\n})",
           "options": [
             "2",
             "6",
@@ -2407,8 +2407,8 @@
             "3"
           ],
           "correct": 3,
-          "hint": "Each repetition contains exactly one C and one D.",
-          "explanation": "The sequence is C, D, C, D, C, D. The C tone plays three times."
+          "hint": "Each repetition displays one happy icon and one sad icon.",
+          "explanation": "The sequence is happy, sad, happy, sad, happy, sad. The happy icon appears three times."
         }
       ]
     }
