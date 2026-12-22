@@ -189,7 +189,7 @@
     },
     "w2-q1": {
       "topic": "events",
-      "skill": "knowledge",
+      "skill": "trace/predict",
       "difficulty": "medium"
     },
     "w2-q2": {
@@ -445,7 +445,7 @@
     },
     "w6-q3": {
       "topic": "variables",
-      "skill": "knowledge",
+      "skill": "trace/predict",
       "difficulty": "medium"
     },
     "w6-q4": {
@@ -1104,7 +1104,7 @@
     },
     "cs-q103": {
       "topic": "algorithms",
-      "skill": "arrange",
+      "skill": "trace/predict",
       "difficulty": "medium",
       "secondary": [
         "sequence",
@@ -1113,7 +1113,7 @@
     },
     "cs-q104": {
       "topic": "search-sort",
-      "skill": "arrange",
+      "skill": "trace/predict",
       "difficulty": "hard"
     },
     "cs-q105": {

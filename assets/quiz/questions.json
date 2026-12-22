@@ -7,7 +7,7 @@
       "questions": [
         {
           "id": "w1-q1",
-          "question": "Which statement best describes the role of the microcontroller inside a micro:bit?",
+          "question": "A micro:bit reads the room light, checks whether it is too dark and decides whether to show a warning. Which job is performed by its microcontroller?",
           "type": "multiple-choice",
           "options": [
             "It processes sensor inputs and controls outputs according to your code",
@@ -19,7 +19,7 @@
           "explanation": "The microcontroller is the 'brain' — it runs your program, reading inputs and sending signals to outputs.",
           "definition": "MICROCONTROLLER — a small processor that executes code and manages inputs/outputs in embedded systems.",
           "difficulty": "medium",
-          "hint": "Think of it as the part that actually runs your code and decides what to do next."
+          "hint": "Think about which part of the device carries out the instructions rather than only measuring or displaying information."
         },
         {
           "id": "w1-q2",
@@ -54,7 +54,7 @@
         },
         {
           "id": "w1-q4",
-          "question": "If you upload this code to the micro:bit, what will you see happen and why?",
+          "question": "A noticeboard micro:bit runs the program below. Nobody presses a button. What should a visitor see while it remains powered on?",
           "type": "multiple-choice",
           "code": "FOREVER\n    SHOW TEXT \"Hi\"\nEND FOREVER",
           "options": [
@@ -66,7 +66,9 @@
           "correct": 0,
           "explanation": "Because the text is inside a 'forever' block, it repeats continuously without stopping until the micro:bit is reset or turned off.",
           "difficulty": "medium-hard",
-          "hint": "Does anything in the code tell it to stop?"
+          "hint": "Look at the boundary of the repeating block.",
+          "makecode": "basic.forever(function () {\n    basic.showString(\"Hi\")\n})",
+          "preferredView": "blocks"
         },
         {
           "id": "w1-q5",
@@ -74,18 +76,18 @@
           "type": "multiple-choice",
           "options": [
             "Both input and output, but mainly output",
-            "Only an input device",
-            "A storage device for variables",
-            "A power source for sensors"
+            "Only an output device; it cannot measure anything",
+            "Only an input device; it cannot display information",
+            "A storage device for variables"
           ],
           "correct": 0,
           "explanation": "While the LED matrix can detect light levels, its primary role is to display information — so it’s mainly an output device.",
           "difficulty": "medium-hard",
-          "hint": "Consider how information flows in each of those two uses."
+          "hint": "Consider whether the hardware has only one role or more than one."
         },
         {
           "id": "w1-q6",
-          "question": "Match each term to its definition.",
+          "question": "Match each computing idea to an example from developing a micro:bit game.",
           "type": "drag-drop",
           "terms": [
             "Event",
@@ -93,18 +95,18 @@
             "Debug"
           ],
           "definitions": [
-            "Order of instructions",
-            "Something that triggers code",
-            "Find and fix errors"
+            "Show a score, then wait, then clear the display",
+            "A button click starts the next action",
+            "Find why a point is added twice and correct the program"
           ],
           "correctMatches": [
             1,
             0,
             2
           ],
-          "explanation": "Event triggers code; sequence is order; debug means fix mistakes.",
+          "explanation": "Sequence is the ordered display-wait-clear sequence; an event triggers an action; debugging finds and fixes a fault.",
           "difficulty": "medium",
-          "hint": "Think of a concrete example of each term before matching it."
+          "hint": "Think of the role each example plays in building or running the game."
         },
         {
           "id": "w1-q7",
@@ -124,7 +126,7 @@
         },
         {
           "id": "w1-q8",
-          "question": "A handler displays a smile when it receives the button A event. What behaviour should you expect from the handler?",
+          "question": "The program below is running. You tap A, then leave the device untouched. What does the event handler do?",
           "type": "multiple-choice",
           "options": [
             "It runs repeatedly while A is held down",
@@ -135,23 +137,26 @@
           "correct": 1,
           "explanation": "The event runs for a normal press and release of button A; it does not run continuously.",
           "difficulty": "hard",
-          "hint": "Distinguish a momentary event from continuously reading a button’s state."
+          "hint": "Think about what triggers the handler to run again after the first tap.",
+          "code": "WHEN BUTTON A PRESSED DO\n    SHOW ICON happy\nEND WHEN",
+          "makecode": "input.onButtonPressed(Button.A, function () {\n    basic.showIcon(IconNames.Happy)\n})",
+          "preferredView": "blocks"
         },
         {
           "id": "w1-q9",
-          "question": "What is a program?",
+          "question": "A team wants a micro:bit to start a countdown and show a warning at the end. Which description explains what the program for that device is?",
           "type": "multiple-choice",
           "options": [
-            "A single instruction",
-            "Random blocks",
-            "A set of instructions a computer follows",
-            "An image on the LED matrix"
+            "The physical buttons and LEDs",
+            "The finished warning icon alone",
+            "The instructions the device follows to perform the countdown and warning",
+            "The cable used to transfer a file"
           ],
           "correct": 2,
-          "explanation": "A program is a precise sequence of instructions.",
+          "explanation": "A program is a set of instructions a computer executes. The hardware and the displayed result are not the program.",
           "definition": "PROGRAM — a precise list of instructions a computer follows.",
           "difficulty": "hard",
-          "hint": "Think of a recipe for a computer."
+          "hint": "Distinguish the behaviour being planned, the equipment that carries it out, and the instructions themselves."
         },
         {
           "id": "w1-q10",
@@ -170,22 +175,22 @@
         },
         {
           "id": "w1-q11",
-          "question": "Which example shows input → process → output in the correct order?",
+          "question": "A micro:bit quiz buzzer needs to tell players who answered. Which arrangement of instructions produces a working program?",
           "type": "multiple-choice",
           "options": [
-            "LED → add numbers → button",
-            "Button → compare numbers → show icon",
-            "Speaker → random → LED",
-            "Battery → program → USB"
+            "Show icon → compare button values → read button",
+            "Read button → compare button values → show icon",
+            "Compare button values → show icon → read button",
+            "Read button → show icon → compare button values"
           ],
           "correct": 1,
-          "explanation": "Input (button) → processing/logic → output (display).",
+          "explanation": "Read the input first, process it by comparing values, then report the result through an output.",
           "difficulty": "hard",
-          "hint": "First comes data in, then thinking, then feedback out."
+          "hint": "Imagine trying to decide the result before knowing what the player has done."
         },
         {
           "id": "w1-q12",
-          "question": "Which block would you use to run code continuously during the entire program?",
+          "question": "A room monitor should keep checking the light level and refresh its display even when nobody touches it. Which block should contain the checking and display instructions?",
           "type": "multiple-choice",
           "options": [
             "on start",
@@ -196,7 +201,7 @@
           "correct": 2,
           "explanation": "The forever loop keeps running as long as the program runs.",
           "difficulty": "medium",
-          "hint": "Think of a heartbeat the program always follows."
+          "hint": "The monitoring must keep working long after the welcome message has finished."
         }
       ]
     },
@@ -207,49 +212,52 @@
       "questions": [
         {
           "id": "w2-q1",
-          "question": "When does the code inside the block 'on button A pressed' actually run?",
+          "question": "A click counter starts at zero. You tap and release A in less than a second, then hold A for two seconds and release it, then make another short tap. Leave a short gap between actions. What value does count contain after all three actions?",
           "type": "multiple-choice",
           "options": [
-            "Whenever any button is pressed",
-            "When button A is pressed and released within 1 second",
-            "Every few seconds automatically",
-            "While button A is held down continuously"
+            "3",
+            "2",
+            "1",
+            "0"
           ],
           "correct": 1,
-          "explanation": "For button A, the MakeCode on-button-pressed event runs on a press followed by release within one second. Checking whether a button is held down uses a different block.",
+          "explanation": "The two short taps each trigger the event. The two-second hold does not satisfy the normal press-and-release event, so count becomes 2.",
           "difficulty": "medium",
-          "hint": "It listens for one exact action on one button."
+          "hint": "Think about how this event defines a normal tap, and do not count a continuous reading of the held button.",
+          "code": "ON START\n    SET count TO 0\nEND ON START\nWHEN BUTTON A PRESSED DO\n    CHANGE count BY 1\nEND WHEN",
+          "makecode": "let count = 0\ninput.onButtonPressed(Button.A, function () {\n    count += 1\n})",
+          "preferredView": "pseudo"
         },
         {
           "id": "w2-q2",
-          "question": "What does 'random 1 to 6' give you?",
+          "question": "A virtual die uses the random number command with bounds 1 and 6. Which result set can it produce from repeated rolls?",
           "type": "multiple-choice",
           "options": [
-            "Always 6",
-            "Always 1",
-            "Any whole number from 1 to 6",
-            "A decimal number"
+            "Whole numbers 0 to 6",
+            "Whole numbers 1 to 5",
+            "Whole numbers 1 to 6",
+            "Any decimal number between 1 and 6"
           ],
           "correct": 2,
-          "explanation": "It behaves like a fair six-sided die.",
+          "explanation": "The MakeCode random integer includes both endpoints, so each integer from 1 through 6 is possible.",
           "definition": "RANDOM — the computer chooses by chance from a range.",
           "difficulty": "easy",
-          "hint": "Think dice."
+          "hint": "Consider whether the two values given to the random integer block are included."
         },
         {
           "id": "w2-q3",
-          "question": "What is an event in programming?",
+          "question": "A buzzer game does nothing until a player presses a button, at which point it runs a short sequence of instructions. What is the button press an example of in programming?",
           "type": "multiple-choice",
           "options": [
-            "A type of sensor",
-            "A mistake in code",
-            "Something that triggers code to run",
-            "A kind of loop"
+            "A stored variable",
+            "A processing error",
+            "An event",
+            "A repeated loop"
           ],
           "correct": 2,
           "explanation": "Events trigger code when they occur (press, shake, start).",
           "difficulty": "easy",
-          "hint": "It’s the “when” that makes code start."
+          "hint": "Ask whether this describes code running, data stored in memory, or something that causes the code to run."
         },
         {
           "id": "w2-q4",
@@ -284,7 +292,7 @@
         },
         {
           "id": "w2-q6",
-          "question": "If a die is rolled 60 times, about how many 3s would you expect?",
+          "question": "A fair virtual die is rolled 60 times. Over many such experiments, about how many 3s would you expect per experiment?",
           "type": "multiple-choice",
           "options": [
             "About 5",
@@ -293,13 +301,13 @@
             "About 30"
           ],
           "correct": 1,
-          "explanation": "Expected frequency ≈ total × probability = 60 × 1/6 = 10.",
+          "explanation": "Each of six faces is equally likely, so the expected count is 60 ÷ 6 = 10. A real set of 60 random rolls may contain more or fewer than 10 threes.",
           "difficulty": "medium",
-          "hint": "Multiply the number of trials by the chance."
+          "hint": "Imagine the 60 rolls were distributed evenly among the six faces. Real results may vary."
         },
         {
           "id": "w2-q7",
-          "question": "Which block lets you react to shaking the micro:bit?",
+          "question": "A handheld game should roll the virtual die when the player moves the micro:bit rapidly back and forth, without touching either button. Which block should contain the rolling code?",
           "type": "multiple-choice",
           "options": [
             "on shake",
@@ -310,11 +318,11 @@
           "correct": 0,
           "explanation": "The accelerometer triggers the shake event.",
           "difficulty": "medium",
-          "hint": "It’s tied to the accelerometer."
+          "hint": "Think about which event can be triggered by physical movement rather than a button."
         },
         {
           "id": "w2-q8",
-          "question": "Match the event to when it triggers.",
+          "question": "Match each block to a job you might give it in a game.",
           "type": "drag-drop",
           "terms": [
             "on start",
@@ -323,10 +331,10 @@
             "forever"
           ],
           "definitions": [
-            "Runs once when the program starts",
-            "Runs after a normal press and release of A",
-            "Runs when a shake gesture is detected",
-            "Runs continuously"
+            "Reset the score as soon as a new program starts",
+            "Add a point after the player gives A a normal tap",
+            "Reset the board after a quick physical jolt",
+            "Keep checking the brightness throughout the game"
           ],
           "correctMatches": [
             0,
@@ -334,13 +342,13 @@
             2,
             3
           ],
-          "explanation": "Startup runs once, a button click and a shake are separate input events, and forever repeats.",
+          "explanation": "Startup initialises the score, the A event responds to the tap, the shake gesture responds to movement, and forever keeps checking light.",
           "difficulty": "medium",
-          "hint": "Consider whether each behaviour is controlled by starting the program, a detected input, or repetition."
+          "hint": "Imagine when each job should happen and whether it needs to happen again without input."
         },
         {
           "id": "w2-q9",
-          "question": "What message might the micro:bit show when you press Button A?",
+          "question": "This game randomly assigns a player to one of two groups. After one A click, which description covers all possible outputs?",
           "type": "multiple-choice",
           "code": "WHEN BUTTON A PRESSED DO\n    SET x TO [random number from 1 to 10]\n    IF x > 5 THEN\n        SHOW TEXT \"Big\"\n    ELSE\n        SHOW TEXT \"Small\"\n    END IF\nEND WHEN",
           "options": [
@@ -352,11 +360,11 @@
           "correct": 0,
           "explanation": "Each time you press A, a random number 1–10 is picked. If that number is greater than 5, 'Big' appears; otherwise 'Small'.",
           "difficulty": "medium-hard",
-          "hint": "Remember: '>' means greater than."
+          "hint": "Try a possible random value on either side of the comparison boundary."
         },
         {
           "id": "w2-q10",
-          "question": "What is shown for this coin flip?",
+          "question": "A micro:bit is used as a virtual coin. After one normal B click, which description covers every possible result?",
           "type": "multiple-choice",
           "code": "WHEN BUTTON B PRESSED DO\n    SET flip TO [random number from 0 to 1]\n    IF flip = 0 THEN\n        SHOW TEXT \"Heads\"\n    ELSE\n        SHOW TEXT \"Tails\"\n    END IF\nEND WHEN",
           "options": [
@@ -372,7 +380,7 @@
         },
         {
           "id": "w2-q11",
-          "question": "When Button A is pressed, the two numbers shown can be different. Why?",
+          "question": "A player needs two independent dice values. The program below shows two numbers after a tap of A. Why can those two numbers be different?",
           "type": "multiple-choice",
           "code": "WHEN BUTTON A PRESSED DO\n    SHOW NUMBER [random number from 1 to 6]\n    SHOW NUMBER [random number from 1 to 6]\nEND WHEN",
           "options": [
@@ -384,7 +392,7 @@
           "correct": 0,
           "explanation": "The program asks for a new random number twice. The results can be different or the same; either is possible.",
           "difficulty": "hard",
-          "hint": "Does the code reuse the first random value or call it again?"
+          "hint": "Compare the number of times the random-number operation runs with the number of displayed values."
         },
         {
           "id": "w2-q12",
@@ -411,7 +419,7 @@
       "questions": [
         {
           "id": "w3-q1",
-          "question": "What does the else part of an if–else do?",
+          "question": "A temperature monitor uses IF to show a warning when a test succeeds. When should the instructions inside its ELSE branch execute?",
           "type": "multiple-choice",
           "options": [
             "Runs when the if is true",
@@ -422,7 +430,7 @@
           "correct": 1,
           "explanation": "Else handles the “otherwise” case when the if condition isn’t met.",
           "difficulty": "easy",
-          "hint": "Think: backup plan."
+          "hint": "An if–else chooses between two sets of instructions; trace which one is reached for each possible result of the test."
         },
         {
           "id": "w3-q2",
@@ -442,7 +450,7 @@
         },
         {
           "id": "w3-q3",
-          "question": "The micro:bit picks a random number 1 to 3 to play Rock–Paper–Scissors. What must the code do next to decide who wins?",
+          "question": "A Rock–Paper–Scissors game has recorded the player's move and generated the micro:bit's move. What must the program do before announcing a winner?",
           "type": "multiple-choice",
           "options": [
             "Use if–else blocks to compare your choice and the random pick",
@@ -453,11 +461,11 @@
           "correct": 0,
           "explanation": "After choosing randomly, the program compares both choices using if–else logic.",
           "difficulty": "medium-hard",
-          "hint": "How does the program decide which move wins?"
+          "hint": "A random number selects a move but does not by itself tell you whether that move wins."
         },
         {
           "id": "w3-q4",
-          "question": "When button A is pressed, what message appears for x = 7?",
+          "question": "A game's A-button event sets a value and classifies it. After one normal A click, what is displayed?",
           "type": "multiple-choice",
           "code": "WHEN BUTTON A PRESSED DO\n    SET x TO 7\n    IF x > 5 THEN\n        SHOW TEXT \"Big\"\n    ELSE\n        SHOW TEXT \"Small\"\n    END IF\nEND WHEN",
           "options": [
@@ -469,11 +477,13 @@
           "correct": 0,
           "explanation": "7 > 5 is true, so it shows “Big”.",
           "difficulty": "medium",
-          "hint": "Evaluate the comparison before deciding which branch runs."
+          "hint": "Evaluate the comparison before deciding which branch runs.",
+          "makecode": "input.onButtonPressed(Button.A, function () {\n    let x = 7\n    if (x > 5) {\n        basic.showString(\"Big\")\n    } else {\n        basic.showString(\"Small\")\n    }\n})",
+          "preferredView": "blocks"
         },
         {
           "id": "w3-q5",
-          "question": "What’s the output if number = 5?",
+          "question": "A game compares the player's number with its target of 5. What is displayed when the program below runs?",
           "type": "multiple-choice",
           "code": "SET number TO 5\nIF number < 5 THEN\n    SHOW TEXT \"Low\"\nELSE IF number = 5 THEN\n    SHOW TEXT \"Equal\"\nELSE\n    SHOW TEXT \"High\"\nEND IF",
           "options": [
@@ -485,7 +495,7 @@
           "correct": 1,
           "explanation": "The second condition matches exactly.",
           "difficulty": "medium",
-          "hint": "Check the exact equality branch."
+          "hint": "Follow the tests in order, and do not continue into later branches after locating the matching one."
         },
         {
           "id": "w3-q6",
@@ -495,7 +505,7 @@
             "1/2",
             "1/3",
             "1/6",
-            "Depends on the day"
+            "1/4"
           ],
           "correct": 0,
           "explanation": "A fair coin has two equally likely outcomes.",
@@ -504,7 +514,7 @@
         },
         {
           "id": "w3-q7",
-          "question": "Which condition correctly checks for a tie?",
+          "question": "A Rock–Paper–Scissors game should report a tie whenever the moves match, not just for Rock. Which condition works for every possible pair?",
           "type": "multiple-choice",
           "code": "SET player TO \"Rock\"\nSET computer TO \"Rock\"\nIF ____ THEN\n    SHOW TEXT \"Tie!\"\nEND IF",
           "options": [
@@ -546,7 +556,7 @@
         },
         {
           "id": "w3-q9",
-          "question": "What does it show when A is pressed?",
+          "question": "A dice game displays a special reward icon for one result. After a normal A click, which description covers all possible displays?",
           "type": "multiple-choice",
           "code": "WHEN BUTTON A PRESSED DO\n    SET roll TO [random number from 1 to 6]\n    IF roll = 6 THEN\n        SHOW ICON happy\n    ELSE\n        SHOW NUMBER roll\n    END IF\nEND WHEN",
           "options": [
@@ -558,11 +568,11 @@
           "correct": 2,
           "explanation": "It branches on a special case: a roll of 6 shows the happy icon.",
           "difficulty": "hard",
-          "hint": "Which value triggers the special icon?"
+          "hint": "Try tracing the program for two different outcomes of the random draw."
         },
         {
           "id": "w3-q10",
-          "question": "What will the display show?",
+          "question": "Two players A and B finish a game with scores a and b. The program announces the winner or an equal score. What appears when it runs?",
           "type": "multiple-choice",
           "code": "SET a TO 3\nSET b TO 7\nIF a > b THEN\n    SHOW TEXT \"A\"\nELSE IF a = b THEN\n    SHOW TEXT \"Equal\"\nELSE\n    SHOW TEXT \"B\"\nEND IF",
           "options": [
@@ -574,27 +584,27 @@
           "correct": 2,
           "explanation": "3 > 7 is false; 3 = 7 is false; it falls through to “B”.",
           "difficulty": "hard",
-          "hint": "Compare 3 and 7 in order."
+          "hint": "Test the conditions in order using the two stored scores."
         },
         {
           "id": "w3-q11",
-          "question": "Why can’t this ever show \"B\"?",
+          "question": "A quiz should show A for scores of 90 or above, B for scores 70–89 and C below 70. In the code below, you can change n to test any score. Why is B never displayed?",
           "type": "multiple-choice",
           "code": "SET n TO 90\nIF n >= 90 THEN\n    SHOW TEXT \"A\"\nELSE IF n >= 90 THEN\n    SHOW TEXT \"B\"\nELSE\n    SHOW TEXT \"C\"\nEND IF",
           "options": [
-            "Because the second condition repeats the first",
-            "Because n isn’t a number",
-            "Because else must come first",
-            "Because >= doesn’t work"
+            "The second test repeats the first, so it can never be selected",
+            "The tests are evaluated in reverse order",
+            "The value 90 causes every text instruction to be skipped",
+            "The ELSE branch always runs, even after a previous branch succeeds"
           ],
           "correct": 0,
-          "explanation": "The second branch is unreachable since it duplicates the first condition.",
+          "explanation": "If n is at least 90, the first branch runs. If it is below 90, the repeated second test is false. A lower threshold such as n >= 70 belongs in the second test.",
           "difficulty": "hard",
-          "hint": "Try following both conditions for a value below the threshold and for a value at or above it."
+          "hint": "Try a score of 80 and a score of 95, then follow the order of the tests."
         },
         {
           "id": "w3-q12",
-          "question": "What message appears when the code runs?",
+          "question": "A garden-club display recommends an outdoor activity only under suitable light and temperature conditions. What does the device show when it runs this program?",
           "type": "multiple-choice",
           "code": "SET temp TO 20\nSET light TO 30\nIF temp >= 18 AND light >= 50 THEN\n    SHOW TEXT \"Go Outside\"\nELSE\n    SHOW TEXT \"Stay In\"\nEND IF",
           "options": [
@@ -606,7 +616,7 @@
           "correct": 1,
           "explanation": "Both conditions must be true; light is too low.",
           "difficulty": "hard",
-          "hint": "and means both must pass."
+          "hint": "Check each comparison separately before evaluating the complete Boolean condition."
         }
       ]
     },
@@ -632,7 +642,7 @@
         },
         {
           "id": "w4-q2",
-          "question": "What does 'change score by 5' do if score was 10?",
+          "question": "A player has scored 10 points and earns a 5-point bonus. The game uses CHANGE score BY 5. What value is now stored in score?",
           "type": "multiple-choice",
           "options": [
             "Sets it to 5",
@@ -643,11 +653,11 @@
           "correct": 2,
           "explanation": "It adds 5 to the current value: 10 + 5 = 15.",
           "difficulty": "easy",
-          "hint": "This operation adds, it doesn’t replace."
+          "hint": "Decide what happens to the number that was already stored."
         },
         {
           "id": "w4-q3",
-          "question": "In a micro:bit program, what does a threshold represent?",
+          "question": "A monitor turns on a light warning whenever the reading drops below 100. In that decision, what does the value 100 represent?",
           "type": "multiple-choice",
           "options": [
             "A limit value that decides when something should happen",
@@ -658,7 +668,7 @@
           "correct": 0,
           "explanation": "A threshold is a boundary value used to trigger an action — for example, if light level < 100, turn on a torch.",
           "difficulty": "medium",
-          "hint": "It’s the line between 'go' and 'stop' conditions."
+          "hint": "Consider how it helps the code decide whether to switch from one behaviour to another."
         },
         {
           "id": "w4-q4",
@@ -674,11 +684,11 @@
           "correct": 1,
           "explanation": "The condition is false when light_level = 80, so it shows 'OK'.",
           "difficulty": "hard",
-          "hint": "Which branch runs when the condition is false?"
+          "hint": "Compare the recorded reading with the chosen limit before deciding which block runs."
         },
         {
           "id": "w4-q5",
-          "question": "What is health after running?",
+          "question": "A game processes a hit and then a power-up. What is the stored health after all three instructions finish?",
           "type": "multiple-choice",
           "code": "SET health TO 100\nCHANGE health BY -20\nSET health TO health * 2",
           "options": [
@@ -690,11 +700,13 @@
           "correct": 2,
           "explanation": "100 - 20 = 80; 80 × 2 = 160.",
           "difficulty": "medium",
-          "hint": "Apply steps in order."
+          "hint": "Apply steps in order.",
+          "makecode": "let health = 100\nhealth += -20\nhealth = health * 2",
+          "preferredView": "pseudo"
         },
         {
           "id": "w4-q6",
-          "question": "Match each variable operation to its effect.",
+          "question": "Each instruction below is tested separately with score initially 6. Match it to the resulting value in score.",
           "type": "drag-drop",
           "terms": [
             "set score to 10",
@@ -703,10 +715,10 @@
             "set score to 0"
           ],
           "definitions": [
-            "Makes score 10",
-            "Adds 5 to score",
-            "Adds 1 to score",
-            "Resets score to 0"
+            "10",
+            "11",
+            "7",
+            "0"
           ],
           "correctMatches": [
             0,
@@ -714,13 +726,13 @@
             2,
             3
           ],
-          "explanation": "“set” replaces the value; “change by” adds/subtracts.",
+          "explanation": "The first assigns 10. The second adds 5 to 6 and gets 11. The third adds 1 to 6 and gets 7. The last assigns 0.",
           "difficulty": "medium",
-          "hint": "Replace vs. add."
+          "hint": "Restart from the same initial score for each one; do not carry forward the preceding result."
         },
         {
           "id": "w4-q7",
-          "question": "What will display when temp = 35?",
+          "question": "A classroom monitor's temperature reading is 35°C for this check. What appears on its display?",
           "type": "multiple-choice",
           "code": "SET temp TO [temperature]\nSET threshold TO 30\nIF temp > threshold THEN\n    SHOW TEXT \"Too Hot!\"\nELSE\n    SHOW TEXT \"OK\"\nEND IF",
           "options": [
@@ -732,11 +744,13 @@
           "correct": 0,
           "explanation": "35 > 30 is true, so it shows 'Too Hot!'.",
           "difficulty": "medium",
-          "hint": "Compare the numbers directly."
+          "hint": "Compare the numbers directly.",
+          "makecode": "let temp = input.temperature()\nlet threshold = 30\nif (temp > threshold) {\n    basic.showString(\"Too Hot!\")\n} else {\n    basic.showString(\"OK\")\n}",
+          "preferredView": "pseudo"
         },
         {
           "id": "w4-q8",
-          "question": "A room monitor must take a fresh reading whenever the lamp is covered or uncovered. Which line should run before comparing the variable light against its threshold?",
+          "question": "A room monitor should use a fresh light reading each time the check below runs, rather than an old value or another sensor. Which line belongs in the blank?",
           "type": "multiple-choice",
           "options": [
             "SET light TO [light level]",
@@ -747,7 +761,8 @@
           "correct": 0,
           "explanation": "The command stores the live sensor reading into the variable.",
           "difficulty": "medium-hard",
-          "hint": "Check whether the value on the right could change when the room lighting changes."
+          "hint": "Think about which data source responds to a change in room lighting and where that reading must be stored.",
+          "code": "____\nIF light < 50 THEN\n    SHOW TEXT \"Dark\"\nELSE\n    SHOW TEXT \"Light\"\nEND IF"
         },
         {
           "id": "w4-q9",
@@ -760,7 +775,7 @@
             "The USB cable"
           ],
           "correct": 0,
-          "explanation": "We use the micro:bit’s onboard sensor.",
+          "explanation": "The micro:bit has a temperature sensor built into its processor. The reading can be used as an estimate of the temperature around the device; no separate sensor is required.",
           "difficulty": "hard",
           "hint": "Think about which hardware is capable of supplying a reading directly."
         },
@@ -798,7 +813,7 @@
         },
         {
           "id": "w4-q12",
-          "question": "What does the code display?",
+          "question": "A game gives a points bonus and then applies a multiplier. What number is displayed after the instructions finish?",
           "type": "multiple-choice",
           "code": "SET points TO 10\nCHANGE points BY 15\nSET points TO points * 2\nSHOW NUMBER points",
           "options": [
@@ -810,7 +825,9 @@
           "correct": 1,
           "explanation": "10 + 15 = 25; 25 × 2 = 50.",
           "difficulty": "hard",
-          "hint": "Follow each step carefully."
+          "hint": "Follow each step carefully.",
+          "makecode": "let points = 10\npoints += 15\npoints = points * 2\nbasic.showNumber(points)",
+          "preferredView": "pseudo"
         }
       ]
     },
@@ -821,18 +838,18 @@
       "questions": [
         {
           "id": "w5-q1",
-          "question": "What does a FOREVER loop do?",
+          "question": "A badge should keep flashing a heart for as long as the program is running, without waiting for another button press. Which control block is best?",
           "type": "multiple-choice",
           "options": [
-            "Runs once",
-            "Runs a fixed number of times",
-            "Keeps running continuously",
-            "Never runs"
+            "A REPEAT 1 TIMES loop",
+            "A REPEAT 5 TIMES loop",
+            "A FOREVER loop",
+            "A WHILE loop that checks whether button A is held"
           ],
           "correct": 2,
           "explanation": "It repeats as long as the program is active.",
           "difficulty": "easy",
-          "hint": "Think: the main heartbeat of a game."
+          "hint": "Consider what would make each choice stop repeating."
         },
         {
           "id": "w5-q2",
@@ -854,22 +871,22 @@
         },
         {
           "id": "w5-q3",
-          "question": "What is an ITERATION?",
+          "question": "In a loop, what does an iteration mean?",
           "type": "multiple-choice",
           "options": [
-            "A type of sprite",
+            "The total time spent repeating the loop",
             "One pass through the loop",
-            "A kind of bug",
-            "A timing unit"
+            "The test that decides whether a loop repeats",
+            "Several separate loops running at once"
           ],
           "correct": 1,
           "explanation": "Each cycle of a loop is an iteration.",
           "difficulty": "easy",
-          "hint": "Imagine stepping through a dance routine once."
+          "hint": "Imagine a short dance routine that is repeated several times."
         },
         {
           "id": "w5-q4",
-          "question": "What will this code make the micro:bit do?",
+          "question": "A micro:bit badge runs this animation. Which pattern appears on the LED display?",
           "type": "multiple-choice",
           "code": "FOREVER\n    REPEAT 5 TIMES\n        SHOW ICON heart\n        PAUSE 200 ms\n        SHOW ICON small_heart\n        PAUSE 200 ms\n    END REPEAT\n    CLEAR SCREEN\n    PAUSE 800 ms\nEND FOREVER",
           "options": [
@@ -881,7 +898,9 @@
           "correct": 1,
           "explanation": "The inner 'repeat 5' loop creates five quick heartbeats; the outer 'forever' repeats the pattern.",
           "difficulty": "medium-hard",
-          "hint": "Think about how the inner loop runs inside the forever loop."
+          "hint": "Think about how the inner loop runs inside the forever loop.",
+          "makecode": "basic.forever(function () {\n    for (let index = 0; index < 5; index++) {\n        basic.showIcon(IconNames.Heart)\n        basic.pause(200)\n        basic.showIcon(IconNames.SmallHeart)\n        basic.pause(200)\n    }\n    basic.clearScreen()\n    basic.pause(800)\n})",
+          "preferredView": "blocks"
         },
         {
           "id": "w5-q5",
@@ -903,22 +922,22 @@
         },
         {
           "id": "w5-q6",
-          "question": "What does reading the micro:bit's elapsed running time in milliseconds help with?",
+          "question": "A reaction-time game reads the micro:bit's elapsed running time in milliseconds. What can that value help the program measure?",
           "type": "multiple-choice",
           "options": [
-            "Drawing sprites only",
-            "Measuring time between actions for smooth speed control",
-            "Changing the screen size",
-            "Fixing syntax errors"
+            "The number of button presses since startup",
+            "The time between two button presses",
+            "The number of LEDs currently lit",
+            "The current temperature"
           ],
           "correct": 1,
-          "explanation": "Reading the elapsed running time (for example, MakeCode running time (ms)) lets you measure intervals and control the timing of actions.",
+          "explanation": "Subtract the time recorded for the first press from the time recorded for the second. The difference is the time between the presses.",
           "difficulty": "medium",
-          "hint": "Think: timers and intervals."
+          "hint": "Think about recording a value at two separate events and comparing them."
         },
         {
           "id": "w5-q7",
-          "question": "What movement happens on the LED screen?",
+          "question": "A game creates a dot on the screen using a sprite. How does the dot move when the program runs?",
           "type": "multiple-choice",
           "code": "SET sprite TO CREATE SPRITE AT (0, 2)\nREPEAT 4 TIMES\n    CHANGE sprite X BY 1\n    PAUSE 150 ms\nEND REPEAT",
           "options": [
@@ -930,7 +949,9 @@
           "correct": 1,
           "explanation": "Changing x by +1 four times moves it 4 columns to the right.",
           "difficulty": "medium-hard",
-          "hint": "Positive x goes right; negative x goes left."
+          "hint": "Positive x goes right; negative x goes left.",
+          "makecode": "let sprite = game.createSprite(0, 2)\nfor (let index = 0; index < 4; index++) {\n    sprite.change(LedSpriteProperty.X, 1)\n    basic.pause(150)\n}",
+          "preferredView": "blocks"
         },
         {
           "id": "w5-q8",
@@ -960,7 +981,7 @@
         },
         {
           "id": "w5-q9",
-          "question": "How many times will it run?",
+          "question": "How many numbers does the program display before the loop finishes?",
           "type": "multiple-choice",
           "code": "SET c TO 10\nWHILE c > 5 DO\n    SHOW NUMBER c\n    CHANGE c BY -2\nEND WHILE",
           "options": [
@@ -978,25 +999,25 @@
         },
         {
           "id": "w5-q10",
-          "question": "This loop is part of a game timer. What happens when the code runs?",
+          "question": "A game timer should count down to zero and finish, but the code has a mistake. What actually happens when it runs?",
           "type": "multiple-choice",
           "code": "SET counter TO 9\nWHILE counter > 0 DO\n    IF counter < 0 THEN\n        CHANGE counter BY -1\n    END IF\n    PAUSE 100 ms\nEND WHILE",
           "options": [
-            "Counts to 0 and stops",
-            "Infinite loop",
-            "Runs exactly 9 times",
-            "Crashes immediately"
+            "The counter reaches zero and the loop finishes",
+            "The loop repeats without ever reaching zero",
+            "The loop runs exactly nine times",
+            "The loop finishes after its first pass"
           ],
           "correct": 1,
           "explanation": "Inside the loop, counter never changes because counter < 0 is never true. It stays 9, so counter > 0 is always true and the while-loop never ends.",
-          "hint": "Does the if condition ever become true?",
+          "hint": "Record the counter value during the first pass. Then decide what will happen on the next pass.",
           "difficulty": "hard"
         },
         {
           "id": "w5-q11",
-          "question": "What is printed at the end?",
+          "question": "A game calculates a bonus and displays it. What number will the display show?",
           "type": "multiple-choice",
-          "code": "SET s TO 0\nFOR i FROM 1 TO 4 DO\n    CHANGE s BY i\nEND FOR\nSHOW NUMBER s",
+          "code": "SET bonus TO 0\nFOR i FROM 1 TO 4 DO\n    CHANGE bonus BY i\nEND FOR\nSHOW NUMBER bonus",
           "options": [
             "4",
             "6",
@@ -1004,9 +1025,9 @@
             "12"
           ],
           "correct": 2,
-          "explanation": "1+2+3+4 = 10.",
+          "explanation": "The bonus starts at 0 and becomes 1, 3, 6 and 10. The final displayed bonus is 10.",
           "difficulty": "hard",
-          "hint": "Add the range 1..4."
+          "hint": "Record the value of bonus after each pass."
         },
         {
           "id": "w5-q12",
@@ -1033,7 +1054,7 @@
       "questions": [
         {
           "id": "w6-q1",
-          "question": "A loop updates a sprite once per iteration and then pauses for 80 ms. Approximately how many updates happen in 2 seconds?",
+          "question": "A game updates a sprite once per loop, with an 80 ms pause after each update. Ignoring other processing time, approximately how many updates happen in 2 seconds?",
           "type": "multiple-choice",
           "options": [
             "20",
@@ -1064,56 +1085,57 @@
         },
         {
           "id": "w6-q3",
-          "question": "A program increments the score when an event occurs. It begins with score = 3 and speed = 200 ms. The event happens 7 times; each time the score increments by 1 and the speed decreases by 10. What are the final values?",
+          "question": "A game simulates seven successful jumps. What are the score and the pause between obstacle updates after the code finishes?",
           "type": "multiple-choice",
           "options": [
-            "score = 7, speed = 130",
-            "score = 10, speed = 130",
-            "score = 10, speed = 120",
-            "score = 7, speed = 120"
+            "score = 7, pause_ms = 130",
+            "score = 10, pause_ms = 130",
+            "score = 10, pause_ms = 120",
+            "score = 7, pause_ms = 120"
           ],
           "correct": 1,
-          "explanation": "Increment means increase — the score goes from 3 up to 10 (3 + 7 = 10). Each time the event happens, speed goes down by 10, so 200 − 70 = 130 ms.",
+          "explanation": "The score increases seven times: 3 + 7 = 10. The pause becomes 200 − (7 × 10) = 130 ms.",
           "difficulty": "medium",
-          "hint": "Increment means 'increase by' — think about how both values change each event."
+          "hint": "Track both variables, remembering their starting values.",
+          "code": "SET score TO 3\nSET pause_ms TO 200\nREPEAT 7 TIMES\n    CHANGE score BY 1\n    CHANGE pause_ms BY -10\nEND REPEAT"
         },
         {
           "id": "w6-q4",
-          "question": "Look at this game loop (sprite, obstacle and score are already set up). What happens when the sprite touches an obstacle and GAME OVER is called?",
+          "question": "A learner expects this game to continue displaying their own score after a collision. The sprite, obstacle and score are already set up. What actually happens when the sprite touches the obstacle?",
           "type": "multiple-choice",
           "code": "FOREVER\n    MOVE sprite BY 1\n    IF sprite IS TOUCHING obstacle THEN\n        GAME OVER\n    END IF\n    SHOW NUMBER score\nEND FOREVER",
           "options": [
-            "The normal score display continues after game over",
-            "The score keeps updating as normal forever",
+            "The game ends and displays only the separate score variable",
+            "The game restarts automatically",
             "The game ends and MakeCode shows its game-over score",
-            "The loop automatically starts a new game"
+            "Only the sprite's movement stops; ordinary display code continues as before"
           ],
           "correct": 2,
           "explanation": "MakeCode's game-over block ends the game and displays its score. Do not rely on ordinary game-loop display code running after it.",
           "difficulty": "hard",
-          "hint": "When the game ends, does the micro:bit still keep running the forever loop?"
+          "hint": "Trace which instructions run after the collision condition first becomes true."
         },
         {
           "id": "w6-q5",
-          "question": "The program below checks the light level and the held state of button A. Which combination of readings will play the tone?",
+          "question": "A light-sensitive warning device uses the program below. In which test case does the device play a tone?",
           "type": "multiple-choice",
           "code": "IF [light level] < 50 AND [button A is pressed] THEN\n    PLAY TONE 440 Hz FOR 200 ms\nELSE\n    STOP ALL SOUNDS\nEND IF",
           "options": [
-            "Only when it’s dark and Button A is pressed",
-            "Whenever it’s dark, even if Button A isn’t pressed",
-            "Whenever Button A is pressed, no matter the light",
-            "It never plays because the light test comes first"
+            "Light level 40; button A held down",
+            "Light level 40; button A released",
+            "Light level 60; button A held down",
+            "Light level 50; button A held down"
           ],
           "correct": 0,
-          "explanation": "Both conditions must be true at the same time — dark and button pressed — for the alarm to play. The 'and' block joins two tests together.",
+          "explanation": "Only the first test satisfies both conditions: 40 is less than 50 and button A is held down. At exactly 50, the light condition is false.",
           "difficulty": "medium-hard",
-          "hint": "Try each combination against the complete Boolean test."
+          "hint": "Evaluate the complete Boolean test for each pair of readings."
         },
         {
           "id": "w6-q6",
-          "question": "What is the value of c after the loop finishes?",
+          "question": "A game calculates a player's score. What is its value after the loop finishes?",
           "type": "multiple-choice",
-          "code": "SET c TO 1\nREPEAT 5 TIMES\n    CHANGE c BY 2\nEND REPEAT",
+          "code": "SET score TO 1\nREPEAT 5 TIMES\n    CHANGE score BY 2\nEND REPEAT",
           "options": [
             "7",
             "9",
@@ -1121,15 +1143,15 @@
             "12"
           ],
           "correct": 2,
-          "explanation": "c increases by 2 five times: 1 + 10 = 11.",
+          "explanation": "The score increases by 2 five times: 1 + 10 = 11.",
           "difficulty": "medium",
-          "hint": "Repeated addition.",
-          "makecode": "let c = 1\nfor (let index = 0; index < 5; index++) {\n    c += 2\n}",
+          "hint": "Keep track of the score after each repetition.",
+          "makecode": "let score = 1\nfor (let index = 0; index < 5; index++) {\n    score += 2\n}",
           "preferredView": "blocks"
         },
         {
           "id": "w6-q7",
-          "question": "About how many times does count increase during ~1 second of running?",
+          "question": "A stopwatch program counts passes through this loop. Approximately how many times does count increase? Ignore small processing delays.",
           "type": "multiple-choice",
           "code": "SET count TO 0\nSET start_ms TO [runtime ms]\nWHILE [runtime ms] < start_ms + 1000 DO\n    CHANGE count BY 1\n    PAUSE 50 ms\nEND WHILE",
           "options": [
@@ -1161,30 +1183,30 @@
         },
         {
           "id": "w6-q9",
-          "question": "After the loop, what are x and dir?",
+          "question": "A program calculates the column of a dot that bounces between the left and right edges of the display. After the loop, what are x and direction?",
           "type": "multiple-choice",
-          "code": "SET x TO 2\nSET dir TO 1\nREPEAT 6 TIMES\n    IF x = 4 THEN\n        SET dir TO -1\n    END IF\n    IF x = 0 THEN\n        SET dir TO 1\n    END IF\n    CHANGE x BY dir\nEND REPEAT",
+          "code": "SET x TO 2\nSET direction TO 1\nREPEAT 6 TIMES\n    IF x = 4 THEN\n        SET direction TO -1\n    END IF\n    IF x = 0 THEN\n        SET direction TO 1\n    END IF\n    CHANGE x BY direction\nEND REPEAT",
           "options": [
-            "x = 0, dir = -1",
-            "x = 0, dir = +1",
-            "x = 2, dir = -1",
-            "x = 4, dir = -1"
+            "x = 0, direction = -1",
+            "x = 0, direction = +1",
+            "x = 2, direction = -1",
+            "x = 4, direction = -1"
           ],
           "correct": 0,
-          "explanation": "Trace: 2→3→4 (flip next)→3→2→1→0; after 6 steps, x = 0 and dir is -1 (flip would occur next).",
+          "explanation": "The positions are 2→3→4→3→2→1→0. The direction is still -1 on arrival at column 0; it would change on the next pass.",
           "difficulty": "hard",
-          "hint": "Check when dir flips: before or after moving?"
+          "hint": "Check when direction changes: before or after x changes?"
         },
         {
           "id": "w6-q10",
-          "question": "Why is score always 0 at the end of each completed forever-loop iteration?",
+          "question": "A game score should accumulate whenever button A is held during a loop check. Instead it is always 0 at the end of each pass. Which statement explains the fault?",
           "type": "multiple-choice",
           "code": "ON START\n    SET score TO 0\nEND ON START\nFOREVER\n    IF [button A is pressed] THEN\n        CHANGE score BY 1\n    END IF\n    SET score TO 0\nEND FOREVER",
           "options": [
-            "The event never happens",
-            "The score is reset to 0 every loop iteration",
-            "Variables cannot be changed inside forever",
-            "The change block only works once"
+            "A held button cannot be tested inside a loop",
+            "The final instruction replaces the score on every pass",
+            "The increase happens only when the program starts",
+            "The IF statement stops the loop after one pass"
           ],
           "correct": 1,
           "explanation": "Even when button A is held down and score increases, it is reset to 0 before every iteration finishes.",
@@ -1209,18 +1231,19 @@
         },
         {
           "id": "w6-q12",
-          "question": "A sprite moves across the screen in a forever loop. Where should 'change score by 1' go if you want to add a point when a new check detects it has reached the edge, and then move it away before the next check?",
+          "question": "In a game, x tracks a dot's column. Each time it reaches column 4, the dot returns to column 0 and the player should earn one point. Where should CHANGE score BY 1 be inserted? The letters A–D mark four possible positions; they are not instructions.",
           "type": "multiple-choice",
           "options": [
-            "Inside the loop and inside the IF block that checks whether the sprite is touching the edge",
-            "At the very top of the loop, before any checks",
-            "Outside the forever loop",
-            "Anywhere in the code — it doesn’t matter"
+            "Position B",
+            "Position A",
+            "Position D",
+            "Position C"
           ],
           "correct": 0,
-          "explanation": "Check for an edge inside the repeated loop, and only award the score within the matching condition. If it remains at the edge over several checks, use an additional guard or move it away to prevent repeated points.",
+          "explanation": "Position B is reached only when the dot reaches column 4. The score increases once, then x returns to 0. Positions A and C run on every pass; D is never reached in this continuing loop.",
           "difficulty": "medium",
-          "hint": "Forever loops repeat actions — things outside them happen only once."
+          "hint": "Trace the first four loop passes and mark which positions are reached on each pass.",
+          "code": "SET x TO 0\nSET score TO 0\nFOREVER\n    (A)\n    CHANGE x BY 1\n    IF x = 4 THEN\n        (B)\n        SET x TO 0\n    END IF\n    (C)\nEND FOREVER\n(D)"
         }
       ]
     },
@@ -1231,16 +1254,16 @@
       "questions": [
         {
           "id": "w7-q1",
-          "question": "Why do programmers use functions when making programs?",
+          "question": "A game needs the same sound-and-light animation in several places. Why might a programmer put that animation into one named function?",
           "type": "multiple-choice",
           "options": [
-            "To make sprites move faster",
-            "To store numbers like score or speed",
-            "To reuse the same set of steps without rebuilding them each time",
-            "To keep the program running forever"
+            "To make every object move at the same speed",
+            "To remember a value such as a score",
+            "To call the same instructions from different places",
+            "To make every part of the game repeat continuously"
           ],
           "correct": 2,
-          "explanation": "Functions let you reuse the same instructions instead of repeating code, which makes programs easier to change later.",
+          "explanation": "A function lets the programmer define the instructions once and call them whenever needed. If the animation changes, there is only one function to update.",
           "definition": "FUNCTION — a named mini-program that does one clear job; you call it when you need it.",
           "difficulty": "medium-hard",
           "hint": "Imagine two parts of a program need to perform the same complex procedure. What happens if that procedure needs to be changed later?"
@@ -1266,7 +1289,7 @@
         },
         {
           "id": "w7-q3",
-          "question": "A programme calculates a sprite's x-position from three recorded acceleration readings. Starting at x = 2, after readings 350, 100, −260, what is x? (Move right if reading > 200; left if reading < −200; otherwise no move.)",
+          "question": "A tilt-controlled game uses x to track a dot's column. In a test, the program processes three recorded acceleration readings. Which final column does it display?",
           "type": "multiple-choice",
           "codeLabel": "Pseudocode",
           "code": "SET x TO 2\nFOR EACH reading IN [350, 100, -260] DO\n    IF reading > 200 THEN\n        CHANGE x BY 1\n    ELSE IF reading < -200 THEN\n        CHANGE x BY -1\n    END IF\nEND FOR\nSHOW NUMBER x",
@@ -1279,11 +1302,11 @@
           "correct": 3,
           "explanation": "350 → x=3; 100 → no move; −260 → x=2. Final x = 2.",
           "difficulty": "medium-hard",
-          "hint": "Only big tilts (>|200|) move the sprite."
+          "hint": "Use the code to decide what happens for each recorded reading, keeping track of x."
         },
         {
           "id": "w7-q4",
-          "question": "A sprite already exists. Which branch runs for an acceleration X reading of +400, assuming the sprite is not already at the screen edge?",
+          "question": "A tilt-controlled sprite already exists and is not at either horizontal edge. If the sensor gives an acceleration X reading of +400, how does the sprite move?",
           "type": "multiple-choice",
           "codeLabel": "Pseudocode",
           "code": "IF [acceleration X] > 200 THEN\n    CHANGE sprite X BY 1\nELSE IF [acceleration X] < -200 THEN\n    CHANGE sprite X BY -1\nEND IF",
@@ -1300,7 +1323,7 @@
         },
         {
           "id": "w7-q5",
-          "question": "Speed (ms) gets smaller by 20 each score but can’t go below 80 ms. Starting at 180 ms, what is speed after 6 scores?",
+          "question": "A game changes the delay between obstacle updates as a player scores. This program simulates six scoring events. What delay in milliseconds does it display?",
           "type": "multiple-choice",
           "codeLabel": "Pseudocode",
           "code": "SET speed_ms TO 180\nREPEAT 6 TIMES\n    CHANGE speed_ms BY -20\n    IF speed_ms < 80 THEN\n        SET speed_ms TO 80\n    END IF\nEND REPEAT\nSHOW NUMBER speed_ms",
@@ -1313,7 +1336,7 @@
           "correct": 2,
           "explanation": "180 → 160 → 140 → 120 → 100 → 80 → (would be 60, but minimum is 80).",
           "difficulty": "medium-hard",
-          "hint": "Track the speed after each of the six iterations, checking the condition as well as the subtraction."
+          "hint": "Keep a record of speed_ms after each pass, including the effect of the IF."
         },
         {
           "id": "w7-q6",
@@ -1334,10 +1357,10 @@
         },
         {
           "id": "w7-q7",
-          "question": "What number is shown at the end?",
+          "question": "A game awards points in several places. Given this program, what score is shown at the end?",
           "type": "multiple-choice",
           "codeLabel": "Pseudocode",
-          "code": "SET score TO 0\nFUNCTION add_point()\n    CHANGE score BY 1\nEND FUNCTION\nREPEAT 3 TIMES\n    CALL add_point()\nEND REPEAT\nSHOW NUMBER score",
+          "code": "SET score TO 0\nFUNCTION add_point()\n    CHANGE score BY 1\nEND FUNCTION\nCALL add_point()\nREPEAT 2 TIMES\n    CALL add_point()\nEND REPEAT\nSHOW NUMBER score",
           "options": [
             "3",
             "0",
@@ -1345,9 +1368,9 @@
             "2"
           ],
           "correct": 0,
-          "explanation": "addPoint runs three times → score = 3.",
+          "explanation": "The function runs once before the loop and twice during the loop. That is three calls; each adds 1, so the score becomes 3.",
           "difficulty": "medium",
-          "hint": "Count the calls."
+          "hint": "Distinguish defining the function from calling it, and keep track of each call."
         },
         {
           "id": "w7-q8",
@@ -1368,7 +1391,7 @@
         },
         {
           "id": "w7-q9",
-          "question": "What message appears on the screen?",
+          "question": "A greenhouse display uses this program to report a test temperature of 18°C. Which message appears?",
           "type": "multiple-choice",
           "codeLabel": "Pseudocode",
           "code": "SET temp TO 18\nIF temp > 30 THEN\n    SHOW TEXT \"Hot\"\nELSE IF temp < 18 THEN\n    SHOW TEXT \"Cold\"\nELSE\n    SHOW TEXT \"OK\"\nEND IF",
@@ -1385,7 +1408,7 @@
         },
         {
           "id": "w7-q10",
-          "question": "Which pair of loop boundaries fits the blanks to attempt exactly three moves after a normal press of button A?",
+          "question": "A game should attempt three moves of an existing sprite after a normal press and release of button A, regardless of how briefly the button was pressed. Which pair of loop boundaries fits the blanks?",
           "type": "multiple-choice",
           "codeLabel": "Pseudocode",
           "code": "WHEN BUTTON A PRESSED DO\n    ____\n        MOVE sprite BY 1\n        PAUSE 150 ms\n    ____\nEND WHEN",
@@ -1393,19 +1416,19 @@
             "REPEAT 3 TIMES / END REPEAT",
             "FOREVER / END FOREVER",
             "WHILE [button A is pressed] DO / END WHILE",
-            "ON START / END ON START"
+            "REPEAT 4 TIMES / END REPEAT"
           ],
           "correct": 0,
           "explanation": "The repeat loop executes its body exactly three times per button event. The sprite may reach a screen edge before all three attempts.",
           "difficulty": "medium",
-          "hint": "Look for a fixed-count loop."
+          "hint": "Consider how many times the move instruction could run with each choice."
         },
         {
           "id": "w7-q11",
-          "question": "Starting at x = 1, calculate the sprite's position from recorded tilt readings 250, 250, −300. If a reading is > 200 move right (+1); if < −200 move left (−1). What number is shown?",
+          "question": "A tilt-controlled game stores a dot's column in x. This test checks how acceleration readings at the exact movement thresholds are handled. What number does the program show?",
           "type": "multiple-choice",
           "codeLabel": "Pseudocode",
-          "code": "SET x TO 1\nFOR EACH reading IN [250, 250, -300] DO\n    IF reading > 200 THEN\n        CHANGE x BY 1\n    ELSE IF reading < -200 THEN\n        CHANGE x BY -1\n    END IF\nEND FOR\nSHOW NUMBER x",
+          "code": "SET x TO 1\nFOR EACH reading IN [250, 200, -200, 250, -300] DO\n    IF reading > 200 THEN\n        CHANGE x BY 1\n    ELSE IF reading < -200 THEN\n        CHANGE x BY -1\n    END IF\nEND FOR\nSHOW NUMBER x",
           "options": [
             "1",
             "2",
@@ -1413,13 +1436,13 @@
             "4"
           ],
           "correct": 1,
-          "explanation": "The loop uses each recorded reading, not the live accelerometer. 250 → x = 2; 250 → x = 3; −300 → x = 2. Final x = 2.",
+          "explanation": "The first 250 moves x to 2. At exactly 200 and -200 neither strict inequality is true, so x stays 2. The second 250 moves x to 3; -300 moves it back to 2. The display shows 2.",
           "difficulty": "medium",
-          "hint": "Only move on big tilts."
+          "hint": "Check each comparison carefully when a reading lies exactly at a boundary."
         },
         {
           "id": "w7-q12",
-          "question": "Why does the program attempt to move the sprite even when button A isn't held down?",
+          "question": "In a game, a sprite already exists and should move only while button A is held. Instead, it attempts to move even when A is released. Which change would fix this?",
           "type": "multiple-choice",
           "codeLabel": "Pseudocode",
           "code": "FOREVER\n    MOVE sprite BY 1\n    IF [button A is pressed] THEN\n        PAUSE 200 ms\n    END IF\nEND FOREVER",
@@ -1432,7 +1455,7 @@
           "correct": 1,
           "explanation": "The movement isn’t inside the condition, so it runs every loop. The `move` block should be placed inside the `if` statement.",
           "difficulty": "medium",
-          "hint": "Look carefully at what’s *inside* vs *outside* the if block."
+          "hint": "Trace which instructions execute when button A is not held down."
         }
       ]
     },
@@ -1443,7 +1466,7 @@
       "questions": [
         {
           "id": "w8-q1",
-          "question": "Which icon is shown after startup finishes and a radio message with number 2 arrives later?",
+          "question": "A radio badge is meant to change from a duck to a ghost when it receives a matching number. After startup finishes, it receives the number 2. Which icon is shown after the message handler completes?",
           "type": "multiple-choice",
           "codeLabel": "Pseudocode",
           "code": "ON START\n    SET my_id TO 2\n    SET has_message TO FALSE\n    SHOW ICON duck\n    IF has_message THEN\n        SHOW ICON ghost\n    END IF\nEND ON START\nWHEN RADIO RECEIVES NUMBER n DO\n    IF n = my_id THEN\n        SET has_message TO TRUE\n    END IF\nEND WHEN",
@@ -1456,7 +1479,7 @@
           "correct": 0,
           "explanation": "Duck remains. The IF that displays Ghost is checked once at startup while has_message is FALSE. Receiving 2 later changes the variable, but the startup code does not run again.",
           "difficulty": "medium-hard",
-          "hint": "Does any matching message arrive before the final check?"
+          "hint": "Trace startup once, then trace the separate radio event. When does each display instruction run?"
         },
         {
           "id": "w8-q2",
@@ -1469,9 +1492,9 @@
             "Receiver"
           ],
           "definitions": [
-            "How many waves happen each second",
-            "Height/strength of a wave",
-            "Distance from peak to peak",
+            "Number of wave cycles each second",
+            "Height of a wave from its centre line to a peak",
+            "Distance from one peak to the next",
             "Device that detects the signal"
           ],
           "correctMatches": [
@@ -1480,13 +1503,13 @@
             2,
             3
           ],
-          "explanation": "Amplitude = height; Frequency = per-second count; Wavelength = spacing; Receiver = listens.",
+          "explanation": "Frequency is the number of cycles per second; amplitude is the maximum height from the centre line; wavelength is the distance between successive peaks; a receiver detects a signal.",
           "difficulty": "medium",
           "hint": "Label a sketched wave first, then place the device."
         },
         {
           "id": "w8-q3",
-          "question": "Pseudocode — how many readings count as “dark”? (threshold < 60)",
+          "question": "A light monitor has stored six readings. The program counts the readings it considers dark. What number does it display?",
           "type": "multiple-choice",
           "codeLabel": "Pseudocode",
           "code": "SET dark TO 0\nSET readings TO [61, 59, 20, 60, 58, 99]\nFOR EACH r IN readings DO\n    IF r < 60 THEN\n        CHANGE dark BY 1\n    END IF\nEND FOR\nSHOW NUMBER dark",
@@ -1499,7 +1522,7 @@
           "correct": 1,
           "explanation": "Values < 60 are 59, 20, 58 → 3.",
           "difficulty": "medium",
-          "hint": "Check whether the reading on the threshold belongs to the counted set."
+          "hint": "Test every reading against the condition, especially any value exactly on the boundary."
         },
         {
           "id": "w8-q4",
@@ -1514,7 +1537,7 @@
             "Nothing happens"
           ],
           "correct": 1,
-          "explanation": "Because the message number equals myID, the first condition is true, so it shows 'OK'.",
+          "explanation": "The received number 2 equals my_id, so the first condition is true and the program shows OK.",
           "difficulty": "medium",
           "hint": "Use the initial setting and received value to work out which branch runs."
         },
@@ -1533,11 +1556,11 @@
           "correct": 2,
           "explanation": "Each loop always pauses 100 ms → 6×100 = 600. On loops 2, 4, and 6 (even numbers), it adds another 50 ms each → +150. Total = 750 ms.",
           "difficulty": "medium-hard",
-          "hint": "Even-numbered loops take slightly longer."
+          "hint": "Record the explicit pause duration for each of the six loop passes, then combine them."
         },
         {
           "id": "w8-q6",
-          "question": "Match to Input/Output/Variable role.",
+          "question": "Match each item in a micro:bit program to its role.",
           "type": "drag-drop",
           "terms": [
             "Accelerometer",
@@ -1560,7 +1583,7 @@
         },
         {
           "id": "w8-q7",
-          "question": "Coordinates — what x is finally shown?",
+          "question": "A dot's column is stored in x. This code changes the proposed column and keeps it within the 5×5 display. Which final column is displayed?",
           "type": "multiple-choice",
           "codeLabel": "Pseudocode",
           "code": "SET x TO 2\nCHANGE x BY 3\nIF x > 4 THEN\n    SET x TO 4\nEND IF\nCHANGE x BY -1\nIF x < 0 THEN\n    SET x TO 0\nEND IF\nSHOW NUMBER x",
@@ -1573,7 +1596,7 @@
           "correct": 1,
           "explanation": "Start 2 → +3 = 5 → clamp to 4 → -1 = 3 → still ≥ 0 → show 3.",
           "difficulty": "medium-hard",
-          "hint": "Clamp to the grid (0..4) before the next move.",
+          "hint": "Keep track of x after each instruction, including both IF checks.",
           "makecode": "let x = 2\nx += 3\nif (x > 4) {\n    x = 4\n}\nx += -1\nif (x < 0) {\n    x = 0\n}\nbasic.showNumber(x)",
           "preferredView": "pseudo"
         },
@@ -1596,24 +1619,24 @@
         },
         {
           "id": "w8-q9",
-          "question": "Find the logic bug — which statement is correct?",
+          "question": "A room monitor should display Very Hot above 34°C, Hot above 30°C otherwise, and OK at lower temperatures. It is tested at 35°C but does not show the expected warning. Why?",
           "type": "multiple-choice",
           "codeLabel": "Pseudocode",
           "code": "SET temp TO 35\nIF temp > 30 THEN\n    SHOW TEXT \"Hot\"\nELSE IF temp > 34 THEN\n    SHOW TEXT \"Very Hot\"\nELSE\n    SHOW TEXT \"OK\"\nEND IF",
           "options": [
-            "\"Very Hot\" will show because 35 > 34",
-            "Nothing shows because both conditions are wrong",
-            "\"Hot\" will show because the first true test runs and the rest are skipped",
-            "\"OK\" will show because 35 is not greater than 34"
+            "The second comparison runs whenever both comparisons are true",
+            "Neither condition is true at 35°C",
+            "The first true branch skips the later comparison",
+            "The final ELSE runs after every IF"
           ],
           "correct": 2,
-          "explanation": "The first branch (temp > 30) is true, so the later, stricter test is never reached.",
+          "explanation": "At 35°C, the first comparison (>30) is already true. The ELSE IF (>34) is never checked, so the program shows Hot rather than Very Hot. Test the stricter threshold first.",
           "difficulty": "hard",
-          "hint": "Evaluate the comparisons in program order; check whether each is actually reached."
+          "hint": "Trace which instructions are reached in the order they appear."
         },
         {
           "id": "w8-q10",
-          "question": "Counter inside a loop — what is shown?",
+          "question": "An animation stores a frame number in c. Which number does the micro:bit display after the four loop passes?",
           "type": "multiple-choice",
           "codeLabel": "Pseudocode",
           "code": "SET c TO 0\nREPEAT 4 TIMES\n    CHANGE c BY 2\n    IF c > 3 THEN\n        SET c TO 1\n    END IF\nEND REPEAT\nSHOW NUMBER c",
@@ -1626,13 +1649,13 @@
           "correct": 0,
           "explanation": "Follow c step by step: start 0 → loop 1: c = 2 → loop 2: c becomes 4, then resets to 1 → loop 3: c becomes 3 (no reset) → loop 4: c becomes 5, then resets to 1. Final c = 1.",
           "difficulty": "hard",
-          "hint": "Apply the reset each time c passes 3.",
+          "hint": "Record the frame number after every instruction, not just the change by 2.",
           "makecode": "let c = 0\nfor (let index = 0; index < 4; index++) {\n    c += 2\n    if (c > 3) {\n        c = 1\n    }\n}\nbasic.showNumber(c)",
           "preferredView": "pseudo"
         },
         {
           "id": "w8-q11",
-          "question": "Functions & parameters — what number shows?",
+          "question": "A game calculates points using a function with two parameters. Which total does the program display?",
           "type": "multiple-choice",
           "codeLabel": "Pseudocode",
           "code": "FUNCTION add_twice(a, b)\n    RETURN a + a + b\nEND FUNCTION\nSET x TO 3\nSET y TO 4\nSHOW NUMBER add_twice(y, x)",
@@ -1682,22 +1705,22 @@
       "questions": [
         {
           "id": "w9-q1",
-          "question": "Why is it important that devices use the same radio group number when communicating?",
+          "question": "Two groups of pupils are using micro:bits for separate radio games in the same classroom. Each group should receive its own team's messages but not the other team's. How should they set the radio groups?",
           "type": "multiple-choice",
           "options": [
-            "It lets them send stronger messages",
-            "Only devices on the same group can hear each other's messages",
-            "It makes the LEDs brighter",
-            "It increases battery life"
+            "Use a different radio group on every micro:bit",
+            "Use one shared radio group within each team, and a different group for the other team",
+            "Use the same radio group across both teams",
+            "Set message numbers to the team number but keep all devices on the same radio group"
           ],
           "correct": 1,
-          "explanation": "Radio groups act like channels. Devices must match the group number to receive each other's messages.",
+          "explanation": "Devices within a team must share a radio group to receive each other's messages. Using a different group for the other team separates the two sets of radio messages.",
           "difficulty": "medium-hard",
-          "hint": "Think: like walkie-talkie channels."
+          "hint": "Consider which devices should receive each other's messages."
         },
         {
           "id": "w9-q2",
-          "question": "Pseudocode — how many times does the loop run?",
+          "question": "A timer waits for short intervals. How many times does the PAUSE instruction run before this loop stops?",
           "type": "multiple-choice",
           "codeLabel": "Pseudocode",
           "code": "SET clock TO 0\nWHILE clock < 6 DO\n    PAUSE 100 ms\n    CHANGE clock BY 1\nEND WHILE",
@@ -1726,7 +1749,7 @@
           ],
           "definitions": [
             "A small instruction each device follows on its own",
-            "Devices gradually lining up their timing without a leader",
+            "Devices lining up the timing of their actions",
             "A shared channel number that devices agree to use",
             "A packet of data sent from one device to another"
           ],
@@ -1736,13 +1759,13 @@
             2,
             3
           ],
-          "explanation": "Synchronisation is lining up timing; a local rule is the small behaviour each device follows; a radio group is the shared channel; a message is the data packet sent.",
+          "explanation": "Synchronisation means lining up the timing of actions; it can happen with or without a leader. A local rule is the behaviour each device follows; a radio group is the shared channel; a message is the data sent.",
           "difficulty": "medium-hard",
           "hint": "Separate the behaviour of one device from the behaviour of the group, then consider how information is transmitted."
         },
         {
           "id": "w9-q4",
-          "question": "Pseudocode — how many times does score increase?",
+          "question": "In a radio game, each saved message contains a player's ID number. This program works through a list of received messages. What score will the micro:bit display?",
           "type": "multiple-choice",
           "codeLabel": "Pseudocode",
           "code": "SET my_id TO 4\nSET score TO 0\nSET received TO [2, 4, 4, 3, 4]\nFOR EACH n IN received DO\n    IF n = my_id THEN\n        CHANGE score BY 1\n    END IF\nEND FOR\nSHOW NUMBER score",
@@ -1755,7 +1778,7 @@
           "correct": 2,
           "explanation": "The value 4 appears three times in the list, so score increases three times → final score = 3.",
           "difficulty": "medium-hard",
-          "hint": "Count only the messages where n equals 4."
+          "hint": "Trace each item in the list and record whether the score changes."
         },
         {
           "id": "w9-q5",
@@ -1791,7 +1814,7 @@
         },
         {
           "id": "w9-q7",
-          "question": "Pseudocode — what is the final value of counter?",
+          "question": "A plant monitor has saved four light-level readings. This program processes the list. What number does it display?",
           "type": "multiple-choice",
           "codeLabel": "Pseudocode",
           "code": "SET counter TO 0\nSET readings TO [70, 45, 30, 60]\nFOR EACH r IN readings DO\n    IF r < 60 THEN\n        CHANGE counter BY 1\n    END IF\nEND FOR\nSHOW NUMBER counter",
@@ -1804,24 +1827,24 @@
           "correct": 1,
           "explanation": "Values less than 60 are 45 and 30 → 2 increments. (70 and 60 are not counted.)",
           "difficulty": "medium-hard",
-          "hint": "Only count readings where r < 60.",
+          "hint": "Check the condition separately for every reading, including the value exactly on the boundary.",
           "makecode": "let counter = 0\nlet readings = [70, 45, 30, 60]\nfor (let r of readings) {\n    if (r < 60) {\n        counter += 1\n    }\n}\nbasic.showNumber(counter)",
           "preferredView": "pseudo"
         },
         {
           "id": "w9-q8",
-          "question": "Which situation is a good example of local communication in a system?",
+          "question": "Imagine a group of micro:bits flashing like fireflies, each responding to signals from nearby neighbours. Which design is an example of local communication without a central controller?",
           "type": "multiple-choice",
           "options": [
-            "Every device asks a central server for instructions every second",
-            "Each device only listens to, receives and sends information to nearby devices",
-            "One device sends a command directly to every other device in the room",
-            "All devices share one global variable stored on the internet"
+            "Every device sends readings to one controller and waits for its instructions",
+            "Each device responds to messages from nearby neighbours using its own rule",
+            "One controller broadcasts the next flash time to all the other devices",
+            "Every device follows a pre-set timer and never receives messages"
           ],
           "correct": 1,
-          "explanation": "Local communication means reacting to nearby signals rather than taking orders from a single controller.",
+          "explanation": "Local communication in this system means each device reacts to nearby signals according to its own rule instead of taking orders from a central controller.",
           "difficulty": "medium-hard",
-          "hint": "Local = neighbours, not bosses."
+          "hint": "Look for both communication between neighbours and a decision made by each device."
         },
         {
           "id": "w9-q9",
@@ -1851,15 +1874,15 @@
         },
         {
           "id": "w9-q10",
-          "question": "When temperature may vary between runs, which branch can never be reached just because of the order of the tests?",
+          "question": "A weather display shows one of four words depending on temperature. A pupil worries the order of these tests makes one of the labels impossible to display. Is the pupil right?",
           "type": "multiple-choice",
           "codeLabel": "Pseudocode",
           "code": "SET temp TO [temperature]\nIF temp > 25 THEN\n    SHOW TEXT \"Hot\"\nELSE IF temp > 20 THEN\n    SHOW TEXT \"Warm\"\nELSE IF temp > 10 THEN\n    SHOW TEXT \"Mild\"\nELSE\n    SHOW TEXT \"Cold\"\nEND IF",
           "options": [
-            "The first condition (temp > 25)",
-            "The second condition (temp > 20)",
-            "The third condition (temp > 10)",
-            "None — all of them can run in some situation"
+            "Hot can never be displayed",
+            "Warm can never be displayed",
+            "Mild can never be displayed",
+            "All four labels can be displayed for suitable temperatures"
           ],
           "correct": 3,
           "explanation": "All branches are reachable for suitable values of temp: 30 → Hot, 22 → Warm, 15 → Mild and 10 → Cold. The most restrictive tests come first.",
@@ -1868,7 +1891,7 @@
         },
         {
           "id": "w9-q11",
-          "question": "Pseudocode — what number will be shown?",
+          "question": "A game calculates the player's level from the score. Which level will this program display?",
           "type": "multiple-choice",
           "codeLabel": "Pseudocode",
           "code": "SET level TO 1\nSET score TO 7\nIF score >= 10 THEN\n    SET level TO 3\nELSE IF score >= 5 THEN\n    SET level TO 2\nEND IF\nSHOW NUMBER level",
@@ -1887,7 +1910,7 @@
         },
         {
           "id": "w9-q12",
-          "question": "The variable x represents the sprite's column. After three iterations, what is the final x coordinate?",
+          "question": "A game stores the player's column in x. This snippet updates that stored position, rather than moving a sprite on the screen. What value of x does it display after the three repetitions?",
           "type": "multiple-choice",
           "codeLabel": "Pseudocode",
           "code": "SET x TO 2\nREPEAT 3 TIMES\n    IF x < 4 THEN\n        CHANGE x BY 1\n    ELSE\n        CHANGE x BY -1\n    END IF\nEND REPEAT\nSHOW NUMBER x",
@@ -1941,22 +1964,22 @@
         },
         {
           "id": "w10-q3",
-          "question": "Which description best explains why arrays are useful?",
+          "question": "A pupil wants to save several temperature readings for a later calculation. Why could an array be useful?",
           "type": "multiple-choice",
           "options": [
-            "They automatically create new variables.",
-            "They store many related values inside one variable and let loops process them.",
-            "They make programs faster even without loops.",
-            "They generate random numbers without using the random block."
+            "It measures and saves new temperatures without instructions",
+            "It keeps the readings together so one loop can process them",
+            "It replaces every recorded temperature with the newest reading",
+            "It sorts all the readings automatically when they are stored"
           ],
           "correct": 1,
-          "explanation": "Arrays group related values so loops can process or check them efficiently.",
+          "explanation": "An array groups related readings in one ordered collection. A loop can visit the stored values; capturing or sorting them still requires instructions.",
           "difficulty": "medium",
-          "hint": "Think about a collection of related readings that one loop can work through."
+          "hint": "Think about how one program could keep multiple measurements and later visit each one."
         },
         {
           "id": "w10-q4",
-          "question": "Pseudocode — what numbers are shown on the micro:bit?",
+          "question": "Four teams have collected counters. This program works out one-third of each team's total. What sequence of numbers will it display?",
           "type": "multiple-choice",
           "codeLabel": "Pseudocode",
           "code": "SET nums TO [9, 3, 6, 12]\nFOR EACH value IN nums DO\n    SHOW NUMBER (value / 3)\nEND FOR",
@@ -1975,18 +1998,18 @@
         },
         {
           "id": "w10-q5",
-          "question": "Which line correctly checks if an array is empty?",
+          "question": "A program should warn the user when its list of saved readings contains no items. Which line tests whether the array arr is empty?",
           "type": "multiple-choice",
           "options": [
-            "IF arr = 0 THEN",
+            "IF LENGTH OF arr = 1 THEN",
             "IF LENGTH OF arr = 0 THEN",
-            "IF arr < 0 THEN",
+            "IF LENGTH OF arr > 0 THEN",
             "IF arr[0] = 0 THEN"
           ],
           "correct": 1,
-          "explanation": "An array is empty when its length (number of elements) is 0.",
+          "explanation": "An empty array has length 0. An array containing a single value 0 is not empty; it has length 1.",
           "difficulty": "medium",
-          "hint": "Length tells you the number of items stored."
+          "hint": "Imagine two lists: one with no items and one containing a single zero. Which test distinguishes them?"
         },
         {
           "id": "w10-q6",
@@ -2007,7 +2030,7 @@
         },
         {
           "id": "w10-q7",
-          "question": "Pseudocode — what number is finally shown?",
+          "question": "A display pattern builder tests the five possible LED column numbers. Before it draws anything, this program calculates a score. What number does it show?",
           "type": "multiple-choice",
           "codeLabel": "Pseudocode",
           "code": "SET score TO 0\nFOR i FROM 0 TO 4 DO\n    IF REMAINDER OF i DIVIDED BY 2 = 0 THEN\n        CHANGE score BY 1\n    END IF\nEND FOR\nSHOW NUMBER score",
@@ -2020,47 +2043,47 @@
           "correct": 2,
           "explanation": "i takes values 0, 1, 2, 3, 4. Even numbers have remainder 0 when divided by 2. The even values are 0, 2 and 4 → score increases 3 times.",
           "difficulty": "medium-hard",
-          "hint": "Count how many even values appear between 0 and 4.",
+          "hint": "Work out the result of the remainder calculation on each pass, then track the score.",
           "makecode": "let score = 0\nfor (let i = 0; i <= 4; i++) {\n    if (i % 2 == 0) {\n        score += 1\n    }\n}\nbasic.showNumber(score)",
           "preferredView": "pseudo"
         },
         {
           "id": "w10-q8",
-          "question": "Missing line — choose the line that correctly picks a random activity from an array.",
+          "question": "A micro:bit will suggest an activity for a school break. It chooses a random index into the list below. Which instruction completes the program so it displays the activity at exactly that index?",
           "type": "missing-line",
           "codeLabel": "Pseudocode",
           "code": "SET activities TO [\"read\", \"run\", \"draw\"]\nSET index TO [random number from 0 to 2]\n____\nSHOW TEXT chosen",
           "options": [
             "SET chosen TO activities[index]",
-            "SET activities TO chosen",
-            "CHANGE index BY chosen",
-            "REPEAT index TIMES"
+            "SET chosen TO activities[0]",
+            "SET chosen TO activities[index + 1]",
+            "SET chosen TO activities[2 - index]"
           ],
           "correct": 0,
-          "explanation": "The chosen random index is valid for the three-item array. SET chosen TO activities[index] reads that element without replacing the array.",
+          "explanation": "activities[index] looks up the element at the chosen index. Indexing always at 0 ignores the generated index; adding one risks an out-of-range index; 2 - index can select the other end of the list.",
           "difficulty": "medium-hard",
-          "hint": "We want to copy one element out of the array into chosen."
+          "hint": "Test all four instructions when the random index is 0, and again when it is 2."
         },
         {
           "id": "w10-q9",
-          "question": "Missing line — this loop removes low readings from the front of an array. Which condition fits in the blank?",
+          "question": "A log of sensor readings is ordered from oldest to newest. The program should remove consecutive readings below the threshold from the front and stop at the first reading at or above the threshold, even if later readings are low. Which condition completes the loop?",
           "type": "missing-line",
           "codeLabel": "Pseudocode",
           "code": "SET readings TO [12, 30, 55, 80, 10]\nSET threshold TO 50\nWHILE LENGTH OF readings > 0 AND ____ DO\n    REMOVE FIRST ITEM FROM readings\nEND WHILE",
           "options": [
             "readings[0] < threshold",
-            "LENGTH OF readings < threshold",
-            "readings[0] = threshold",
-            "threshold < 0"
+            "readings[0] <= threshold",
+            "readings[0] > threshold",
+            "readings[0] = threshold"
           ],
           "correct": 0,
-          "explanation": "The length check prevents reading an empty array. The first item must be below threshold, so 12 and 30 are removed; the loop stops at 55. The later 10 is not reached.",
+          "explanation": "The length check prevents reading an empty array. The first item must be below threshold, so 12 and 30 are removed and the loop stops at 55. The later 10 is not reached. If the first value equals the threshold, it must also be kept.",
           "difficulty": "medium-hard",
-          "hint": "Think about when the loop should stop removing values."
+          "hint": "Try a first reading just below, exactly equal to, and above the threshold."
         },
         {
           "id": "w10-q10",
-          "question": "Why is mapping often used when turning a sensor value into a brightness or beep-speed?",
+          "question": "A parking indicator uses readings from an external distance sensor to control the time between its beeps. Why might the program use MAP rather than use the raw distance as the delay?",
           "type": "multiple-choice",
           "options": [
             "Because the output device usually works in a different range than the sensor",
@@ -2090,7 +2113,7 @@
         },
         {
           "id": "w10-q12",
-          "question": "Pseudocode — what number is shown?",
+          "question": "A wildlife survey records the number of birds seen during three walks. This program processes the stored counts. What number will it display?",
           "type": "multiple-choice",
           "codeLabel": "Pseudocode",
           "code": "SET arr TO [2, 4, 6]\nSET total TO 0\nFOR EACH n IN arr DO\n    CHANGE total BY n\nEND FOR\nSHOW NUMBER total",
@@ -2103,7 +2126,7 @@
           "correct": 3,
           "explanation": "We add 2 + 4 + 6, giving a total of 12.",
           "difficulty": "medium",
-          "hint": "Start at zero and add each of the three array elements.",
+          "hint": "Track total after each visit to the list.",
           "makecode": "let arr = [2, 4, 6]\nlet total = 0\nfor (let n of arr) {\n    total += n\n}\nbasic.showNumber(total)",
           "preferredView": "pseudo"
         }
@@ -2116,7 +2139,7 @@
       "questions": [
         {
           "id": "w11-q1",
-          "question": "What does an ultrasonic sensor measure?",
+          "question": "A parking aid uses an external ultrasonic sensor to check how close it is to a wall. What does the sensor help the program determine?",
           "type": "multiple-choice",
           "options": [
             "Temperature of the room",
@@ -2131,41 +2154,41 @@
         },
         {
           "id": "w11-q2",
-          "question": "In pseudocode, what does this block do?",
+          "question": "A parking aid computes delay_ms, the time between warning beeps. Test distances range from 10 cm to 300 cm. How does the calculated delay change as the distance increases across that range?",
           "type": "multiple-choice",
           "codeLabel": "Pseudocode",
           "code": "SET delay_ms TO MAP distance_cm FROM 10..300 TO 100..1000",
           "options": [
-            "It copies distance_cm without changing it",
-            "It adds 100 to distance_cm",
-            "It checks whether distance_cm is between 100 and 1000",
-            "It converts the distance range into a new range of delay values"
+            "It stays the same",
+            "It decreases from 1000 ms to 100 ms",
+            "It stays at 100 ms until the distance reaches 300 cm, then jumps to 1000 ms",
+            "It increases from 100 ms to 1000 ms"
           ],
           "correct": 3,
-          "explanation": "MAP scales 10–300 cm to the corresponding 100–1000 ms range. Values beyond the input limits can map outside the output range; use CONSTRAIN if strict bounds are needed.",
+          "explanation": "MAP scales 10–300 cm to the corresponding 100–1000 ms range, increasing the calculated delay as distance increases. Readings beyond the input limits may map outside the output range; use CONSTRAIN if strict bounds are needed.",
           "difficulty": "medium-hard",
-          "hint": "Think: new range with the same proportion."
+          "hint": "Try the two endpoint distances, then consider what happens for a distance between them."
         },
         {
           "id": "w11-q3",
-          "question": "Which statement about this pseudocode is true?",
+          "question": "A program uses x as a brightness setting. This line runs in three separate tests, with initial x values of 6, 40 and 130. What are the resulting values of x, in that order?",
           "type": "multiple-choice",
           "codeLabel": "Pseudocode",
           "code": "SET x TO CONSTRAIN x BETWEEN 10 AND 100",
           "options": [
-            "It keeps x inside the range 10 to 100",
-            "It randomly changes x on every loop",
-            "It only works when x is negative",
-            "It always sets x to 10, no matter what"
+            "10, 40, 100",
+            "6, 40, 130",
+            "10, 10, 10",
+            "100, 100, 100"
           ],
           "correct": 0,
-          "explanation": "CONSTRAIN forces the value to stay between a minimum and a maximum. If x is smaller than 10, it becomes 10; if bigger than 100, it becomes 100; otherwise it stays the same.",
+          "explanation": "CONSTRAIN returns the nearest limit for out-of-range values, so 6 becomes 10 and 130 becomes 100. The value 40 is already within the limits and stays unchanged.",
           "difficulty": "medium",
-          "hint": "Think of CONSTRAIN as squeezing a value into a safe range."
+          "hint": "For each test, compare the initial value to both limits."
         },
         {
           "id": "w11-q4",
-          "question": "Assume an external sensor or extension supplies a reading in centimetres that is already confirmed valid. Choose the condition that reports a distance nearer than 20 cm, but not exactly 20 cm.",
+          "question": "A parking aid must show its warning at a valid distance of 19 cm but not at 20 cm or 21 cm. It should work at any valid distance. Assume an external sensor or extension supplies a valid reading in centimetres. Which condition completes the program?",
           "type": "missing-line",
           "codeLabel": "Pseudocode",
           "code": "SET d TO [distance sensor reading cm]\nIF ____ THEN\n    SHOW TEXT \"Close!\"\nEND IF",
@@ -2176,24 +2199,24 @@
             "d >= 20"
           ],
           "correct": 0,
-          "explanation": "The test d < 20 becomes true when the distance is less than 20 units (for example, centimetres), which is a good way to flag that something is very near.",
+          "explanation": "The test d < 20 becomes true for distances below 20 cm and false at 20 cm or above.",
           "difficulty": "medium-hard",
           "hint": "Try each comparison with readings 19, 20 and 21 cm."
         },
         {
           "id": "w11-q5",
-          "question": "An external ultrasonic sensor's specified valid range is 2–300 cm. Why should a program treat a reading of 0 or 500 cm as suspicious?",
+          "question": "An external ultrasonic sensor's specified valid range is 2–300 cm. During testing a parking aid receives readings of 0 and 500 cm. Why should its program not immediately treat these as measured distances?",
           "type": "multiple-choice",
           "options": [
-            "Because 0 and very big numbers are always the safest values",
-            "Because the sensor can only send 0 or 300, nothing in between",
-            "Because ignoring them makes the sensor completely turn off",
-            "Because those readings often mean 'no echo' or 'out of range', not a real distance"
+            "Both readings always mean the obstacle is as close as possible",
+            "The readings are definitely accurate because they are numbers",
+            "Both readings can be replaced with the nearest limit and treated as accurate measurements",
+            "They may be error or out-of-range values rather than real distances"
           ],
           "correct": 3,
-          "explanation": "Depending on the sensor and driver, these values can represent no echo or an out-of-range result. Check the sensor's specified valid range and error convention rather than assuming every 0 is valid.",
+          "explanation": "Depending on the sensor and driver, such values can represent no echo or an out-of-range result. Check the specified measurement range and error convention; clamping a number to a limit does not turn it into an accurate measurement.",
           "difficulty": "medium-hard",
-          "hint": "Would every number a sensor driver returns necessarily be a valid measured distance?"
+          "hint": "Compare the two results with the range of distances the sensor can actually measure."
         },
         {
           "id": "w11-q6",
@@ -2223,7 +2246,7 @@
         },
         {
           "id": "w11-q7",
-          "question": "Pseudocode — what number is shown?",
+          "question": "A game converts a score out of 10 to a score out of 100. What number does this program display?",
           "type": "multiple-choice",
           "codeLabel": "Pseudocode",
           "code": "SET x TO 5\nSET y TO MAP x FROM 0..10 TO 0..100\nSHOW NUMBER y",
@@ -2236,11 +2259,13 @@
           "correct": 2,
           "explanation": "5 is halfway between 0 and 10, so the mapped value is halfway between 0 and 100 → 50.",
           "difficulty": "medium-hard",
-          "hint": "MAP keeps the proportion the same."
+          "hint": "MAP keeps the proportion the same.",
+          "makecode": "let x = 5\nlet y = Math.map(x, 0, 10, 0, 100)\nbasic.showNumber(y)",
+          "preferredView": "pseudo"
         },
         {
           "id": "w11-q8",
-          "question": "After constraining, what is the value of distance_cm?",
+          "question": "This is a calculation using a stored test value, not a live sensor reading. After the program runs, what value is stored in distance_cm?",
           "type": "multiple-choice",
           "codeLabel": "Pseudocode",
           "code": "SET distance_cm TO 350\nSET distance_cm TO CONSTRAIN distance_cm BETWEEN 10 AND 300",
@@ -2251,24 +2276,24 @@
             "300"
           ],
           "correct": 3,
-          "explanation": "350 is above the maximum of 300, so the constrained value becomes 300.",
+          "explanation": "350 is above the limit of 300, so the constrained stored value becomes 300. This does not prove that 300 was the actual distance measured by a sensor.",
           "difficulty": "medium",
           "hint": "Locate the starting value relative to both bounds of the permitted range."
         },
         {
           "id": "w11-q9",
-          "question": "An external distance sensor or extension supplies a current reading in centimetres. Which line fills the blank so the code checks the latest measurement instead of an old or generated value?",
+          "question": "A parking aid should warn the driver whenever an object is close. Assume its external distance sensor or extension supplies valid current readings in centimetres, and distance_cm still contains a previous reading. Which line fills the blank so the program checks the latest measurement?",
           "type": "missing-line",
           "codeLabel": "Pseudocode",
           "code": "____\nIF distance_cm < 40 THEN\n    SHOW ICON skull\nEND IF",
           "options": [
             "SET distance_cm TO [distance sensor reading cm]",
             "SET distance_cm TO [random number from 0 to 100]",
-            "SET [distance sensor reading cm] TO distance_cm",
+            "SET previous_distance TO [distance sensor reading cm]",
             "SET distance_cm TO distance_cm + 40"
           ],
           "correct": 0,
-          "explanation": "Copy the valid current distance reading into distance_cm before testing it. This is an external sensor or extension value, not a built-in micro:bit sensor block.",
+          "explanation": "The first instruction copies a current sensor reading into distance_cm, which is the variable tested in the IF. Assigning a reading to a different variable, generating a number or changing the old reading does not update distance_cm with the measurement. The distance reading requires an external sensor or extension, not a built-in micro:bit distance block.",
           "difficulty": "medium",
           "hint": "Trace the data source and the destination variable in each possible assignment."
         },
@@ -2295,7 +2320,7 @@
             "d < 10",
             "d = 30",
             "d > 50",
-            "d ≠ 20"
+            "d != 20"
           ],
           "definitions": [
             "d is 3",
@@ -2315,7 +2340,7 @@
         },
         {
           "id": "w11-q12",
-          "question": "Pseudocode — how many increments of 'count' variable happen in total?",
+          "question": "A toy robot has saved five valid distances in centimetres from an external sensor. The program examines the saved readings and counts those that meet its warning condition. What number does it display?",
           "type": "multiple-choice",
           "codeLabel": "Pseudocode",
           "code": "SET count TO 0\nSET readings TO [5, 18, 22, 8, 40]\nFOR EACH r IN readings DO\n    IF r < 20 THEN\n        CHANGE count BY 1\n    END IF\nEND FOR\nSHOW NUMBER count",
@@ -2328,7 +2353,7 @@
           "correct": 3,
           "explanation": "Values less than 20 are 5, 18 and 8. That makes three increments of count, so the final value shown is 3.",
           "difficulty": "medium-hard",
-          "hint": "Only count readings that are strictly smaller than 20, not equal to 20."
+          "hint": "Visit every saved reading and update count only when the condition is true."
         }
       ]
     },
@@ -2341,7 +2366,7 @@
           "id": "w12-q1",
           "type": "multiple-choice",
           "difficulty": "medium",
-          "question": "After startup finishes, button A is clicked twice, button B once, then button A once. Wait for each number to finish displaying before the next click. Which number is displayed at the end?",
+          "question": "A game badge updates the player's score when the buttons are clicked. After startup, click A twice, B once, then A once. Wait for each number to finish displaying before the next click. Which score is displayed at the end?",
           "code": "ON START\n    SET score TO 1\n    SHOW NUMBER score\nEND ON START\nWHEN BUTTON A PRESSED DO\n    CHANGE score BY 2\n    SHOW NUMBER score\nEND WHEN\nWHEN BUTTON B PRESSED DO\n    SET score TO 1\n    SHOW NUMBER score\nEND WHEN",
           "makecode": "let score = 1\nbasic.showNumber(score)\ninput.onButtonPressed(Button.A, function () {\n    score += 2\n    basic.showNumber(score)\n})\ninput.onButtonPressed(Button.B, function () {\n    score = 1\n    basic.showNumber(score)\n})",
           "options": [
@@ -2377,7 +2402,7 @@
           "id": "w12-q3",
           "type": "multiple-choice",
           "difficulty": "medium",
-          "question": "What number will eventually scroll across the display?",
+          "question": "A game calculates a running bonus during startup. What number will the display eventually show?",
           "code": "ON START\n    SET total TO 0\n    FOR i FROM 0 TO 3 DO\n        SET total TO total + (i + 1)\n    END FOR\n    SHOW NUMBER total\nEND ON START",
           "makecode": "let total = 0\nfor (let i = 0; i <= 3; i++) {\n    total = total + (i + 1)\n}\nbasic.showNumber(total)",
           "options": [
@@ -2395,7 +2420,7 @@
           "id": "w12-q4",
           "type": "multiple-choice",
           "difficulty": "medium",
-          "question": "The micro:bit reads light level 100 when button A is clicked. Which icon will it show?",
+          "question": "A classroom light monitor reads exactly 100 when button A is clicked. Which icon does its program show?",
           "code": "WHEN BUTTON A PRESSED DO\n    IF [light level] > 100 THEN\n        SHOW ICON happy\n    ELSE\n        SHOW ICON sad\n    END IF\nEND WHEN",
           "makecode": "input.onButtonPressed(Button.A, function () {\n    if (input.lightLevel() > 100) {\n        basic.showIcon(IconNames.Happy)\n    } else {\n        basic.showIcon(IconNames.Sad)\n    }\n})",
           "options": [
@@ -2413,7 +2438,7 @@
           "id": "w12-q5",
           "type": "multiple-choice",
           "difficulty": "medium",
-          "question": "The aim is to light exactly the four corner LEDs. Which statement best describes the mistake in this program?",
+          "question": "A display is meant to light exactly the four corner LEDs, but the program produces the wrong pattern. Which statement best describes the mistake?",
           "code": "ON START\n    CLEAR SCREEN\n    PLOT 0 0\n    PLOT 4 0\n    PLOT 0 4\n    PLOT 4 3\nEND ON START",
           "makecode": "basic.clearScreen()\nled.plot(0, 0)\nled.plot(4, 0)\nled.plot(0, 4)\nled.plot(4, 3)",
           "options": [
@@ -2455,7 +2480,7 @@
         {
           "id": "w13-q1",
           "type": "order",
-          "question": "A test records the display during startup: immediately after the first display update it reads 7; 750 ms later it is unchanged; after 1.1 seconds it is blank. Starting blank, arrange the three blocks to pass the test. Ignore time spent updating the display.",
+          "question": "A display test starts blank. It records 7 at the first update, sees the same value 750 ms later, and sees a blank display after 1.1 seconds. Arrange the three blocks to pass this test. Ignore time spent updating the display.",
           "pieces": [
             {
               "id": "clear",
@@ -2578,7 +2603,7 @@
             13,
             14
           ],
-          "hint": "The loop draws the middle row. The last instruction changes one of those LEDs.",
+          "hint": "Trace the coordinates drawn by the loop and then the effect of the final instruction.",
           "explanation": "The loop lights all five middle-row LEDs. Unplotting (2,2) removes the centre, leaving four LEDs at (0,2), (1,2), (3,2) and (4,2).",
           "difficulty": "medium",
           "preferredView": "blocks"
