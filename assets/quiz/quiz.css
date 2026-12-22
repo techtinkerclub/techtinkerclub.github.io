@@ -378,3 +378,17 @@ body { background: var(--page-bg); }
 #tqc-modal-root .tqc-loading { padding: 1rem; }
 
 
+
+/* Program Detective – paired code views, same quiz palette. */
+.tqc-code-toggle { display:flex; flex-wrap:wrap; gap:8px; margin:8px 0; }
+.tqc-code-toggle .tqc-btn { font-size:13px; }
+.tqc-code-toggle .tqc-btn[aria-pressed="true"] {
+  background:#ef6c00; border-color:#d35400; box-shadow:3px 3px 0 #b34700;
+}
+.tqc-blocks-view { background:#fff; border:3px solid #D2B48C; padding:12px; margin:10px 0 12px; overflow:auto; }
+.tqc-blocks-view[hidden], .tqc-code[hidden] { display:none !important; }
+.tqc-blocks-view img { display:block; max-width:100%; height:auto; margin:0 auto; }
+.tqc-blocks-status, .tqc-blocks-credit { font:13px/1.45 system-ui,sans-serif; margin:4px 0; color:#544638; }
+.tqc-blocks-credit { margin-top:10px; text-align:center; }
+.tqc-code { overflow-x:auto; }
+@media(max-width:640px) { .tqc-blocks-view { padding:6px; } }
