@@ -30,6 +30,20 @@ function generate(seed){let rnd=rng(seed),int=(a,b)=>a+Math.floor(rnd()*(b-a+1))
  const avoid=new Set([key(tool.x,tool.y),key(board.gate.x,board.gate.y),...board.bot.map(p=>key(p.x,p.y))]);board.decor=board.decor.filter(p=>!avoid.has(key(p.x,p.y)));
  return board;
 }
+// Grid vertices have doubled integer coordinates; every shared endpoint is
+// identical before projection, including at odd-height isometric pixels.
+const WALL_HEIGHT=36, FRONT_LIP=6;
+function tileGeometry(board,x,y){
+ const top=[2*x-1,2*y-1],right=[2*x+1,2*y-1],bottom=[2*x+1,2*y+1],left=[2*x-1,2*y+1];
+ const edges=[
+  {a:left,b:top,neighbor:[x-1,y],side:'west',height:WALL_HEIGHT,rear:true},
+  {a:top,b:right,neighbor:[x,y-1],side:'north',height:WALL_HEIGHT,rear:true},
+  {a:right,b:bottom,neighbor:[x+1,y],side:'east',height:FRONT_LIP,rear:false},
+  {a:bottom,b:left,neighbor:[x,y+1],side:'south',height:FRONT_LIP,rear:false}
+ ];
+ return {top,right,bottom,left,edges:edges.filter(e=>!board.floors.has(key(...e.neighbor)))};
+}
+function projectVertex(v,cam,viewport,tw=46,th=25){return [Math.round((v[0]-v[1])*tw/4-cam.x+viewport.w/2),Math.round((v[0]+v[1])*th/4-cam.y+viewport.h*.43)]}
 function walkBoard(board,unlocked){if(unlocked)return board;let floors=new Set(board.floors);floors.delete(key(board.gate.x,board.gate.y));return {...board,floors}}
 const puzzle={question:'The supply is connected. Both processors need a suitable, stable voltage. Which device should the power pass through next?',options:['USB interface chip','Voltage regulator','LED matrix'],correct:1,feedback:'The regulator provides the supply rail for both processors. The interface chip handles USB; the LEDs are an output.'};
 function initial(){return{source:null,selector:false,regulator:false,target:false,interface:false,completed:false}}
@@ -46,5 +60,5 @@ function arrive(s,id){if(!goals(s).includes(id))return{state:s,ok:false};let nex
  next.completed=next.target&&next.interface;return{state:next,message,ok:true}}
 function objective(s){if(s.completed)return 'Board powered! Both processors are online.';if(!s.source)return'Tap a glowing USB or battery station to connect power.';if(!s.selector)return'Follow the amber light to the source selector.';if(!s.regulator)return'Follow the amber trail to the regulator.';return'Power both processors. Follow the glowing branches to each chip.'}
 function restore(ids){let s=initial();if(!Array.isArray(ids))return s;for(let id of ids.slice(0,5)){let r=arrive(s,id);if(r.ok)s=r.state}return s}
-return{generate,walkBoard,puzzle,verify,initial,count,goals,powered,liveLinks,nextLinks,arrive,objective,restore,key,DIRS,path:mine.path,visibility:mine.visibility,reachable:mine.reachable,LINKS,names};
+return{generate,tileGeometry,projectVertex,WALL_HEIGHT,FRONT_LIP,walkBoard,puzzle,verify,initial,count,goals,powered,liveLinks,nextLinks,arrive,objective,restore,key,DIRS,path:mine.path,visibility:mine.visibility,reachable:mine.reachable,LINKS,names};
 });

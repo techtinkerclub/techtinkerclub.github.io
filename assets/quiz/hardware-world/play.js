@@ -30,11 +30,33 @@ const rect=(x,y,w,h,color)=>{ctx.fillStyle=color;ctx.fillRect(Math.round(x),Math
 function line(a,b,color,width=1){ctx.beginPath();ctx.moveTo(...a);ctx.lineTo(...b);ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke()}
 function glow(x,y,r,color){let g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,color);g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.fillRect(x-r,y-r,2*r,2*r)}
 function texture(name,origin,u,v,h,opacity=.68){let im=images[name];if(!im.complete||!im.naturalWidth)return;const n=Math.min(130,im.naturalWidth-2),sx=h%Math.max(1,im.naturalWidth-n),sy=(h>>>8)%Math.max(1,im.naturalHeight-n);ctx.save();ctx.globalAlpha*=opacity;ctx.transform(u[0],u[1],v[0],v[1],origin[0],origin[1]);ctx.drawImage(im,sx,sy,n,n,0,0,1,1);ctx.restore()}
-function surface(x,y){const[sx,sy]=point(x,y),top=[sx,sy-TH/2],right=[sx+TW/2,sy],bottom=[sx,sy+TH/2],left=[sx-TW/2,sy],h=hash(x,y);
- poly([top,right,bottom,left],['#263333','#2b383b','#293b39','#223036'][h%4],'#0c252c');texture('deck',top,[TW/2,TH/2],[-TW/2,TH/2],h,.48);line([sx-18,sy],[sx,sy-10],'#34565a');line([sx,sy+10],[sx+18,sy],'#0c252b');for(let i=0;i<2;i++){let ox=((h>>>(i*5))%15)-7,oy=((h>>>(i*7+8))%6)-3;rect(sx+ox,sy+oy,1,1,'#8eaaa2')}
- const wall=(a,b,k)=>{let ht=34+(k%3)*3,A=[a[0],a[1]-ht],B=[b[0],b[1]-ht];poly([a,b,B,A],'#16313b','#07212a');texture('chip',A,[B[0]-A[0],B[1]-A[1]],[0,ht],k,.75);poly([A,B,[B[0],B[1]-4],[A[0],A[1]-4]],'#476b70','#1a343d');line([a[0],a[1]-6],[b[0],b[1]-6],'#527278',1);let u=.12+(k%3)*.04,v=.84;let ax=A[0]+(B[0]-A[0])*u,ay=A[1]+(B[1]-A[1])*u,bx=A[0]+(B[0]-A[0])*v,by=A[1]+(B[1]-A[1])*v;poly([[ax,ay+7],[bx,by+7],[bx,by+19],[ax,ay+19]],'#101e26','#3c555b');line([ax,ay+10],[bx,by+10],'#43636b');if(k%5===0){line([ax+2,ay+15],[bx-2,by+15],'#3c9c95',2)}for(let i of [.23,.72]){let x=A[0]+(B[0]-A[0])*i,y=A[1]+(B[1]-A[1])*i;rect(x,y+5,2,10,'#5a8e91');rect(x,y+5,2,2,'#87d9ca')}};
- if(!floor(x-1,y))wall(left,top,hash(x,y,11));if(!floor(x,y-1))wall(top,right,hash(x,y,12));
- if(!floor(x+1,y))poly([right,bottom,[bottom[0],bottom[1]+6],[right[0],right[1]+6]],'#102b35','#071920');if(!floor(x,y+1))poly([left,bottom,[bottom[0],bottom[1]+6],[left[0],left[1]+6]],'#102733','#071920');
+// Draw all floor corners from the same doubled grid coordinates. Never
+// round a cell centre and then derive its shared corners.
+const V=v=>A.projectVertex(v,cam,{w:LW,h:LH},TW,TH);
+let wallPosts=new Set();
+function wall(edge,k){
+ const a=V(edge.a),b=V(edge.b),ht=edge.height;
+ if(!edge.rear){poly([a,b,[b[0],b[1]+ht],[a[0],a[1]+ht]],'#102b35','#071920');return;}
+ const p=[a[0],a[1]-ht],q=[b[0],b[1]-ht];
+ poly([a,b,q,p],'#16313b','#07212a');texture('chip',p,[q[0]-p[0],q[1]-p[1]],[0,ht],k,.70);
+ // Continuous top and bottom rails use the exact same end vertices.
+ poly([p,q,[q[0],q[1]-4],[p[0],p[1]-4]],'#476b70');
+ line([p[0],p[1]-4],[q[0],q[1]-4],'#78949a',1);
+ line([a[0],a[1]-6],[b[0],b[1]-6],'#527278',1);
+ const u=.12,v=.88,at=(t,z)=>[p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t+z];
+ poly([at(u,7),at(v,7),at(v,19),at(u,19)],'#101e26','#3c555b');
+ line(at(u,10),at(v,10),'#43636b');if(k%5===0)line(at(u,15),at(v,15),'#3c9c95',2);
+ // End posts hide the join between neighbouring rail faces. Identical
+ // vertex keys mean a straight join or a corner gets only one post.
+ for(let vert of [edge.a,edge.b]){let id=vert.join(',');if(wallPosts.has(id))continue;wallPosts.add(id);let [px,py]=V(vert);
+ line([px,py-ht-4],[px,py-3],'#36555e',2);
+ line([px,py-ht-4],[px,py-ht+2],'#8fb0b0',2);
+ }
+ for(let t of [.25,.75]){let [px,py]=at(t,5);rect(px-1,py,2,10,'#5a8e91');rect(px-1,py,2,2,'#87d9ca')}
+}
+function surface(x,y){const[sx,sy]=point(x,y),g=A.tileGeometry(board,x,y),top=V(g.top),right=V(g.right),bottom=V(g.bottom),left=V(g.left),h=hash(x,y);
+ poly([top,right,bottom,left],['#263333','#2b383b','#293b39','#223036'][h%4],'#0c252c');texture('deck',top,[right[0]-top[0],right[1]-top[1]],[left[0]-top[0],left[1]-top[1]],h,.48);line([sx-18,sy],[sx,sy-10],'#34565a');line([sx,sy+10],[sx+18,sy],'#0c252b');for(let i=0;i<2;i++){let ox=((h>>>(i*5))%15)-7,oy=((h>>>(i*7+8))%6)-3;rect(sx+ox,sy+oy,1,1,'#8eaaa2')}
+ for(const edge of g.edges)wall(edge,hash(x,y,edge.side==='west'?11:12));
  drawTracks(x,y,sx,sy);
 }
 function drawTracks(x,y,sx,sy){let track=board.track.get(A.key(x,y));if(!track)return;let live=new Set(A.liveLinks(state)),next=new Set(A.nextLinks(state));for(let [d,ids]of track){let [dx,dy]=A.DIRS[d],p=[sx+(dx-dy)*TW/4,sy+(dx+dy)*TH/4];let on=[...ids].some(i=>live.has(i)),soon=guide&&[...ids].some(i=>next.has(i));
@@ -61,7 +83,7 @@ function objectArt(o){let [x,y]=point(o.x,o.y);if(o.kind==='gate'){glow(x,y-12,4
  if(o.kind==='bot'){glow(x,y-10,32,calm?'#5eafad28':'#f49b4b40');if(!sprite(1,x,y+5,30,36)){poly([[x-11,y-8],[x,y-14],[x+11,y-8],[x,y+4]],'#071a22','#789793');rect(x-10,y-26,20,18,'#5f8388');rect(x-8,y-24,16,9,'#203c49');rect(x-5,y-22,10,4,calm?'#8cbdad':'#ff9a59');rect(x-13,y-12,5,8,'#193741');rect(x+8,y-12,5,8,'#193741');rect(x-1,y-30,2,4,'#e7c68b');}rect(x-3,y-30,6,3,calm?'#7effbf':'#ff9b5e');if(!calm){let [a,b]=point(botNext().x,botNext().y);ctx.save();ctx.setLineDash([2,3]);line([x,y],[a,b],'#ffac72',2);ctx.restore();poly([[a-4,b-3],[a+4,b-3],[a,b+3]],'#f9a56b');}return}}
 function drawMini(){if(!board)return;mx.fillStyle='#07171d';mx.fillRect(0,0,mini.width,mini.height);let k=(mini.width-8)/board.width;for(let cell of explored){let [x,y]=cell.split(',').map(Number);mx.fillStyle=visible.has(cell)?'#487c80':'#233d44';mx.fillRect(4+x*k,4+y*k,Math.ceil(k),Math.ceil(k))}for(let s of board.stations)if(explored.has(A.key(s.x,s.y))){mx.fillStyle=A.powered(state).includes(s.id)?'#ffcc77':A.goals(state).includes(s.id)?'#ffe3ac':'#578f90';mx.fillRect(4+s.x*k,4+s.y*k,4,4)}mx.fillStyle='#caffed';mx.fillRect(4+player.x*k,4+player.y*k,5,5)}
 function draw(){ctx.globalAlpha=1;let backdrop=ctx.createRadialGradient(LW*.5,LH*.43,20,LW*.5,LH*.43,Math.max(LW,LH)*.72);backdrop.addColorStop(0,'#14242a');backdrop.addColorStop(.58,'#0b161e');backdrop.addColorStop(1,'#03080d');ctx.fillStyle=backdrop;ctx.fillRect(0,0,LW,LH);let cp=project(visual.x,visual.y);if(reduce){cam.x=cp.x;cam.y=cp.y}else{cam.x+=(cp.x-cam.x)*.24;cam.y+=(cp.y-cam.y)*.24}
- const cells=[...explored].map(k=>k.split(',').map(Number)).sort((a,b)=>a[0]+a[1]-b[0]-b[1]||a[0]-b[0]);for(let [x,y] of cells){let k=A.key(x,y),target=visible.has(k)?1:.13,old=fade.get(k)||0,alpha=reduce?target:old+(target-old)*.22;fade.set(k,alpha);if(alpha<.025)continue;let p=point(x,y);if(p[0]<-80||p[0]>LW+80||p[1]<-100||p[1]>LH+100)continue;ctx.globalAlpha=alpha;surface(x,y);}
+ wallPosts=new Set();const cells=[...explored].map(k=>k.split(',').map(Number)).sort((a,b)=>a[0]+a[1]-b[0]-b[1]||a[0]-b[0]);for(let [x,y] of cells){let k=A.key(x,y),target=visible.has(k)?1:.13,old=fade.get(k)||0,alpha=reduce?target:old+(target-old)*.22;fade.set(k,alpha);if(alpha<.025)continue;let p=point(x,y);if(p[0]<-80||p[0]>LW+80||p[1]<-100||p[1]>LH+100)continue;ctx.globalAlpha=alpha;surface(x,y);}
  let objects=[...board.decor.map(d=>({...d,kind:'decor'})),...board.stations.map(s=>({...s,kind:'station'})),{...board.gate,kind:'gate'},...(!tool?[{...board.tool,kind:'tool'}]:[]),{...botTile(),kind:'bot'},{x:visual.x,y:visual.y,kind:'player'}].sort((a,b)=>a.x+a.y-b.x-b.y);
  for(const o of objects){if(o.kind==='player'){ctx.globalAlpha=1;astronaut();continue}let a=fade.get(A.key(o.x,o.y))||0;if(a<.03)continue;ctx.globalAlpha=a;if(o.kind==='station')station(o);else if(o.kind==='decor')decor(o);else objectArt(o);}
  ctx.globalAlpha=1;if(burst){let t=(now-burst.at)/650;if(t>1)burst=null;else if(!reduce){let[x,y]=point(burst.x,burst.y,10);ctx.globalAlpha=1-t;for(let i=0;i<9;i++){let a=i/9*Math.PI*2;rect(x+Math.cos(a)*t*25,y+Math.sin(a)*t*14,3,3,'#ffe5a7')}glow(x,y,26*(1+t),'#ffdca34a');ctx.globalAlpha=1}}
