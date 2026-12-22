@@ -27,6 +27,8 @@
     score: 0,
     selected: null,     // MCQ selected index
     dragAnswers: {},    // for Match: defIndex -> termIndex
+    order: [],
+    leds: new Set(),
     hintUsed: false,
     locked: false       // lock current question after first submit
   };
@@ -292,7 +294,7 @@
 
   function sendBlockRequest(id, entry){
     blockFrame.contentWindow.postMessage({
-      type:'renderblocks', id, code:entry.code
+      type:'renderblocks', id, code:entry.code, ...(entry.snippet?{options:{snippetMode:true}}:{})
     }, makeCodeOrigin);
   }
 
@@ -320,17 +322,18 @@
     const result = {uri:msg.uri,
       width:Number.isFinite(msg.width) && msg.width > 0 ? msg.width : null,
       height:Number.isFinite(msg.height) && msg.height > 0 ? msg.height : null};
-    renderedBlocks.set(entry.code,result);
+    renderedBlocks.set(entry.key,result);
     entry.resolve(result);
   }
 
-  function requestBlocks(code){
-    if (renderedBlocks.has(code)) return Promise.resolve(renderedBlocks.get(code));
+  function requestBlocks(code,snippet=false){
+    const key = JSON.stringify([snippet,code]);
+    if (renderedBlocks.has(key)) return Promise.resolve(renderedBlocks.get(key));
     for (const entry of pendingBlocks.values()){
-      if (entry.code === code) return entry.promise;
+      if (entry.key === key) return entry.promise;
     }
     const id = 'ttc-blocks-' + (++blockSequence);
-    const entry = {code};
+    const entry = {code,key,snippet};
     entry.promise = new Promise((resolve,reject)=>{
       entry.resolve = resolve;
       entry.reject = reject;
@@ -452,6 +455,160 @@
     queueMicrotask(()=>show(view));
   }
 
+
+  // ---------- Code Workshop interactive question types ----------
+  function miniBlock(label,source){
+    const box = el('span','tqc-mini-block');
+    const text = el('span','tqc-mini-label');
+    text.textContent = label;
+    box.appendChild(text);
+    if (typeof source !== 'string' || !source.trim()) return box;
+    const status = el('span','tqc-mini-status','Loading blocks…');
+    box.appendChild(status);
+    requestBlocks(source,true).then(async result=>{
+      const image = document.createElement('img');
+      image.alt = ''; // The equivalent, always-visible text names the instruction.
+      image.draggable = false;
+      image.src = result.uri;
+      await image.decode();
+      if (!box.isConnected) return;
+      image.style.maxWidth = 'min(100%, ' + Math.min(image.naturalWidth,result.width || image.naturalWidth) + 'px)';
+      status.replaceWith(image);
+    }).catch(()=>{
+      if (box.isConnected) status.textContent = 'Block picture unavailable';
+    });
+    return box;
+  }
+
+  function renderOrdering(card,q){
+    const intro = el('p','tqc-workshop-help','Drag a block to reorder it, or use Move up / Move down. The program runs from top to bottom.');
+    const list = el('ol','tqc-order-list');
+    list.setAttribute('aria-label','Program block order');
+    const live = el('p','tqc-workshop-status');
+    live.setAttribute('role','status');
+    const rows = new Map();
+    state.order = q.pieces.map(p=>p.id);
+    function update(){
+      state.order.forEach((id,index)=>{
+        const row = rows.get(id);
+        list.appendChild(row);
+        row.querySelector('.tqc-order-position').textContent = String(index+1);
+        row.querySelector('.tqc-move-up').disabled = state.locked || index===0;
+        row.querySelector('.tqc-move-down').disabled = state.locked || index===state.order.length-1;
+      });
+    }
+    function move(id,to,focusButton){
+      if (state.locked) return;
+      const from = state.order.indexOf(id);
+      if (from<0 || to<0 || to>=state.order.length || from===to) return;
+      state.order.splice(from,1);
+      state.order.splice(to,0,id);
+      update();
+      live.textContent = 'Moved ' + q.pieces.find(p=>p.id===id).label + ' to position ' + (to+1) + '.';
+      if (focusButton){
+        const row=rows.get(id);
+        const target=row.querySelector(focusButton);
+        const alternate=row.querySelector(focusButton==='.tqc-move-up'?'.tqc-move-down':'.tqc-move-up');
+        (target.disabled ? alternate : target).focus();
+      }
+    }
+    q.pieces.forEach(piece=>{
+      const row = el('li','tqc-order-row');
+      row.dataset.pieceId = piece.id;
+      const grip = el('span','tqc-order-grip','☰');
+      grip.setAttribute('aria-hidden','true');
+      const pos = el('span','tqc-order-position');
+      const content = miniBlock(piece.label,piece.makecode);
+      const buttons = el('div','tqc-move-tools');
+      const up = el('button','tqc-btn tqc-move-up','↑ Up');
+      const down = el('button','tqc-btn tqc-move-down','↓ Down');
+      up.type = down.type = 'button';
+      up.setAttribute('aria-label','Move ' + piece.label + ' up');
+      down.setAttribute('aria-label','Move ' + piece.label + ' down');
+      up.addEventListener('click',()=>move(piece.id,state.order.indexOf(piece.id)-1,'.tqc-move-up'));
+      down.addEventListener('click',()=>move(piece.id,state.order.indexOf(piece.id)+1,'.tqc-move-down'));
+      buttons.append(up,down);
+      row.append(grip,pos,content,buttons);
+      row.draggable = true;
+      row.addEventListener('dragstart',event=>{
+        if (state.locked){event.preventDefault();return;}
+        event.dataTransfer.setData('text/plain',piece.id);
+        event.dataTransfer.effectAllowed='move';
+        row.classList.add('tqc-order-dragging');
+      });
+      row.addEventListener('dragend',()=>row.classList.remove('tqc-order-dragging'));
+      row.addEventListener('dragover',event=>{if (!state.locked) event.preventDefault();});
+      row.addEventListener('drop',event=>{
+        if (state.locked) return;
+        event.preventDefault();
+        const id=event.dataTransfer.getData('text/plain');
+        if (rows.has(id)) move(id,state.order.indexOf(piece.id));
+      });
+      rows.set(piece.id,row);
+    });
+    card.append(intro,list,live);
+    update();
+  }
+
+  function renderLedGrid(card,q){
+    const intro = el('p','tqc-workshop-help','Tap or click LEDs to switch them on and off. You can also use Tab and Space.');
+    const labels = el('div','tqc-led-label','x → 0 to 4; y ↓ 0 to 4');
+    const grid = el('div','tqc-led-grid');
+    grid.setAttribute('role','group');
+    grid.setAttribute('aria-label','5 by 5 micro:bit LED display');
+    const live = el('p','tqc-workshop-status','0 LEDs on');
+    live.setAttribute('role','status');
+    state.leds = new Set();
+    for (let n=0;n<25;n++){
+      const x=n%5, y=Math.floor(n/5);
+      const cell=el('button','tqc-led-cell');
+      cell.type='button';
+      cell.dataset.led=String(n);
+      cell.setAttribute('aria-label','LED x ' + x + ', y ' + y);
+      cell.setAttribute('aria-pressed','false');
+      cell.addEventListener('click',()=>{
+        if (state.locked) return;
+        if (state.leds.has(n)) state.leds.delete(n); else state.leds.add(n);
+        cell.setAttribute('aria-pressed',String(state.leds.has(n)));
+        live.textContent=state.leds.size + ' LEDs on';
+      });
+      grid.appendChild(cell);
+    }
+    const reset=el('button','tqc-btn tqc-led-reset','Clear LEDs');
+    reset.type='button';
+    reset.addEventListener('click',()=>{
+      if (state.locked) return;
+      state.leds.clear();
+      qsa('.tqc-led-cell',grid).forEach(cell=>cell.setAttribute('aria-pressed','false'));
+      live.textContent='0 LEDs on';
+    });
+    card.append(intro,labels,grid,reset,live);
+  }
+
+  function renderBlockChoices(card,q){
+    const grid=el('div','tqc-options tqc-block-choices');
+    grid.setAttribute('role','group');
+    grid.setAttribute('aria-label','Choose a MakeCode block');
+    q.options.forEach((label,i)=>{
+      const button=el('button','tqc-option tqc-block-choice');
+      button.type='button';
+      button.setAttribute('aria-pressed','false');
+      button.appendChild(miniBlock(label,q.blockOptions[i]));
+      button.addEventListener('click',()=>{
+        if (state.locked) return;
+        qsa('.tqc-option',grid).forEach(x=>{
+          x.removeAttribute('aria-selected');
+          x.setAttribute('aria-pressed','false');
+        });
+        button.setAttribute('aria-selected','true');
+        button.setAttribute('aria-pressed','true');
+        state.selected=i;
+      });
+      grid.appendChild(button);
+    });
+    card.appendChild(grid);
+  }
+
   // ---------- render a question ----------
   function renderQuestion(){
     const w = state.weeks[state.currentWeek];
@@ -480,7 +637,13 @@
     const hintHost = el('div',''); hintHost.id = 'tqc-hint';
     card.appendChild(hintHost);
 
-    if (q.type === 'match'){
+    if (q.type === 'order'){
+      renderOrdering(card,q);
+    } else if (q.type === 'led-grid'){
+      renderLedGrid(card,q);
+    } else if (q.type === 'block-choice'){
+      renderBlockChoices(card,q);
+    } else if (q.type === 'match'){
       // --------- DRAG & DROP ----------
       const dd = el('div','tqc-dd');
 
@@ -614,7 +777,26 @@
     const q = w.questions[state.idx];
     let isCorrect = false;
 
-    if (q.type === 'match'){
+    if (q.type === 'order'){
+      isCorrect = state.order.length===q.correctOrder.length && state.order.every((id,i)=>id===q.correctOrder[i]);
+      qsa('.tqc-order-row').forEach((row,i)=>{
+        row.classList.add(state.order[i]===q.correctOrder[i]?'correct':'incorrect');
+        row.draggable=false;
+      });
+      qsa('.tqc-move-tools button').forEach(button=>button.disabled=true);
+    } else if (q.type === 'led-grid'){
+      const wanted = new Set(q.lit);
+      isCorrect = state.leds.size===wanted.size && Array.from(state.leds).every(n=>wanted.has(n));
+      qsa('.tqc-led-cell').forEach(cell=>{
+        const n=Number(cell.dataset.led), on=state.leds.has(n), correct=wanted.has(n);
+        if (on!==correct) cell.classList.add(correct?'tqc-led-missed':'tqc-led-extra');
+        cell.disabled=true;
+        cell.setAttribute('aria-label',cell.getAttribute('aria-label') + (correct?', should be on':', should be off'));
+      });
+      qs('.tqc-led-reset').disabled=true;
+      const key=el('p','tqc-workshop-help','Yellow outline: missed LED. Pink outline: LED that should be off.');
+      qs('.tqc-led-grid').after(key);
+    } else if (q.type === 'match'){
       // Build answers from zones
       const zones = qsa('.tqc-drop');
       state.dragAnswers = {};
@@ -680,6 +862,7 @@
       o.classList.add('tqc-locked');
       o.setAttribute('aria-disabled','true');
       o.tabIndex = -1;
+      if (o.tagName === 'BUTTON') o.disabled = true;
     });
 
     // 4) Lock Drag & Drop
