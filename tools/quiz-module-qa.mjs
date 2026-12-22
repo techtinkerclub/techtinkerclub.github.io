@@ -11,6 +11,37 @@ const items=[...Object.values(weekly).filter(w=>!w.locked).flatMap(w=>w.question
 await import('../assets/quiz/module-assignment.js');
 const api=globalThis.TTCModuleAssignments,index=api.validate(catalog,items);
 assert.equal(items.length,194);
+// Curriculum regression guard: titles, conceptual prerequisites and distinct objective mappings.
+assert.equal(catalog.modules[0].title,'Introduction to micro:bit hardware, inputs/outputs and first programs');
+assert.equal(catalog.modules[1].title,'Events, inputs and randomness');
+assert.match(catalog.modules[1].summary,/not physical sensor inputs/);
+assert.match(catalog.modules[8].summary,/position at -1/);
+const expect=(id,module,objective,level)=>{
+ const q=catalog.questions[id];assert.equal(q.module,module,id);assert.equal(q.objective,objective,id);assert.equal(q.level,level,id);
+};
+expect('w1-q3','m01','m01.startup','core');
+expect('w2-q2','m02','m02.random','core');
+expect('w2-q5','m02','m02.probability','extension');
+expect('w2-q4','m03','m03.events','core');
+expect('w2-q9','m04','m04.branch','core');
+expect('w10-q7','m05','m05.advanced','extension');
+expect('cs-q29','m06','m06.grid','core');
+expect('cs-q26','m07','m07.returns','extension');
+expect('w11-q8','m08','m08.calibrate','core');
+expect('w11-q12','m09','m09.iterate','core');
+expect('cs-q105','m09','m09.search','core');
+expect('cs-q106','m09','m09.sort','extension');
+expect('w9-q5','m10','m10.debug','core');
+expect('cs-q111','m11','m11.state','core');
+assert.ok(!catalog.questions['w9-q4'].prerequisites.includes('m10'));
+assert.ok(Object.values(catalog.questions).every(q=>new Set(q.prerequisites).size===q.prerequisites.length&&q.prerequisites.every(id=>id<q.module)));
+assert.ok(!Object.values(catalog.questions).some(q=>q.module==='m12'));
+for(const m of catalog.modules)for(const link of m.lessonLinks){
+ const file='_curriculum'+link.url.replace('/curriculum','').replace(/\/$/,'')+'.md';
+ assert.ok(fs.existsSync(file),link.url);
+ assert.ok(read(file).includes('permalink: '+link.url),link.url);
+}
+
 let tests=0;
 for(const m of catalog.modules)for(const activity of Object.keys(api.activities))for(const level of ['core','extension'])for(const seed of ['ttc-course-v1','class-A','x'])for(const count of [3,6,8,12]){
  const settings={module:m.id,activity,level,seed,count};
