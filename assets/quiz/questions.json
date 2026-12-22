@@ -2411,6 +2411,164 @@
           "explanation": "The sequence is happy, sad, happy, sad, happy, sad. The happy icon appears three times."
         }
       ]
+    },
+    "13": {
+      "title": "Week 13: Code Workshop (pilot)",
+      "description": "Arrange blocks, find mistakes, change program behaviour and predict LED patterns.",
+      "locked": false,
+      "questions": [
+        {
+          "id": "w13-q1",
+          "type": "order",
+          "question": "Build a countdown message. On startup, display 7, keep it visible for one second, then make the display blank. Arrange the three blocks from top to bottom.",
+          "pieces": [
+            {
+              "id": "clear",
+              "label": "CLEAR SCREEN",
+              "makecode": "basic.clearScreen()"
+            },
+            {
+              "id": "number",
+              "label": "SHOW NUMBER 7",
+              "makecode": "basic.showNumber(7)"
+            },
+            {
+              "id": "wait",
+              "label": "PAUSE 1000 ms",
+              "makecode": "basic.pause(1000)"
+            }
+          ],
+          "correctOrder": [
+            "number",
+            "wait",
+            "clear"
+          ],
+          "hint": "Think about which instruction must happen before the one-second wait.",
+          "explanation": "Show 7 first, pause for 1000 ms while it is visible, then clear the screen.",
+          "difficulty": "easy"
+        },
+        {
+          "id": "w13-q2",
+          "type": "block-choice",
+          "question": "The goal is to draw three adjacent LEDs across the top row. Which of the four instructions is wrong? Select the faulty block.",
+          "code": "ON START\n    CLEAR SCREEN\n    PLOT 0 0\n    PLOT 1 0\n    PLOT 2 1\nEND ON START",
+          "makecode": "basic.clearScreen()\nled.plot(0, 0)\nled.plot(1, 0)\nled.plot(2, 1)",
+          "options": [
+            "CLEAR SCREEN",
+            "PLOT 0 0",
+            "PLOT 2 1",
+            "PLOT 1 0"
+          ],
+          "blockOptions": [
+            "basic.clearScreen()",
+            "led.plot(0, 0)",
+            "led.plot(2, 1)",
+            "led.plot(1, 0)"
+          ],
+          "correct": 2,
+          "hint": "The top row is y = 0; compare the y values.",
+          "explanation": "PLOT 2 1 lights a pixel in the second row. It should be PLOT 2 0.",
+          "difficulty": "medium"
+        },
+        {
+          "id": "w13-q3",
+          "type": "order",
+          "question": "Build a tiny signal light. Start with a clean display, light only the bottom-right LED, leave it lit for one second, then switch that LED off. Arrange the four blocks from top to bottom.",
+          "pieces": [
+            {
+              "id": "off",
+              "label": "UNPLOT 4 4",
+              "makecode": "led.unplot(4, 4)"
+            },
+            {
+              "id": "wait",
+              "label": "PAUSE 1000 ms",
+              "makecode": "basic.pause(1000)"
+            },
+            {
+              "id": "on",
+              "label": "PLOT 4 4",
+              "makecode": "led.plot(4, 4)"
+            },
+            {
+              "id": "clear",
+              "label": "CLEAR SCREEN",
+              "makecode": "basic.clearScreen()"
+            }
+          ],
+          "correctOrder": [
+            "clear",
+            "on",
+            "wait",
+            "off"
+          ],
+          "hint": "The display must be blank before drawing; switch the dot off after waiting.",
+          "explanation": "Clear the screen, plot (4,4), wait for one second, then unplot the same coordinate. The dot is visible during the wait.",
+          "difficulty": "medium"
+        },
+        {
+          "id": "w13-q4",
+          "type": "block-choice",
+          "question": "Each time button A is clicked, this programme waits half a second before displaying a heart. Replace only the pause block so the heart appears after one and a half seconds. Which block should replace it?",
+          "code": "WHEN BUTTON A PRESSED DO\n    PAUSE 500 ms\n    SHOW ICON heart\nEND WHEN",
+          "makecode": "input.onButtonPressed(Button.A, function () {\n    basic.pause(500)\n    basic.showIcon(IconNames.Heart)\n})",
+          "options": [
+            "PAUSE 1500 ms",
+            "PAUSE 150 ms",
+            "PAUSE 1000 ms",
+            "PAUSE 500 ms"
+          ],
+          "blockOptions": [
+            "basic.pause(1500)",
+            "basic.pause(150)",
+            "basic.pause(1000)",
+            "basic.pause(500)"
+          ],
+          "correct": 0,
+          "hint": "One second equals 1000 milliseconds.",
+          "explanation": "1500 milliseconds is 1.5 seconds, so replacing the pause with 1500 ms produces the requested delay.",
+          "difficulty": "medium"
+        },
+        {
+          "id": "w13-q5",
+          "type": "led-grid",
+          "question": "Predict the final LED display after this programme finishes. Tap each LED that should be lit. Tap again to turn it off.",
+          "code": "ON START\n    CLEAR SCREEN\n    FOR x FROM 0 TO 4 DO\n        PLOT x 2\n    END FOR\n    UNPLOT 2 2\nEND ON START",
+          "makecode": "basic.clearScreen()\nfor (let x = 0; x <= 4; x++) {\n    led.plot(x, 2)\n}\nled.unplot(2, 2)",
+          "lit": [
+            10,
+            11,
+            13,
+            14
+          ],
+          "hint": "The loop draws the middle row. The last instruction changes one of those LEDs.",
+          "explanation": "The loop lights all five middle-row LEDs. Unplotting (2,2) removes the centre, leaving four LEDs at (0,2), (1,2), (3,2) and (4,2).",
+          "difficulty": "medium"
+        },
+        {
+          "id": "w13-q6",
+          "type": "block-choice",
+          "question": "When A is clicked, this programme flashes the heart once per repetition. To make exactly four flashes (and no other changes), which replacement repeat block should be used?",
+          "code": "WHEN BUTTON A PRESSED DO\n    REPEAT 2 TIMES\n        SHOW ICON heart\n        PAUSE 200 ms\n        CLEAR SCREEN\n        PAUSE 200 ms\n    END REPEAT\nEND WHEN",
+          "makecode": "input.onButtonPressed(Button.A, function () {\n    for (let index = 0; index < 2; index++) {\n        basic.showIcon(IconNames.Heart)\n        basic.pause(200)\n        basic.clearScreen()\n        basic.pause(200)\n    }\n})",
+          "options": [
+            "REPEAT 2 TIMES",
+            "REPEAT 3 TIMES",
+            "REPEAT 5 TIMES",
+            "REPEAT 4 TIMES"
+          ],
+          "blockOptions": [
+            "for (let index = 0; index < 2; index++) {\n    basic.showIcon(IconNames.Heart)\n    basic.pause(200)\n    basic.clearScreen()\n    basic.pause(200)\n}",
+            "for (let index = 0; index < 3; index++) {\n    basic.showIcon(IconNames.Heart)\n    basic.pause(200)\n    basic.clearScreen()\n    basic.pause(200)\n}",
+            "for (let index = 0; index < 5; index++) {\n    basic.showIcon(IconNames.Heart)\n    basic.pause(200)\n    basic.clearScreen()\n    basic.pause(200)\n}",
+            "for (let index = 0; index < 4; index++) {\n    basic.showIcon(IconNames.Heart)\n    basic.pause(200)\n    basic.clearScreen()\n    basic.pause(200)\n}"
+          ],
+          "correct": 3,
+          "hint": "One repetition contains one complete flash, including clearing the screen.",
+          "explanation": "Four repetitions produce four complete flashes. The pause durations and other instructions remain unchanged.",
+          "difficulty": "medium"
+        }
+      ]
     }
   }
 }
