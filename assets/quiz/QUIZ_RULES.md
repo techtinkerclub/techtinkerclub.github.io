@@ -14,7 +14,7 @@ It is designed so the quiz can be used by **any school or club**, not only by pa
 
 ## 1. Allowed Question Types
 
-Each question has a `type`. Only these three are allowed:
+Each question has a `type`. Only these three are supported by the current quiz engine. Future interactive types must be implemented and tested before publishing:
 
 1. `multiple-choice`  
    - Standard 1‑correct‑answer MCQ.  
@@ -98,7 +98,7 @@ Type‑specific requirements:
     "Senses the world (like light or movement)",
     "Shows information (like LEDs or sound)"
   ],
-  "correctMatches": [1, 2, 0],
+  "correctMatches": [2, 0, 1],
   "explanation": "Inputs read the world, outputs show something, and variables remember values.",
   "difficulty": "medium"
 }
@@ -106,11 +106,7 @@ Type‑specific requirements:
 
 - `terms`: items the learner drags.  
 - `definitions`: drop targets (same length as `terms`).  
-- `correctMatches`: each index points to the correct definition for the term at that position.  
-  - In the example:  
-    - term 0 → def 1,  
-    - term 1 → def 2,  
-    - term 2 → def 0.
+- `correctMatches[definitionIndex]` gives the corresponding term index, matching the existing quiz renderer. Never invert it. In the example, definitions 0, 1, 2 take terms 2, 0, 1 respectively.
 
 ### 2.3 Missing‑line (select missing pseudocode)
 
@@ -120,7 +116,7 @@ Type‑specific requirements:
   "type": "missing-line",
   "question": "Missing line — choose the line that correctly adds every array value onto total.",
   "codeLabel": "Pseudocode",
-  "code": "SET arr TO [2, 4, 6]\nSET total TO 0\nFOR EACH n IN arr DO\n    ____\nEND\nSHOW NUMBER total",
+  "code": "SET arr TO [2, 4, 6]\nSET total TO 0\nFOR EACH n IN arr DO\n    ____\nEND FOR\nSHOW NUMBER total",
   "hint": "We want total to grow each time using the current array value n.",
   "options": [
     "CHANGE total BY n",
@@ -143,61 +139,9 @@ Type‑specific requirements:
 
 ## 3. TTC Pseudocode Style (Strict)
 
-All pseudocode in quiz questions must follow the **Tech Tinker Club pseudocode standard**:
-
-### 3.1 Keywords in ALL CAPS
-
-Examples:
-
-```text
-WHEN program starts DO
-WHEN button A is pressed DO
-IF score > 5 THEN
-ELSE
-END IF
-REPEAT 3 TIMES
-END REPEAT
-FOREVER DO
-FUNCTION bump_level()
-END FUNCTION
-```
-
-Allowed keywords include:  
-`WHEN, IF, THEN, ELSE, END IF, REPEAT, END REPEAT, FOREVER, FUNCTION, RETURN, SET, CHANGE, CALL, FOR, END`.
-
-### 3.2 Variables in lowercase_with_underscores
-
-Examples:
-
-```text
-score, light_level, gap_row, speed_ms, danger_delay, has_message
-```
-
-### 3.3 System / sensor values inside square brackets
-
-These represent live readings or built‑in values:
-
-```text
-[light level]
-[temperature]
-[button A is pressed]
-[random number from 1 to 6]
-[acceleration (X)]
-```
-
-### 3.4 General style
-
-- Use clear, English‑like structures:
-
-  ```text
-  WHEN button A is pressed DO
-      CHANGE score BY 1
-  END WHEN
-  ```
-
-- Close all blocks explicitly:  
-  `END WHEN`, `END IF`, `END REPEAT`, `END FUNCTION`, `END`.  
-- Keep code snippets short (about 4–10 lines) so they fit nicely on screen.  
+Use the v3 core profile in the [Micro:bit Pseudocode Specification](/tools/microbit-pseudocode-reference/).
+It supersedes v2 examples for the live quiz. Use explicit closure, uppercase statement/control/operation words, snake_case variables and bracketed device readings. Separate event syntax (WHEN BUTTON A PRESSED DO) from the held-state Boolean. State setup, time and input assumptions for any partial snippet; a source-only snippet must not imply a sprite actually moved. Close all structures; e.g. END WHEN, END IF, END REPEAT, END FOR, END WHILE, END FUNCTION, END FOREVER.
+For a future real-block question, the correct completion must be traceable and its executable MakeCode equivalent verified; TTC pseudocode is not automatically executable.
 
 ---
 
@@ -404,4 +348,4 @@ If all boxes are ticked, the quiz for that week is ready to use.
 
 ---
 
-*(Internal note: this file is for authors only. It is not meant to be exposed as a public page on the main website. Keep it in the quiz folder as a reference.)*
+*(Authoring reference. This file is part of the public source tree; do not store private data here.)*

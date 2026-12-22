@@ -14,9 +14,120 @@ header:
 
 {% include print-to-pdf.html %}
 
-# Tech Tinker Club — Microbit Pseudocode Specification (v2)
+# Tech Tinker Club — Micro:bit Pseudocode Specification (v3 core)
 
-This document is the **authoritative reference** for Tech Tinker Club pseudocode
+**Status:** The canonical core notation for the existing club quiz. It is a readable educational notation, not executable MakeCode JavaScript. Each assessment must test equivalent logic, not pretend every pseudocode phrase is a literal editor block. Extended v2 mappings are retained below for traceability; they are not yet verified for v3 or every MakeCode extension.
+
+## Core syntax
+
+- Use uppercase statement, control and operation words; lowercase snake_case for variables and functions; double quotes for text, e.g. `SET score TO 1` and `SHOW TEXT "Hi"`. Use lowercase symbolic icon names such as `heart`, `small_heart`, `happy`, `duck`, `ghost`, `skull`.
+- Use explicit block boundaries, four-space indentation in new questions, and one statement per line. A complete program includes initialization; a quiz snippet may intentionally omit unrelated setup only when assumptions are stated.
+- Equality is `=` and inequality is `!=`; assignment is `SET variable TO expression`, increments use `CHANGE variable BY expression`. `AND` and `OR` use short-circuit evaluation left to right; `NOT` negates a Boolean. 
+- Square brackets represent live device/system readings, e.g. `[button A is pressed]`, `[light level]`, `[temperature]`, `[acceleration X]`, `[runtime ms]`, `[random number from 1 to 6]`. Literal array notation `[1, 2, 3]` and array access `items[0]` are distinct. Array indexing begins at zero.
+- `[distance sensor reading cm]` denotes an explicitly assumed **external sensor or extension** returning centimetres; it is not a built-in micro:bit sensor. A question must specify valid readings and device assumptions.
+- In a missing-code question, `____` represents a deliberate gap; the correct option must reconstruct a valid snippet. For paired openings/closures, show both gaps and both matching boundaries in each choice. Do not use syntactically invalid code accidentally.
+
+### Execution and events
+
+```text
+ON START
+    SET score TO 1
+    SHOW NUMBER score
+END ON START
+WHEN BUTTON A PRESSED DO
+    CHANGE score BY 2
+    SHOW NUMBER score
+END WHEN
+WHEN BUTTON B PRESSED DO
+    SET score TO 1
+    SHOW NUMBER score
+END WHEN
+```
+
+ON START executes once. A normal MakeCode button A or B event is a press and release within one second, not simply a held button. This differs from polling the Boolean `[button A is pressed]`. Event handlers are registered independently; changing a variable later does not rerun startup code. State the sequence of input events and any necessary assumptions. Events may run while another block yields (e.g. during a pause); don't infer deterministic timing without a stated event schedule. For a received radio number use `WHEN RADIO RECEIVES NUMBER n DO` / `END WHEN`, where n is that event's received value; assume devices have compatible settings and explicitly specify which messages arrive.
+
+### Conditions, loops and functions
+
+```text
+IF [light level] < 50 AND [button A is pressed] THEN
+    SHOW ICON happy
+ELSE
+    CLEAR SCREEN
+END IF
+
+REPEAT 3 TIMES
+    PAUSE 100 ms
+END REPEAT
+
+WHILE count > 0 DO
+    CHANGE count BY -1
+END WHILE
+
+FOR i FROM 0 TO 4 DO
+    SHOW NUMBER i
+END FOR
+
+FOR EACH reading IN [350, 100, -260] DO
+    SHOW NUMBER reading
+END FOR
+
+FOREVER
+    PAUSE 100 ms
+END FOREVER
+
+FUNCTION add_twice(a, b)
+    RETURN a + a + b
+END FUNCTION
+SET total TO add_twice(4, 3)
+```
+
+`ELSE IF` checks the next condition only if earlier branches were false. `WHILE` tests before each iteration, and may run zero times. `FOR i FROM a TO b` includes both ends, ascending in steps of 1; a nonzero starting index is a TTC abstraction, not necessarily the standard MakeCode count-from-zero block. A renderer must use valid native blocks or an explicitly explained equivalent. `FOR EACH` visits array elements in their current order. Define functions and variables before using them in standalone examples; CALL denotes a procedure without a needed return value.
+
+### Calculations, display, arrays and sprites
+
+```text
+SET x TO [random number from 0 to 5]
+SET mid TO MAP x FROM 0..5 TO 0..100
+SET limited TO CONSTRAIN mid BETWEEN 0 AND 80
+SET level TO 1 + FLOOR (score / 4)
+IF REMAINDER OF level DIVIDED BY 2 = 0 THEN
+    SHOW NUMBER level
+END IF
+
+SET activities TO ["read", "run", "draw"]
+SET index TO [random number from 0 to 2]
+SET chosen TO activities[index]
+SHOW TEXT chosen
+SET readings TO [12, 30, 55]
+WHILE LENGTH OF readings > 0 AND readings[0] < 50 DO
+    REMOVE FIRST ITEM FROM readings
+END WHILE
+
+SET sprite TO CREATE SPRITE AT (0, 2)
+CHANGE sprite X BY 1
+MOVE sprite BY 1
+PLOT 2 3
+PLAY TONE 440 Hz FOR 200 ms
+STOP ALL SOUNDS
+```
+
+Random integer endpoints are inclusive; independent draws may return the same value. MAP rescales and may extrapolate outside input bounds; CONSTRAIN clamps to limits. FLOOR rounds down. Standard MakeCode block arrays hold values of a consistent type; check the empty case before indexing. X increases to the right and Y down on the 0–4 LED grid. A numeric variable representing a position does not itself move a sprite; actual sprite-change blocks do. MOVE follows the sprite's direction, not necessarily its X axis. Sprites may be constrained by the screen edge. GAME OVER ends gameplay and displays the game-over score; don't claim it stops every concurrent task. The sum of explicit pause durations is not the real elapsed runtime: display/tone blocks and processing can introduce additional time.
+
+### Source references and validation scope
+
+- [MakeCode On Start](https://makecode.microbit.org/blocks/on-start), [button event](https://makecode.microbit.org/reference/input/on-button-pressed), [button state](https://makecode.microbit.org/reference/input/button-is-pressed), [for](https://makecode.microbit.org/blocks/loops/for), [show icon](https://makecode.microbit.org/reference/basic/show-icon), [game](https://makecode.microbit.org/reference/game), [game over](https://makecode.microbit.org/reference/game/game-over), [block rendering](https://makecode.microbit.org/blocks-embed).
+- Scope of this revision: core vocabulary used in the existing 77 snippets. The syntax and question logic have been reviewed, not every snippet compiled or executed in the live simulator. Build a pinned MakeCode renderer and validate executable equivalents before adding block views to the quiz.
+- For display-only pseudocode, do not give credit merely for recognizing a word or syntax. Trace inputs and outputs; assess thinking, not the punctuation of this notation.
+
+---
+
+## Archived v2 reference (extended block catalogue)
+
+The material below is preserved from the original reference for future review. Its spellings and examples may differ from v3. The v3 core above governs new quiz questions; the historic catalogue is not a guarantee of one-to-one current MakeCode mappings or extension availability.
+
+### Original v2 text (historical)
+
+This document was the historical v2 reference for Tech Tinker Club pseudocode
 used to describe MakeCode programs for the BBC micro:bit (and micro:bit v2).
 
 It is designed for:
