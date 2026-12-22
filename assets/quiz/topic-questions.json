@@ -1128,39 +1128,21 @@
     },
     {
       "id": "cs-q112",
-      "type": "order",
-      "question": "A four-state puzzle starts at 0. A moves 0→1 and 1→2, but leaves 2 or 3 unchanged. B moves 2→3 and sends every other state to 0. The buttons are clicked A, A, B, B, each fully completed before the next. Arrange the SHOW NUMBER blocks so they reproduce the state displayed after each click, in order.",
-      "pieces": [
-        {
-          "id": "s3",
-          "label": "SHOW NUMBER 3",
-          "makecode": "basic.showNumber(3)"
-        },
-        {
-          "id": "s0",
-          "label": "SHOW NUMBER 0",
-          "makecode": "basic.showNumber(0)"
-        },
-        {
-          "id": "s2",
-          "label": "SHOW NUMBER 2",
-          "makecode": "basic.showNumber(2)"
-        },
-        {
-          "id": "s1",
-          "label": "SHOW NUMBER 1",
-          "makecode": "basic.showNumber(1)"
-        }
+      "type": "multiple-choice",
+      "question": "This micro:bit stores its current state as a number. After startup, press button A twice and then button B twice. Wait for each button's program and number display to finish before pressing the next button. Which four numbers appear, in order?",
+      "code": "ON START\n    SET state TO 0\nEND ON START\nWHEN BUTTON A PRESSED DO\n    IF state < 2 THEN\n        CHANGE state BY 1\n    END IF\n    SHOW NUMBER state\nEND WHEN\nWHEN BUTTON B PRESSED DO\n    IF state = 2 THEN\n        SET state TO 3\n    ELSE\n        SET state TO 0\n    END IF\n    SHOW NUMBER state\nEND WHEN",
+      "makecode": "let state = 0\ninput.onButtonPressed(Button.A, function () {\n    if (state < 2) {\n        state += 1\n    }\n    basic.showNumber(state)\n})\ninput.onButtonPressed(Button.B, function () {\n    if (state == 2) {\n        state = 3\n    } else {\n        state = 0\n    }\n    basic.showNumber(state)\n})",
+      "options": [
+        "0, 1, 2, 3",
+        "1, 2, 3, 3",
+        "1, 2, 3, 0",
+        "1, 2, 0, 0"
       ],
-      "correctOrder": [
-        "s1",
-        "s2",
-        "s3",
-        "s0"
-      ],
-      "hint": "Do not restart at 0. Record the state after each click using the transition rules.",
-      "explanation": "The first A moves 0 to 1. The next A moves 1 to 2. B moves 2 to 3. B is then applied to state 3 and sends it to 0. The trace is 1,2,3,0.",
-      "difficulty": "medium-hard"
+      "correct": 2,
+      "hint": "Keep a record of state after every button click. Use that recorded value when checking the next condition.",
+      "explanation": "The first A changes state from 0 to 1. The second A changes it to 2. The first B sees state = 2 and sets it to 3. The second B sees state = 3 and takes the ELSE branch, setting it to 0. The displayed numbers are 1, 2, 3, 0.",
+      "difficulty": "medium-hard",
+      "preferredView": "pseudo"
     }
   ]
 }
