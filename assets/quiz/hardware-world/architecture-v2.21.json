@@ -1,0 +1,5188 @@
+{
+  "schemaVersion": 1,
+  "revision": {
+    "id": "V2.21",
+    "manufacturingSchematic": "V2.2.1_nRF52820",
+    "date": "2021-07-22",
+    "target": "nRF52833-QIAA-R",
+    "interface": "nRF52820-QDAA-R",
+    "sourceChecked": "2026-12-22",
+    "licence": "Foundation production schematic CC BY-SA 4.0",
+    "boardDimensionsMm": {
+      "width": 52,
+      "height": 42
+    },
+    "architectureStatus": "schematic/BOM-grounded, no physical device test; geometry intentionally unassigned",
+    "alternatives": [
+      {
+        "revision": "V2.20",
+        "notes": "nRF52833-QDAA interface variant; exact alternative production BOM not checked."
+      },
+      {
+        "revision": "V2.00",
+        "notes": "KL27 interface, V2 target nRF52833; different PCB."
+      },
+      {
+        "revision": "V1.3/V1.5",
+        "notes": "nRF51822 target, KL26 interface, 3x9 electrical LED matrix, shared I2C, no mic/speaker/logo; motion sensor variants."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "schematic",
+      "url": "https://github.com/microbit-foundation/microbit-v2-hardware/blob/main/V2.21/MicroBit_V2.2.1_nRF52820%20schematic.PDF"
+    },
+    {
+      "id": "bom",
+      "url": "https://github.com/microbit-foundation/microbit-v2-hardware/blob/main/V2.21/Bill%20of%20Materials%20MicroBit_V2.2.1.csv"
+    },
+    {
+      "id": "revision",
+      "url": "https://tech.microbit.org/hardware/2-2-revision/"
+    },
+    {
+      "id": "nordic",
+      "url": "https://docs.nordicsemi.com/r/bundle/ps_nrf52833/"
+    },
+    {
+      "id": "pinout",
+      "url": "https://tech.microbit.org/hardware/edge-connector/"
+    },
+    {
+      "id": "schematicNotes",
+      "url": "https://tech.microbit.org/hardware/schematic/"
+    },
+    {
+      "id": "daplink",
+      "url": "https://tech.microbit.org/firmware/daplink-interface/"
+    },
+    {
+      "id": "internalI2c",
+      "url": "https://tech.microbit.org/firmware/spec-i2c-protocol/"
+    },
+    {
+      "id": "power",
+      "url": "https://tech.microbit.org/firmware/spec-power-management/"
+    },
+    {
+      "id": "powerSafety",
+      "url": "https://microbit.org/get-started/user-guide/electrical-product-guidance/"
+    },
+    {
+      "id": "i2c",
+      "url": "https://tech.microbit.org/hardware/i2c/"
+    },
+    {
+      "id": "motion",
+      "url": "https://www.st.com/en/mems-and-sensors/lsm303agr.html"
+    },
+    {
+      "id": "microphone",
+      "url": "https://www.knowles.com/docs/default-source/model-downloads/spu0410lr5h-qb-revh.pdf"
+    },
+    {
+      "id": "ldo",
+      "url": "https://www.onsemi.com/download/data-sheet/pdf/ncp114-d.pdf"
+    },
+    {
+      "id": "touch",
+      "url": "https://support.microbit.org/support/solutions/articles/19000116318-touch-sensing-on-the-micro-bit"
+    },
+    {
+      "id": "NXP",
+      "url": "https://www.nxp.com/docs/en/data-sheet/FXOS8700CQ.pdf"
+    },
+    {
+      "id": "logging",
+      "url": "https://microbit.org/get-started/user-guide/data-logging/"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "board.usb",
+      "label": "USB socket",
+      "scope": "board",
+      "placement": "rear/top",
+      "refs": [
+        "J3",
+        "D62",
+        "C38",
+        "C39",
+        "D74",
+        "L5",
+        "R59",
+        "R6"
+      ],
+      "sheet": "S1",
+      "sourceIds": [
+        "schematic",
+        "daplink"
+      ],
+      "layer": "core",
+      "description": "USB source and data link to interface, not target"
+    },
+    {
+      "id": "board.battery",
+      "label": "Battery socket",
+      "scope": "board",
+      "placement": "rear/top",
+      "refs": [
+        "J2"
+      ],
+      "sheet": "S1",
+      "sourceIds": [
+        "schematic",
+        "power"
+      ],
+      "layer": "core",
+      "description": "Two-cell battery source"
+    },
+    {
+      "id": "board.powerpath",
+      "label": "Source selection and protection",
+      "scope": "board",
+      "placement": "rear circuit; exact position unassigned",
+      "refs": [
+        "D59",
+        "D57",
+        "D51",
+        "R13",
+        "D1",
+        "D72",
+        "D73"
+      ],
+      "sheet": "S1",
+      "sourceIds": [
+        "schematic",
+        "power"
+      ],
+      "layer": "stretch",
+      "description": "Diodes combine source paths; protection components"
+    },
+    {
+      "id": "board.regulator",
+      "label": "3.3 V regulator",
+      "scope": "board",
+      "placement": "rear circuit; exact position unassigned",
+      "refs": [
+        "U3",
+        "R60",
+        "C37",
+        "C36"
+      ],
+      "sheet": "S1",
+      "sourceIds": [
+        "schematic",
+        "ldo"
+      ],
+      "layer": "core",
+      "description": "Nominal VREG; not a boost regulator"
+    },
+    {
+      "id": "board.interface",
+      "label": "Interface processor",
+      "scope": "board",
+      "placement": "rear chip",
+      "refs": [
+        "U5",
+        "X2",
+        "C29",
+        "C31",
+        "C20",
+        "C30",
+        "C34",
+        "C47",
+        "C41",
+        "C42",
+        "C43",
+        "L1",
+        "R22"
+      ],
+      "sheet": "S1",
+      "sourceIds": [
+        "schematic",
+        "daplink",
+        "revision"
+      ],
+      "layer": "core",
+      "description": "nRF52820-QDAA V2.21, 64 MHz, 256 KiB flash, 32 KiB RAM"
+    },
+    {
+      "id": "board.target",
+      "label": "Target processor",
+      "scope": "board",
+      "placement": "rear chip",
+      "refs": [
+        "U2",
+        "X1",
+        "C5",
+        "C8",
+        "C17",
+        "C40",
+        "C9",
+        "C56",
+        "C57",
+        "C58",
+        "C59",
+        "C6",
+        "C4",
+        "C7",
+        "C1",
+        "L2"
+      ],
+      "sheet": "S3",
+      "sourceIds": [
+        "schematic",
+        "nordic"
+      ],
+      "layer": "core",
+      "description": "nRF52833-QIAA, 64 MHz Cortex-M4F, 512 KiB flash, 128 KiB RAM"
+    },
+    {
+      "id": "board.reset",
+      "label": "Reset / power switch",
+      "scope": "board",
+      "placement": "rear control",
+      "refs": [
+        "SW1",
+        "C19",
+        "C32",
+        "R19",
+        "R37",
+        "R38",
+        "R39"
+      ],
+      "sheet": "S1",
+      "sourceIds": [
+        "schematic",
+        "power"
+      ],
+      "layer": "core",
+      "description": "Request to interface processor"
+    },
+    {
+      "id": "board.leds",
+      "label": "25 LED display and light sensor",
+      "scope": "board",
+      "placement": "front centre",
+      "refs": [
+        "D2",
+        "D4",
+        "D6",
+        "D8",
+        "D10",
+        "D12",
+        "D14",
+        "D16",
+        "D18",
+        "D20",
+        "D22",
+        "D24",
+        "D26",
+        "D28",
+        "D30",
+        "D32",
+        "D34",
+        "D36",
+        "D38",
+        "D40",
+        "D42",
+        "D44",
+        "D46",
+        "D48",
+        "D50",
+        "R45",
+        "R46",
+        "R11",
+        "R48",
+        "R49"
+      ],
+      "sheet": "S2",
+      "sourceIds": [
+        "schematic",
+        "schematicNotes"
+      ],
+      "layer": "core",
+      "description": "5×5 multiplexed display; LEDs also detect relative light"
+    },
+    {
+      "id": "board.button_a",
+      "label": "Button A",
+      "scope": "board",
+      "placement": "front left",
+      "refs": [
+        "SW2"
+      ],
+      "sheet": "S2",
+      "sourceIds": [
+        "schematic",
+        "pinout"
+      ],
+      "layer": "core",
+      "description": "Active-low button, shared edge P5"
+    },
+    {
+      "id": "board.button_b",
+      "label": "Button B",
+      "scope": "board",
+      "placement": "front right",
+      "refs": [
+        "SW3"
+      ],
+      "sheet": "S2",
+      "sourceIds": [
+        "schematic",
+        "pinout"
+      ],
+      "layer": "core",
+      "description": "Active-low button, shared edge P11"
+    },
+    {
+      "id": "board.logo",
+      "label": "Gold touch logo",
+      "scope": "board",
+      "placement": "front",
+      "refs": [
+        "LOGO1",
+        "R47",
+        "R53"
+      ],
+      "sheet": "S2",
+      "sourceIds": [
+        "schematic",
+        "touch"
+      ],
+      "layer": "core",
+      "description": "Copper feature, capacitive touch by default"
+    },
+    {
+      "id": "board.motion",
+      "label": "Motion and magnetic sensor",
+      "scope": "board",
+      "placement": "rear chip; exact position unassigned",
+      "refs": [
+        "U6",
+        "T5",
+        "T7",
+        "C14",
+        "C16",
+        "C25",
+        "C26",
+        "C15"
+      ],
+      "sheet": "S2",
+      "sourceIds": [
+        "schematic",
+        "motion",
+        "internalI2c"
+      ],
+      "layer": "core",
+      "description": "Fitted LSM303AGR accelerometer and magnetometer"
+    },
+    {
+      "id": "board.microphone",
+      "label": "Microphone and indicator",
+      "scope": "board",
+      "placement": "front sound aperture/indicator; rear circuit",
+      "refs": [
+        "U4",
+        "D70",
+        "R28",
+        "R58",
+        "C28",
+        "C54",
+        "R62",
+        "R63"
+      ],
+      "sheet": "S2",
+      "sourceIds": [
+        "schematic",
+        "microphone"
+      ],
+      "layer": "core",
+      "description": "Analogue MEMS mic, switched supply and indicator"
+    },
+    {
+      "id": "board.speaker",
+      "label": "Speaker and driver",
+      "scope": "board",
+      "placement": "rear sound transducer",
+      "refs": [
+        "SP1",
+        "T2",
+        "D5",
+        "R16",
+        "C21",
+        "R54",
+        "R55",
+        "C23",
+        "R17"
+      ],
+      "sheet": "S2",
+      "sourceIds": [
+        "schematic"
+      ],
+      "layer": "core",
+      "description": "Magnetic transducer driven by PWM through transistor"
+    },
+    {
+      "id": "board.antenna",
+      "label": "2.4 GHz antenna",
+      "scope": "board",
+      "placement": "printed PCB feature; exact position unassigned",
+      "refs": [
+        "ANT1",
+        "L7",
+        "L3",
+        "C11"
+      ],
+      "sheet": "S3",
+      "sourceIds": [
+        "schematic",
+        "nordic"
+      ],
+      "layer": "core",
+      "description": "RF matching network and printed antenna"
+    },
+    {
+      "id": "board.edge",
+      "label": "Edge contacts",
+      "scope": "board",
+      "placement": "bottom edge",
+      "refs": [
+        "J1",
+        "D71"
+      ],
+      "sheet": "S2",
+      "sourceIds": [
+        "schematic",
+        "pinout",
+        "i2c",
+        "powerSafety"
+      ],
+      "layer": "core",
+      "description": "25 physical contacts, 19 GPIO signals, power and ground"
+    },
+    {
+      "id": "board.status",
+      "label": "Status LEDs",
+      "scope": "board",
+      "placement": "rear; exact position unassigned",
+      "refs": [
+        "D60",
+        "D61"
+      ],
+      "sheet": "S1",
+      "sourceIds": [
+        "schematic",
+        "power"
+      ],
+      "layer": "stretch",
+      "description": "Power/status indication, separate from front matrix and microphone"
+    },
+    {
+      "id": "board.battery_monitor",
+      "label": "Battery/USB presence sensing",
+      "scope": "board",
+      "placement": "rear circuit; exact position unassigned",
+      "refs": [
+        "T1",
+        "T4",
+        "R24",
+        "R27",
+        "C52",
+        "T3",
+        "R61",
+        "R15"
+      ],
+      "sheet": "S1",
+      "sourceIds": [
+        "schematic",
+        "power"
+      ],
+      "layer": "advanced",
+      "description": "Voltage divider and supply presence detection"
+    },
+    {
+      "id": "board.revision_id",
+      "label": "Revision identification",
+      "scope": "board",
+      "placement": "rear circuit; exact position unassigned",
+      "refs": [
+        "R3",
+        "R50",
+        "C10"
+      ],
+      "sheet": "S1",
+      "sourceIds": [
+        "schematic",
+        "revision"
+      ],
+      "layer": "advanced",
+      "description": "Board identification"
+    },
+    {
+      "id": "target.cpu",
+      "label": "Cortex-M4F CPU",
+      "scope": "on-chip",
+      "placement": "functional within U2 (not die floorplan)",
+      "refs": [
+        "U2"
+      ],
+      "sheet": "S3",
+      "sourceIds": [
+        "nordic",
+        "schematic"
+      ],
+      "layer": "core",
+      "description": "Executes instructions"
+    },
+    {
+      "id": "target.flash",
+      "label": "Flash and NVMC",
+      "scope": "on-chip",
+      "placement": "functional within U2 (not die floorplan)",
+      "refs": [
+        "U2"
+      ],
+      "sheet": "S3",
+      "sourceIds": [
+        "nordic",
+        "schematic"
+      ],
+      "layer": "core",
+      "description": "Persistent program storage"
+    },
+    {
+      "id": "target.ram",
+      "label": "RAM",
+      "scope": "on-chip",
+      "placement": "functional within U2 (not die floorplan)",
+      "refs": [
+        "U2"
+      ],
+      "sheet": "S3",
+      "sourceIds": [
+        "nordic",
+        "schematic"
+      ],
+      "layer": "core",
+      "description": "Working data memory"
+    },
+    {
+      "id": "target.bus",
+      "label": "AHB bus and EasyDMA",
+      "scope": "on-chip",
+      "placement": "functional within U2 (not die floorplan)",
+      "refs": [
+        "U2"
+      ],
+      "sheet": "S3",
+      "sourceIds": [
+        "nordic",
+        "schematic"
+      ],
+      "layer": "stretch",
+      "description": "Internal data paths and DMA"
+    },
+    {
+      "id": "target.gpio",
+      "label": "GPIO and GPIOTE",
+      "scope": "on-chip",
+      "placement": "functional within U2 (not die floorplan)",
+      "refs": [
+        "U2"
+      ],
+      "sheet": "S3",
+      "sourceIds": [
+        "nordic",
+        "schematic"
+      ],
+      "layer": "core",
+      "description": "Pin input/output and events"
+    },
+    {
+      "id": "target.saadc",
+      "label": "SAADC",
+      "scope": "on-chip",
+      "placement": "functional within U2 (not die floorplan)",
+      "refs": [
+        "U2"
+      ],
+      "sheet": "S3",
+      "sourceIds": [
+        "nordic",
+        "schematic"
+      ],
+      "layer": "stretch",
+      "description": "Analogue sampling"
+    },
+    {
+      "id": "target.pwm",
+      "label": "PWM",
+      "scope": "on-chip",
+      "placement": "functional within U2 (not die floorplan)",
+      "refs": [
+        "U2"
+      ],
+      "sheet": "S3",
+      "sourceIds": [
+        "nordic",
+        "schematic"
+      ],
+      "layer": "stretch",
+      "description": "Pulse duty control"
+    },
+    {
+      "id": "target.radio",
+      "label": "RADIO",
+      "scope": "on-chip",
+      "placement": "functional within U2 (not die floorplan)",
+      "refs": [
+        "U2"
+      ],
+      "sheet": "S3",
+      "sourceIds": [
+        "nordic",
+        "schematic"
+      ],
+      "layer": "core",
+      "description": "2.4 GHz transceiver"
+    },
+    {
+      "id": "target.temp",
+      "label": "TEMP",
+      "scope": "on-chip",
+      "placement": "functional within U2 (not die floorplan)",
+      "refs": [
+        "U2"
+      ],
+      "sheet": "S3",
+      "sourceIds": [
+        "nordic",
+        "schematic"
+      ],
+      "layer": "core",
+      "description": "Core temperature, approximate surroundings"
+    },
+    {
+      "id": "target.twi",
+      "label": "TWI/TWIM/TWIS",
+      "scope": "on-chip",
+      "placement": "functional within U2 (not die floorplan)",
+      "refs": [
+        "U2"
+      ],
+      "sheet": "S3",
+      "sourceIds": [
+        "nordic",
+        "schematic"
+      ],
+      "layer": "stretch",
+      "description": "Internal and external I²C interfaces"
+    },
+    {
+      "id": "target.timers",
+      "label": "TIMER / RTC / WDT",
+      "scope": "on-chip",
+      "placement": "functional within U2 (not die floorplan)",
+      "refs": [
+        "U2"
+      ],
+      "sheet": "S3",
+      "sourceIds": [
+        "nordic",
+        "schematic"
+      ],
+      "layer": "stretch",
+      "description": "Timing, counters and watchdog"
+    },
+    {
+      "id": "target.events",
+      "label": "PPI / EGU / SWI",
+      "scope": "on-chip",
+      "placement": "functional within U2 (not die floorplan)",
+      "refs": [
+        "U2"
+      ],
+      "sheet": "S3",
+      "sourceIds": [
+        "nordic",
+        "schematic"
+      ],
+      "layer": "advanced",
+      "description": "Hardware event links and software interrupt"
+    },
+    {
+      "id": "target.clock",
+      "label": "CLOCK / POWER / PMU",
+      "scope": "on-chip",
+      "placement": "functional within U2 (not die floorplan)",
+      "refs": [
+        "U2"
+      ],
+      "sheet": "S3",
+      "sourceIds": [
+        "nordic",
+        "schematic"
+      ],
+      "layer": "stretch",
+      "description": "Clock and power controls"
+    },
+    {
+      "id": "target.serial",
+      "label": "SPI / UART families",
+      "scope": "on-chip",
+      "placement": "functional within U2 (not die floorplan)",
+      "refs": [
+        "U2"
+      ],
+      "sheet": "S3",
+      "sourceIds": [
+        "nordic",
+        "schematic"
+      ],
+      "layer": "stretch",
+      "description": "Serial transfers"
+    },
+    {
+      "id": "target.random",
+      "label": "RNG",
+      "scope": "on-chip",
+      "placement": "functional within U2 (not die floorplan)",
+      "refs": [
+        "U2"
+      ],
+      "sheet": "S3",
+      "sourceIds": [
+        "nordic",
+        "schematic"
+      ],
+      "layer": "stretch",
+      "description": "Hardware random-number generation"
+    },
+    {
+      "id": "target.security",
+      "label": "AAR / CCM / ECB / ACL / MWU",
+      "scope": "on-chip",
+      "placement": "functional within U2 (not die floorplan)",
+      "refs": [
+        "U2"
+      ],
+      "sheet": "S3",
+      "sourceIds": [
+        "nordic",
+        "schematic"
+      ],
+      "layer": "advanced",
+      "description": "Hardware support; not a security bypass lesson"
+    },
+    {
+      "id": "target.config",
+      "label": "FICR / UICR",
+      "scope": "on-chip",
+      "placement": "functional within U2 (not die floorplan)",
+      "refs": [
+        "U2"
+      ],
+      "sheet": "S3",
+      "sourceIds": [
+        "nordic",
+        "schematic"
+      ],
+      "layer": "advanced",
+      "description": "Configuration and identity"
+    },
+    {
+      "id": "target.debug",
+      "label": "CTRL-AP / SWD / debug-trace",
+      "scope": "on-chip",
+      "placement": "functional within U2 (not die floorplan)",
+      "refs": [
+        "U2"
+      ],
+      "sheet": "S3",
+      "sourceIds": [
+        "nordic",
+        "schematic"
+      ],
+      "layer": "advanced",
+      "description": "Programming and debug"
+    },
+    {
+      "id": "target.comparator",
+      "label": "COMP / LPCOMP",
+      "scope": "on-chip",
+      "placement": "functional within U2 (not die floorplan)",
+      "refs": [
+        "U2"
+      ],
+      "sheet": "S3",
+      "sourceIds": [
+        "nordic",
+        "schematic"
+      ],
+      "layer": "advanced",
+      "description": "Analog thresholds"
+    },
+    {
+      "id": "target.i2s",
+      "label": "I2S / PDM",
+      "scope": "on-chip",
+      "placement": "functional within U2 (not die floorplan)",
+      "refs": [
+        "U2"
+      ],
+      "sheet": "S3",
+      "sourceIds": [
+        "nordic",
+        "schematic"
+      ],
+      "layer": "advanced",
+      "description": "Unused as fitted audio path"
+    },
+    {
+      "id": "target.nfct",
+      "label": "NFCT",
+      "scope": "on-chip",
+      "placement": "functional within U2 (not die floorplan)",
+      "refs": [
+        "U2"
+      ],
+      "sheet": "S3",
+      "sourceIds": [
+        "nordic",
+        "schematic"
+      ],
+      "layer": "advanced",
+      "description": "Not active default; no fitted loop antenna"
+    },
+    {
+      "id": "target.qdec",
+      "label": "QDEC",
+      "scope": "on-chip",
+      "placement": "functional within U2 (not die floorplan)",
+      "refs": [
+        "U2"
+      ],
+      "sheet": "S3",
+      "sourceIds": [
+        "nordic",
+        "schematic"
+      ],
+      "layer": "advanced",
+      "description": "No fitted rotary encoder"
+    },
+    {
+      "id": "target.usbd",
+      "label": "USBD",
+      "scope": "on-chip",
+      "placement": "functional within U2 (not die floorplan)",
+      "refs": [
+        "U2"
+      ],
+      "sheet": "S3",
+      "sourceIds": [
+        "nordic",
+        "schematic"
+      ],
+      "layer": "advanced",
+      "description": "Target data pins not connected"
+    },
+    {
+      "id": "board.pcb",
+      "label": "Printed circuit board",
+      "scope": "board",
+      "placement": "entire board substrate",
+      "refs": [
+        "PCB1",
+        "PCB1"
+      ],
+      "sheet": null,
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "layer": "stretch",
+      "description": "42×52 mm substrate; copper traces, planes, printed features"
+    },
+    {
+      "id": "board.input_support",
+      "label": "Input support circuit group",
+      "scope": "board",
+      "placement": "circuit group; exact position unassigned",
+      "refs": [
+        "R7",
+        "R8",
+        "R9",
+        "R4",
+        "R5"
+      ],
+      "sheet": "S2",
+      "sourceIds": [
+        "schematic"
+      ],
+      "layer": "advanced",
+      "description": "Button and logo circuit passives; component register, not an additional chip"
+    },
+    {
+      "id": "board.i2c_support",
+      "label": "I²C and interrupt support",
+      "scope": "board",
+      "placement": "circuit group; exact position unassigned",
+      "refs": [
+        "C2",
+        "R51",
+        "R52",
+        "R1",
+        "R2"
+      ],
+      "sheet": "S3",
+      "sourceIds": [
+        "schematic",
+        "internalI2c"
+      ],
+      "layer": "advanced",
+      "description": "Pull-ups and interrupt filtering; not an additional chip"
+    }
+  ],
+  "edges": [
+    {
+      "id": "p.bat",
+      "from": "board.battery",
+      "to": "board.powerpath",
+      "kind": "power",
+      "path": "J2→D59→VBAT_FILT→D57→VCOMBINED",
+      "condition": "battery source",
+      "sourceIds": [
+        "schematic"
+      ],
+      "direction": "directed",
+      "revision": "V2.21"
+    },
+    {
+      "id": "p.usb",
+      "from": "board.usb",
+      "to": "board.powerpath",
+      "kind": "power",
+      "path": "VBUS→R13→D51→VCOMBINED",
+      "condition": "USB source",
+      "sourceIds": [
+        "schematic"
+      ],
+      "direction": "directed",
+      "revision": "V2.21"
+    },
+    {
+      "id": "p.reg",
+      "from": "board.powerpath",
+      "to": "board.regulator",
+      "kind": "power",
+      "path": "VCOMBINED→U3→VREG",
+      "condition": "nominal 3.3 V; not boost",
+      "sourceIds": [
+        "schematic"
+      ],
+      "direction": "directed",
+      "revision": "V2.21"
+    },
+    {
+      "id": "p.target",
+      "from": "board.regulator",
+      "to": "board.target",
+      "kind": "power",
+      "path": "VREG and GND",
+      "condition": "target supply",
+      "sourceIds": [
+        "schematic"
+      ],
+      "direction": "directed",
+      "revision": "V2.21"
+    },
+    {
+      "id": "p.if",
+      "from": "board.regulator",
+      "to": "board.interface",
+      "kind": "power",
+      "path": "VREG_IF and GND",
+      "condition": "V2 interface also supplied on battery",
+      "sourceIds": [
+        "schematic"
+      ],
+      "direction": "directed",
+      "revision": "V2.21"
+    },
+    {
+      "id": "p.motion",
+      "from": "board.regulator",
+      "to": "board.motion",
+      "kind": "power",
+      "path": "VREG_MOTION and GND",
+      "condition": "filtered branch",
+      "sourceIds": [
+        "schematic"
+      ],
+      "direction": "directed",
+      "revision": "V2.21"
+    },
+    {
+      "id": "p.speaker",
+      "from": "board.regulator",
+      "to": "board.speaker",
+      "kind": "power",
+      "path": "VREG via speaker supply filter R16/C21",
+      "condition": "speaker supply",
+      "sourceIds": [
+        "schematic"
+      ],
+      "direction": "directed",
+      "revision": "V2.21"
+    },
+    {
+      "id": "p.edge",
+      "from": "board.regulator",
+      "to": "board.edge",
+      "kind": "power",
+      "path": "3V, GND",
+      "condition": "classroom external current max 100mA",
+      "sourceIds": [
+        "schematic",
+        "powerSafety"
+      ],
+      "direction": "directed",
+      "revision": "V2.21"
+    },
+    {
+      "id": "d.usb",
+      "from": "board.usb",
+      "to": "board.interface",
+      "kind": "digital",
+      "path": "USB D+/D−",
+      "condition": "no direct connection to target USB",
+      "sourceIds": [
+        "schematic",
+        "daplink"
+      ],
+      "direction": "bidirectional",
+      "revision": "V2.21"
+    },
+    {
+      "id": "d.swd",
+      "from": "board.interface",
+      "to": "board.target",
+      "kind": "debug",
+      "path": "SWDIO/SWCLK",
+      "condition": "programming and debug; SWDIO bidirectional",
+      "sourceIds": [
+        "schematic",
+        "daplink"
+      ],
+      "direction": "bidirectional",
+      "revision": "V2.21"
+    },
+    {
+      "id": "d.uart",
+      "from": "board.interface",
+      "to": "board.target",
+      "kind": "digital",
+      "path": "UART TX/RX; U2 P0.06/P1.08",
+      "condition": "exact label-direction unresolved",
+      "sourceIds": [
+        "schematic",
+        "daplink"
+      ],
+      "direction": "bidirectional",
+      "revision": "V2.21"
+    },
+    {
+      "id": "d.i2c.if",
+      "from": "board.target",
+      "to": "board.interface",
+      "kind": "digital",
+      "path": "internal SCL/SDA; interface 0x70/0x71/0x72",
+      "condition": "V2 internal bus separate from external",
+      "sourceIds": [
+        "schematic",
+        "internalI2c"
+      ],
+      "direction": "bidirectional",
+      "revision": "V2.21"
+    },
+    {
+      "id": "d.i2c.motion",
+      "from": "board.target",
+      "to": "board.motion",
+      "kind": "digital",
+      "path": "internal SCL/SDA; LSM303AGR 0x19/0x1E",
+      "condition": "same internal bus as interface",
+      "sourceIds": [
+        "schematic",
+        "motion",
+        "internalI2c"
+      ],
+      "direction": "bidirectional",
+      "revision": "V2.21"
+    },
+    {
+      "id": "d.irq.motion",
+      "from": "board.motion",
+      "to": "board.target",
+      "kind": "control",
+      "path": "shared active-low IRQ P0.25 via transistor interface",
+      "condition": "shared with U5",
+      "sourceIds": [
+        "schematic"
+      ],
+      "direction": "directed",
+      "revision": "V2.21"
+    },
+    {
+      "id": "d.irq.if",
+      "from": "board.interface",
+      "to": "board.target",
+      "kind": "control",
+      "path": "shared active-low IRQ P0.25",
+      "condition": "shared with motion",
+      "sourceIds": [
+        "schematic"
+      ],
+      "direction": "directed",
+      "revision": "V2.21"
+    },
+    {
+      "id": "c.reset",
+      "from": "board.reset",
+      "to": "board.interface",
+      "kind": "control",
+      "path": "SW_RESET P0.06 U5",
+      "condition": "interface manages reset/power",
+      "sourceIds": [
+        "schematic"
+      ],
+      "direction": "directed",
+      "revision": "V2.21"
+    },
+    {
+      "id": "c.a",
+      "from": "board.button_a",
+      "to": "target.gpio",
+      "kind": "digital",
+      "path": "P0.14 active low, edge P5",
+      "condition": "shared pin",
+      "sourceIds": [
+        "schematic"
+      ],
+      "direction": "directed",
+      "revision": "V2.21"
+    },
+    {
+      "id": "c.b",
+      "from": "board.button_b",
+      "to": "target.gpio",
+      "kind": "digital",
+      "path": "P0.23 active low, edge P11",
+      "condition": "shared pin",
+      "sourceIds": [
+        "schematic"
+      ],
+      "direction": "directed",
+      "revision": "V2.21"
+    },
+    {
+      "id": "c.logo",
+      "from": "board.logo",
+      "to": "target.gpio",
+      "kind": "analog",
+      "path": "P1.04 through R47/R53",
+      "condition": "touch mode configurable",
+      "sourceIds": [
+        "schematic",
+        "touch"
+      ],
+      "direction": "bidirectional",
+      "revision": "V2.21"
+    },
+    {
+      "id": "d.display",
+      "from": "target.gpio",
+      "to": "board.leds",
+      "kind": "digital",
+      "path": "rows P0.21/.22/.15/.24/.19; columns P0.28/.11/.31/P1.05/P0.30",
+      "condition": "multiplexed display/light sensing; edge P3/P4/P6/P7/P10 shared",
+      "sourceIds": [
+        "schematic",
+        "schematicNotes"
+      ],
+      "direction": "bidirectional",
+      "revision": "V2.21"
+    },
+    {
+      "id": "c.mic",
+      "from": "board.target",
+      "to": "board.microphone",
+      "kind": "control",
+      "path": "RUN_MIC P0.20, D70",
+      "condition": "mic powered when needed",
+      "sourceIds": [
+        "schematic"
+      ],
+      "direction": "directed",
+      "revision": "V2.21"
+    },
+    {
+      "id": "d.audio_in",
+      "from": "board.microphone",
+      "to": "target.saadc",
+      "kind": "analog",
+      "path": "MIC_IN P0.05 AIN3 via C54 and bias",
+      "condition": "analog, not PDM",
+      "sourceIds": [
+        "schematic"
+      ],
+      "direction": "directed",
+      "revision": "V2.21"
+    },
+    {
+      "id": "d.audio_out",
+      "from": "target.pwm",
+      "to": "board.speaker",
+      "kind": "digital",
+      "path": "P0.00→T2→SP1",
+      "condition": "PWM; alternate interface speaker path below",
+      "sourceIds": [
+        "schematic"
+      ],
+      "direction": "directed",
+      "revision": "V2.21"
+    },
+    {
+      "id": "d.audio_alt",
+      "from": "board.interface",
+      "to": "board.speaker",
+      "kind": "digital",
+      "path": "IF_SPEAKER via R54",
+      "condition": "normally high-Z; alternate path",
+      "sourceIds": [
+        "schematic"
+      ],
+      "direction": "directed",
+      "revision": "V2.21"
+    },
+    {
+      "id": "d.air",
+      "from": "target.radio",
+      "to": "board.antenna",
+      "kind": "rf",
+      "path": "L3/L7/C11→ANT1",
+      "condition": "radio or BLE",
+      "sourceIds": [
+        "schematic",
+        "nordic"
+      ],
+      "direction": "bidirectional",
+      "revision": "V2.21"
+    },
+    {
+      "id": "d.ext_i2c",
+      "from": "target.twi",
+      "to": "board.edge",
+      "kind": "digital",
+      "path": "P19/P20",
+      "condition": "separate external I²C",
+      "sourceIds": [
+        "schematic",
+        "pinout",
+        "i2c"
+      ],
+      "direction": "bidirectional",
+      "revision": "V2.21"
+    },
+    {
+      "id": "d.edge_io",
+      "from": "target.gpio",
+      "to": "board.edge",
+      "kind": "digital",
+      "path": "per pin map",
+      "condition": "shared functions; pin mux",
+      "sourceIds": [
+        "schematic",
+        "pinout"
+      ],
+      "direction": "bidirectional",
+      "revision": "V2.21"
+    },
+    {
+      "id": "d.edge_analog",
+      "from": "board.edge",
+      "to": "target.saadc",
+      "kind": "analog",
+      "path": "P0/P1/P2/P3/P4/P10",
+      "condition": "six analog-capable pins",
+      "sourceIds": [
+        "schematic",
+        "pinout"
+      ],
+      "direction": "directed",
+      "revision": "V2.21"
+    },
+    {
+      "id": "d.edge_pwm",
+      "from": "target.pwm",
+      "to": "board.edge",
+      "kind": "digital",
+      "path": "GPIO PWM when configured",
+      "condition": "resource and pin mux limits",
+      "sourceIds": [
+        "schematic",
+        "pinout"
+      ],
+      "direction": "directed",
+      "revision": "V2.21"
+    },
+    {
+      "id": "d.edge_spi",
+      "from": "target.serial",
+      "to": "board.edge",
+      "kind": "digital",
+      "path": "SPI clock/data P13/P14/P15",
+      "condition": "SPI configured",
+      "sourceIds": [
+        "schematic",
+        "pinout"
+      ],
+      "direction": "bidirectional",
+      "revision": "V2.21"
+    },
+    {
+      "id": "d.cpu_bus",
+      "from": "target.cpu",
+      "to": "target.bus",
+      "kind": "conceptual",
+      "path": "internal multilayer AHB bus",
+      "condition": "functional not PCB trace",
+      "sourceIds": [
+        "nordic"
+      ],
+      "direction": "bidirectional",
+      "revision": "V2.21"
+    },
+    {
+      "id": "d.bus_flash",
+      "from": "target.bus",
+      "to": "target.flash",
+      "kind": "conceptual",
+      "path": "internal flash memory map",
+      "condition": "functional not PCB trace",
+      "sourceIds": [
+        "nordic"
+      ],
+      "direction": "bidirectional",
+      "revision": "V2.21"
+    },
+    {
+      "id": "d.bus_ram",
+      "from": "target.bus",
+      "to": "target.ram",
+      "kind": "conceptual",
+      "path": "internal RAM memory map",
+      "condition": "functional not PCB trace",
+      "sourceIds": [
+        "nordic"
+      ],
+      "direction": "bidirectional",
+      "revision": "V2.21"
+    },
+    {
+      "id": "functional.gpio",
+      "from": "target.bus",
+      "to": "target.gpio",
+      "kind": "conceptual",
+      "path": "functional memory-mapped peripheral/configuration access",
+      "condition": "not physical trace; runtime availability varies",
+      "sourceIds": [
+        "nordic"
+      ],
+      "direction": "bidirectional",
+      "revision": "V2.21"
+    },
+    {
+      "id": "functional.saadc",
+      "from": "target.bus",
+      "to": "target.saadc",
+      "kind": "conceptual",
+      "path": "functional memory-mapped peripheral/configuration access",
+      "condition": "not physical trace; runtime availability varies",
+      "sourceIds": [
+        "nordic"
+      ],
+      "direction": "bidirectional",
+      "revision": "V2.21"
+    },
+    {
+      "id": "functional.pwm",
+      "from": "target.bus",
+      "to": "target.pwm",
+      "kind": "conceptual",
+      "path": "functional memory-mapped peripheral/configuration access",
+      "condition": "not physical trace; runtime availability varies",
+      "sourceIds": [
+        "nordic"
+      ],
+      "direction": "bidirectional",
+      "revision": "V2.21"
+    },
+    {
+      "id": "functional.radio",
+      "from": "target.bus",
+      "to": "target.radio",
+      "kind": "conceptual",
+      "path": "functional memory-mapped peripheral/configuration access",
+      "condition": "not physical trace; runtime availability varies",
+      "sourceIds": [
+        "nordic"
+      ],
+      "direction": "bidirectional",
+      "revision": "V2.21"
+    },
+    {
+      "id": "functional.temp",
+      "from": "target.bus",
+      "to": "target.temp",
+      "kind": "conceptual",
+      "path": "functional memory-mapped peripheral/configuration access",
+      "condition": "not physical trace; runtime availability varies",
+      "sourceIds": [
+        "nordic"
+      ],
+      "direction": "bidirectional",
+      "revision": "V2.21"
+    },
+    {
+      "id": "functional.twi",
+      "from": "target.bus",
+      "to": "target.twi",
+      "kind": "conceptual",
+      "path": "functional memory-mapped peripheral/configuration access",
+      "condition": "not physical trace; runtime availability varies",
+      "sourceIds": [
+        "nordic"
+      ],
+      "direction": "bidirectional",
+      "revision": "V2.21"
+    },
+    {
+      "id": "functional.timers",
+      "from": "target.bus",
+      "to": "target.timers",
+      "kind": "conceptual",
+      "path": "functional memory-mapped peripheral/configuration access",
+      "condition": "not physical trace; runtime availability varies",
+      "sourceIds": [
+        "nordic"
+      ],
+      "direction": "bidirectional",
+      "revision": "V2.21"
+    },
+    {
+      "id": "functional.events",
+      "from": "target.bus",
+      "to": "target.events",
+      "kind": "conceptual",
+      "path": "functional memory-mapped peripheral/configuration access",
+      "condition": "not physical trace; runtime availability varies",
+      "sourceIds": [
+        "nordic"
+      ],
+      "direction": "bidirectional",
+      "revision": "V2.21"
+    },
+    {
+      "id": "functional.clock",
+      "from": "target.bus",
+      "to": "target.clock",
+      "kind": "conceptual",
+      "path": "functional memory-mapped peripheral/configuration access",
+      "condition": "not physical trace; runtime availability varies",
+      "sourceIds": [
+        "nordic"
+      ],
+      "direction": "bidirectional",
+      "revision": "V2.21"
+    },
+    {
+      "id": "functional.serial",
+      "from": "target.bus",
+      "to": "target.serial",
+      "kind": "conceptual",
+      "path": "functional memory-mapped peripheral/configuration access",
+      "condition": "not physical trace; runtime availability varies",
+      "sourceIds": [
+        "nordic"
+      ],
+      "direction": "bidirectional",
+      "revision": "V2.21"
+    },
+    {
+      "id": "functional.random",
+      "from": "target.bus",
+      "to": "target.random",
+      "kind": "conceptual",
+      "path": "functional memory-mapped peripheral/configuration access",
+      "condition": "not physical trace; runtime availability varies",
+      "sourceIds": [
+        "nordic"
+      ],
+      "direction": "bidirectional",
+      "revision": "V2.21"
+    },
+    {
+      "id": "functional.security",
+      "from": "target.bus",
+      "to": "target.security",
+      "kind": "conceptual",
+      "path": "functional memory-mapped peripheral/configuration access",
+      "condition": "not physical trace; runtime availability varies",
+      "sourceIds": [
+        "nordic"
+      ],
+      "direction": "bidirectional",
+      "revision": "V2.21"
+    },
+    {
+      "id": "functional.config",
+      "from": "target.bus",
+      "to": "target.config",
+      "kind": "conceptual",
+      "path": "functional memory-mapped peripheral/configuration access",
+      "condition": "not physical trace; runtime availability varies",
+      "sourceIds": [
+        "nordic"
+      ],
+      "direction": "bidirectional",
+      "revision": "V2.21"
+    },
+    {
+      "id": "functional.debug",
+      "from": "target.bus",
+      "to": "target.debug",
+      "kind": "conceptual",
+      "path": "functional memory-mapped peripheral/configuration access",
+      "condition": "not physical trace; runtime availability varies",
+      "sourceIds": [
+        "nordic"
+      ],
+      "direction": "bidirectional",
+      "revision": "V2.21"
+    },
+    {
+      "id": "functional.comparator",
+      "from": "target.bus",
+      "to": "target.comparator",
+      "kind": "conceptual",
+      "path": "functional memory-mapped peripheral/configuration access",
+      "condition": "not physical trace; runtime availability varies",
+      "sourceIds": [
+        "nordic"
+      ],
+      "direction": "bidirectional",
+      "revision": "V2.21"
+    },
+    {
+      "id": "functional.i2s",
+      "from": "target.bus",
+      "to": "target.i2s",
+      "kind": "conceptual",
+      "path": "functional memory-mapped peripheral/configuration access",
+      "condition": "not physical trace; runtime availability varies",
+      "sourceIds": [
+        "nordic"
+      ],
+      "direction": "bidirectional",
+      "revision": "V2.21"
+    },
+    {
+      "id": "functional.nfct",
+      "from": "target.bus",
+      "to": "target.nfct",
+      "kind": "conceptual",
+      "path": "functional memory-mapped peripheral/configuration access",
+      "condition": "not physical trace; runtime availability varies",
+      "sourceIds": [
+        "nordic"
+      ],
+      "direction": "bidirectional",
+      "revision": "V2.21"
+    },
+    {
+      "id": "functional.qdec",
+      "from": "target.bus",
+      "to": "target.qdec",
+      "kind": "conceptual",
+      "path": "functional memory-mapped peripheral/configuration access",
+      "condition": "not physical trace; runtime availability varies",
+      "sourceIds": [
+        "nordic"
+      ],
+      "direction": "bidirectional",
+      "revision": "V2.21"
+    },
+    {
+      "id": "functional.usbd",
+      "from": "target.bus",
+      "to": "target.usbd",
+      "kind": "conceptual",
+      "path": "functional memory-mapped peripheral/configuration access",
+      "condition": "not physical trace; runtime availability varies",
+      "sourceIds": [
+        "nordic"
+      ],
+      "direction": "bidirectional",
+      "revision": "V2.21"
+    },
+    {
+      "id": "d.status",
+      "from": "board.interface",
+      "to": "board.status",
+      "kind": "control",
+      "path": "interface power/status LED control",
+      "condition": "separate from front matrix and mic indicator",
+      "sourceIds": [
+        "schematic",
+        "power"
+      ],
+      "direction": "directed",
+      "revision": "V2.21"
+    },
+    {
+      "id": "d.power_presence",
+      "from": "board.battery_monitor",
+      "to": "board.interface",
+      "kind": "analog",
+      "path": "battery/USB presence sensing",
+      "condition": "conceptual group; exact ADC net detail in S1",
+      "sourceIds": [
+        "schematic",
+        "power"
+      ],
+      "direction": "directed",
+      "revision": "V2.21"
+    },
+    {
+      "id": "c.revision",
+      "from": "board.revision_id",
+      "to": "board.interface",
+      "kind": "analog",
+      "path": "revision-ID network",
+      "condition": "conceptual grouping; not additional chip",
+      "sourceIds": [
+        "schematic"
+      ],
+      "direction": "directed",
+      "revision": "V2.21"
+    }
+  ],
+  "pins": [
+    {
+      "label": "P0",
+      "mcuPin": "P0.02",
+      "analogInput": "AIN0",
+      "ring": true,
+      "functions": [
+        "GPIO",
+        "ADC",
+        "touch",
+        "PWM",
+        "serial"
+      ],
+      "conditions": "ring; optional accessory audio",
+      "sourceIds": [
+        "schematic",
+        "pinout"
+      ]
+    },
+    {
+      "label": "P1",
+      "mcuPin": "P0.03",
+      "analogInput": "AIN1",
+      "ring": true,
+      "functions": [
+        "GPIO",
+        "ADC",
+        "touch",
+        "PWM",
+        "serial"
+      ],
+      "conditions": "ring",
+      "sourceIds": [
+        "schematic",
+        "pinout"
+      ]
+    },
+    {
+      "label": "P2",
+      "mcuPin": "P0.04",
+      "analogInput": "AIN2",
+      "ring": true,
+      "functions": [
+        "GPIO",
+        "ADC",
+        "touch",
+        "PWM",
+        "serial"
+      ],
+      "conditions": "ring",
+      "sourceIds": [
+        "schematic",
+        "pinout"
+      ]
+    },
+    {
+      "label": "P3",
+      "mcuPin": "P0.31",
+      "analogInput": "AIN7",
+      "ring": false,
+      "functions": [
+        "GPIO",
+        "ADC"
+      ],
+      "conditions": "LED column 3 shared",
+      "sourceIds": [
+        "schematic",
+        "pinout"
+      ]
+    },
+    {
+      "label": "P4",
+      "mcuPin": "P0.28",
+      "analogInput": "AIN4",
+      "ring": false,
+      "functions": [
+        "GPIO",
+        "ADC"
+      ],
+      "conditions": "LED column 1 shared",
+      "sourceIds": [
+        "schematic",
+        "pinout"
+      ]
+    },
+    {
+      "label": "P5",
+      "mcuPin": "P0.14",
+      "analogInput": null,
+      "ring": false,
+      "functions": [
+        "GPIO"
+      ],
+      "conditions": "button A shared",
+      "sourceIds": [
+        "schematic",
+        "pinout"
+      ]
+    },
+    {
+      "label": "P6",
+      "mcuPin": "P1.05",
+      "analogInput": null,
+      "ring": false,
+      "functions": [
+        "GPIO"
+      ],
+      "conditions": "LED column 4 shared",
+      "sourceIds": [
+        "schematic",
+        "pinout"
+      ]
+    },
+    {
+      "label": "P7",
+      "mcuPin": "P0.11",
+      "analogInput": null,
+      "ring": false,
+      "functions": [
+        "GPIO"
+      ],
+      "conditions": "LED column 2 shared",
+      "sourceIds": [
+        "schematic",
+        "pinout"
+      ]
+    },
+    {
+      "label": "P8",
+      "mcuPin": "P0.10",
+      "analogInput": null,
+      "ring": false,
+      "functions": [
+        "GPIO",
+        "NFC2 optional"
+      ],
+      "conditions": "NFC disabled default",
+      "sourceIds": [
+        "schematic",
+        "pinout"
+      ]
+    },
+    {
+      "label": "P9",
+      "mcuPin": "P0.09",
+      "analogInput": null,
+      "ring": false,
+      "functions": [
+        "GPIO",
+        "NFC1 optional"
+      ],
+      "conditions": "NFC disabled default; no LED shared in V2",
+      "sourceIds": [
+        "schematic",
+        "pinout"
+      ]
+    },
+    {
+      "label": "P10",
+      "mcuPin": "P0.30",
+      "analogInput": "AIN6",
+      "ring": false,
+      "functions": [
+        "GPIO",
+        "ADC"
+      ],
+      "conditions": "LED column 5 shared",
+      "sourceIds": [
+        "schematic",
+        "pinout"
+      ]
+    },
+    {
+      "label": "P11",
+      "mcuPin": "P0.23",
+      "analogInput": null,
+      "ring": false,
+      "functions": [
+        "GPIO"
+      ],
+      "conditions": "button B shared",
+      "sourceIds": [
+        "schematic",
+        "pinout"
+      ]
+    },
+    {
+      "label": "P12",
+      "mcuPin": "P0.12",
+      "analogInput": null,
+      "ring": false,
+      "functions": [
+        "reserved"
+      ],
+      "conditions": "accessibility route",
+      "sourceIds": [
+        "schematic",
+        "pinout"
+      ]
+    },
+    {
+      "label": "P13",
+      "mcuPin": "P0.17",
+      "analogInput": null,
+      "ring": false,
+      "functions": [
+        "GPIO",
+        "SPI clock"
+      ],
+      "conditions": "",
+      "sourceIds": [
+        "schematic",
+        "pinout"
+      ]
+    },
+    {
+      "label": "P14",
+      "mcuPin": "P0.01",
+      "analogInput": null,
+      "ring": false,
+      "functions": [
+        "GPIO",
+        "SPI MISO"
+      ],
+      "conditions": "",
+      "sourceIds": [
+        "schematic",
+        "pinout"
+      ]
+    },
+    {
+      "label": "P15",
+      "mcuPin": "P0.13",
+      "analogInput": null,
+      "ring": false,
+      "functions": [
+        "GPIO",
+        "SPI MOSI"
+      ],
+      "conditions": "",
+      "sourceIds": [
+        "schematic",
+        "pinout"
+      ]
+    },
+    {
+      "label": "P16",
+      "mcuPin": "P1.02",
+      "analogInput": null,
+      "ring": false,
+      "functions": [
+        "GPIO"
+      ],
+      "conditions": "",
+      "sourceIds": [
+        "schematic",
+        "pinout"
+      ]
+    },
+    {
+      "label": "P19",
+      "mcuPin": "P0.26",
+      "analogInput": null,
+      "ring": false,
+      "functions": [
+        "I2C SCL",
+        "GPIO configurable"
+      ],
+      "conditions": "external I2C",
+      "sourceIds": [
+        "schematic",
+        "pinout"
+      ]
+    },
+    {
+      "label": "P20",
+      "mcuPin": "P1.00",
+      "analogInput": null,
+      "ring": false,
+      "functions": [
+        "I2C SDA",
+        "GPIO configurable"
+      ],
+      "conditions": "external I2C",
+      "sourceIds": [
+        "schematic",
+        "pinout"
+      ]
+    }
+  ],
+  "edgePower": {
+    "labels": [
+      "3V",
+      "GND"
+    ],
+    "physicalContacts": 25,
+    "userGpioCount": 19,
+    "ringLabels": [
+      "P0",
+      "P1",
+      "P2",
+      "3V",
+      "GND"
+    ],
+    "classroomExternalMaxmA": 100,
+    "sourceIds": [
+      "pinout",
+      "powerSafety"
+    ]
+  },
+  "components": [
+    {
+      "ref": "PCB1",
+      "group": "PCB and non-BOM structural features",
+      "bomLine": 1,
+      "item": "PCB",
+      "value": "PCB 2 Layer, Black solder mask with white silkscreen, matte finish ENIG 42x52mm",
+      "manufacturer": "AVL",
+      "partNumber": "micro:bit PCB V2.21",
+      "fitStatus": "structural",
+      "sheet": null,
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.pcb"
+      ]
+    },
+    {
+      "ref": "C5",
+      "group": "S3 Target MCU / clock / supply",
+      "bomLine": 2,
+      "item": "Ceramic Capacitor",
+      "value": "Ceramic Capacitor 0.1µF 10% 25V X5R 0402",
+      "manufacturer": "TAIYO YUDEN",
+      "partNumber": "TMK105BJ104KV-F",
+      "fitStatus": "fitted",
+      "sheet": "S3",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.target"
+      ]
+    },
+    {
+      "ref": "C8",
+      "group": "S3 Target MCU / clock / supply",
+      "bomLine": 2,
+      "item": "Ceramic Capacitor",
+      "value": "Ceramic Capacitor 0.1µF 10% 25V X5R 0402",
+      "manufacturer": "TAIYO YUDEN",
+      "partNumber": "TMK105BJ104KV-F",
+      "fitStatus": "fitted",
+      "sheet": "S3",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.target"
+      ]
+    },
+    {
+      "ref": "C10",
+      "group": "S1 Revision ID / reset / status",
+      "bomLine": 2,
+      "item": "Ceramic Capacitor",
+      "value": "Ceramic Capacitor 0.1µF 10% 25V X5R 0402",
+      "manufacturer": "TAIYO YUDEN",
+      "partNumber": "TMK105BJ104KV-F",
+      "fitStatus": "fitted",
+      "sheet": "S1",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.revision_id"
+      ]
+    },
+    {
+      "ref": "C14",
+      "group": "S2 Motion sensor and IRQ",
+      "bomLine": 2,
+      "item": "Ceramic Capacitor",
+      "value": "Ceramic Capacitor 0.1µF 10% 25V X5R 0402",
+      "manufacturer": "TAIYO YUDEN",
+      "partNumber": "TMK105BJ104KV-F",
+      "fitStatus": "fitted",
+      "sheet": "S2",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.motion"
+      ]
+    },
+    {
+      "ref": "C16",
+      "group": "S2 Motion sensor and IRQ",
+      "bomLine": 2,
+      "item": "Ceramic Capacitor",
+      "value": "Ceramic Capacitor 0.1µF 10% 25V X5R 0402",
+      "manufacturer": "TAIYO YUDEN",
+      "partNumber": "TMK105BJ104KV-F",
+      "fitStatus": "fitted",
+      "sheet": "S2",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.motion"
+      ]
+    },
+    {
+      "ref": "C17",
+      "group": "S3 Target MCU / clock / supply",
+      "bomLine": 2,
+      "item": "Ceramic Capacitor",
+      "value": "Ceramic Capacitor 0.1µF 10% 25V X5R 0402",
+      "manufacturer": "TAIYO YUDEN",
+      "partNumber": "TMK105BJ104KV-F",
+      "fitStatus": "fitted",
+      "sheet": "S3",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.target"
+      ]
+    },
+    {
+      "ref": "C19",
+      "group": "S1 Revision ID / reset / status",
+      "bomLine": 2,
+      "item": "Ceramic Capacitor",
+      "value": "Ceramic Capacitor 0.1µF 10% 25V X5R 0402",
+      "manufacturer": "TAIYO YUDEN",
+      "partNumber": "TMK105BJ104KV-F",
+      "fitStatus": "fitted",
+      "sheet": "S1",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.reset"
+      ]
+    },
+    {
+      "ref": "C23",
+      "group": "S2 Speaker drive",
+      "bomLine": 2,
+      "item": "Ceramic Capacitor",
+      "value": "Ceramic Capacitor 0.1µF 10% 25V X5R 0402",
+      "manufacturer": "TAIYO YUDEN",
+      "partNumber": "TMK105BJ104KV-F",
+      "fitStatus": "fitted",
+      "sheet": "S2",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.speaker"
+      ]
+    },
+    {
+      "ref": "C25",
+      "group": "S2 Motion sensor and IRQ",
+      "bomLine": 2,
+      "item": "Ceramic Capacitor",
+      "value": "Ceramic Capacitor 0.1µF 10% 25V X5R 0402",
+      "manufacturer": "TAIYO YUDEN",
+      "partNumber": "TMK105BJ104KV-F",
+      "fitStatus": "fitted",
+      "sheet": "S2",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.motion"
+      ]
+    },
+    {
+      "ref": "C26",
+      "group": "S2 Motion sensor and IRQ",
+      "bomLine": 2,
+      "item": "Ceramic Capacitor",
+      "value": "Ceramic Capacitor 0.1µF 10% 25V X5R 0402",
+      "manufacturer": "TAIYO YUDEN",
+      "partNumber": "TMK105BJ104KV-F",
+      "fitStatus": "fitted",
+      "sheet": "S2",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.motion"
+      ]
+    },
+    {
+      "ref": "C28",
+      "group": "S2 Microphone / indicator",
+      "bomLine": 2,
+      "item": "Ceramic Capacitor",
+      "value": "Ceramic Capacitor 0.1µF 10% 25V X5R 0402",
+      "manufacturer": "TAIYO YUDEN",
+      "partNumber": "TMK105BJ104KV-F",
+      "fitStatus": "fitted",
+      "sheet": "S2",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.microphone"
+      ]
+    },
+    {
+      "ref": "C29",
+      "group": "S1 Interface MCU / support",
+      "bomLine": 2,
+      "item": "Ceramic Capacitor",
+      "value": "Ceramic Capacitor 0.1µF 10% 25V X5R 0402",
+      "manufacturer": "TAIYO YUDEN",
+      "partNumber": "TMK105BJ104KV-F",
+      "fitStatus": "fitted",
+      "sheet": "S1",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.interface"
+      ]
+    },
+    {
+      "ref": "C31",
+      "group": "S1 Interface MCU / support",
+      "bomLine": 2,
+      "item": "Ceramic Capacitor",
+      "value": "Ceramic Capacitor 0.1µF 10% 25V X5R 0402",
+      "manufacturer": "TAIYO YUDEN",
+      "partNumber": "TMK105BJ104KV-F",
+      "fitStatus": "fitted",
+      "sheet": "S1",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.interface"
+      ]
+    },
+    {
+      "ref": "C32",
+      "group": "S1 Revision ID / reset / status",
+      "bomLine": 2,
+      "item": "Ceramic Capacitor",
+      "value": "Ceramic Capacitor 0.1µF 10% 25V X5R 0402",
+      "manufacturer": "TAIYO YUDEN",
+      "partNumber": "TMK105BJ104KV-F",
+      "fitStatus": "fitted",
+      "sheet": "S1",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.reset"
+      ]
+    },
+    {
+      "ref": "C52",
+      "group": "S1 Battery and USB presence",
+      "bomLine": 2,
+      "item": "Ceramic Capacitor",
+      "value": "Ceramic Capacitor 0.1µF 10% 25V X5R 0402",
+      "manufacturer": "TAIYO YUDEN",
+      "partNumber": "TMK105BJ104KV-F",
+      "fitStatus": "fitted",
+      "sheet": "S1",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.battery_monitor"
+      ]
+    },
+    {
+      "ref": "C11",
+      "group": "S3 Antenna matching",
+      "bomLine": 3,
+      "item": "Ceramic Capacitor",
+      "value": "Ceramic Capacitor 0.3pF ±0.1pF 50V 0402 C0G/NP0",
+      "manufacturer": "KEMET",
+      "partNumber": "CBR04C308B5GAC",
+      "fitStatus": "fitted",
+      "sheet": "S3",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.antenna"
+      ]
+    },
+    {
+      "ref": "C40",
+      "group": "S3 Target MCU / clock / supply",
+      "bomLine": 4,
+      "item": "Ceramic Capacitor",
+      "value": "Ceramic Capacitor 10000pF 10% 25V X7R 0402",
+      "manufacturer": "MURATA",
+      "partNumber": "GRM155R71E103KA01D",
+      "fitStatus": "fitted",
+      "sheet": "S3",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.target"
+      ]
+    },
+    {
+      "ref": "C38",
+      "group": "S1 USB connector/data protection",
+      "bomLine": 5,
+      "item": "Ceramic Capacitor",
+      "value": "Ceramic Capacitor 1000pF 5% 50V 0402 C0G/NP0",
+      "manufacturer": "SAMSUNG",
+      "partNumber": "CL05C102JB5NNNC",
+      "fitStatus": "fitted",
+      "sheet": "S1",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.usb"
+      ]
+    },
+    {
+      "ref": "C9",
+      "group": "S3 Target MCU / clock / supply",
+      "bomLine": 6,
+      "item": "Ceramic Capacitor",
+      "value": "Ceramic Capacitor 100pF 5% 50V 0402 C0G/NP0",
+      "manufacturer": "SAMSUNG",
+      "partNumber": "CL05C101JB5NNNC",
+      "fitStatus": "fitted",
+      "sheet": "S3",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.target"
+      ]
+    },
+    {
+      "ref": "C56",
+      "group": "S3 Target MCU / clock / supply",
+      "bomLine": 6,
+      "item": "Ceramic Capacitor",
+      "value": "Ceramic Capacitor 100pF 5% 50V 0402 C0G/NP0",
+      "manufacturer": "SAMSUNG",
+      "partNumber": "CL05C101JB5NNNC",
+      "fitStatus": "fitted",
+      "sheet": "S3",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.target"
+      ]
+    },
+    {
+      "ref": "C57",
+      "group": "S3 Target MCU / clock / supply",
+      "bomLine": 6,
+      "item": "Ceramic Capacitor",
+      "value": "Ceramic Capacitor 100pF 5% 50V 0402 C0G/NP0",
+      "manufacturer": "SAMSUNG",
+      "partNumber": "CL05C101JB5NNNC",
+      "fitStatus": "fitted",
+      "sheet": "S3",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.target"
+      ]
+    },
+    {
+      "ref": "C58",
+      "group": "S3 Target MCU / clock / supply",
+      "bomLine": 6,
+      "item": "Ceramic Capacitor",
+      "value": "Ceramic Capacitor 100pF 5% 50V 0402 C0G/NP0",
+      "manufacturer": "SAMSUNG",
+      "partNumber": "CL05C101JB5NNNC",
+      "fitStatus": "fitted",
+      "sheet": "S3",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.target"
+      ]
+    },
+    {
+      "ref": "C59",
+      "group": "S3 Target MCU / clock / supply",
+      "bomLine": 6,
+      "item": "Ceramic Capacitor",
+      "value": "Ceramic Capacitor 100pF 5% 50V 0402 C0G/NP0",
+      "manufacturer": "SAMSUNG",
+      "partNumber": "CL05C101JB5NNNC",
+      "fitStatus": "fitted",
+      "sheet": "S3",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.target"
+      ]
+    },
+    {
+      "ref": "C21",
+      "group": "S2 Speaker drive",
+      "bomLine": 7,
+      "item": "Ceramic Capacitor",
+      "value": "Ceramic Capacitor 10UF 6.3V 20% X5R 0603",
+      "manufacturer": "MURATA",
+      "partNumber": "GRM188R60J106ME47D",
+      "fitStatus": "fitted",
+      "sheet": "S2",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.speaker"
+      ]
+    },
+    {
+      "ref": "C39",
+      "group": "S1 USB connector/data protection",
+      "bomLine": 8,
+      "item": "Ceramic Capacitor",
+      "value": "Ceramic Capacitor 4.7UF 10V 10% X5R 0603",
+      "manufacturer": "SAMSUNG",
+      "partNumber": "CL10A475KP8NNNC",
+      "fitStatus": "fitted",
+      "sheet": "S1",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.usb"
+      ]
+    },
+    {
+      "ref": "C6",
+      "group": "S3 Target MCU / clock / supply",
+      "bomLine": 9,
+      "item": "Ceramic Capacitor",
+      "value": "Ceramic Capacitor 4.7uF 20% 6.3V X5R 0402",
+      "manufacturer": "TDK",
+      "partNumber": "C1005X5R0J475M",
+      "fitStatus": "fitted",
+      "sheet": "S3",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.target"
+      ]
+    },
+    {
+      "ref": "C15",
+      "group": "S2 Motion sensor and IRQ",
+      "bomLine": 9,
+      "item": "Ceramic Capacitor",
+      "value": "Ceramic Capacitor 4.7uF 20% 6.3V X5R 0402",
+      "manufacturer": "TDK",
+      "partNumber": "C1005X5R0J475M",
+      "fitStatus": "fitted",
+      "sheet": "S2",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.motion"
+      ]
+    },
+    {
+      "ref": "C20",
+      "group": "S1 Interface MCU / support",
+      "bomLine": 9,
+      "item": "Ceramic Capacitor",
+      "value": "Ceramic Capacitor 4.7uF 20% 6.3V X5R 0402",
+      "manufacturer": "TDK",
+      "partNumber": "C1005X5R0J475M",
+      "fitStatus": "fitted",
+      "sheet": "S1",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.interface"
+      ]
+    },
+    {
+      "ref": "C30",
+      "group": "S1 Interface MCU / support",
+      "bomLine": 9,
+      "item": "Ceramic Capacitor",
+      "value": "Ceramic Capacitor 4.7uF 20% 6.3V X5R 0402",
+      "manufacturer": "TDK",
+      "partNumber": "C1005X5R0J475M",
+      "fitStatus": "fitted",
+      "sheet": "S1",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.interface"
+      ]
+    },
+    {
+      "ref": "C34",
+      "group": "S1 Interface MCU / support",
+      "bomLine": 9,
+      "item": "Ceramic Capacitor",
+      "value": "Ceramic Capacitor 4.7uF 20% 6.3V X5R 0402",
+      "manufacturer": "TDK",
+      "partNumber": "C1005X5R0J475M",
+      "fitStatus": "fitted",
+      "sheet": "S1",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.interface"
+      ]
+    },
+    {
+      "ref": "C36",
+      "group": "S1 Battery/USB power and LDO",
+      "bomLine": 9,
+      "item": "Ceramic Capacitor",
+      "value": "Ceramic Capacitor 4.7uF 20% 6.3V X5R 0402",
+      "manufacturer": "TDK",
+      "partNumber": "C1005X5R0J475M",
+      "fitStatus": "fitted",
+      "sheet": "S1",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.regulator"
+      ]
+    },
+    {
+      "ref": "C47",
+      "group": "S1 Interface MCU / support",
+      "bomLine": 9,
+      "item": "Ceramic Capacitor",
+      "value": "Ceramic Capacitor 4.7uF 20% 6.3V X5R 0402",
+      "manufacturer": "TDK",
+      "partNumber": "C1005X5R0J475M",
+      "fitStatus": "fitted",
+      "sheet": "S1",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.interface"
+      ]
+    },
+    {
+      "ref": "C2",
+      "group": "S3 I2C and IRQ support",
+      "bomLine": 10,
+      "item": "Ceramic Capacitor",
+      "value": "Ceramic Capaitor 24pF 5% 50V 0402 C0G/NP0",
+      "manufacturer": "SAMSUNG",
+      "partNumber": "CL05C240JB5NNNC",
+      "fitStatus": "fitted",
+      "sheet": "S3",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.i2c_support"
+      ]
+    },
+    {
+      "ref": "C4",
+      "group": "S3 Target MCU / clock / supply",
+      "bomLine": 10,
+      "item": "Ceramic Capacitor",
+      "value": "Ceramic Capaitor 24pF 5% 50V 0402 C0G/NP0",
+      "manufacturer": "SAMSUNG",
+      "partNumber": "CL05C240JB5NNNC",
+      "fitStatus": "fitted",
+      "sheet": "S3",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.target"
+      ]
+    },
+    {
+      "ref": "C7",
+      "group": "S3 Target MCU / clock / supply",
+      "bomLine": 10,
+      "item": "Ceramic Capacitor",
+      "value": "Ceramic Capaitor 24pF 5% 50V 0402 C0G/NP0",
+      "manufacturer": "SAMSUNG",
+      "partNumber": "CL05C240JB5NNNC",
+      "fitStatus": "fitted",
+      "sheet": "S3",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.target"
+      ]
+    },
+    {
+      "ref": "C41",
+      "group": "S1 Interface MCU / support",
+      "bomLine": 10,
+      "item": "Ceramic Capacitor",
+      "value": "Ceramic Capaitor 24pF 5% 50V 0402 C0G/NP0",
+      "manufacturer": "SAMSUNG",
+      "partNumber": "CL05C240JB5NNNC",
+      "fitStatus": "fitted",
+      "sheet": "S1",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.interface"
+      ]
+    },
+    {
+      "ref": "C42",
+      "group": "S1 Interface MCU / support",
+      "bomLine": 10,
+      "item": "Ceramic Capacitor",
+      "value": "Ceramic Capaitor 24pF 5% 50V 0402 C0G/NP0",
+      "manufacturer": "SAMSUNG",
+      "partNumber": "CL05C240JB5NNNC",
+      "fitStatus": "fitted",
+      "sheet": "S1",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.interface"
+      ]
+    },
+    {
+      "ref": "C1",
+      "group": "S3 Target MCU / clock / supply",
+      "bomLine": 11,
+      "item": "Ceramic Capacitor",
+      "value": "Ceramic Capcitor 1µF 10% 6.3V X5R 0402",
+      "manufacturer": "YAGEO",
+      "partNumber": "CC0402KRX5R5BB105",
+      "fitStatus": "fitted",
+      "sheet": "S3",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.target"
+      ]
+    },
+    {
+      "ref": "C37",
+      "group": "S1 Battery/USB power and LDO",
+      "bomLine": 11,
+      "item": "Ceramic Capacitor",
+      "value": "Ceramic Capcitor 1µF 10% 6.3V X5R 0402",
+      "manufacturer": "YAGEO",
+      "partNumber": "CC0402KRX5R5BB105",
+      "fitStatus": "fitted",
+      "sheet": "S1",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.regulator"
+      ]
+    },
+    {
+      "ref": "C43",
+      "group": "S1 Interface MCU / support",
+      "bomLine": 11,
+      "item": "Ceramic Capacitor",
+      "value": "Ceramic Capcitor 1µF 10% 6.3V X5R 0402",
+      "manufacturer": "YAGEO",
+      "partNumber": "CC0402KRX5R5BB105",
+      "fitStatus": "fitted",
+      "sheet": "S1",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.interface"
+      ]
+    },
+    {
+      "ref": "C54",
+      "group": "S2 Microphone / indicator",
+      "bomLine": 11,
+      "item": "Ceramic Capacitor",
+      "value": "Ceramic Capcitor 1µF 10% 6.3V X5R 0402",
+      "manufacturer": "YAGEO",
+      "partNumber": "CC0402KRX5R5BB105",
+      "fitStatus": "fitted",
+      "sheet": "S2",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.microphone"
+      ]
+    },
+    {
+      "ref": "J2",
+      "group": "S1 Battery/USB power and LDO",
+      "bomLine": 12,
+      "item": "Connector",
+      "value": "2 Pin RA 2mm SMT Connector",
+      "manufacturer": "MTCONN",
+      "partNumber": "WB200SW-02SR01",
+      "fitStatus": "fitted",
+      "sheet": "S1",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.battery"
+      ]
+    },
+    {
+      "ref": "X1",
+      "group": "S3 Target MCU / clock / supply",
+      "bomLine": 13,
+      "item": "Crystal",
+      "value": "Crystal 32MHz 3.2X2.5X0.6mm 4-Pad",
+      "manufacturer": "AEL",
+      "partNumber": "X32M000000S045",
+      "fitStatus": "fitted",
+      "sheet": "S3",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.target"
+      ]
+    },
+    {
+      "ref": "X2",
+      "group": "S1 Interface MCU / support",
+      "bomLine": 13,
+      "item": "Crystal",
+      "value": "Crystal 32MHz 3.2X2.5X0.6mm 4-Pad",
+      "manufacturer": "AEL",
+      "partNumber": "X32M000000S045",
+      "fitStatus": "fitted",
+      "sheet": "S1",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.interface"
+      ]
+    },
+    {
+      "ref": "D51",
+      "group": "S1 Battery/USB power and LDO",
+      "bomLine": 14,
+      "item": "Diode",
+      "value": "Diode 3A Schottky with extreme low V  F drop (typ. 0.12V at IF = 10mA)",
+      "manufacturer": "STMICROELECTRONICS",
+      "partNumber": "BAT60JFILM",
+      "fitStatus": "fitted",
+      "sheet": "S1",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.powerpath"
+      ]
+    },
+    {
+      "ref": "D57",
+      "group": "S1 Battery/USB power and LDO",
+      "bomLine": 15,
+      "item": "Diode",
+      "value": "Diode 3A Schottky with extreme low V F drop (typ. 0.12V at IF = 10mA)",
+      "manufacturer": "INFINEON",
+      "partNumber": "BAT 60A E6327",
+      "fitStatus": "fitted",
+      "sheet": "S1",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.powerpath"
+      ]
+    },
+    {
+      "ref": "D59",
+      "group": "S1 Battery/USB power and LDO",
+      "bomLine": 15,
+      "item": "Diode",
+      "value": "Diode 3A Schottky with extreme low V F drop (typ. 0.12V at IF = 10mA)",
+      "manufacturer": "INFINEON",
+      "partNumber": "BAT 60A E6327",
+      "fitStatus": "fitted",
+      "sheet": "S1",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.powerpath"
+      ]
+    },
+    {
+      "ref": "D5",
+      "group": "S2 Speaker drive",
+      "bomLine": 16,
+      "item": "Diode",
+      "value": "Diode general purpose single switching 100V 4A",
+      "manufacturer": "NEXPERIA",
+      "partNumber": "BAS16LD,315",
+      "fitStatus": "fitted",
+      "sheet": "S2",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.speaker"
+      ]
+    },
+    {
+      "ref": "D1",
+      "group": "S1 Battery/USB power and LDO",
+      "bomLine": 17,
+      "item": "Diode",
+      "value": "Diode Schottky low forward voltage drop SOT523",
+      "manufacturer": "DIODES INCORPORATED",
+      "partNumber": "BAT54T-7-F",
+      "fitStatus": "fitted",
+      "sheet": "S1",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.powerpath"
+      ]
+    },
+    {
+      "ref": "D71",
+      "group": "S2 Edge power ESD",
+      "bomLine": 18,
+      "item": "Diode",
+      "value": "TVS Diode high surge bidirectional",
+      "manufacturer": "DIODES INCORPORATED",
+      "partNumber": "D5V0H1B2LP-7B",
+      "fitStatus": "fitted",
+      "sheet": "S2",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.edge"
+      ]
+    },
+    {
+      "ref": "D72",
+      "group": "S1 Battery/USB power and LDO",
+      "bomLine": 18,
+      "item": "Diode",
+      "value": "TVS Diode high surge bidirectional",
+      "manufacturer": "DIODES INCORPORATED",
+      "partNumber": "D5V0H1B2LP-7B",
+      "fitStatus": "fitted",
+      "sheet": "S1",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.powerpath"
+      ]
+    },
+    {
+      "ref": "D73",
+      "group": "S1 Battery/USB power and LDO",
+      "bomLine": 18,
+      "item": "Diode",
+      "value": "TVS Diode high surge bidirectional",
+      "manufacturer": "DIODES INCORPORATED",
+      "partNumber": "D5V0H1B2LP-7B",
+      "fitStatus": "fitted",
+      "sheet": "S1",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.powerpath"
+      ]
+    },
+    {
+      "ref": "D74",
+      "group": "S1 USB connector/data protection",
+      "bomLine": 18,
+      "item": "Diode",
+      "value": "TVS Diode high surge bidirectional",
+      "manufacturer": "DIODES INCORPORATED",
+      "partNumber": "D5V0H1B2LP-7B",
+      "fitStatus": "fitted",
+      "sheet": "S1",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.usb"
+      ]
+    },
+    {
+      "ref": "D62",
+      "group": "S1 USB connector/data protection",
+      "bomLine": 19,
+      "item": "Diode",
+      "value": "Ultra low capacitance double rail-to-rail ESD protection device",
+      "manufacturer": "NEXPERIA",
+      "partNumber": "PRTR5V0U2F_115",
+      "fitStatus": "fitted",
+      "sheet": "S1",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.usb"
+      ]
+    },
+    {
+      "ref": "L1",
+      "group": "S1 Interface MCU / support",
+      "bomLine": 20,
+      "item": "Inductor",
+      "value": "Inductor chip 10uH 20% IDC min = 50 mA",
+      "manufacturer": "MURATA",
+      "partNumber": "LQM18FN100M00D",
+      "fitStatus": "fitted",
+      "sheet": "S1",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.interface"
+      ]
+    },
+    {
+      "ref": "L2",
+      "group": "S3 Target MCU / clock / supply",
+      "bomLine": 20,
+      "item": "Inductor",
+      "value": "Inductor chip 10uH 20% IDC min = 50 mA",
+      "manufacturer": "MURATA",
+      "partNumber": "LQM18FN100M00D",
+      "fitStatus": "fitted",
+      "sheet": "S3",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.target"
+      ]
+    },
+    {
+      "ref": "L5",
+      "group": "S1 USB connector/data protection",
+      "bomLine": 21,
+      "item": "Inductor",
+      "value": "Inductor CMC 150mA 90ohms SMT 1210",
+      "manufacturer": "TAIYO YUDEN",
+      "partNumber": "MCF12102H900-T",
+      "fitStatus": "fitted",
+      "sheet": "S1",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.usb"
+      ]
+    },
+    {
+      "ref": "L3",
+      "group": "S3 Antenna matching",
+      "bomLine": 22,
+      "item": "Inductor",
+      "value": "Inductor RF 4.7nH ±0.3NH 700mA 180mOhm Max 0402 ",
+      "manufacturer": "MURATA",
+      "partNumber": "LQG15HS4N7S02D",
+      "fitStatus": "fitted",
+      "sheet": "S3",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.antenna"
+      ]
+    },
+    {
+      "ref": "L7",
+      "group": "S3 Antenna matching",
+      "bomLine": 22,
+      "item": "Inductor",
+      "value": "Inductor RF 4.7nH ±0.3NH 700mA 180mOhm Max 0402 ",
+      "manufacturer": "MURATA",
+      "partNumber": "LQG15HS4N7S02D",
+      "fitStatus": "fitted",
+      "sheet": "S3",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.antenna"
+      ]
+    },
+    {
+      "ref": "D2",
+      "group": "S2 Display matrix",
+      "bomLine": 23,
+      "item": "LED",
+      "value": "LED Red colourless dome 0603",
+      "manufacturer": "EVERLIGHT",
+      "partNumber": "19-217/R6C-AL1M2VY/3T",
+      "fitStatus": "fitted",
+      "sheet": "S2",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.leds"
+      ]
+    },
+    {
+      "ref": "D4",
+      "group": "S2 Display matrix",
+      "bomLine": 23,
+      "item": "LED",
+      "value": "LED Red colourless dome 0603",
+      "manufacturer": "EVERLIGHT",
+      "partNumber": "19-217/R6C-AL1M2VY/3T",
+      "fitStatus": "fitted",
+      "sheet": "S2",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.leds"
+      ]
+    },
+    {
+      "ref": "D6",
+      "group": "S2 Display matrix",
+      "bomLine": 23,
+      "item": "LED",
+      "value": "LED Red colourless dome 0603",
+      "manufacturer": "EVERLIGHT",
+      "partNumber": "19-217/R6C-AL1M2VY/3T",
+      "fitStatus": "fitted",
+      "sheet": "S2",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.leds"
+      ]
+    },
+    {
+      "ref": "D8",
+      "group": "S2 Display matrix",
+      "bomLine": 23,
+      "item": "LED",
+      "value": "LED Red colourless dome 0603",
+      "manufacturer": "EVERLIGHT",
+      "partNumber": "19-217/R6C-AL1M2VY/3T",
+      "fitStatus": "fitted",
+      "sheet": "S2",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.leds"
+      ]
+    },
+    {
+      "ref": "D10",
+      "group": "S2 Display matrix",
+      "bomLine": 23,
+      "item": "LED",
+      "value": "LED Red colourless dome 0603",
+      "manufacturer": "EVERLIGHT",
+      "partNumber": "19-217/R6C-AL1M2VY/3T",
+      "fitStatus": "fitted",
+      "sheet": "S2",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.leds"
+      ]
+    },
+    {
+      "ref": "D12",
+      "group": "S2 Display matrix",
+      "bomLine": 23,
+      "item": "LED",
+      "value": "LED Red colourless dome 0603",
+      "manufacturer": "EVERLIGHT",
+      "partNumber": "19-217/R6C-AL1M2VY/3T",
+      "fitStatus": "fitted",
+      "sheet": "S2",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.leds"
+      ]
+    },
+    {
+      "ref": "D14",
+      "group": "S2 Display matrix",
+      "bomLine": 23,
+      "item": "LED",
+      "value": "LED Red colourless dome 0603",
+      "manufacturer": "EVERLIGHT",
+      "partNumber": "19-217/R6C-AL1M2VY/3T",
+      "fitStatus": "fitted",
+      "sheet": "S2",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.leds"
+      ]
+    },
+    {
+      "ref": "D16",
+      "group": "S2 Display matrix",
+      "bomLine": 23,
+      "item": "LED",
+      "value": "LED Red colourless dome 0603",
+      "manufacturer": "EVERLIGHT",
+      "partNumber": "19-217/R6C-AL1M2VY/3T",
+      "fitStatus": "fitted",
+      "sheet": "S2",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.leds"
+      ]
+    },
+    {
+      "ref": "D18",
+      "group": "S2 Display matrix",
+      "bomLine": 23,
+      "item": "LED",
+      "value": "LED Red colourless dome 0603",
+      "manufacturer": "EVERLIGHT",
+      "partNumber": "19-217/R6C-AL1M2VY/3T",
+      "fitStatus": "fitted",
+      "sheet": "S2",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.leds"
+      ]
+    },
+    {
+      "ref": "D20",
+      "group": "S2 Display matrix",
+      "bomLine": 23,
+      "item": "LED",
+      "value": "LED Red colourless dome 0603",
+      "manufacturer": "EVERLIGHT",
+      "partNumber": "19-217/R6C-AL1M2VY/3T",
+      "fitStatus": "fitted",
+      "sheet": "S2",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.leds"
+      ]
+    },
+    {
+      "ref": "D22",
+      "group": "S2 Display matrix",
+      "bomLine": 23,
+      "item": "LED",
+      "value": "LED Red colourless dome 0603",
+      "manufacturer": "EVERLIGHT",
+      "partNumber": "19-217/R6C-AL1M2VY/3T",
+      "fitStatus": "fitted",
+      "sheet": "S2",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.leds"
+      ]
+    },
+    {
+      "ref": "D24",
+      "group": "S2 Display matrix",
+      "bomLine": 23,
+      "item": "LED",
+      "value": "LED Red colourless dome 0603",
+      "manufacturer": "EVERLIGHT",
+      "partNumber": "19-217/R6C-AL1M2VY/3T",
+      "fitStatus": "fitted",
+      "sheet": "S2",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.leds"
+      ]
+    },
+    {
+      "ref": "D26",
+      "group": "S2 Display matrix",
+      "bomLine": 23,
+      "item": "LED",
+      "value": "LED Red colourless dome 0603",
+      "manufacturer": "EVERLIGHT",
+      "partNumber": "19-217/R6C-AL1M2VY/3T",
+      "fitStatus": "fitted",
+      "sheet": "S2",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.leds"
+      ]
+    },
+    {
+      "ref": "D28",
+      "group": "S2 Display matrix",
+      "bomLine": 23,
+      "item": "LED",
+      "value": "LED Red colourless dome 0603",
+      "manufacturer": "EVERLIGHT",
+      "partNumber": "19-217/R6C-AL1M2VY/3T",
+      "fitStatus": "fitted",
+      "sheet": "S2",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.leds"
+      ]
+    },
+    {
+      "ref": "D30",
+      "group": "S2 Display matrix",
+      "bomLine": 23,
+      "item": "LED",
+      "value": "LED Red colourless dome 0603",
+      "manufacturer": "EVERLIGHT",
+      "partNumber": "19-217/R6C-AL1M2VY/3T",
+      "fitStatus": "fitted",
+      "sheet": "S2",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.leds"
+      ]
+    },
+    {
+      "ref": "D32",
+      "group": "S2 Display matrix",
+      "bomLine": 23,
+      "item": "LED",
+      "value": "LED Red colourless dome 0603",
+      "manufacturer": "EVERLIGHT",
+      "partNumber": "19-217/R6C-AL1M2VY/3T",
+      "fitStatus": "fitted",
+      "sheet": "S2",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.leds"
+      ]
+    },
+    {
+      "ref": "D34",
+      "group": "S2 Display matrix",
+      "bomLine": 23,
+      "item": "LED",
+      "value": "LED Red colourless dome 0603",
+      "manufacturer": "EVERLIGHT",
+      "partNumber": "19-217/R6C-AL1M2VY/3T",
+      "fitStatus": "fitted",
+      "sheet": "S2",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.leds"
+      ]
+    },
+    {
+      "ref": "D36",
+      "group": "S2 Display matrix",
+      "bomLine": 23,
+      "item": "LED",
+      "value": "LED Red colourless dome 0603",
+      "manufacturer": "EVERLIGHT",
+      "partNumber": "19-217/R6C-AL1M2VY/3T",
+      "fitStatus": "fitted",
+      "sheet": "S2",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.leds"
+      ]
+    },
+    {
+      "ref": "D38",
+      "group": "S2 Display matrix",
+      "bomLine": 23,
+      "item": "LED",
+      "value": "LED Red colourless dome 0603",
+      "manufacturer": "EVERLIGHT",
+      "partNumber": "19-217/R6C-AL1M2VY/3T",
+      "fitStatus": "fitted",
+      "sheet": "S2",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.leds"
+      ]
+    },
+    {
+      "ref": "D40",
+      "group": "S2 Display matrix",
+      "bomLine": 23,
+      "item": "LED",
+      "value": "LED Red colourless dome 0603",
+      "manufacturer": "EVERLIGHT",
+      "partNumber": "19-217/R6C-AL1M2VY/3T",
+      "fitStatus": "fitted",
+      "sheet": "S2",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.leds"
+      ]
+    },
+    {
+      "ref": "D42",
+      "group": "S2 Display matrix",
+      "bomLine": 23,
+      "item": "LED",
+      "value": "LED Red colourless dome 0603",
+      "manufacturer": "EVERLIGHT",
+      "partNumber": "19-217/R6C-AL1M2VY/3T",
+      "fitStatus": "fitted",
+      "sheet": "S2",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.leds"
+      ]
+    },
+    {
+      "ref": "D44",
+      "group": "S2 Display matrix",
+      "bomLine": 23,
+      "item": "LED",
+      "value": "LED Red colourless dome 0603",
+      "manufacturer": "EVERLIGHT",
+      "partNumber": "19-217/R6C-AL1M2VY/3T",
+      "fitStatus": "fitted",
+      "sheet": "S2",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.leds"
+      ]
+    },
+    {
+      "ref": "D46",
+      "group": "S2 Display matrix",
+      "bomLine": 23,
+      "item": "LED",
+      "value": "LED Red colourless dome 0603",
+      "manufacturer": "EVERLIGHT",
+      "partNumber": "19-217/R6C-AL1M2VY/3T",
+      "fitStatus": "fitted",
+      "sheet": "S2",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.leds"
+      ]
+    },
+    {
+      "ref": "D48",
+      "group": "S2 Display matrix",
+      "bomLine": 23,
+      "item": "LED",
+      "value": "LED Red colourless dome 0603",
+      "manufacturer": "EVERLIGHT",
+      "partNumber": "19-217/R6C-AL1M2VY/3T",
+      "fitStatus": "fitted",
+      "sheet": "S2",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.leds"
+      ]
+    },
+    {
+      "ref": "D50",
+      "group": "S2 Display matrix",
+      "bomLine": 23,
+      "item": "LED",
+      "value": "LED Red colourless dome 0603",
+      "manufacturer": "EVERLIGHT",
+      "partNumber": "19-217/R6C-AL1M2VY/3T",
+      "fitStatus": "fitted",
+      "sheet": "S2",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.leds"
+      ]
+    },
+    {
+      "ref": "D60",
+      "group": "S1 Revision ID / reset / status",
+      "bomLine": 23,
+      "item": "LED",
+      "value": "LED Red colourless dome 0603",
+      "manufacturer": "EVERLIGHT",
+      "partNumber": "19-217/R6C-AL1M2VY/3T",
+      "fitStatus": "fitted",
+      "sheet": "S1",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.status"
+      ]
+    },
+    {
+      "ref": "D70",
+      "group": "S2 Microphone / indicator",
+      "bomLine": 24,
+      "item": "LED",
+      "value": "LED Red side view SMT",
+      "manufacturer": "EVERLIGHT",
+      "partNumber": "48-213/RAC-BP2Q2VY/3C",
+      "fitStatus": "fitted",
+      "sheet": "S2",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.microphone"
+      ]
+    },
+    {
+      "ref": "D61",
+      "group": "S1 Revision ID / reset / status",
+      "bomLine": 25,
+      "item": "LED",
+      "value": "LED Yellow 590nm 0603",
+      "manufacturer": "EVERLIGHT",
+      "partNumber": "19-217/Y5C-AM1N1VY/3T",
+      "fitStatus": "fitted",
+      "sheet": "S1",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.status"
+      ]
+    },
+    {
+      "ref": "U2",
+      "group": "S3 Target MCU / clock / supply",
+      "bomLine": 26,
+      "item": "MCU",
+      "value": "Multi-protocol Bluetooth Low Energy, ANT and 2.4GHz proprietary system-on-chip",
+      "manufacturer": "NORDIC SEMICONDUCTOR",
+      "partNumber": "nRF52833-QIAA-R",
+      "fitStatus": "fitted",
+      "sheet": "S3",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.target",
+        "target.cpu",
+        "target.flash",
+        "target.ram",
+        "target.bus",
+        "target.gpio",
+        "target.saadc",
+        "target.pwm",
+        "target.radio",
+        "target.temp",
+        "target.twi",
+        "target.timers",
+        "target.events",
+        "target.clock",
+        "target.serial",
+        "target.random",
+        "target.security",
+        "target.config",
+        "target.debug",
+        "target.comparator",
+        "target.i2s",
+        "target.nfct",
+        "target.qdec",
+        "target.usbd"
+      ]
+    },
+    {
+      "ref": "U5",
+      "group": "S1 Interface MCU / support",
+      "bomLine": 27,
+      "item": "MCU",
+      "value": "Multi-protocol Bluetooth Low Energy, ANT and 2.4GHz proprietary system-on-chip",
+      "manufacturer": "NORDIC SEMICONDUCTOR",
+      "partNumber": "nRF52820-QDAA-R",
+      "fitStatus": "fitted",
+      "sheet": "S1",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.interface"
+      ]
+    },
+    {
+      "ref": "U4",
+      "group": "S2 Microphone / indicator",
+      "bomLine": 28,
+      "item": "Microphone",
+      "value": "Analog Microphone omnidirectional 1.5V - 3.6V",
+      "manufacturer": "KNOWLES",
+      "partNumber": "SPU0410LR5H-QB-7",
+      "fitStatus": "fitted",
+      "sheet": "S2",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.microphone"
+      ]
+    },
+    {
+      "ref": "R59",
+      "group": "S1 USB connector/data protection",
+      "bomLine": 29,
+      "item": "Resistor",
+      "value": "Resistor 100R 5% 125mW 0402 Thick Film",
+      "manufacturer": "YAGEO",
+      "partNumber": "RC0805JR--07100RL",
+      "fitStatus": "fitted",
+      "sheet": "S1",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.usb"
+      ]
+    },
+    {
+      "ref": "R7",
+      "group": "S2 Buttons / touch",
+      "bomLine": 30,
+      "item": "Resistor",
+      "value": "Resistor 10M 1% 62.5mW 0402 Thick Film",
+      "manufacturer": "MULTICOMP",
+      "partNumber": "MCWR04X1005FTL",
+      "fitStatus": "fitted",
+      "sheet": "S2",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.input_support"
+      ]
+    },
+    {
+      "ref": "R8",
+      "group": "S2 Buttons / touch",
+      "bomLine": 30,
+      "item": "Resistor",
+      "value": "Resistor 10M 1% 62.5mW 0402 Thick Film",
+      "manufacturer": "MULTICOMP",
+      "partNumber": "MCWR04X1005FTL",
+      "fitStatus": "fitted",
+      "sheet": "S2",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.input_support"
+      ]
+    },
+    {
+      "ref": "R9",
+      "group": "S2 Buttons / touch",
+      "bomLine": 30,
+      "item": "Resistor",
+      "value": "Resistor 10M 1% 62.5mW 0402 Thick Film",
+      "manufacturer": "MULTICOMP",
+      "partNumber": "MCWR04X1005FTL",
+      "fitStatus": "fitted",
+      "sheet": "S2",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.input_support"
+      ]
+    },
+    {
+      "ref": "R53",
+      "group": "S2 Buttons / touch",
+      "bomLine": 30,
+      "item": "Resistor",
+      "value": "Resistor 10M 1% 62.5mW 0402 Thick Film",
+      "manufacturer": "MULTICOMP",
+      "partNumber": "MCWR04X1005FTL",
+      "fitStatus": "fitted",
+      "sheet": "S2",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.logo"
+      ]
+    },
+    {
+      "ref": "R13",
+      "group": "S1 Battery/USB power and LDO",
+      "bomLine": 31,
+      "item": "Resistor",
+      "value": "Resistor 0R 5% 62.5mW 0402 Thick Film",
+      "manufacturer": "MULTICOMP",
+      "partNumber": "MCSR04X000 PTL",
+      "fitStatus": "fitted",
+      "sheet": "S1",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.powerpath"
+      ]
+    },
+    {
+      "ref": "R47",
+      "group": "S2 Buttons / touch",
+      "bomLine": 31,
+      "item": "Resistor",
+      "value": "Resistor 0R 5% 62.5mW 0402 Thick Film",
+      "manufacturer": "MULTICOMP",
+      "partNumber": "MCSR04X000 PTL",
+      "fitStatus": "fitted",
+      "sheet": "S2",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.logo"
+      ]
+    },
+    {
+      "ref": "R54",
+      "group": "S2 Speaker drive",
+      "bomLine": 31,
+      "item": "Resistor",
+      "value": "Resistor 0R 5% 62.5mW 0402 Thick Film",
+      "manufacturer": "MULTICOMP",
+      "partNumber": "MCSR04X000 PTL",
+      "fitStatus": "fitted",
+      "sheet": "S2",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.speaker"
+      ]
+    },
+    {
+      "ref": "R17",
+      "group": "S2 Speaker drive",
+      "bomLine": 32,
+      "item": "Resistor",
+      "value": "Resistor 100K 1% 62.5mW 0402 Thick Film",
+      "manufacturer": "MULTICOMP",
+      "partNumber": "MCWR04X1003FTL",
+      "fitStatus": "fitted",
+      "sheet": "S2",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.speaker"
+      ]
+    },
+    {
+      "ref": "R24",
+      "group": "S1 Battery and USB presence",
+      "bomLine": 32,
+      "item": "Resistor",
+      "value": "Resistor 100K 1% 62.5mW 0402 Thick Film",
+      "manufacturer": "MULTICOMP",
+      "partNumber": "MCWR04X1003FTL",
+      "fitStatus": "fitted",
+      "sheet": "S1",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.battery_monitor"
+      ]
+    },
+    {
+      "ref": "R11",
+      "group": "S2 Display matrix",
+      "bomLine": 33,
+      "item": "Resistor",
+      "value": "Resistor 105R 1% 100mW 0402 Thick Film",
+      "manufacturer": "PANASONIC",
+      "partNumber": "ERJ2RKF1050X",
+      "fitStatus": "fitted",
+      "sheet": "S2",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.leds"
+      ]
+    },
+    {
+      "ref": "R28",
+      "group": "S2 Microphone / indicator",
+      "bomLine": 33,
+      "item": "Resistor",
+      "value": "Resistor 105R 1% 100mW 0402 Thick Film",
+      "manufacturer": "PANASONIC",
+      "partNumber": "ERJ2RKF1050X",
+      "fitStatus": "fitted",
+      "sheet": "S2",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.microphone"
+      ]
+    },
+    {
+      "ref": "R45",
+      "group": "S2 Display matrix",
+      "bomLine": 33,
+      "item": "Resistor",
+      "value": "Resistor 105R 1% 100mW 0402 Thick Film",
+      "manufacturer": "PANASONIC",
+      "partNumber": "ERJ2RKF1050X",
+      "fitStatus": "fitted",
+      "sheet": "S2",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.leds"
+      ]
+    },
+    {
+      "ref": "R46",
+      "group": "S2 Display matrix",
+      "bomLine": 33,
+      "item": "Resistor",
+      "value": "Resistor 105R 1% 100mW 0402 Thick Film",
+      "manufacturer": "PANASONIC",
+      "partNumber": "ERJ2RKF1050X",
+      "fitStatus": "fitted",
+      "sheet": "S2",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.leds"
+      ]
+    },
+    {
+      "ref": "R48",
+      "group": "S2 Display matrix",
+      "bomLine": 33,
+      "item": "Resistor",
+      "value": "Resistor 105R 1% 100mW 0402 Thick Film",
+      "manufacturer": "PANASONIC",
+      "partNumber": "ERJ2RKF1050X",
+      "fitStatus": "fitted",
+      "sheet": "S2",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.leds"
+      ]
+    },
+    {
+      "ref": "R49",
+      "group": "S2 Display matrix",
+      "bomLine": 33,
+      "item": "Resistor",
+      "value": "Resistor 105R 1% 100mW 0402 Thick Film",
+      "manufacturer": "PANASONIC",
+      "partNumber": "ERJ2RKF1050X",
+      "fitStatus": "fitted",
+      "sheet": "S2",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.leds"
+      ]
+    },
+    {
+      "ref": "R3",
+      "group": "S1 Revision ID / reset / status",
+      "bomLine": 34,
+      "item": "Resistor",
+      "value": "Resistor 10K 1% 62.5mW 0402 Thick Film",
+      "manufacturer": "MULTICOMP",
+      "partNumber": "MC00625W0402110K",
+      "fitStatus": "fitted",
+      "sheet": "S1",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.revision_id"
+      ]
+    },
+    {
+      "ref": "R4",
+      "group": "S2 Buttons / touch",
+      "bomLine": 34,
+      "item": "Resistor",
+      "value": "Resistor 10K 1% 62.5mW 0402 Thick Film",
+      "manufacturer": "MULTICOMP",
+      "partNumber": "MC00625W0402110K",
+      "fitStatus": "fitted",
+      "sheet": "S2",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.input_support"
+      ]
+    },
+    {
+      "ref": "R5",
+      "group": "S2 Buttons / touch",
+      "bomLine": 34,
+      "item": "Resistor",
+      "value": "Resistor 10K 1% 62.5mW 0402 Thick Film",
+      "manufacturer": "MULTICOMP",
+      "partNumber": "MC00625W0402110K",
+      "fitStatus": "fitted",
+      "sheet": "S2",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.input_support"
+      ]
+    },
+    {
+      "ref": "R19",
+      "group": "S1 Revision ID / reset / status",
+      "bomLine": 34,
+      "item": "Resistor",
+      "value": "Resistor 10K 1% 62.5mW 0402 Thick Film",
+      "manufacturer": "MULTICOMP",
+      "partNumber": "MC00625W0402110K",
+      "fitStatus": "fitted",
+      "sheet": "S1",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.reset"
+      ]
+    },
+    {
+      "ref": "R22",
+      "group": "S1 Interface MCU / support",
+      "bomLine": 34,
+      "item": "Resistor",
+      "value": "Resistor 10K 1% 62.5mW 0402 Thick Film",
+      "manufacturer": "MULTICOMP",
+      "partNumber": "MC00625W0402110K",
+      "fitStatus": "fitted",
+      "sheet": "S1",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.interface"
+      ]
+    },
+    {
+      "ref": "R37",
+      "group": "S1 Revision ID / reset / status",
+      "bomLine": 34,
+      "item": "Resistor",
+      "value": "Resistor 10K 1% 62.5mW 0402 Thick Film",
+      "manufacturer": "MULTICOMP",
+      "partNumber": "MC00625W0402110K",
+      "fitStatus": "fitted",
+      "sheet": "S1",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.reset"
+      ]
+    },
+    {
+      "ref": "R61",
+      "group": "S1 Battery and USB presence",
+      "bomLine": 34,
+      "item": "Resistor",
+      "value": "Resistor 10K 1% 62.5mW 0402 Thick Film",
+      "manufacturer": "MULTICOMP",
+      "partNumber": "MC00625W0402110K",
+      "fitStatus": "fitted",
+      "sheet": "S1",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.battery_monitor"
+      ]
+    },
+    {
+      "ref": "R60",
+      "group": "S1 Battery/USB power and LDO",
+      "bomLine": 35,
+      "item": "Resistor",
+      "value": "Resistor 10R 5% 62.5mW 0402 Thick Film",
+      "manufacturer": "YAGEO",
+      "partNumber": "RC0402JR-0710RL",
+      "fitStatus": "fitted",
+      "sheet": "S1",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.regulator"
+      ]
+    },
+    {
+      "ref": "R16",
+      "group": "S2 Speaker drive",
+      "bomLine": 36,
+      "item": "Resistor",
+      "value": "Resistor 120R 5% 100mW 0603 Thick Film",
+      "manufacturer": "YAGEO",
+      "partNumber": "RC0603JR-07120RL",
+      "fitStatus": "fitted",
+      "sheet": "S2",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.speaker"
+      ]
+    },
+    {
+      "ref": "R51",
+      "group": "S3 I2C and IRQ support",
+      "bomLine": 37,
+      "item": "Resistor",
+      "value": "Resistor 1K 1% 62.5mW 0402 Thick Film",
+      "manufacturer": "MULTICOMP",
+      "partNumber": "MC00625W040211K",
+      "fitStatus": "fitted",
+      "sheet": "S3",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.i2c_support"
+      ]
+    },
+    {
+      "ref": "R52",
+      "group": "S3 I2C and IRQ support",
+      "bomLine": 37,
+      "item": "Resistor",
+      "value": "Resistor 1K 1% 62.5mW 0402 Thick Film",
+      "manufacturer": "MULTICOMP",
+      "partNumber": "MC00625W040211K",
+      "fitStatus": "fitted",
+      "sheet": "S3",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.i2c_support"
+      ]
+    },
+    {
+      "ref": "R63",
+      "group": "S2 Microphone / indicator",
+      "bomLine": 37,
+      "item": "Resistor",
+      "value": "Resistor 1K 1% 62.5mW 0402 Thick Film",
+      "manufacturer": "MULTICOMP",
+      "partNumber": "MC00625W040211K",
+      "fitStatus": "fitted",
+      "sheet": "S2",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.microphone"
+      ]
+    },
+    {
+      "ref": "R38",
+      "group": "S1 Revision ID / reset / status",
+      "bomLine": 38,
+      "item": "Resistor",
+      "value": "Resistor 220R 1% 100mW 0402 Thick Film",
+      "manufacturer": "PANASONIC",
+      "partNumber": "ERJ-2RKF2200X",
+      "fitStatus": "fitted",
+      "sheet": "S1",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.reset"
+      ]
+    },
+    {
+      "ref": "R39",
+      "group": "S1 Revision ID / reset / status",
+      "bomLine": 38,
+      "item": "Resistor",
+      "value": "Resistor 220R 1% 100mW 0402 Thick Film",
+      "manufacturer": "PANASONIC",
+      "partNumber": "ERJ-2RKF2200X",
+      "fitStatus": "fitted",
+      "sheet": "S1",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.reset"
+      ]
+    },
+    {
+      "ref": "R27",
+      "group": "S1 Battery and USB presence",
+      "bomLine": 39,
+      "item": "Resistor",
+      "value": "Resistor 33K 5% 62.5mW 0402 Thick Film",
+      "manufacturer": "YAEGO",
+      "partNumber": "RC0402JR-0733KL",
+      "fitStatus": "fitted",
+      "sheet": "S1",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.battery_monitor"
+      ]
+    },
+    {
+      "ref": "R50",
+      "group": "S1 Revision ID / reset / status",
+      "bomLine": 39,
+      "item": "Resistor",
+      "value": "Resistor 33K 5% 62.5mW 0402 Thick Film",
+      "manufacturer": "YAEGO",
+      "partNumber": "RC0402JR-0733KL",
+      "fitStatus": "fitted",
+      "sheet": "S1",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.revision_id"
+      ]
+    },
+    {
+      "ref": "R62",
+      "group": "S2 Microphone / indicator",
+      "bomLine": 39,
+      "item": "Resistor",
+      "value": "Resistor 33K 5% 62.5mW 0402 Thick Film",
+      "manufacturer": "YAEGO",
+      "partNumber": "RC0402JR-0733KL",
+      "fitStatus": "fitted",
+      "sheet": "S2",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.microphone"
+      ]
+    },
+    {
+      "ref": "R1",
+      "group": "S3 I2C and IRQ support",
+      "bomLine": 40,
+      "item": "Resistor",
+      "value": "Resistor 4.7K 1% 62.5mW 0402 Thick Film",
+      "manufacturer": "MULTICOMP",
+      "partNumber": "MC00625W040214K7",
+      "fitStatus": "fitted",
+      "sheet": "S3",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.i2c_support"
+      ]
+    },
+    {
+      "ref": "R2",
+      "group": "S3 I2C and IRQ support",
+      "bomLine": 40,
+      "item": "Resistor",
+      "value": "Resistor 4.7K 1% 62.5mW 0402 Thick Film",
+      "manufacturer": "MULTICOMP",
+      "partNumber": "MC00625W040214K7",
+      "fitStatus": "fitted",
+      "sheet": "S3",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.i2c_support"
+      ]
+    },
+    {
+      "ref": "R55",
+      "group": "S2 Speaker drive",
+      "bomLine": 40,
+      "item": "Resistor",
+      "value": "Resistor 4.7K 1% 62.5mW 0402 Thick Film",
+      "manufacturer": "MULTICOMP",
+      "partNumber": "MC00625W040214K7",
+      "fitStatus": "fitted",
+      "sheet": "S2",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.speaker"
+      ]
+    },
+    {
+      "ref": "R6",
+      "group": "S1 USB connector/data protection",
+      "bomLine": 41,
+      "item": "Resistor",
+      "value": "Resistor 4.7R 1% 62.5mW 0402 Thick Film",
+      "manufacturer": "YAGEO",
+      "partNumber": "RC0402FR-074R7L",
+      "fitStatus": "fitted",
+      "sheet": "S1",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.usb"
+      ]
+    },
+    {
+      "ref": "R15",
+      "group": "S1 Battery and USB presence",
+      "bomLine": 42,
+      "item": "Resistor",
+      "value": "Resistor 47K 5% 62.5mW 0402 Thick Film",
+      "manufacturer": "YAGEO",
+      "partNumber": "RC0402JR-0747KL",
+      "fitStatus": "fitted",
+      "sheet": "S1",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.battery_monitor"
+      ]
+    },
+    {
+      "ref": "R58",
+      "group": "S2 Microphone / indicator",
+      "bomLine": 43,
+      "item": "Resistor",
+      "value": "Resistor 68R 5% 62.5mW 0402 Thick Film",
+      "manufacturer": "YAGEO",
+      "partNumber": "RC0402JR-0768RL",
+      "fitStatus": "fitted",
+      "sheet": "S2",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.microphone"
+      ]
+    },
+    {
+      "ref": "U6",
+      "group": "S2 Motion sensor and IRQ",
+      "bomLine": 44,
+      "item": "Sensor",
+      "value": "MEMS Module 3-Axis Accelerometer, 3-Axis Magnetometer 1.71 V to 3.6 V, ± 16g LGA-12",
+      "manufacturer": "ST",
+      "partNumber": "LSM303AGRTR",
+      "fitStatus": "fitted",
+      "sheet": "S2",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.motion"
+      ]
+    },
+    {
+      "ref": "SP1",
+      "group": "S2 Speaker drive",
+      "bomLine": 45,
+      "item": "Speaker",
+      "value": "Speaker magnetic 9mm SMT",
+      "manufacturer": "JIANGSU HUANENG",
+      "partNumber": "MLT-8530",
+      "fitStatus": "fitted",
+      "sheet": "S2",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.speaker"
+      ]
+    },
+    {
+      "ref": "SW1",
+      "group": "S1 Revision ID / reset / status",
+      "bomLine": 46,
+      "item": "Tactile Switch",
+      "value": "Switch Tactile SPST 6mm J Lead",
+      "manufacturer": "DIPTRONICS",
+      "partNumber": "DTSJ-61K-Q-T/R",
+      "fitStatus": "fitted",
+      "sheet": "S1",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.reset"
+      ]
+    },
+    {
+      "ref": "SW2",
+      "group": "S2 Buttons / touch",
+      "bomLine": 46,
+      "item": "Tactile Switch",
+      "value": "Switch Tactile SPST 6mm J Lead",
+      "manufacturer": "DIPTRONICS",
+      "partNumber": "DTSJ-61K-Q-T/R",
+      "fitStatus": "fitted",
+      "sheet": "S2",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.button_a"
+      ]
+    },
+    {
+      "ref": "SW3",
+      "group": "S2 Buttons / touch",
+      "bomLine": 46,
+      "item": "Tactile Switch",
+      "value": "Switch Tactile SPST 6mm J Lead",
+      "manufacturer": "DIPTRONICS",
+      "partNumber": "DTSJ-61K-Q-T/R",
+      "fitStatus": "fitted",
+      "sheet": "S2",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.button_b"
+      ]
+    },
+    {
+      "ref": "T2",
+      "group": "S2 Speaker drive",
+      "bomLine": 47,
+      "item": "Transistor",
+      "value": "MOSFET N-Channel 20V 1.4A SOT-323-3",
+      "manufacturer": "INFINEON",
+      "partNumber": "BSS816NW",
+      "fitStatus": "fitted",
+      "sheet": "S2",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.speaker"
+      ]
+    },
+    {
+      "ref": "T3",
+      "group": "S1 Battery and USB presence",
+      "bomLine": 48,
+      "item": "Transistor",
+      "value": "Transistor NPN 100mA 50V DC Single 3-Pin SC-75",
+      "manufacturer": "ON SEMICONDUCTOR",
+      "partNumber": "DTC143EET1G",
+      "fitStatus": "fitted",
+      "sheet": "S1",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.battery_monitor"
+      ]
+    },
+    {
+      "ref": "T4",
+      "group": "S1 Battery and USB presence",
+      "bomLine": 48,
+      "item": "Transistor",
+      "value": "Transistor NPN 100mA 50V DC Single 3-Pin SC-75",
+      "manufacturer": "ON SEMICONDUCTOR",
+      "partNumber": "DTC143EET1G",
+      "fitStatus": "fitted",
+      "sheet": "S1",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.battery_monitor"
+      ]
+    },
+    {
+      "ref": "T5",
+      "group": "S2 Motion sensor and IRQ",
+      "bomLine": 48,
+      "item": "Transistor",
+      "value": "Transistor NPN 100mA 50V DC Single 3-Pin SC-75",
+      "manufacturer": "ON SEMICONDUCTOR",
+      "partNumber": "DTC143EET1G",
+      "fitStatus": "fitted",
+      "sheet": "S2",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.motion"
+      ]
+    },
+    {
+      "ref": "T7",
+      "group": "S2 Motion sensor and IRQ",
+      "bomLine": 48,
+      "item": "Transistor",
+      "value": "Transistor NPN 100mA 50V DC Single 3-Pin SC-75",
+      "manufacturer": "ON SEMICONDUCTOR",
+      "partNumber": "DTC143EET1G",
+      "fitStatus": "fitted",
+      "sheet": "S2",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.motion"
+      ]
+    },
+    {
+      "ref": "T1",
+      "group": "S1 Battery and USB presence",
+      "bomLine": 49,
+      "item": "Transistor",
+      "value": "Transistor PNP 50V 100mA 200mW SC-75",
+      "manufacturer": "ON SEMICONDUCTOR",
+      "partNumber": "DTA143ZET1G",
+      "fitStatus": "fitted",
+      "sheet": "S1",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.battery_monitor"
+      ]
+    },
+    {
+      "ref": "J3",
+      "group": "S1 USB connector/data protection",
+      "bomLine": 50,
+      "item": "USB Connector",
+      "value": "USB Connector, Micro USB Type AB SMT RA",
+      "manufacturer": "Adam Tech",
+      "partNumber": "MCR-B-S-RA-SMT-CS5-T/R",
+      "fitStatus": "fitted",
+      "sheet": "S1",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.usb"
+      ]
+    },
+    {
+      "ref": "U3",
+      "group": "S1 Battery/USB power and LDO",
+      "bomLine": 51,
+      "item": "Voltage Regulator",
+      "value": "LDO Voltage Regulator 3.3V 300 mA CMOS WITH ENABLE",
+      "manufacturer": "ON SEMI",
+      "partNumber": "NCP114BMX330TCG",
+      "fitStatus": "fitted",
+      "sheet": "S1",
+      "sourceIds": [
+        "bom",
+        "schematic"
+      ],
+      "nodeIds": [
+        "board.regulator"
+      ]
+    }
+  ],
+  "schematicOnly": [
+    {
+      "ref": "J1",
+      "fitStatus": "pcb-feature",
+      "description": "Edge connector/contact feature",
+      "sourceIds": [
+        "schematic"
+      ],
+      "sheet": "S2"
+    },
+    {
+      "ref": "LOGO1",
+      "fitStatus": "pcb-feature",
+      "description": "Printed copper logo touch electrode",
+      "sourceIds": [
+        "schematic"
+      ],
+      "sheet": "S2"
+    },
+    {
+      "ref": "ANT1",
+      "fitStatus": "pcb-feature",
+      "description": "Printed 2.4 GHz RF antenna",
+      "sourceIds": [
+        "schematic"
+      ],
+      "sheet": "S3"
+    },
+    {
+      "ref": "S1",
+      "fitStatus": "pcb-link",
+      "description": "Normally closed schematic link",
+      "sourceIds": [
+        "schematic"
+      ],
+      "sheet": "S1"
+    },
+    {
+      "ref": "S3",
+      "fitStatus": "pcb-link",
+      "description": "Normally closed schematic link",
+      "sourceIds": [
+        "schematic"
+      ],
+      "sheet": "S3"
+    },
+    {
+      "ref": "U1",
+      "fitStatus": "not-fitted",
+      "description": "Alternative FXOS8700CQ sensor footprint, not fitted in V2.21 BOM",
+      "sourceIds": [
+        "schematic",
+        "NXP"
+      ],
+      "sheet": "S2"
+    },
+    {
+      "ref": "C3",
+      "fitStatus": "not-fitted",
+      "description": "Optional capacitor, DNP",
+      "sourceIds": [
+        "schematic"
+      ],
+      "sheet": "S3"
+    },
+    {
+      "ref": "C27",
+      "fitStatus": "not-fitted",
+      "description": "Optional capacitor, DNP",
+      "sourceIds": [
+        "schematic"
+      ],
+      "sheet": "S3"
+    },
+    {
+      "ref": "C33",
+      "fitStatus": "not-fitted",
+      "description": "Optional capacitor, DNP",
+      "sourceIds": [
+        "schematic"
+      ],
+      "sheet": "S1"
+    }
+  ],
+  "peripherals": [
+    {
+      "nodeId": "target.cpu",
+      "blocks": [
+        "Cortex-M4",
+        "FPU",
+        "ALU",
+        "CPU registers",
+        "NVIC",
+        "SysTick"
+      ],
+      "layer": "core",
+      "note": "CPU functional blocks; not die layout",
+      "sourceIds": [
+        "nordic",
+        "schematic"
+      ]
+    },
+    {
+      "nodeId": "target.flash",
+      "blocks": [
+        "FLASH",
+        "NVMC"
+      ],
+      "layer": "core",
+      "note": "512 KiB flash, 128 × 4 KiB pages",
+      "sourceIds": [
+        "nordic",
+        "schematic"
+      ]
+    },
+    {
+      "nodeId": "target.ram",
+      "blocks": [
+        "RAM"
+      ],
+      "layer": "core",
+      "note": "128 KiB; retention conditional",
+      "sourceIds": [
+        "nordic",
+        "schematic"
+      ]
+    },
+    {
+      "nodeId": "target.bus",
+      "blocks": [
+        "AHB multilayer",
+        "EasyDMA",
+        "memory map"
+      ],
+      "layer": "stretch",
+      "note": "Internal fabric, buffer transfers",
+      "sourceIds": [
+        "nordic",
+        "schematic"
+      ]
+    },
+    {
+      "nodeId": "target.config",
+      "blocks": [
+        "FICR",
+        "UICR"
+      ],
+      "layer": "advanced",
+      "note": "Configuration, not runtime variable",
+      "sourceIds": [
+        "nordic",
+        "schematic"
+      ]
+    },
+    {
+      "nodeId": "target.security",
+      "blocks": [
+        "ACL",
+        "MWU",
+        "AAR",
+        "CCM",
+        "ECB"
+      ],
+      "layer": "advanced",
+      "note": "Security/access hardware, no bypass",
+      "sourceIds": [
+        "nordic",
+        "schematic"
+      ]
+    },
+    {
+      "nodeId": "target.debug",
+      "blocks": [
+        "CTRL-AP",
+        "SWD",
+        "DWT",
+        "ETM",
+        "ITM"
+      ],
+      "layer": "advanced",
+      "note": "Trace/debug concepts",
+      "sourceIds": [
+        "nordic",
+        "schematic"
+      ]
+    },
+    {
+      "nodeId": "target.clock",
+      "blocks": [
+        "PMU",
+        "POWER",
+        "CLOCK"
+      ],
+      "layer": "stretch",
+      "note": "Clock and power mode management",
+      "sourceIds": [
+        "nordic",
+        "schematic"
+      ]
+    },
+    {
+      "nodeId": "target.gpio",
+      "blocks": [
+        "GPIO",
+        "GPIOTE"
+      ],
+      "layer": "core",
+      "note": "SoC GPIO not all board accessible",
+      "sourceIds": [
+        "nordic",
+        "schematic"
+      ]
+    },
+    {
+      "nodeId": "target.events",
+      "blocks": [
+        "PPI",
+        "EGU",
+        "SWI"
+      ],
+      "layer": "advanced",
+      "note": "Events and software interrupts",
+      "sourceIds": [
+        "nordic",
+        "schematic"
+      ]
+    },
+    {
+      "nodeId": "target.timers",
+      "blocks": [
+        "TIMER",
+        "RTC",
+        "WDT"
+      ],
+      "layer": "stretch",
+      "note": "5 TIMER, 3 RTC, watchdog",
+      "sourceIds": [
+        "nordic",
+        "schematic"
+      ]
+    },
+    {
+      "nodeId": "target.saadc",
+      "blocks": [
+        "SAADC"
+      ],
+      "layer": "stretch",
+      "note": "12-bit hardware; MakeCode standard 0–1023",
+      "sourceIds": [
+        "nordic",
+        "schematic"
+      ]
+    },
+    {
+      "nodeId": "target.comparator",
+      "blocks": [
+        "COMP",
+        "LPCOMP"
+      ],
+      "layer": "advanced",
+      "note": "Threshold comparator",
+      "sourceIds": [
+        "nordic",
+        "schematic"
+      ]
+    },
+    {
+      "nodeId": "target.pwm",
+      "blocks": [
+        "PWM"
+      ],
+      "layer": "stretch",
+      "note": "4 four-channel units; runtime limits",
+      "sourceIds": [
+        "nordic",
+        "schematic"
+      ]
+    },
+    {
+      "nodeId": "target.serial",
+      "blocks": [
+        "SPI",
+        "SPIM",
+        "SPIS",
+        "UART",
+        "UARTE"
+      ],
+      "layer": "stretch",
+      "note": "Some peripheral instances share addresses",
+      "sourceIds": [
+        "nordic",
+        "schematic"
+      ]
+    },
+    {
+      "nodeId": "target.twi",
+      "blocks": [
+        "TWI",
+        "TWIM",
+        "TWIS"
+      ],
+      "layer": "stretch",
+      "note": "I2C families; sharing constraints",
+      "sourceIds": [
+        "nordic",
+        "schematic"
+      ]
+    },
+    {
+      "nodeId": "target.radio",
+      "blocks": [
+        "RADIO"
+      ],
+      "layer": "core",
+      "note": "One 2.4 GHz radio",
+      "sourceIds": [
+        "nordic",
+        "schematic"
+      ]
+    },
+    {
+      "nodeId": "target.random",
+      "blocks": [
+        "RNG"
+      ],
+      "layer": "stretch",
+      "note": "Do not claim each MakeCode random call uses RNG directly",
+      "sourceIds": [
+        "nordic",
+        "schematic"
+      ]
+    },
+    {
+      "nodeId": "target.temp",
+      "blocks": [
+        "TEMP"
+      ],
+      "layer": "core",
+      "note": "Core temperature, approximate surrounding temperature",
+      "sourceIds": [
+        "nordic",
+        "schematic"
+      ]
+    },
+    {
+      "nodeId": "target.i2s",
+      "blocks": [
+        "I2S",
+        "PDM"
+      ],
+      "layer": "advanced",
+      "note": "Chip capability not fitted mic/speaker route",
+      "sourceIds": [
+        "nordic",
+        "schematic"
+      ]
+    },
+    {
+      "nodeId": "target.nfct",
+      "blocks": [
+        "NFCT"
+      ],
+      "layer": "advanced",
+      "note": "No fitted loop antenna, default off",
+      "sourceIds": [
+        "nordic",
+        "schematic"
+      ]
+    },
+    {
+      "nodeId": "target.qdec",
+      "blocks": [
+        "QDEC"
+      ],
+      "layer": "advanced",
+      "note": "No fitted encoder",
+      "sourceIds": [
+        "nordic",
+        "schematic"
+      ]
+    },
+    {
+      "nodeId": "target.usbd",
+      "blocks": [
+        "USBD"
+      ],
+      "layer": "advanced",
+      "note": "Target data pins unconnected",
+      "sourceIds": [
+        "nordic",
+        "schematic"
+      ]
+    }
+  ],
+  "bom": {
+    "rowCount": 51,
+    "referenceCount": 143,
+    "populatedPlacementCount": 142,
+    "pcbCount": 1
+  },
+  "gaps": [
+    {
+      "id": "uart-labels",
+      "note": "UART label-direction conflict between source notes; no exact TX/RX assignment until firmware reconciled."
+    },
+    {
+      "id": "coordinates",
+      "note": "No scale component placement coordinates; original illustrations must remain labelled conceptual until verified."
+    },
+    {
+      "id": "runtime",
+      "note": "Actual runtime allocation, timing and resource sharing need device/firmware tests."
+    },
+    {
+      "id": "revision-other",
+      "note": "No exact V2.20 or V2.00 or V1 production BOM comparison; never treat V2.21 mappings as universal."
+    },
+    {
+      "id": "physical",
+      "note": "No actual physical board behavioural test performed."
+    }
+  ],
+  "testPoints": [
+    {
+      "ref": "TP17",
+      "description": "battery input",
+      "sheet": "S1",
+      "fitStatus": "test-pad",
+      "sourceIds": [
+        "schematic"
+      ],
+      "warning": "Inspector only; no physical probing or modification in pupil activities."
+    },
+    {
+      "ref": "TP18",
+      "description": "USB supply",
+      "sheet": "S1",
+      "fitStatus": "test-pad",
+      "sourceIds": [
+        "schematic"
+      ],
+      "warning": "Inspector only; no physical probing or modification in pupil activities."
+    },
+    {
+      "ref": "TP19",
+      "description": "USB supply",
+      "sheet": "S1",
+      "fitStatus": "test-pad",
+      "sourceIds": [
+        "schematic"
+      ],
+      "warning": "Inspector only; no physical probing or modification in pupil activities."
+    },
+    {
+      "ref": "TP7",
+      "description": "protected USB data",
+      "sheet": "S1",
+      "fitStatus": "test-pad",
+      "sourceIds": [
+        "schematic"
+      ],
+      "warning": "Inspector only; no physical probing or modification in pupil activities."
+    },
+    {
+      "ref": "TP8",
+      "description": "protected USB data",
+      "sheet": "S1",
+      "fitStatus": "test-pad",
+      "sourceIds": [
+        "schematic"
+      ],
+      "warning": "Inspector only; no physical probing or modification in pupil activities."
+    },
+    {
+      "ref": "TP9",
+      "description": "rear power contact",
+      "sheet": "S1",
+      "fitStatus": "test-pad",
+      "sourceIds": [
+        "schematic"
+      ],
+      "warning": "Inspector only; no physical probing or modification in pupil activities."
+    },
+    {
+      "ref": "TP10",
+      "description": "rear power contact",
+      "sheet": "S1",
+      "fitStatus": "test-pad",
+      "sourceIds": [
+        "schematic"
+      ],
+      "warning": "Inspector only; no physical probing or modification in pupil activities."
+    },
+    {
+      "ref": "TP1",
+      "description": "interface debug/configuration/power",
+      "sheet": "S1",
+      "fitStatus": "test-pad",
+      "sourceIds": [
+        "schematic"
+      ],
+      "warning": "Inspector only; no physical probing or modification in pupil activities."
+    },
+    {
+      "ref": "TP2",
+      "description": "interface debug/configuration/power",
+      "sheet": "S1",
+      "fitStatus": "test-pad",
+      "sourceIds": [
+        "schematic"
+      ],
+      "warning": "Inspector only; no physical probing or modification in pupil activities."
+    },
+    {
+      "ref": "TP3",
+      "description": "interface debug/configuration/power",
+      "sheet": "S1",
+      "fitStatus": "test-pad",
+      "sourceIds": [
+        "schematic"
+      ],
+      "warning": "Inspector only; no physical probing or modification in pupil activities."
+    },
+    {
+      "ref": "TP4",
+      "description": "interface debug/configuration/power",
+      "sheet": "S1",
+      "fitStatus": "test-pad",
+      "sourceIds": [
+        "schematic"
+      ],
+      "warning": "Inspector only; no physical probing or modification in pupil activities."
+    },
+    {
+      "ref": "TP5",
+      "description": "interface debug/configuration/power",
+      "sheet": "S1",
+      "fitStatus": "test-pad",
+      "sourceIds": [
+        "schematic"
+      ],
+      "warning": "Inspector only; no physical probing or modification in pupil activities."
+    },
+    {
+      "ref": "TP6",
+      "description": "interface debug/configuration/power",
+      "sheet": "S1",
+      "fitStatus": "test-pad",
+      "sourceIds": [
+        "schematic"
+      ],
+      "warning": "Inspector only; no physical probing or modification in pupil activities."
+    },
+    {
+      "ref": "TP11",
+      "description": "target SWD",
+      "sheet": "S3",
+      "fitStatus": "test-pad",
+      "sourceIds": [
+        "schematic"
+      ],
+      "warning": "Inspector only; no physical probing or modification in pupil activities."
+    },
+    {
+      "ref": "TP12",
+      "description": "target SWD",
+      "sheet": "S3",
+      "fitStatus": "test-pad",
+      "sourceIds": [
+        "schematic"
+      ],
+      "warning": "Inspector only; no physical probing or modification in pupil activities."
+    },
+    {
+      "ref": "TP20",
+      "description": "target internal I2C",
+      "sheet": "S3",
+      "fitStatus": "test-pad",
+      "sourceIds": [
+        "schematic"
+      ],
+      "warning": "Inspector only; no physical probing or modification in pupil activities."
+    },
+    {
+      "ref": "TP21",
+      "description": "target internal I2C",
+      "sheet": "S3",
+      "fitStatus": "test-pad",
+      "sourceIds": [
+        "schematic"
+      ],
+      "warning": "Inspector only; no physical probing or modification in pupil activities."
+    }
+  ]
+}
