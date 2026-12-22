@@ -58,7 +58,7 @@ function options(model,s){let m=mission(s);if(m.choices)return m.choices;if(m.pi
  list.sort((a,b)=>{let ia=priority.indexOf(a.id),ib=priority.indexOf(b.id);return(ia<0?100:ia)-(ib<0?100:ib)||a.id.localeCompare(b.id)});
  let chosen=list.slice(0,5);for(let e of list)if(wanted.has(e.id)&&!chosen.includes(e)){let i=chosen.findLastIndex(x=>!wanted.has(x.id));if(i>=0)chosen[i]=e;else chosen.push(e)}
  list=chosen.sort((a,b)=>a.id.localeCompare(b.id));
- return list.map(e=>({type:'edge',id:e.id,to:e.to,kind:e.kind,label:edgeNames[e.id]||((model.byId.get(e.to)?.label||e.to)+' · '+e.kind)}));
+ return list.map(e=>({type:'edge',id:e.id,to:e.to,kind:e.kind,label:edgeNames[e.id]||({conceptual:'Internal functional link',power:'Power supply',digital:'Digital signal',control:'Control signal',analog:'Analog signal',debug:'Debug connection',rf:'Radio link'}[e.kind]||'Verified connection')}));
 }
 function step(model,old,action){let s=copy(old),m=mission(s);
  if(action.type==='restart')return initial();
