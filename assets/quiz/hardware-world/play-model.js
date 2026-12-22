@@ -22,8 +22,16 @@ function generate(seed){let rnd=rng(seed),int=(a,b)=>a+Math.floor(rnd()*(b-a+1))
  let board={width:W,height:H,seed:String(seed),floors,start,stations,rooms:rooms.map(r=>({...r,c:transform(r.c.x,r.c.y)})),decor,track,links:LINKS.map(([id,from,to])=>({id,from,to}))};
  const at=id=>stations.find(s=>s.id===id);
  for(let l of board.links){l.cells=mine.path(board,at(l.from),at(l.to));for(let i=1;i<l.cells.length;i++){let a=l.cells[i-1],b=l.cells[i],d=DIRS.findIndex(([x,y])=>b.x-a.x===x&&b.y-a.y===y),ak=key(a.x,a.y),bk=key(b.x,b.y);if(!track.has(ak))track.set(ak,new Map());if(!track.has(bk))track.set(bk,new Map());for(const [k,j]of [[ak,d],[bk,(d+2)%4]]){let map=track.get(k);if(!map.has(j))map.set(j,new Set());map.get(j).add(l.id)}}}
+ const regLink=board.links.find(l=>l.id==='p.reg'),candidate=regLink.cells.slice(2,-2).sort((a,b)=>Math.abs(regLink.cells.indexOf(a)-regLink.cells.length/2)-Math.abs(regLink.cells.indexOf(b)-regLink.cells.length/2));
+ const reachableFrom=(p,blocked)=>{let found=new Set([key(p.x,p.y)]),todo=[p];for(let i=0;i<todo.length;i++){let n=todo[i];for(let [dx,dy] of DIRS){let q={x:n.x+dx,y:n.y+dy},k=key(q.x,q.y);if(k!==blocked&&floors.has(k)&&!found.has(k)){found.add(k);todo.push(q)}}}return found};
+ board.gate=candidate.find(p=>!reachableFrom(start,key(p.x,p.y)).has(key(at('board.regulator').x,at('board.regulator').y)));if(!board.gate)throw Error('No gate cut cell');
+ const r=rooms[0],tool=transform(r.c.x-2,r.c.y-1);board.tool=tool;
+ const bot=[transform(r.c.x+2,r.c.y-1),transform(r.c.x+2,r.c.y),transform(r.c.x+2,r.c.y+1)];board.bot=bot.filter(p=>floors.has(key(p.x,p.y))&&!reserved.has(key(p.x,p.y)));
+ const avoid=new Set([key(tool.x,tool.y),key(board.gate.x,board.gate.y),...board.bot.map(p=>key(p.x,p.y))]);board.decor=board.decor.filter(p=>!avoid.has(key(p.x,p.y)));
  return board;
 }
+function walkBoard(board,unlocked){if(unlocked)return board;let floors=new Set(board.floors);floors.delete(key(board.gate.x,board.gate.y));return {...board,floors}}
+const puzzle={question:'The supply is connected. Both processors need a suitable, stable voltage. Which device should the power pass through next?',options:['USB interface chip','Voltage regulator','LED matrix'],correct:1,feedback:'The regulator provides the supply rail for both processors. The interface chip handles USB; the LEDs are an output.'};
 function initial(){return{source:null,selector:false,regulator:false,target:false,interface:false,completed:false}}
 function count(s){return Number(!!s.source)+Number(s.selector)+Number(s.regulator)+Number(s.target)+Number(s.interface)}
 function goals(s){return s.completed?[]:!s.source?['board.usb','board.battery']:!s.selector?['board.powerpath']:!s.regulator?['board.regulator']:[...(!s.target?['board.target']:[]),...(!s.interface?['board.interface']:[])]}
@@ -38,5 +46,5 @@ function arrive(s,id){if(!goals(s).includes(id))return{state:s,ok:false};let nex
  next.completed=next.target&&next.interface;return{state:next,message,ok:true}}
 function objective(s){if(s.completed)return 'Board powered! Both processors are online.';if(!s.source)return'Tap a glowing USB or battery station to connect power.';if(!s.selector)return'Follow the amber light to the source selector.';if(!s.regulator)return'Follow the amber trail to the regulator.';return'Power both processors. Follow the glowing branches to each chip.'}
 function restore(ids){let s=initial();if(!Array.isArray(ids))return s;for(let id of ids.slice(0,5)){let r=arrive(s,id);if(r.ok)s=r.state}return s}
-return{generate,verify,initial,count,goals,powered,liveLinks,nextLinks,arrive,objective,restore,key,DIRS,path:mine.path,visibility:mine.visibility,reachable:mine.reachable,LINKS,names};
+return{generate,walkBoard,puzzle,verify,initial,count,goals,powered,liveLinks,nextLinks,arrive,objective,restore,key,DIRS,path:mine.path,visibility:mine.visibility,reachable:mine.reachable,LINKS,names};
 });
