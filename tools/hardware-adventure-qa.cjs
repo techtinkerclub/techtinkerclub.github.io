@@ -14,6 +14,7 @@ console.log('POWER_ADVENTURE_MODEL: 1000 deterministic reachable procedural maps
 const mime={'.html':'text/html; charset=utf-8','.js':'application/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8','.webp':'image/webp','.png':'image/png'};
 const server=http.createServer((req,res)=>{try{let u=new URL(req.url,'http://localhost'),f=path.resolve(root,'.'+decodeURIComponent(u.pathname));if(!f.startsWith(root+path.sep))throw Error('path');if(fs.statSync(f).isDirectory())f=path.join(f,'index.html');res.setHeader('Content-Type',mime[path.extname(f)]||'application/octet-stream');res.end(fs.readFileSync(f))}catch{res.statusCode=404;res.end('Not found')}});
 (async()=>{await new Promise(r=>server.listen(0,'127.0.0.1',r));let browser;try{browser=await chromium.launch({headless:true});let origin='http://127.0.0.1:'+server.address().port;
+for(const [width,height,touch] of [[1440,900,false],[390,844,true]])await require('./hardware-facing-qa.cjs')(browser,origin,'power',A,width,height,touch);
 for(const [width,height,touch]of [[1440,900,false],[390,844,true],[360,640,true],[768,1024,true],[1024,768,true]]){
  const page=await browser.newPage({viewport:{width,height},hasTouch:touch,deviceScaleFactor:touch?2:1}),seed='power-qa-'+width,board=A.generate(seed);let errors=[];page.on('pageerror',e=>errors.push(e.message));await page.emulateMedia({reducedMotion:'reduce'});
  const q=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('ttc-hardware-power-adventure-v1')));
