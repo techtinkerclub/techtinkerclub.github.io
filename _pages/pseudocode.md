@@ -107,11 +107,12 @@ SET sprite TO CREATE SPRITE AT (0, 2)
 CHANGE sprite X BY 1
 MOVE sprite BY 1
 PLOT 2 3
+UNPLOT 2 3
 PLAY TONE 440 Hz FOR 200 ms
 STOP ALL SOUNDS
 ```
 
-Random integer endpoints are inclusive; independent draws may return the same value. MAP rescales and may extrapolate outside input bounds; CONSTRAIN clamps to limits. FLOOR rounds down. Standard MakeCode block arrays hold values of a consistent type; check the empty case before indexing. X increases to the right and Y down on the 0–4 LED grid. A numeric variable representing a position does not itself move a sprite; actual sprite-change blocks do. MOVE follows the sprite's direction, not necessarily its X axis. Sprites may be constrained by the screen edge. GAME OVER ends gameplay and displays the game-over score; don't claim it stops every concurrent task. The sum of explicit pause durations is not the real elapsed runtime: display/tone blocks and processing can introduce additional time.
+Random integer endpoints are inclusive; independent draws may return the same value. MAP rescales and may extrapolate outside input bounds; CONSTRAIN clamps to limits. FLOOR rounds down. Standard MakeCode block arrays hold values of a consistent type; check the empty case before indexing. X increases to the right and Y down on the 0–4 LED grid. PLOT x y lights that LED; UNPLOT x y switches it off. A numeric variable representing a position does not itself move a sprite; actual sprite-change blocks do. MOVE follows the sprite's direction, not necessarily its X axis. Sprites may be constrained by the screen edge. GAME OVER ends gameplay and displays the game-over score; don't claim it stops every concurrent task. The sum of explicit pause durations is not the real elapsed runtime: display/tone blocks and processing can introduce additional time.
 
 ### Source references and validation scope
 
