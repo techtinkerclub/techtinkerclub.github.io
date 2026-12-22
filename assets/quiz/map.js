@@ -32,6 +32,7 @@
     if(!map.hidden)rememberPosition();
     if(origin) returnFocus=origin.closest('#directory')?places:origin;
     selected=id;
+    quiz.dataset.module=id;
     showDirectory(false);
     $('quest-place').textContent=link.dataset.place;
     $('quest-subtitle').textContent=link.dataset.curriculum;
@@ -135,6 +136,33 @@
   fullscreen.addEventListener('click',toggleFullscreen);
   questFullscreen.addEventListener('click',toggleFullscreen);
   document.addEventListener('fullscreenchange',updateFullscreen);
+  // Keep the visible course titles and accessible link descriptions in step
+  // with the canonical module catalogue. Static text remains a usable fallback
+  // if the catalogue has not loaded or is unavailable.
+  async function syncModuleTitles(){
+    try{
+      const response=await fetch('/assets/quiz/module-index.json',{cache:'no-cache'});
+      if(!response.ok)return;
+      const catalogue=await response.json();
+      if(!Array.isArray(catalogue.modules))return;
+      for(const entry of catalogue.modules){
+        if(!entry||typeof entry.title!=='string'||!entry.title.trim())continue;
+        const link=byId.get(entry.id);
+        if(!link)continue;
+        const title=entry.title.trim();
+        link.dataset.curriculum=title;
+        const number=Number(entry.id.slice(1));
+        link.setAttribute('aria-label',number+'. '+link.dataset.place+' — '+title+'. Open practice.');
+        const svgTitle=link.querySelector('title');
+        if(svgTitle)svgTitle.textContent=link.dataset.place+' · '+title;
+        const small=directory.querySelector('a[data-module="'+entry.id+'"] small');
+        if(small)small.textContent=title;
+        if(!quiz.hidden&&selected===entry.id){$('quest-subtitle').textContent=title;frame.title=title+' — practice';}
+        if(map.contains(document.activeElement)&&document.activeElement===link)setHint(link);
+      }
+    }catch{/* Keep static fallback; the quiz remains independently usable. */}
+  }
   updateFullscreen();
   openFromLocation();
+  void syncModuleTitles();
 })();
