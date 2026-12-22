@@ -280,6 +280,147 @@
     return Math.round(((state.idx+1)/w.questions.length)*100);
   }
 
+
+  // ---------- MakeCode Blocks pilot ----------
+  // Only explicitly paired, author-reviewed programs are sent to the official
+  // micro:bit renderer. Pseudocode stays available if rendering is unavailable.
+  const makeCodeOrigin = 'https://makecode.microbit.org';
+  const renderedBlocks = new Map();
+  const pendingBlocks = new Map();
+  let blockFrame = null, blockReady = false, blockSequence = 0;
+  let preferredCodeView = 'blocks';
+
+  function sendBlockRequest(id, entry){
+    blockFrame.contentWindow.postMessage({
+      type:'renderblocks', id, code:entry.code
+    }, makeCodeOrigin);
+  }
+
+  function onMakeCodeMessage(event){
+    if (!blockFrame || event.origin !== makeCodeOrigin || event.source !== blockFrame.contentWindow) return;
+    const msg = event.data;
+    if (!msg || msg.source !== 'makecode') return;
+    if (msg.type === 'renderready'){
+      if (blockReady) return;
+      blockReady = true;
+      pendingBlocks.forEach((entry,id)=>sendBlockRequest(id,entry));
+      return;
+    }
+    if (msg.type !== 'renderblocks' || !pendingBlocks.has(msg.id)) return;
+    const entry = pendingBlocks.get(msg.id);
+    clearTimeout(entry.timer);
+    pendingBlocks.delete(msg.id);
+    // Use only an image data URI in an <img>, never insert remote SVG markup.
+    if (msg.error || typeof msg.uri !== 'string' ||
+        !/^data:image\/(?:svg\+xml|png)(?:;[^,]*)?,/i.test(msg.uri) ||
+        msg.uri.length > 2000000){
+      entry.reject(new Error('MakeCode could not render these blocks.'));
+      return;
+    }
+    const result = {uri:msg.uri};
+    renderedBlocks.set(entry.code,result);
+    entry.resolve(result);
+  }
+
+  function requestBlocks(code){
+    if (renderedBlocks.has(code)) return Promise.resolve(renderedBlocks.get(code));
+    for (const entry of pendingBlocks.values()){
+      if (entry.code === code) return entry.promise;
+    }
+    const id = 'ttc-blocks-' + (++blockSequence);
+    const entry = {code};
+    entry.promise = new Promise((resolve,reject)=>{
+      entry.resolve = resolve;
+      entry.reject = reject;
+      entry.timer = setTimeout(()=>{
+        pendingBlocks.delete(id);
+        reject(new Error('MakeCode renderer timed out.'));
+        if (!blockReady && blockFrame && pendingBlocks.size === 0){
+          blockFrame.remove();
+          blockFrame = null;
+          window.removeEventListener('message',onMakeCodeMessage);
+        }
+      },30000);
+    });
+    pendingBlocks.set(id,entry);
+    if (!blockFrame){
+      blockReady = false;
+      window.addEventListener('message',onMakeCodeMessage);
+      blockFrame = document.createElement('iframe');
+      blockFrame.title = 'Microsoft MakeCode block renderer';
+      blockFrame.setAttribute('aria-hidden','true');
+      blockFrame.tabIndex = -1;
+      blockFrame.style.cssText = 'position:absolute;width:1px;height:1px;border:0;left:-10000px;top:0;';
+      blockFrame.src = makeCodeOrigin + '/--docs?render=1&lang=en';
+      document.body.appendChild(blockFrame);
+    }
+    if (blockReady) sendBlockRequest(id,entry);
+    return entry.promise;
+  }
+
+  function appendProgram(card,q){
+    const code = el('pre','tqc-code');
+    code.textContent = q.code;
+    if (typeof q.makecode !== 'string' || !q.makecode.trim()){
+      card.appendChild(code);
+      return;
+    }
+    const controls = el('div','tqc-code-toggle');
+    const blocksBtn = el('button','tqc-btn','MakeCode Blocks');
+    const pseudoBtn = el('button','tqc-btn','Pseudocode');
+    controls.setAttribute('role','group');
+    controls.setAttribute('aria-label','Program representation');
+    blocksBtn.type = pseudoBtn.type = 'button';
+    controls.append(blocksBtn,pseudoBtn);
+    const pane = el('div','tqc-blocks-view');
+    const status = el('p','tqc-blocks-status');
+    status.setAttribute('role','status');
+    pane.appendChild(status);
+    card.append(controls,pane,code);
+    let view = preferredCodeView, ticket = 0;
+    async function show(next){
+      view = preferredCodeView = next;
+      const current = ++ticket;
+      blocksBtn.setAttribute('aria-pressed',String(next==='blocks'));
+      pseudoBtn.setAttribute('aria-pressed',String(next==='pseudo'));
+      if (next === 'pseudo'){
+        pane.hidden = true;
+        code.hidden = false;
+        return;
+      }
+      pane.hidden = false;
+      code.hidden = false;
+      pane.replaceChildren(status);
+      status.textContent = 'Loading real MakeCode blocks… Pseudocode is shown below while you wait.';
+      try {
+        const result = await requestBlocks(q.makecode);
+        if (ticket !== current || !card.isConnected || view !== 'blocks') return;
+        const img = document.createElement('img');
+        img.src = result.uri;
+        img.alt = 'MakeCode block programme. Select Pseudocode for its text equivalent.';
+        img.addEventListener('error',()=>{
+          if (ticket !== current || !card.isConnected || view !== 'blocks') return;
+          pane.replaceChildren(status);
+          status.textContent = 'The block image could not load. Use the equivalent pseudocode below.';
+          code.hidden = false;
+        },{once:true});
+        await img.decode();
+        if (ticket !== current || !card.isConnected || view !== 'blocks') return;
+        const credit = el('p','tqc-blocks-credit','Rendered by Microsoft MakeCode for micro:bit.');
+        pane.replaceChildren(img,credit);
+        code.hidden = true;
+      } catch (error){
+        if (ticket !== current || !card.isConnected || view !== 'blocks') return;
+        status.textContent = 'Blocks are temporarily unavailable. Use the equivalent pseudocode below or select MakeCode Blocks to retry.';
+        code.hidden = false;
+      }
+    }
+    blocksBtn.addEventListener('click',()=>show('blocks'));
+    pseudoBtn.addEventListener('click',()=>show('pseudo'));
+    // The question card is appended synchronously by the caller.
+    queueMicrotask(()=>show(view));
+  }
+
   // ---------- render a question ----------
   function renderQuestion(){
     const w = state.weeks[state.currentWeek];
@@ -302,11 +443,7 @@
     card.appendChild(el('div','tqc-qnum',`Question ${state.idx+1}`));
     card.appendChild(el('div','tqc-qtext', q.question));
 
-    if (q.code){
-      const code = el('pre','tqc-code');
-      code.textContent = q.code;
-      card.appendChild(code);
-    }
+    if (q.code) appendProgram(card,q);
 
     // hint panel region (empty until clicked)
     const hintHost = el('div',''); hintHost.id = 'tqc-hint';
