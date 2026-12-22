@@ -1,0 +1,70 @@
+/* Original TTC pixel-landscape map. No external game assets or dependencies. */
+:root{color-scheme:dark;--ink:#f3e5be;--muted:#d2c7a6;--panel:#382d2a;--edge:#685033;--gold:#f5d790;--shadow:#201b1b}
+*{box-sizing:border-box}
+html{scroll-behavior:auto}
+body{margin:0;background:#252423;color:var(--ink);font-family:"Courier New",monospace;font-size:16px;line-height:1.4}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible,.map-scroll:focus-visible{outline:3px solid #fff1a8;outline-offset:4px}
+.skip-link{position:absolute;left:10px;top:-100px;z-index:20;background:#fff1a8;color:#222;padding:10px}
+.skip-link:focus{top:10px}
+.realm{max-width:1900px;margin:auto;min-height:100vh}
+.map-header{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px clamp(14px,3vw,40px);background:#47362a;border-bottom:4px solid #241e19}
+.header-title{min-width:0}
+.brand{margin:0;color:#cfb45e;font-size:.78rem;font-weight:bold;letter-spacing:.13em}
+h1{margin:2px 0;color:#ffe1a0;font-size:clamp(1.22rem,2.8vw,2.2rem);line-height:1.05;text-shadow:2px 2px #211b19;letter-spacing:.035em}
+.subtitle{margin:4px 0 0;color:#e8d8b3;font-size:clamp(.77rem,1.2vw,.95rem)}
+.map-tools{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.map-button{font:700 .92rem/1.2 "Courier New",monospace;display:inline-block;background:#527345;color:#fff6d9;border:3px solid #324f34;border-radius:0;box-shadow:3px 3px #211b19;padding:9px 11px;white-space:nowrap;cursor:pointer}
+.map-button:hover{background:#638b53;color:#fff}
+.map-button[hidden]{display:none}
+.map-stage{padding:10px clamp(8px,2vw,26px) 12px;background:#2a2c28}
+.map-caption{font-size:.84rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px;max-width:1600px;margin:0 auto 8px;color:#ded2ae}
+.scroll-note{display:none}
+.map-scroll{overflow:auto;margin:0 auto;background:#467e92;border:5px solid #6e5236;box-shadow:5px 5px #1d1d1b;max-width:1600px;position:relative}
+.journey-map{display:block;width:100%;height:min(76vh,calc(100vw * .6667));min-height:350px;shape-rendering:crispEdges}
+.land{stroke:#3b5d4f;stroke-width:4;stroke-linejoin:miter}
+.trail{fill:none;stroke-linecap:square;stroke-linejoin:bevel;pointer-events:none}
+.main-trail{stroke:#e2c98e;stroke-width:9;stroke-dasharray:12 7;opacity:.9}
+.minor-trail{stroke:#c3a572;stroke-width:5;stroke-dasharray:7 6;opacity:.8}
+.terrain-detail{pointer-events:none}
+.region-banner{fill:#514533;stroke:#382f28;stroke-width:3}
+.region-text{font:700 14px "Courier New",monospace;fill:#f9e0a4;shape-rendering:auto}
+.landmark{cursor:pointer;outline:none}
+.landmark-hit{fill:transparent;stroke:transparent;stroke-width:3}
+.landmark-ground{fill:#463e31;opacity:.45;shape-rendering:auto}
+.label-shadow{fill:#392f2d;opacity:.8}
+.label-box{fill:#f2d9a0;stroke:#624a37;stroke-width:2}
+.landmark-title{font:bold 14px "Courier New",monospace;fill:#3c2d27;shape-rendering:auto}
+.landmark-topic{font:bold 12px "Courier New",monospace;fill:#504033;shape-rendering:auto}
+.landmark:hover .label-box,.landmark:focus .label-box{fill:#fff4c1;stroke:#2f512f;stroke-width:3}
+.landmark:hover .landmark-hit,.landmark:focus-visible .landmark-hit,.landmark:focus .landmark-hit{stroke:#fff1ac;stroke-dasharray:5 3}
+.map-compass text{font:bold 13px monospace;fill:#fff3c9}
+.map-legend{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 22px;font-size:.79rem;color:#e1d5b4;margin:10px 0 0}
+.map-legend span{display:flex;align-items:center;gap:6px}
+.map-legend i{display:inline-block;width:15px;height:13px;border:1px solid #222}
+.legend-core{background:#92a66c}.legend-frontier{background:#8d8fae}.legend-trail{background:#e2c98e}
+.topic-list{padding:24px clamp(12px,3vw,34px) 40px;background:#302a25;border-top:4px solid #5b4737;scroll-margin-top:8px}
+.topic-list h2{font-size:1.3rem;color:#ffe1a0;margin:0 0 5px}
+.topic-list>p{margin:0 0 18px;color:var(--muted);max-width:75ch;font-size:.9rem}
+.list-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;margin-bottom:22px}
+.region-list{border-top:4px solid #827044;padding:8px 0}
+.region-list h3{font-size:.98rem;color:#f0d08d;margin:0 0 8px}
+.region-list ul{padding:0;margin:0;list-style:none}
+.region-list li{margin:0 0 5px}
+.region-list li a{display:flex;flex-direction:column;background:#40382e;padding:8px 10px;border-left:4px solid #7d985b;color:#efddad}
+.region-list li a:hover{background:#574b35}
+.region-list li span{font-size:.8rem;color:#cfbf9b}
+.region-list:last-child li a{border-left-color:#9898be}
+.realm:fullscreen{width:100%;height:100%;max-width:none;overflow:auto;background:#252423}
+.realm:fullscreen .map-stage{padding-top:7px}
+.realm:fullscreen .journey-map{height:calc(100vh - 148px);max-height:850px}
+@media(max-width:760px){
+.map-header{align-items:flex-start;flex-direction:column}
+.map-tools{justify-content:flex-start;gap:8px}
+.map-button{font-size:.82rem;padding:8px}
+.map-scroll{border-width:3px}
+.journey-map,.realm:fullscreen .journey-map{width:1080px;height:720px;min-height:0;max-height:none}
+.scroll-note{display:inline}
+.map-legend{justify-content:flex-start;font-size:.74rem}
+}
+@media(prefers-reduced-motion:no-preference){.landmark .label-box{transition:fill .12s ease}}
