@@ -317,7 +317,9 @@
       entry.reject(new Error('MakeCode could not render these blocks.'));
       return;
     }
-    const result = {uri:msg.uri};
+    const result = {uri:msg.uri,
+      width:Number.isFinite(msg.width) && msg.width > 0 ? msg.width : null,
+      height:Number.isFinite(msg.height) && msg.height > 0 ? msg.height : null};
     renderedBlocks.set(entry.code,result);
     entry.resolve(result);
   }
@@ -406,8 +408,37 @@
         },{once:true});
         await img.decode();
         if (ticket !== current || !card.isConnected || view !== 'blocks') return;
+        // Fit the complete programme in the question by default. An enlarged
+        // view uses the source resolution without stretching an image or making
+        // the answers move an entire screen below the code.
+        const controls = el('div','tqc-blocks-tools');
+        const zoom = el('button','tqc-btn','Enlarge blocks');
+        zoom.type = 'button';
+        zoom.setAttribute('aria-expanded','false');
+        controls.appendChild(zoom);
+        const scroll = el('div','tqc-blocks-scroll');
+        scroll.setAttribute('aria-label','MakeCode programme image');
+        scroll.appendChild(img);
+        // Use the dimensions reported by MakeCode (which can be smaller
+        // than its high-density bitmap). Never stretch above the source size.
+        const logicalWidth = Math.min(img.naturalWidth,result.width || img.naturalWidth);
+        const logicalHeight = Math.min(img.naturalHeight,result.height || img.naturalHeight);
+        img.style.setProperty('--tqc-native-width',logicalWidth + 'px');
+        img.style.setProperty('--tqc-native-height',logicalHeight + 'px');
+        img.style.setProperty('--tqc-detail-width',
+          Math.min(img.naturalWidth,Math.max(320,Math.round(logicalWidth * 1.5),
+            Math.round(img.naturalWidth / 2))) + 'px');
+        pane.dataset.expanded = 'false';
+        zoom.addEventListener('click',()=>{
+          const enlarged = pane.dataset.expanded !== 'true';
+          pane.dataset.expanded = String(enlarged);
+          zoom.textContent = enlarged ? 'Fit blocks' : 'Enlarge blocks';
+          zoom.setAttribute('aria-expanded',String(enlarged));
+          scroll.tabIndex = enlarged ? 0 : -1;
+          if (!enlarged) { scroll.scrollTop = 0; scroll.scrollLeft = 0; }
+        });
         const credit = el('p','tqc-blocks-credit','Rendered by Microsoft MakeCode for micro:bit.');
-        pane.replaceChildren(img,credit);
+        pane.replaceChildren(controls,scroll,credit);
         code.hidden = true;
       } catch (error){
         if (ticket !== current || !card.isConnected || view !== 'blocks') return;
@@ -624,6 +655,7 @@
     }
 
     if (isCorrect) state.score++;
+    qs('#qscore').textContent = state.score;
 
     // ---- lock the UI so the user can’t change & resubmit ----
     state.locked = true;
