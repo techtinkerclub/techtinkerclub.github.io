@@ -158,8 +158,12 @@ try {
  await page.reload({waitUntil:'domcontentloaded'});await check('#collected','3 / 3');await check('#first-score','2 / 3');
  // Narrow-screen actual browser layout and touch movement controls.
  await page.setViewportSize({width:390,height:760});await page.goto(base+'/quiz/adventure/?seed=qa-mobile',{waitUntil:'domcontentloaded'});
- await check('#seed-label','qa-mobile');assert.equal(await page.locator('#cave').isVisible(),true);
+ await page.locator('#seed-label').waitFor({state:'attached'});assert.equal(await page.locator('#seed-label').textContent(),'qa-mobile');assert.equal(await page.locator('#cave').isVisible(),true);
  assert.ok(await page.locator('.dpad button').count()===4);assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+ const mobileBoard=mineGen.generate('qa-mobile'),mp=mobileBoard.start;
+ const md=mineGen.DIRS.findIndex(([dx,dy])=>mobileBoard.floors.has(mineGen.key(mp.x+dx,mp.y+dy)));
+ assert.ok(md>=0);await page.locator('.dpad button[data-dir="'+md+'"]').click();
+ await page.waitForFunction(({x,y})=>{const s=JSON.parse(localStorage.getItem('ttc-mine-adventure-v1'));return s.x===x&&s.y===y},{x:mp.x+mineGen.DIRS[md][0],y:mp.y+mineGen.DIRS[md][1]});
  await page.screenshot({path:'mine-mobile.png'});
  await open('?module=m11&activity=practice&level=core&count=3&embed=1&adventure=1&qid=w8-q1&attempt=bad-token-12345');await check('#tqc-root','must be opened from the Mine Adventure');
  console.log('MINE_QA: 1000 connected deterministic seeds; real keyboard routes, incorrect/retry and three actual module question submissions, fullscreen return, exit and local persistence, narrow layout, direct-embed rejection.');
