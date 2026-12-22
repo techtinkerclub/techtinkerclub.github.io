@@ -1,0 +1,42 @@
+name: Quiz renderer PNG OCR review (explicit QA PR)
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - 'tools/quiz-render-ocr/**'
+      - '.github/workflows/quiz-render-ocr.yml'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: quiz-render-ocr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  check-png-labels:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: makecode-render-audit
+          path: prior-render-artifact
+          run-id: 51087537654
+          github-token: ${{ github.token }}
+      - name: Install OCR dependencies
+        run: |
+          command -v tesseract || (sudo apt-get update && sudo apt-get install -y tesseract-ocr)
+          python3 -m pip install --break-system-packages Pillow==11.3.0
+          tesseract --version
+      - name: OCR actual PNGs (two layout modes) and create contact sheets
+        run: python3 tools/quiz-render-ocr/review.py
+      - name: Save OCR, comparisons and contact sheets
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: makecode-render-ocr
+          path: quiz-render-ocr-results/
+          retention-days: 14
+          if-no-files-found: warn
