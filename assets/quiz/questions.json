@@ -38,9 +38,9 @@
         },
         {
           "id": "w1-q3",
-          "question": "In the code below, which block ensures the text appears only one time before the heart starts flashing?",
+          "question": "Assuming no other input events occur, which block makes the greeting run only once, while the heart keeps flashing?",
           "type": "multiple-choice",
-          "code": "WHEN program starts DO\n  SHOW TEXT \"Hello!\"\nFOREVER DO\n  SHOW ICON Heart\n  PAUSE 500 ms\n  CLEAR SCREEN\n  PAUSE 500 ms",
+          "code": "ON START\n    SHOW TEXT \"Hello!\"\nEND ON START\nFOREVER\n    SHOW ICON heart\n    PAUSE 500 ms\n    CLEAR SCREEN\n    PAUSE 500 ms\nEND FOREVER",
           "options": [
             "forever",
             "on start",
@@ -56,7 +56,7 @@
           "id": "w1-q4",
           "question": "If you upload this code to the micro:bit, what will you see happen and why?",
           "type": "multiple-choice",
-          "code": "FOREVER DO\n  SHOW TEXT \"Hi\"",
+          "code": "FOREVER\n    SHOW TEXT \"Hi\"\nEND FOREVER",
           "options": [
             "It scrolls 'Hi' endlessly because there’s no stop condition",
             "It only shows 'Hi' once because the display clears automatically",
@@ -133,7 +133,7 @@
             "It never runs"
           ],
           "correct": 1,
-          "explanation": "Event code runs when the event happens — here, pressing Button A.",
+          "explanation": "The event runs for a normal press and release of button A; it does not run continuously.",
           "difficulty": "hard",
           "hint": "It waits for something to happen."
         },
@@ -155,7 +155,7 @@
         },
         {
           "id": "w1-q10",
-          "question": "Why might your program not appear on the micro:bit after download?",
+          "question": "Why might your program fail to transfer to the micro:bit?",
           "type": "multiple-choice",
           "options": [
             "Wrong cable (charge-only)",
@@ -211,12 +211,12 @@
           "type": "multiple-choice",
           "options": [
             "Whenever any button is pressed",
-            "Only when button A is pressed down",
+            "When button A is pressed and released within 1 second",
             "Every few seconds automatically",
-            "When button A is released"
+            "While button A is held down continuously"
           ],
           "correct": 1,
-          "explanation": "The code runs only when button A is pressed down. Other buttons or automatic timing don’t trigger it.",
+          "explanation": "For button A, the MakeCode on-button-pressed event runs on a press followed by release within one second. Checking whether a button is held down uses a different block.",
           "difficulty": "medium",
           "hint": "It listens for one exact action on one button."
         },
@@ -255,7 +255,7 @@
           "id": "w2-q4",
           "question": "This dice roller runs when you press Button A. What happens each time you press it?",
           "type": "multiple-choice",
-          "code": "WHEN button A is pressed DO\n  SET roll TO random 1 to 6\n  SHOW NUMBER roll",
+          "code": "WHEN BUTTON A PRESSED DO\n    SET roll TO [random number from 1 to 6]\n    SHOW NUMBER roll\nEND WHEN",
           "options": [
             "It picks a new number from 1 to 6 and shows it",
             "It keeps showing the same number every time",
@@ -299,7 +299,7 @@
         },
         {
           "id": "w2-q7",
-          "question": "Which block lets you react to movement of the micro:bit?",
+          "question": "Which block lets you react to shaking the micro:bit?",
           "type": "multiple-choice",
           "options": [
             "on shake",
@@ -323,9 +323,9 @@
             "forever"
           ],
           "definitions": [
-            "Runs when device turns on",
-            "Runs when A is pressed",
-            "Runs when moved",
+            "Runs once when the program starts",
+            "Runs after a normal press and release of A",
+            "Runs when a shake gesture is detected",
             "Runs continuously"
           ],
           "correctMatches": [
@@ -334,7 +334,7 @@
             2,
             3
           ],
-          "explanation": "Each event maps to a different trigger; forever has no trigger.",
+          "explanation": "Startup runs once, a button click and a shake are separate input events, and forever repeats.",
           "difficulty": "medium",
           "hint": "Think: beginning, button, motion, always."
         },
@@ -342,7 +342,7 @@
           "id": "w2-q9",
           "question": "What message might the micro:bit show when you press Button A?",
           "type": "multiple-choice",
-          "code": "WHEN button A is pressed DO\n  SET x TO random 1 to 10\n  IF x > 5 THEN\n    SHOW TEXT \"Big\"\n  ELSE\n    SHOW TEXT \"Small\"",
+          "code": "WHEN BUTTON A PRESSED DO\n    SET x TO [random number from 1 to 10]\n    IF x > 5 THEN\n        SHOW TEXT \"Big\"\n    ELSE\n        SHOW TEXT \"Small\"\n    END IF\nEND WHEN",
           "options": [
             "It shows 'Big' or 'Small' depending on the random number",
             "It always shows 'Big' because 10 is the largest number",
@@ -358,7 +358,7 @@
           "id": "w2-q10",
           "question": "What is shown for this coin flip?",
           "type": "multiple-choice",
-          "code": "WHEN button B is pressed DO\n  SET flip TO random 0 to 1\n  IF flip = 0 THEN\n    SHOW TEXT \"Heads\"\n  ELSE\n    SHOW TEXT \"Tails\"",
+          "code": "WHEN BUTTON B PRESSED DO\n    SET flip TO [random number from 0 to 1]\n    IF flip = 0 THEN\n        SHOW TEXT \"Heads\"\n    ELSE\n        SHOW TEXT \"Tails\"\n    END IF\nEND WHEN",
           "options": [
             "Heads only",
             "Tails only",
@@ -372,9 +372,9 @@
         },
         {
           "id": "w2-q11",
-          "question": "When this code runs, you sometimes see two different numbers flash quickly. Why?",
+          "question": "When Button A is pressed, the two numbers shown can be different. Why?",
           "type": "multiple-choice",
-          "code": "WHEN button A is pressed DO\n  SHOW NUMBER random 1 to 6\n  SHOW NUMBER random 1 to 6",
+          "code": "WHEN BUTTON A PRESSED DO\n    SHOW NUMBER [random number from 1 to 6]\n    SHOW NUMBER [random number from 1 to 6]\nEND WHEN",
           "options": [
             "Because each call to 'random 1 to 6' generates a new value right away",
             "Because the same random value is shown twice at high speed",
@@ -382,15 +382,15 @@
             "Because the button is pressed for too long"
           ],
           "correct": 0,
-          "explanation": "Both lines use 'random 1 to 6', so two independent random numbers are shown in quick succession.",
+          "explanation": "The program asks for a new random number twice. The results can be different or the same; either is possible.",
           "difficulty": "hard",
           "hint": "Does the code reuse the first random value or call it again?"
         },
         {
           "id": "w2-q12",
-          "question": "After pressing Button A five times, what number will the micro:bit show, and why?",
+          "question": "After starting the program and pressing and releasing button A five separate times, allowing each display to finish, what number will the micro:bit show, and why?",
           "type": "multiple-choice",
-          "code": "WHEN program starts DO\n  SET count TO 0\nWHEN button A is pressed DO\n  CHANGE count BY 1\n  SHOW NUMBER count",
+          "code": "ON START\n    SET count TO 0\nEND ON START\nWHEN BUTTON A PRESSED DO\n    CHANGE count BY 1\n    SHOW NUMBER count\nEND WHEN",
           "options": [
             "5, because 'count' increases by 1 each time and keeps its value",
             "1, because 'count' resets to 0 on every press",
@@ -428,7 +428,7 @@
           "id": "w3-q2",
           "question": "Look at this code. Which symbol is checking if the score is exactly 10?",
           "type": "multiple-choice",
-          "code": "IF score = 10 THEN\n  SHOW TEXT \"Winner!\"",
+          "code": "IF score = 10 THEN\n    SHOW TEXT \"Winner!\"\nEND IF",
           "options": [
             ">",
             "<",
@@ -457,9 +457,9 @@
         },
         {
           "id": "w3-q4",
-          "question": "What message appears for x = 7?",
+          "question": "When button A is pressed, what message appears for x = 7?",
           "type": "multiple-choice",
-          "code": "WHEN button A is pressed DO\n  SET x TO 7\n  IF x > 5 THEN\n    SHOW TEXT \"Big\"\n  ELSE\n    SHOW TEXT \"Small\"",
+          "code": "WHEN BUTTON A PRESSED DO\n    SET x TO 7\n    IF x > 5 THEN\n        SHOW TEXT \"Big\"\n    ELSE\n        SHOW TEXT \"Small\"\n    END IF\nEND WHEN",
           "options": [
             "Big",
             "Small",
@@ -475,7 +475,7 @@
           "id": "w3-q5",
           "question": "What’s the output if number = 5?",
           "type": "multiple-choice",
-          "code": "SET number TO 5\nIF number < 5 THEN\n  SHOW TEXT \"Low\"\nELSE IF number = 5 THEN\n  SHOW TEXT \"Equal\"\nELSE\n  SHOW TEXT \"High\"",
+          "code": "SET number TO 5\nIF number < 5 THEN\n    SHOW TEXT \"Low\"\nELSE IF number = 5 THEN\n    SHOW TEXT \"Equal\"\nELSE\n    SHOW TEXT \"High\"\nEND IF",
           "options": [
             "Low",
             "Equal",
@@ -506,9 +506,9 @@
           "id": "w3-q7",
           "question": "Which condition correctly checks for a tie?",
           "type": "multiple-choice",
-          "code": "SET player TO \"Rock\"\nSET computer TO \"Rock\"\nIF ???? THEN\n  SHOW TEXT \"Tie!\"",
+          "code": "SET player TO \"Rock\"\nSET computer TO \"Rock\"\nIF ____ THEN\n    SHOW TEXT \"Tie!\"\nEND IF",
           "options": [
-            "player ≠ computer",
+            "player != computer",
             "player = computer",
             "computer = \"Paper\"",
             "player = \"Scissors\""
@@ -520,7 +520,7 @@
         },
         {
           "id": "w3-q8",
-          "question": "Match the comparison to an example that makes it true.",
+          "question": "Match each comparison to a value that makes it true. Use each value exactly once.",
           "type": "drag-drop",
           "terms": [
             "x > 3",
@@ -548,15 +548,15 @@
           "id": "w3-q9",
           "question": "What does it show when A is pressed?",
           "type": "multiple-choice",
-          "code": "WHEN button A is pressed DO\n  SET roll TO random 1 to 6\n  IF roll = 6 THEN\n    SHOW ICON \"trophy\"\n  ELSE\n    SHOW NUMBER roll",
+          "code": "WHEN BUTTON A PRESSED DO\n    SET roll TO [random number from 1 to 6]\n    IF roll = 6 THEN\n        SHOW ICON happy\n    ELSE\n        SHOW NUMBER roll\n    END IF\nEND WHEN",
           "options": [
-            "Always a trophy",
+            "Always a happy face",
             "Always the number",
-            "Trophy for 6; otherwise the number",
+            "Happy face for 6; otherwise the number",
             "Nothing"
           ],
           "correct": 2,
-          "explanation": "It branches on a special case: a roll of 6.",
+          "explanation": "It branches on a special case: a roll of 6 shows the happy icon.",
           "difficulty": "hard",
           "hint": "Which value triggers the special icon?"
         },
@@ -564,7 +564,7 @@
           "id": "w3-q10",
           "question": "What will the display show?",
           "type": "multiple-choice",
-          "code": "SET a TO 3\nSET b TO 7\nIF a > b THEN\n  SHOW TEXT \"A\"\nELSE IF a = b THEN\n  SHOW TEXT \"Equal\"\nELSE\n  SHOW TEXT \"B\"",
+          "code": "SET a TO 3\nSET b TO 7\nIF a > b THEN\n    SHOW TEXT \"A\"\nELSE IF a = b THEN\n    SHOW TEXT \"Equal\"\nELSE\n    SHOW TEXT \"B\"\nEND IF",
           "options": [
             "A",
             "Equal",
@@ -580,7 +580,7 @@
           "id": "w3-q11",
           "question": "Why can’t this ever show \"B\"?",
           "type": "multiple-choice",
-          "code": "SET n TO 90\nIF n >= 90 THEN\n  SHOW TEXT \"A\"\nELSE IF n >= 90 THEN\n  SHOW TEXT \"B\"\nELSE\n  SHOW TEXT \"C\"",
+          "code": "SET n TO 90\nIF n >= 90 THEN\n    SHOW TEXT \"A\"\nELSE IF n >= 90 THEN\n    SHOW TEXT \"B\"\nELSE\n    SHOW TEXT \"C\"\nEND IF",
           "options": [
             "Because the second condition repeats the first",
             "Because n isn’t a number",
@@ -596,7 +596,7 @@
           "id": "w3-q12",
           "question": "What message appears when the code runs?",
           "type": "multiple-choice",
-          "code": "SET temp TO 20\nSET light TO 30\nIF temp >= 18 and light >= 50 THEN\n  SHOW TEXT \"Go Outside\"\nELSE\n  SHOW TEXT \"Stay In\"",
+          "code": "SET temp TO 20\nSET light TO 30\nIF temp >= 18 AND light >= 50 THEN\n    SHOW TEXT \"Go Outside\"\nELSE\n    SHOW TEXT \"Stay In\"\nEND IF",
           "options": [
             "Go Outside",
             "Stay In",
@@ -664,7 +664,7 @@
           "id": "w4-q4",
           "question": "If the classroom light level is 80, what message appears when this code runs?",
           "type": "multiple-choice",
-          "code": "SET lightlevel TO light level\nIF lightLevel < 50 THEN\n  SHOW TEXT \"Too Dark!\"\nELSE\n  SHOW TEXT \"OK\"",
+          "code": "SET light_level TO [light level]\nIF light_level < 50 THEN\n    SHOW TEXT \"Too Dark!\"\nELSE\n    SHOW TEXT \"OK\"\nEND IF",
           "options": [
             "\"Too Dark!\"",
             "\"OK\"",
@@ -672,7 +672,7 @@
             "Nothing"
           ],
           "correct": 1,
-          "explanation": "The condition is false when lightLevel = 80, so it shows 'OK'.",
+          "explanation": "The condition is false when light_level = 80, so it shows 'OK'.",
           "difficulty": "hard",
           "hint": "Which branch runs when the condition is false?"
         },
@@ -722,7 +722,7 @@
           "id": "w4-q7",
           "question": "What will display when temp = 35?",
           "type": "multiple-choice",
-          "code": "SET temp TO temperature (onboard sensor)\nSET threshold TO 30\nIF temp > threshold THEN\n  SHOW TEXT \"Too Hot!\"\nELSE\n  SHOW TEXT \"OK\"",
+          "code": "SET temp TO [temperature]\nSET threshold TO 30\nIF temp > threshold THEN\n    SHOW TEXT \"Too Hot!\"\nELSE\n    SHOW TEXT \"OK\"\nEND IF",
           "options": [
             "Too Hot!",
             "OK",
@@ -739,10 +739,10 @@
           "question": "Which code correctly stores the current light sensor reading into a variable?",
           "type": "multiple-choice",
           "options": [
-            "set light to light level",
-            "set light to 50",
-            "set light to 'Light'",
-            "set light to temperature"
+            "SET light TO [light level]",
+            "SET light TO 50",
+            "SET light TO \"Light\"",
+            "SET light TO [temperature]"
           ],
           "correct": 0,
           "explanation": "The command stores the live sensor reading into the variable.",
@@ -768,12 +768,12 @@
           "id": "w4-q10",
           "question": "You want your plant monitor to warn only when it’s cold and dark. Which line should fill the blank?",
           "type": "multiple-choice",
-          "code": "SET temp TO temperature (onboard)\nSET light TO light level (onboard)\nIF __________ THEN\n  SHOW TEXT \"Cold & Dark\"",
+          "code": "SET temp TO [temperature]\nSET light TO [light level]\nIF ____ THEN\n    SHOW TEXT \"Cold & Dark\"\nEND IF",
           "options": [
             "temp < 18",
             "light < 50",
-            "temp < 18 and light < 50",
-            "temp < 18 or light < 50"
+            "temp < 18 AND light < 50",
+            "temp < 18 OR light < 50"
           ],
           "correct": 2,
           "explanation": "and requires both conditions to be true.",
@@ -784,7 +784,7 @@
           "id": "w4-q11",
           "question": "What’s the logic mistake?",
           "type": "multiple-choice",
-          "code": "SET temp TO temperature\nIF temp > 30 and temp > 40 THEN\n  SHOW TEXT \"Hot!\"\nELSE\n  SHOW TEXT \"OK\"",
+          "code": "SET temp TO [temperature]\nIF temp > 30 AND temp > 40 THEN\n    SHOW TEXT \"Hot!\"\nELSE\n    SHOW TEXT \"OK\"\nEND IF",
           "options": [
             "Nothing’s wrong",
             "Use or instead of and",
@@ -868,7 +868,7 @@
           "id": "w5-q4",
           "question": "What will this code make the micro:bit do?",
           "type": "multiple-choice",
-          "code": "FOREVER DO\n  REPEAT 5 TIMES\n    SHOW ICON \"heart\"\n    PAUSE 200 ms\n    SHOW ICON \"small heart\"\n    PAUSE 200 ms\n  CLEAR SCREEN\n  PAUSE 800 ms",
+          "code": "FOREVER\n    REPEAT 5 TIMES\n        SHOW ICON heart\n        PAUSE 200 ms\n        SHOW ICON small_heart\n        PAUSE 200 ms\n    END REPEAT\n    CLEAR SCREEN\n    PAUSE 800 ms\nEND FOREVER",
           "options": [
             "Show one heart that never changes",
             "Show five heartbeats, then pause briefly, repeating forever",
@@ -884,7 +884,7 @@
           "id": "w5-q5",
           "question": "What numbers will be shown?",
           "type": "multiple-choice",
-          "code": "SET counter TO 1\nREPEAT 5 TIMES\n  SHOW NUMBER counter\n  CHANGE counter BY 1\n  PAUSE 500 ms",
+          "code": "SET counter TO 1\nREPEAT 5 TIMES\n    SHOW NUMBER counter\n    CHANGE counter BY 1\n    PAUSE 500 ms\nEND REPEAT",
           "options": [
             "1,2,3,4,5",
             "0,1,2,3,4",
@@ -898,7 +898,7 @@
         },
         {
           "id": "w5-q6",
-          "question": "What does using 'millis' (elapsed ms) help with?",
+          "question": "What does reading the micro:bit's elapsed running time in milliseconds help with?",
           "type": "multiple-choice",
           "options": [
             "Drawing sprites only",
@@ -907,7 +907,7 @@
             "Fixing syntax errors"
           ],
           "correct": 1,
-          "explanation": "millis/elapsed time lets you time updates precisely (e.g., speed).",
+          "explanation": "Reading the elapsed running time (for example, MakeCode running time (ms)) lets you measure intervals and control the timing of actions.",
           "difficulty": "medium",
           "hint": "Think: timers and intervals."
         },
@@ -915,7 +915,7 @@
           "id": "w5-q7",
           "question": "What movement happens on the LED screen?",
           "type": "multiple-choice",
-          "code": "SET sprite TO create sprite at x 0 y 2\nREPEAT 4 TIMES\n  change sprite x by 1\n  PAUSE 150 ms",
+          "code": "SET sprite TO CREATE SPRITE AT (0, 2)\nREPEAT 4 TIMES\n    CHANGE sprite X BY 1\n    PAUSE 150 ms\nEND REPEAT",
           "options": [
             "Moves left 4 steps",
             "Moves right 4 steps",
@@ -957,7 +957,7 @@
           "id": "w5-q9",
           "question": "How many times will it run?",
           "type": "multiple-choice",
-          "code": "SET c TO 10\nWHILE c > 5 DO\n  SHOW NUMBER c\n  CHANGE c BY -2",
+          "code": "SET c TO 10\nWHILE c > 5 DO\n    SHOW NUMBER c\n    CHANGE c BY -2\nEND WHILE",
           "options": [
             "2 times",
             "3 times",
@@ -973,7 +973,7 @@
           "id": "w5-q10",
           "question": "This loop is part of a game timer. What happens when the code runs?",
           "type": "multiple-choice",
-          "code": "SET counter TO 9\nWHILE counter > 0 DO\n    IF counter < 0 THEN\n        CHANGE counter BY -1\n    PAUSE 100 ms",
+          "code": "SET counter TO 9\nWHILE counter > 0 DO\n    IF counter < 0 THEN\n        CHANGE counter BY -1\n    END IF\n    PAUSE 100 ms\nEND WHILE",
           "options": [
             "Counts to 0 and stops",
             "Infinite loop",
@@ -989,7 +989,7 @@
           "id": "w5-q11",
           "question": "What is printed at the end?",
           "type": "multiple-choice",
-          "code": "SET s TO 0\nFOR I FROM 1 TO 4\n  CHANGE s BY i\nSHOW NUMBER s",
+          "code": "SET s TO 0\nFOR i FROM 1 TO 4 DO\n    CHANGE s BY i\nEND FOR\nSHOW NUMBER s",
           "options": [
             "4",
             "6",
@@ -1003,9 +1003,9 @@
         },
         {
           "id": "w5-q12",
-          "question": "What pattern of beeps will you hear?",
+          "question": "What pattern of beeps will you hear, ignoring any small processing delays?",
           "type": "multiple-choice",
-          "code": "SET wait TO 600\nREPEAT 3 TIMES\n  play tone C\n  pause wait\n  CHANGE wait BY -200",
+          "code": "SET wait_ms TO 600\nREPEAT 3 TIMES\n    PLAY TONE 262 Hz FOR 100 ms\n    PAUSE wait_ms ms\n    CHANGE wait_ms BY -200\nEND REPEAT",
           "options": [
             "Equal spacing",
             "Faster each time",
@@ -1013,7 +1013,7 @@
             "Only once"
           ],
           "correct": 1,
-          "explanation": "The pause shrinks each iteration, so beeps come quicker.",
+          "explanation": "Each beep lasts 100 ms. The pauses shrink from 600 to 400 to 200 ms, so the intervals between the first three beep starts decrease.",
           "difficulty": "hard",
           "hint": "Watch the pause value change."
         }
@@ -1041,9 +1041,9 @@
         },
         {
           "id": "w6-q2",
-          "question": "A sprite starts at x = 2 on the bottom row of the LED grid. The code runs three times. Where will the sprite end up?",
+          "question": "The variable x represents a sprite's column on the bottom row. After the loop runs, which column does x represent?",
           "type": "multiple-choice",
-          "code": "SET x TO 2\nREPEAT 3 TIMES\n  IF x > 0 then change x by -1 THEN\nEND",
+          "code": "SET x TO 2\nREPEAT 3 TIMES\n    IF x > 0 THEN\n        CHANGE x BY -1\n    END IF\nEND REPEAT",
           "options": [
             "Off screen (past the edge)",
             "At the left edge",
@@ -1051,7 +1051,7 @@
             "Same place as it started"
           ],
           "correct": 1,
-          "explanation": "Each loop step moves the sprite one space left while x > 0. After two moves it reaches x = 0, and the last if does nothing because x is no longer greater than 0.",
+          "explanation": "It moves from 2 to 1 to 0; on the third pass the condition is false, so x stays at the left edge. This code calculates the position; a separate sprite update would display it.",
           "difficulty": "medium",
           "hint": "Imagine the sprite moving left one step each loop until it reaches the edge."
         },
@@ -1072,25 +1072,25 @@
         },
         {
           "id": "w6-q4",
-          "question": "Look at this game loop. What happens when the sprite touches an obstacle?",
+          "question": "Look at this game loop (sprite, obstacle and score are already set up). What happens when the sprite touches an obstacle and GAME OVER is called?",
           "type": "multiple-choice",
-          "code": "FOREVER DO\n  move sprite by 1\n  IF sprite is touching obstacle THEN\n    game over\n  SHOW NUMBER score",
+          "code": "FOREVER\n    MOVE sprite BY 1\n    IF sprite IS TOUCHING obstacle THEN\n        GAME OVER\n    END IF\n    SHOW NUMBER score\nEND FOREVER",
           "options": [
-            "The score shows one more time after game over",
-            "The score keeps updating forever",
-            "The game stops immediately after game over, so anything after that line doesn’t run",
-            "The loop restarts from the top after game over"
+            "The normal score display continues after game over",
+            "The score keeps updating as normal forever",
+            "The game ends and MakeCode shows its game-over score",
+            "The loop automatically starts a new game"
           ],
           "correct": 2,
-          "explanation": "In MakeCode, 'game over' ends the program. Any code after it — even in the same loop — will not run.",
+          "explanation": "MakeCode's game-over block ends the game and displays its score. Do not rely on ordinary game-loop display code running after it.",
           "difficulty": "hard",
           "hint": "When the game ends, does the micro:bit still keep running the forever loop?"
         },
         {
           "id": "w6-q5",
-          "question": "A micro:bit should play an alarm only if it’s dark and Button A is pressed. When will the sound play?",
+          "question": "A micro:bit should play a warning tone only if it is dark and Button A is held down. When will the tone be played when this condition is checked?",
           "type": "multiple-choice",
-          "code": "IF light < 50 and button A is pressed THEN\n    play sound 'alarm'\nELSE\n    stop all sounds",
+          "code": "IF [light level] < 50 AND [button A is pressed] THEN\n    PLAY TONE 440 Hz FOR 200 ms\nELSE\n    STOP ALL SOUNDS\nEND IF",
           "options": [
             "Only when it’s dark and Button A is pressed",
             "Whenever it’s dark, even if Button A isn’t pressed",
@@ -1106,7 +1106,7 @@
           "id": "w6-q6",
           "question": "What is the value of c after the loop finishes?",
           "type": "multiple-choice",
-          "code": "SET c TO 1\nREPEAT 5 TIMES\n  CHANGE c BY 2\nEND",
+          "code": "SET c TO 1\nREPEAT 5 TIMES\n    CHANGE c BY 2\nEND REPEAT",
           "options": [
             "7",
             "9",
@@ -1122,7 +1122,7 @@
           "id": "w6-q7",
           "question": "About how many times does count increase during ~1 second of running?",
           "type": "multiple-choice",
-          "code": "SET count TO 0\nSET start TO millis()\nWHILE millis() < start + 1000 DO\n  CHANGE count BY 1\n  pause (50)\nEND",
+          "code": "SET count TO 0\nSET start_ms TO [runtime ms]\nWHILE [runtime ms] < start_ms + 1000 DO\n    CHANGE count BY 1\n    PAUSE 50 ms\nEND WHILE",
           "options": [
             "10",
             "15",
@@ -1138,7 +1138,7 @@
           "id": "w6-q8",
           "question": "How many times does 'plot' run on a 5×5 LED grid?",
           "type": "multiple-choice",
-          "code": "for x from 0 to 4\n  for y from 0 to 4\n    plot (x, y)\n  end\nend",
+          "code": "FOR x FROM 0 TO 4 DO\n    FOR y FROM 0 TO 4 DO\n        PLOT x y\n    END FOR\nEND FOR",
           "options": [
             "5",
             "10",
@@ -1154,7 +1154,7 @@
           "id": "w6-q9",
           "question": "After the loop, what are x and dir?",
           "type": "multiple-choice",
-          "code": "SET x TO 2\nSET dir TO +1\nREPEAT 6 TIMES\n  IF x = 4 then set dir = -1 THEN\n  IF x = 0 then set dir = +1 THEN\n  CHANGE x BY dir\nEND",
+          "code": "SET x TO 2\nSET dir TO 1\nREPEAT 6 TIMES\n    IF x = 4 THEN\n        SET dir TO -1\n    END IF\n    IF x = 0 THEN\n        SET dir TO 1\n    END IF\n    CHANGE x BY dir\nEND REPEAT",
           "options": [
             "x = 0, dir = -1",
             "x = 0, dir = +1",
@@ -1168,9 +1168,9 @@
         },
         {
           "id": "w6-q10",
-          "question": "Why does the score remain 0?",
+          "question": "Why is score always 0 at the end of each completed forever-loop iteration?",
           "type": "multiple-choice",
-          "code": "SET score TO 0\nFOREVER DO\n  IF event then change score by 1 THEN\n  SET score TO 0\nEND",
+          "code": "ON START\n    SET score TO 0\nEND ON START\nFOREVER\n    IF [button A is pressed] THEN\n        CHANGE score BY 1\n    END IF\n    SET score TO 0\nEND FOREVER",
           "options": [
             "The event never happens",
             "The score is reset to 0 every loop iteration",
@@ -1178,15 +1178,15 @@
             "The change block only works once"
           ],
           "correct": 1,
-          "explanation": "The reset happens on every pass, wiping any increment.",
+          "explanation": "Even when button A is held down and score increases, it is reset to 0 before every iteration finishes.",
           "difficulty": "medium",
           "hint": "Look at where 'set score = 0' is placed."
         },
         {
           "id": "w6-q11",
-          "question": "A sprite starts at x = 1 on the bottom row of the micro:bit screen. The code below runs twice. Where does the sprite end up?",
+          "question": "The variable x represents the sprite's horizontal position starting at column 1. What is the final value of x after two iterations?",
           "type": "multiple-choice",
-          "code": "SET x TO 1\nREPEAT 2 TIMES\n  IF x < 3 then change x by 2 else change x by -1 THEN\nEND",
+          "code": "SET x TO 1\nREPEAT 2 TIMES\n    IF x < 3 THEN\n        CHANGE x BY 2\n    ELSE\n        CHANGE x BY -1\n    END IF\nEND REPEAT",
           "options": [
             "x = 0",
             "x = 1",
@@ -1200,16 +1200,16 @@
         },
         {
           "id": "w6-q12",
-          "question": "A sprite moves across the screen in a forever loop. Where should the 'change score by 1' block go if you want the score to increase every time the sprite reaches the edge?",
+          "question": "A sprite moves across the screen in a forever loop. Where should 'change score by 1' go if you want to add a point when a new check detects it has reached the edge, and then move it away before the next check?",
           "type": "multiple-choice",
           "options": [
-            "Inside the loop, after checking if sprite is touching the edge",
+            "Inside the loop and inside the IF block that checks whether the sprite is touching the edge",
             "At the very top of the loop, before any checks",
-            "Outside the loop, after the forever block",
+            "Outside the forever loop",
             "Anywhere in the code — it doesn’t matter"
           ],
           "correct": 0,
-          "explanation": "You need to check the edge first, then increase the score inside the loop when that condition is true. Code outside the loop only runs once at the start.",
+          "explanation": "Check for an edge inside the repeated loop, and only award the score within the matching condition. If it remains at the edge over several checks, use an additional guard or move it away to prevent repeated points.",
           "difficulty": "medium",
           "hint": "Forever loops repeat actions — things outside them happen only once."
         }
@@ -1241,7 +1241,7 @@
           "question": "What number is shown at the end?",
           "type": "multiple-choice",
           "codeLabel": "Pseudocode",
-          "code": "FUNCTION bumpLevel()\n    CHANGE level BY 1\nEND FUNCTION\n\nSET level TO 2\nREPEAT 2 TIMES\n    CALL bumpLevel()\nEND\nSHOW NUMBER level",
+          "code": "SET level TO 2\nFUNCTION bump_level()\n    CHANGE level BY 1\nEND FUNCTION\nREPEAT 2 TIMES\n    CALL bump_level()\nEND REPEAT\nSHOW NUMBER level",
           "options": [
             "2",
             "4",
@@ -1255,10 +1255,10 @@
         },
         {
           "id": "w7-q3",
-          "question": "A sprite moves left or right based on tilt. Starting at x = 2, after readings 350, 100, −260, what is x? (Move right if X > +200; left if X < −200; otherwise no move.)",
+          "question": "A programme calculates a sprite's x-position from three recorded acceleration readings. Starting at x = 2, after readings 350, 100, −260, what is x? (Move right if reading > 200; left if reading < −200; otherwise no move.)",
           "type": "multiple-choice",
           "codeLabel": "Pseudocode",
-          "code": "SET x TO 2\nREPEAT 3 TIMES\n    IF acceleration (X) > 200 THEN\n        CHANGE x BY 1\n    ELSE IF acceleration (X) < -200 THEN\n        CHANGE x BY -1\n    END IF\nEND\nSHOW NUMBER x",
+          "code": "SET x TO 2\nFOR EACH reading IN [350, 100, -260] DO\n    IF reading > 200 THEN\n        CHANGE x BY 1\n    ELSE IF reading < -200 THEN\n        CHANGE x BY -1\n    END IF\nEND FOR\nSHOW NUMBER x",
           "options": [
             "0",
             "1",
@@ -1272,10 +1272,10 @@
         },
         {
           "id": "w7-q4",
-          "question": "Which branch runs for a right tilt (X = +400)?",
+          "question": "A sprite already exists. Which branch runs for an acceleration X reading of +400, assuming the sprite is not already at the screen edge?",
           "type": "multiple-choice",
           "codeLabel": "Pseudocode",
-          "code": "IF acceleration (X) > 200 THEN\n    move sprite right\nELSE IF acceleration (X) < -200 THEN\n    move sprite left\nEND IF",
+          "code": "IF [acceleration X] > 200 THEN\n    CHANGE sprite X BY 1\nELSE IF [acceleration X] < -200 THEN\n    CHANGE sprite X BY -1\nEND IF",
           "options": [
             "Moves right",
             "Moves left",
@@ -1283,7 +1283,7 @@
             "Shows an error"
           ],
           "correct": 0,
-          "explanation": "Positive X over the threshold triggers the first branch.",
+          "explanation": "The first condition is true, so the sprite's X coordinate increases by 1 (one column right if room remains).",
           "difficulty": "medium",
           "hint": "Positive = right."
         },
@@ -1292,7 +1292,7 @@
           "question": "Speed (ms) gets smaller by 20 each score but can’t go below 80 ms. Starting at 180 ms, what is speed after 6 scores?",
           "type": "multiple-choice",
           "codeLabel": "Pseudocode",
-          "code": "SET speed TO 180\nREPEAT 6 TIMES\n    CHANGE speed BY -20\n    IF speed < 80 THEN\n        SET speed TO 80\n    END IF\nEND\nSHOW NUMBER speed",
+          "code": "SET speed_ms TO 180\nREPEAT 6 TIMES\n    CHANGE speed_ms BY -20\n    IF speed_ms < 80 THEN\n        SET speed_ms TO 80\n    END IF\nEND REPEAT\nSHOW NUMBER speed_ms",
           "options": [
             "60",
             "120",
@@ -1306,10 +1306,10 @@
         },
         {
           "id": "w7-q6",
-          "question": "The level is worked out as: level = 1 + (score ÷ 4) using whole-number division. What is the smallest score that gives level = 3?",
+          "question": "The level is calculated using whole-number division (round down). What is the smallest non-negative integer score that gives level = 3?",
           "type": "multiple-choice",
           "codeLabel": "Pseudocode",
-          "code": "SET level TO 1\n# level = 1 + (score ÷ 4)   // ÷ is integer division\n# Choose the smallest score that makes level become 3",
+          "code": "SET level TO 1 + FLOOR (score / 4)",
           "options": [
             "7",
             "8",
@@ -1317,7 +1317,7 @@
             "12"
           ],
           "correct": 1,
-          "explanation": "At score 8: 8 ÷ 4 = 2, so level = 1 + 2 = 3. At 7 it’s still 2.",
+          "explanation": "At score 8, floor(8 / 4) = 2 and the level is 3. At score 7, floor(7 / 4) = 1 and the level is still 2.",
           "difficulty": "medium",
           "hint": "Divide by 4 (no decimals), then add 1."
         },
@@ -1326,7 +1326,7 @@
           "question": "What number is shown at the end?",
           "type": "multiple-choice",
           "codeLabel": "Pseudocode",
-          "code": "SET score TO 0\nFUNCTION addPoint()\n    CHANGE score BY 1\nEND FUNCTION\n\nREPEAT 3 TIMES\n    CALL addPoint()\nEND\nSHOW NUMBER score",
+          "code": "SET score TO 0\nFUNCTION add_point()\n    CHANGE score BY 1\nEND FUNCTION\nREPEAT 3 TIMES\n    CALL add_point()\nEND REPEAT\nSHOW NUMBER score",
           "options": [
             "3",
             "0",
@@ -1340,10 +1340,10 @@
         },
         {
           "id": "w7-q8",
-          "question": "Total pause time (ms) for the whole program?",
+          "question": "What is the sum of the explicit PAUSE block durations (ms), excluding display-processing time and any built-in delays?",
           "type": "multiple-choice",
           "codeLabel": "Pseudocode",
-          "code": "FUNCTION blink(times, ms)\n    repeat times times\n        SHOW ICON \"heart\"\n        pause ms\n        CLEAR SCREEN\n        pause ms\n    end repeat\nEND FUNCTION\n\nREPEAT 3 TIMES\n    CALL blink(2, 150)\nEND",
+          "code": "FUNCTION blink(times, delay_ms)\n    REPEAT times TIMES\n        SHOW ICON heart\n        PAUSE delay_ms ms\n        CLEAR SCREEN\n        PAUSE delay_ms ms\n    END REPEAT\nEND FUNCTION\nREPEAT 3 TIMES\n    CALL blink(2, 150)\nEND REPEAT",
           "options": [
             "600",
             "900",
@@ -1351,7 +1351,7 @@
             "1800"
           ],
           "correct": 3,
-          "explanation": "One call: 2 × (150+150) = 600 ms. Three calls → 1800 ms.",
+          "explanation": "Each call has 2 × (150 + 150) = 600 ms of explicit pauses. Three calls sum to 1800 ms. The total elapsed time in real MakeCode may be longer because other blocks take time too.",
           "difficulty": "hard",
           "hint": "Each blink cycle has two pauses."
         },
@@ -1374,27 +1374,27 @@
         },
         {
           "id": "w7-q10",
-          "question": "Which block fits the blank so this runs three times after A is pressed (and not forever)?",
+          "question": "Which pair of loop boundaries fits the blanks to attempt exactly three moves after a normal press of button A?",
           "type": "multiple-choice",
           "codeLabel": "Pseudocode",
-          "code": "WHEN button A is pressed DO\n    ______\n        move sprite by 1\n        PAUSE 150 ms\n    END",
+          "code": "WHEN BUTTON A PRESSED DO\n    ____\n        MOVE sprite BY 1\n        PAUSE 150 ms\n    ____\nEND WHEN",
           "options": [
-            "repeat 3 times",
-            "forever",
-            "while A is pressed",
-            "on start"
+            "REPEAT 3 TIMES / END REPEAT",
+            "FOREVER / END FOREVER",
+            "WHILE [button A is pressed] DO / END WHILE",
+            "ON START / END ON START"
           ],
           "correct": 0,
-          "explanation": "“repeat 3 times” limits the action to exactly three moves per press.",
+          "explanation": "The repeat loop executes its body exactly three times per button event. The sprite may reach a screen edge before all three attempts.",
           "difficulty": "medium",
           "hint": "Look for a fixed-count loop."
         },
         {
           "id": "w7-q11",
-          "question": "Starting at x = 1, the sprite moves when the tilt is big. Readings: 250, 250, −300. Rule: if X > +200 move right (+1); if X < −200 move left (−1); otherwise no move. What number is shown?",
+          "question": "Starting at x = 1, calculate the sprite's position from recorded tilt readings 250, 250, −300. If a reading is > 200 move right (+1); if < −200 move left (−1). What number is shown?",
           "type": "multiple-choice",
           "codeLabel": "Pseudocode",
-          "code": "SET x TO 1\nFOR EACH reading IN [250, 250, -300] DO\n    IF acceleration (X) > 200 THEN\n        CHANGE x BY 1\n    ELSE IF acceleration (X) < -200 THEN\n        CHANGE x BY -1\n    END IF\nEND\nSHOW NUMBER x",
+          "code": "SET x TO 1\nFOR EACH reading IN [250, 250, -300] DO\n    IF reading > 200 THEN\n        CHANGE x BY 1\n    ELSE IF reading < -200 THEN\n        CHANGE x BY -1\n    END IF\nEND FOR\nSHOW NUMBER x",
           "options": [
             "1",
             "2",
@@ -1402,16 +1402,16 @@
             "4"
           ],
           "correct": 1,
-          "explanation": "250 → x=2; 250 → x=3; −300 → x=2. Final x = 2.",
+          "explanation": "The loop uses each recorded reading, not the live accelerometer. 250 → x = 2; 250 → x = 3; −300 → x = 2. Final x = 2.",
           "difficulty": "medium",
           "hint": "Only move on big tilts."
         },
         {
           "id": "w7-q12",
-          "question": "Why does the sprite move even when the button isn’t pressed?",
+          "question": "Why does the program attempt to move the sprite even when button A isn't held down?",
           "type": "multiple-choice",
           "codeLabel": "Pseudocode",
-          "code": "FOREVER DO\n    move sprite by 1\n    IF button A is pressed THEN\n        PAUSE 200 ms\n    END IF\nEND",
+          "code": "FOREVER\n    MOVE sprite BY 1\n    IF [button A is pressed] THEN\n        PAUSE 200 ms\n    END IF\nEND FOREVER",
           "options": [
             "The pause should be outside the forever loop",
             "The move should be inside the if statement",
@@ -1432,10 +1432,10 @@
       "questions": [
         {
           "id": "w8-q1",
-          "question": "Pseudocode — what icon is finally on screen?",
+          "question": "Which icon is shown after startup finishes and a radio message with number 2 arrives later?",
           "type": "multiple-choice",
           "codeLabel": "Pseudocode",
-          "code": "SET hasmsg TO false\nSHOW ICON \"Duck\"\nWHEN message received (n) DO\n    IF n = myID THEN\n        SET hasmsg TO true\n    END IF\nEND\nIF hasMsg THEN\n    SHOW ICON \"Ghost\"\nEND",
+          "code": "ON START\n    SET my_id TO 2\n    SET has_message TO FALSE\n    SHOW ICON duck\n    IF has_message THEN\n        SHOW ICON ghost\n    END IF\nEND ON START\nWHEN RADIO RECEIVES NUMBER n DO\n    IF n = my_id THEN\n        SET has_message TO TRUE\n    END IF\nEND WHEN",
           "options": [
             "Duck",
             "Ghost",
@@ -1443,7 +1443,7 @@
             "It flashes both quickly, ending blank"
           ],
           "correct": 0,
-          "explanation": "The final if runs immediately (still false), so the Duck remains. Only a later matching message would switch to Ghost.",
+          "explanation": "Duck remains. The IF that displays Ghost is checked once at startup while has_message is FALSE. Receiving 2 later changes the variable, but the startup code does not run again.",
           "difficulty": "medium-hard",
           "hint": "Does any matching message arrive before the final check?"
         },
@@ -1478,7 +1478,7 @@
           "question": "Pseudocode — how many readings count as “dark”? (threshold < 60)",
           "type": "multiple-choice",
           "codeLabel": "Pseudocode",
-          "code": "SET dark TO 0\nSET readings TO [61, 59, 20, 60, 58, 99]\nFOR EACH r IN readings DO\n    IF r < 60 THEN\n        CHANGE dark BY 1\n    END IF\nEND\nSHOW NUMBER dark",
+          "code": "SET dark TO 0\nSET readings TO [61, 59, 20, 60, 58, 99]\nFOR EACH r IN readings DO\n    IF r < 60 THEN\n        CHANGE dark BY 1\n    END IF\nEND FOR\nSHOW NUMBER dark",
           "options": [
             "2",
             "3",
@@ -1492,10 +1492,10 @@
         },
         {
           "id": "w8-q4",
-          "question": "A message is received with number = myID. What will the micro:bit show?",
+          "question": "After startup, a radio message arrives with number 2 (equal to my_id). What will the micro:bit show?",
           "type": "multiple-choice",
           "codeLabel": "Pseudocode",
-          "code": "WHEN message received (n) DO\n    IF n = myID THEN\n        SHOW TEXT \"OK\"\n    ELSE\n        SHOW TEXT \"NO\"\n    END IF\nEND\n# One message arrives where n = myID",
+          "code": "ON START\n    SET my_id TO 2\nEND ON START\nWHEN RADIO RECEIVES NUMBER n DO\n    IF n = my_id THEN\n        SHOW TEXT \"OK\"\n    ELSE\n        SHOW TEXT \"NO\"\n    END IF\nEND WHEN",
           "options": [
             "It shows NO",
             "It shows OK",
@@ -1509,10 +1509,10 @@
         },
         {
           "id": "w8-q5",
-          "question": "How long (in milliseconds) does this whole sequence take?",
+          "question": "How many milliseconds of explicit pauses does the whole sequence contain, ignoring execution time?",
           "type": "multiple-choice",
           "codeLabel": "Pseudocode",
-          "code": "FOR I FROM 1 TO 6   # I INCREASES BY 1 EACH TIME\n    PAUSE 100 ms\n    IF i is even THEN\n        PAUSE 50 ms\n    END IF\nEND",
+          "code": "FOR i FROM 1 TO 6 DO\n    PAUSE 100 ms\n    IF REMAINDER OF i DIVIDED BY 2 = 0 THEN\n        PAUSE 50 ms\n    END IF\nEND FOR",
           "options": [
             "450 ms",
             "600 ms",
@@ -1552,7 +1552,7 @@
           "question": "Coordinates — what x is finally shown?",
           "type": "multiple-choice",
           "codeLabel": "Pseudocode",
-          "code": "SET x TO 2\nCHANGE x BY 3\nIF x > 4 then set x = 4 THEN\nCHANGE x BY -1\nIF x < 0 then set x = 0 THEN\nSHOW NUMBER x",
+          "code": "SET x TO 2\nCHANGE x BY 3\nIF x > 4 THEN\n    SET x TO 4\nEND IF\nCHANGE x BY -1\nIF x < 0 THEN\n    SET x TO 0\nEND IF\nSHOW NUMBER x",
           "options": [
             "2",
             "3",
@@ -1566,10 +1566,10 @@
         },
         {
           "id": "w8-q8",
-          "question": "Radio group & ID — how many times does score increase after messages arrive in order: [1, 2, 3, 2, 1]?",
+          "question": "After startup, five radio messages arrive in order: [1, 2, 3, 2, 1]. How many times does score increase, assuming all five messages are received?",
           "type": "multiple-choice",
           "codeLabel": "Pseudocode",
-          "code": "SET myid TO 2\nSET score TO 0\nWHEN message received (n) DO\n    IF n = myID then change score by 1 THEN\nEND",
+          "code": "ON START\n    SET my_id TO 2\n    SET score TO 0\nEND ON START\nWHEN RADIO RECEIVES NUMBER n DO\n    IF n = my_id THEN\n        CHANGE score BY 1\n    END IF\nEND WHEN",
           "options": [
             "0",
             "1",
@@ -1586,7 +1586,7 @@
           "question": "Find the logic bug — which statement is correct?",
           "type": "multiple-choice",
           "codeLabel": "Pseudocode",
-          "code": "SET temp TO 35\nIF temp > 30 THEN\n    show \"Hot\"\nELSE IF temp > 34 THEN\n    show \"Very Hot\"\nELSE\n    show \"OK\"\nEND IF",
+          "code": "SET temp TO 35\nIF temp > 30 THEN\n    SHOW TEXT \"Hot\"\nELSE IF temp > 34 THEN\n    SHOW TEXT \"Very Hot\"\nELSE\n    SHOW TEXT \"OK\"\nEND IF",
           "options": [
             "\"Very Hot\" will show because 35 > 34",
             "Nothing shows because both conditions are wrong",
@@ -1603,7 +1603,7 @@
           "question": "Counter inside a loop — what is shown?",
           "type": "multiple-choice",
           "codeLabel": "Pseudocode",
-          "code": "SET c TO 0\nREPEAT 4 TIMES\n    CHANGE c BY 2\n    IF c > 3 then set c = 1 THEN\nEND\nSHOW NUMBER c",
+          "code": "SET c TO 0\nREPEAT 4 TIMES\n    CHANGE c BY 2\n    IF c > 3 THEN\n        SET c TO 1\n    END IF\nEND REPEAT\nSHOW NUMBER c",
           "options": [
             "1",
             "2",
@@ -1620,7 +1620,7 @@
           "question": "Functions & parameters — what number shows?",
           "type": "multiple-choice",
           "codeLabel": "Pseudocode",
-          "code": "FUNCTION addTwice(a, b)\n    RETURN a + a + b\nEND FUNCTION\nSET x TO 3\nSET y TO 4\nSHOW NUMBER addTwice(y, x)",
+          "code": "FUNCTION add_twice(a, b)\n    RETURN a + a + b\nEND FUNCTION\nSET x TO 3\nSET y TO 4\nSHOW NUMBER add_twice(y, x)",
           "options": [
             "9",
             "10",
@@ -1654,7 +1654,7 @@
             3,
             1
           ],
-          "explanation": "Sequence = ordered steps; Selection = choose by condition; Repetition = loop; Variable = stored value.",
+          "explanation": "Sequence = ordered steps; Selection = choose by condition; Loop = repeated steps; Variable = stored value.",
           "difficulty": "medium",
           "hint": "Think: order, choice, repeat, remember."
         }
@@ -1685,7 +1685,7 @@
           "question": "Pseudocode — how many times does the loop run?",
           "type": "multiple-choice",
           "codeLabel": "Pseudocode",
-          "code": "SET clock TO 0\nrepeat until clock >= 6\n    PAUSE 100 ms\n    CHANGE clock BY 1\nEND",
+          "code": "SET clock TO 0\nWHILE clock < 6 DO\n    PAUSE 100 ms\n    CHANGE clock BY 1\nEND WHILE",
           "options": [
             "5 times",
             "6 times",
@@ -1728,7 +1728,7 @@
           "question": "Pseudocode — how many times does score increase?",
           "type": "multiple-choice",
           "codeLabel": "Pseudocode",
-          "code": "SET myid TO 4\nSET score TO 0\nSET received TO [2, 4, 4, 3, 4]\nFOR EACH n IN received DO\n    IF n = myID THEN\n        CHANGE score BY 1\n    END IF\nEND\nSHOW NUMBER score",
+          "code": "SET my_id TO 4\nSET score TO 0\nSET received TO [2, 4, 4, 3, 4]\nFOR EACH n IN received DO\n    IF n = my_id THEN\n        CHANGE score BY 1\n    END IF\nEND FOR\nSHOW NUMBER score",
           "options": [
             "1",
             "2",
@@ -1758,7 +1758,7 @@
           "question": "Pseudocode — what number is finally shown?",
           "type": "multiple-choice",
           "codeLabel": "Pseudocode",
-          "code": "SET x TO 1\nREPEAT 4 TIMES\n    CHANGE x BY 2\nEND\nSHOW NUMBER x",
+          "code": "SET x TO 1\nREPEAT 4 TIMES\n    CHANGE x BY 2\nEND REPEAT\nSHOW NUMBER x",
           "options": [
             "5",
             "7",
@@ -1775,7 +1775,7 @@
           "question": "Pseudocode — what is the final value of counter?",
           "type": "multiple-choice",
           "codeLabel": "Pseudocode",
-          "code": "SET counter TO 0\nSET readings TO [70, 45, 30, 60]\nFOR EACH r IN readings DO\n    IF r < 60 THEN\n        CHANGE counter BY 1\n    END IF\nEND\nSHOW NUMBER counter",
+          "code": "SET counter TO 0\nSET readings TO [70, 45, 30, 60]\nFOR EACH r IN readings DO\n    IF r < 60 THEN\n        CHANGE counter BY 1\n    END IF\nEND FOR\nSHOW NUMBER counter",
           "options": [
             "1",
             "2",
@@ -1830,10 +1830,10 @@
         },
         {
           "id": "w9-q10",
-          "question": "Pseudocode — which condition will never run because of the order of the tests?",
+          "question": "When temperature may vary between runs, which branch can never be reached just because of the order of the tests?",
           "type": "multiple-choice",
           "codeLabel": "Pseudocode",
-          "code": "SET temp TO 28\nIF temp > 25 THEN\n    show \"Hot\"\nELSE IF temp > 20 THEN\n    show \"Warm\"\nELSE IF temp > 10 THEN\n    show \"Mild\"\nELSE\n    show \"Cold\"\nEND IF",
+          "code": "SET temp TO [temperature]\nIF temp > 25 THEN\n    SHOW TEXT \"Hot\"\nELSE IF temp > 20 THEN\n    SHOW TEXT \"Warm\"\nELSE IF temp > 10 THEN\n    SHOW TEXT \"Mild\"\nELSE\n    SHOW TEXT \"Cold\"\nEND IF",
           "options": [
             "The first condition (temp > 25)",
             "The second condition (temp > 20)",
@@ -1841,7 +1841,7 @@
             "None — all of them can run in some situation"
           ],
           "correct": 3,
-          "explanation": "All three conditions can be true for different values of temp (for example: 30 → Hot, 22 → Warm, 15 → Mild). None of the branches are unreachable.",
+          "explanation": "All branches are reachable for suitable values of temp: 30 → Hot, 22 → Warm, 15 → Mild and 10 → Cold. The most restrictive tests come first.",
           "difficulty": "medium-hard",
           "hint": "Think about what happens for different values: 30, 22, 15, and 5."
         },
@@ -1864,10 +1864,10 @@
         },
         {
           "id": "w9-q12",
-          "question": "Pseudocode — where does the sprite finish on the x-axis?",
+          "question": "The variable x represents the sprite's column. After three iterations, what is the final x coordinate?",
           "type": "multiple-choice",
           "codeLabel": "Pseudocode",
-          "code": "SET x TO 2\nREPEAT 3 TIMES\n    IF x < 4 THEN\n        CHANGE x BY 1\n    ELSE\n        CHANGE x BY -1\n    END IF\nEND\nSHOW NUMBER x",
+          "code": "SET x TO 2\nREPEAT 3 TIMES\n    IF x < 4 THEN\n        CHANGE x BY 1\n    ELSE\n        CHANGE x BY -1\n    END IF\nEND REPEAT\nSHOW NUMBER x",
           "options": [
             "1",
             "2",
@@ -1898,7 +1898,8 @@
           ],
           "correct": 1,
           "explanation": "An index is the position of an element in an array. Indexing starts at 0.",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "hint": "Imagine the array as a row of numbered boxes."
         },
         {
           "id": "w10-q2",
@@ -1912,7 +1913,8 @@
           ],
           "correct": 1,
           "explanation": "A 5-element array has valid positions 0, 1, 2, 3 and 4.",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "hint": "Remember that the first element is at index 0."
         },
         {
           "id": "w10-q3",
@@ -1926,14 +1928,15 @@
           ],
           "correct": 1,
           "explanation": "Arrays group related values so loops can process or check them efficiently.",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "hint": "Think about a collection of related readings that one loop can work through."
         },
         {
           "id": "w10-q4",
           "question": "Pseudocode — what numbers are shown on the micro:bit?",
           "type": "multiple-choice",
           "codeLabel": "Pseudocode",
-          "code": "SET nums TO [9, 3, 6, 12]\nFOR EACH value IN nums DO\n    SHOW NUMBER (value divided by 3)\nEND",
+          "code": "SET nums TO [9, 3, 6, 12]\nFOR EACH value IN nums DO\n    SHOW NUMBER (value / 3)\nEND FOR",
           "options": [
             "3, 6, 9, 12",
             "3, 1, 2, 4",
@@ -1950,21 +1953,22 @@
           "question": "Which line correctly checks if an array is empty?",
           "type": "multiple-choice",
           "options": [
-            "if arr = 0 then",
-            "if length of arr = 0 then",
-            "if arr < 0 then",
-            "if first element = empty then"
+            "IF arr = 0 THEN",
+            "IF LENGTH OF arr = 0 THEN",
+            "IF arr < 0 THEN",
+            "IF arr[0] = 0 THEN"
           ],
           "correct": 1,
           "explanation": "An array is empty when its length (number of elements) is 0.",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "hint": "Length tells you the number of items stored."
         },
         {
           "id": "w10-q6",
-          "question": "Pseudocode — what does this loop do?",
+          "question": "Assuming arr is an array of numbers, what does this loop do?",
           "type": "multiple-choice",
           "codeLabel": "Pseudocode",
-          "code": "FOR EACH item IN arr DO\n    do something\nEND",
+          "code": "FOR EACH item IN arr DO\n    SHOW NUMBER item\nEND FOR",
           "options": [
             "Repeats a random number of times",
             "Repeats once for every element stored in the array",
@@ -1973,14 +1977,15 @@
           ],
           "correct": 1,
           "explanation": "The loop runs once per element in the array arr.",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "hint": "FOR EACH takes one element from the array at a time."
         },
         {
           "id": "w10-q7",
           "question": "Pseudocode — what number is finally shown?",
           "type": "multiple-choice",
           "codeLabel": "Pseudocode",
-          "code": "SET score TO 0\nFOR I FROM 0 TO 4   # I INCREASES BY 1 EACH TIME\n    IF (i remainder of 2) = 0 THEN\n        CHANGE score BY 1\n    END IF\nEND\nSHOW NUMBER score",
+          "code": "SET score TO 0\nFOR i FROM 0 TO 4 DO\n    IF REMAINDER OF i DIVIDED BY 2 = 0 THEN\n        CHANGE score BY 1\n    END IF\nEND FOR\nSHOW NUMBER score",
           "options": [
             "1",
             "2",
@@ -1997,15 +2002,15 @@
           "question": "Missing line — choose the line that correctly picks a random activity from an array.",
           "type": "missing-line",
           "codeLabel": "Pseudocode",
-          "code": "SET activities TO [\"read\", \"run\", \"draw\"]\npick random index from 0 to 2\n____\nSHOW TEXT chosen",
+          "code": "SET activities TO [\"read\", \"run\", \"draw\"]\nSET index TO [random number from 0 to 2]\n____\nSHOW TEXT chosen",
           "options": [
-            "set chosen = activities at index",
-            "set activities = chosen",
-            "change index by chosen",
-            "repeat index times"
+            "SET chosen TO activities[index]",
+            "SET activities TO chosen",
+            "CHANGE index BY chosen",
+            "REPEAT index TIMES"
           ],
           "correct": 0,
-          "explanation": "We need to read the element at that index: chosen = activities[index].",
+          "explanation": "The chosen random index is valid for the three-item array. SET chosen TO activities[index] reads that element without replacing the array.",
           "difficulty": "medium-hard",
           "hint": "We want to copy one element out of the array into chosen."
         },
@@ -2014,20 +2019,20 @@
           "question": "Missing line — this loop removes low readings from the front of an array. Which condition fits in the blank?",
           "type": "missing-line",
           "codeLabel": "Pseudocode",
-          "code": "SET readings TO [12, 30, 55, 80, 10]\nSET threshold TO 50\nWHILE length of readings > 0 and ____ DO\n    remove first element from readings\nEND",
+          "code": "SET readings TO [12, 30, 55, 80, 10]\nSET threshold TO 50\nWHILE LENGTH OF readings > 0 AND ____ DO\n    REMOVE FIRST ITEM FROM readings\nEND WHILE",
           "options": [
-            "first element < threshold",
-            "length of readings < threshold",
-            "first element = threshold",
+            "readings[0] < threshold",
+            "LENGTH OF readings < threshold",
+            "readings[0] = threshold",
             "threshold < 0"
           ],
           "correct": 0,
-          "explanation": "We want to keep removing values from the front while they are below the threshold. The correct condition is: first element < threshold.",
+          "explanation": "The length check prevents reading an empty array. The first item must be below threshold, so 12 and 30 are removed; the loop stops at 55. The later 10 is not reached.",
           "difficulty": "medium-hard",
           "hint": "Think about when the loop should stop removing values."
         },
         {
-          "id": "w11-q10",
+          "id": "w10-q10",
           "question": "Why is mapping often used when turning a sensor value into a brightness or beep-speed?",
           "type": "multiple-choice",
           "options": [
@@ -2053,14 +2058,15 @@
           ],
           "correct": 2,
           "explanation": "In MakeCode, arrays must store values of one type (all numbers, all strings, etc.), even though some languages allow mixed types.",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "hint": "Think about the type of values a standard MakeCode number or text array is designed to hold."
         },
         {
           "id": "w10-q12",
           "question": "Pseudocode — what number is shown?",
           "type": "multiple-choice",
           "codeLabel": "Pseudocode",
-          "code": "SET arr TO [2, 4, 6]\nSET total TO 0\nFOR EACH n IN arr DO\n    CHANGE total BY n\nEND\nSHOW NUMBER total",
+          "code": "SET arr TO [2, 4, 6]\nSET total TO 0\nFOR EACH n IN arr DO\n    CHANGE total BY n\nEND FOR\nSHOW NUMBER total",
           "options": [
             "6",
             "8",
@@ -2069,7 +2075,8 @@
           ],
           "correct": 3,
           "explanation": "We add 2 + 4 + 6, giving a total of 12.",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "hint": "Start at zero and add each of the three array elements."
         }
       ]
     },
@@ -2098,7 +2105,7 @@
       "question": "In pseudocode, what does this block do?",
       "type": "multiple-choice",
       "codeLabel": "Pseudocode",
-      "code": "SET delay_ms TO MAP distance_cm\n    FROM 10 TO 300\n    INTO 100 TO 1000",
+      "code": "SET delay_ms TO MAP distance_cm FROM 10..300 TO 100..1000",
       "options": [
         "It copies distance_cm without changing it",
         "It adds 100 to distance_cm",
@@ -2106,7 +2113,7 @@
         "It converts the distance range into a new range of delay values"
       ],
       "correct": 3,
-      "explanation": "MAP turns a value in one range into the matching value in a different range. Here, distance 10–300 cm becomes a delay 100–1000 ms.",
+      "explanation": "MAP scales 10–300 cm to the corresponding 100–1000 ms range. Values beyond the input limits can map outside the output range; use CONSTRAIN if strict bounds are needed.",
       "difficulty": "medium-hard",
       "hint": "Think: new range with the same proportion."
     },
@@ -2129,15 +2136,15 @@
     },
     {
       "id": "w11-q4",
-      "question": "Choose the line that correctly checks if a distance reading is too close.",
+      "question": "Choose the condition that detects a valid distance reading of less than 20 cm.",
       "type": "missing-line",
       "codeLabel": "Pseudocode",
-      "code": "SET d TO sensor_reading\nIF ______ THEN\n    SHOW TEXT \"Close!\"\nEND IF",
+      "code": "SET d TO [distance sensor reading cm]\nIF ____ THEN\n    SHOW TEXT \"Close!\"\nEND IF",
       "options": [
         "d < 20",
-        "d = 20 or 30",
-        "d > 200 and d < 10",
-        "d remainder of 2 = 0"
+        "d = 20 OR d = 30",
+        "d > 200 AND d < 10",
+        "REMAINDER OF d DIVIDED BY 2 = 0"
       ],
       "correct": 0,
       "explanation": "The test d < 20 becomes true when the distance is less than 20 units (for example, centimetres), which is a good way to flag that something is very near.",
@@ -2155,7 +2162,7 @@
         "Because those readings often mean 'no echo' or 'out of range', not a real distance"
       ],
       "correct": 3,
-      "explanation": "If the sensor does not get a proper echo back, it may report 0 or a very large value. These are usually 'no reading' or 'out of range' values, not real distances, so programs often ignore them.",
+      "explanation": "Depending on the sensor and driver, these values can represent no echo or an out-of-range result. Check the sensor's specified valid range and error convention rather than assuming every 0 is valid.",
       "difficulty": "medium-hard",
       "hint": "Think about what happens if the sound never comes back to the sensor."
     },
@@ -2190,7 +2197,7 @@
       "question": "Pseudocode — what number is shown?",
       "type": "multiple-choice",
       "codeLabel": "Pseudocode",
-      "code": "SET x TO 5\nSET y TO MAP x\n    FROM 0 TO 10\n    INTO 0 TO 100\nSHOW NUMBER y",
+      "code": "SET x TO 5\nSET y TO MAP x FROM 0..10 TO 0..100\nSHOW NUMBER y",
       "options": [
         "5",
         "10",
@@ -2224,15 +2231,15 @@
       "question": "Which line correctly reads a sensor distance value into distance_cm before checking it?",
       "type": "missing-line",
       "codeLabel": "Pseudocode",
-      "code": "_____\nIF distance_cm < 40 THEN\n    SHOW ICON \"skull\"\nEND IF",
+      "code": "____\nIF distance_cm < 40 THEN\n    SHOW ICON skull\nEND IF",
       "options": [
-        "SET distance_cm TO [distance sensor reading]",
-        "SET distance_cm TO random number from 0 to 100",
-        "SET [distance sensor reading] TO distance_cm",
+        "SET distance_cm TO [distance sensor reading cm]",
+        "SET distance_cm TO [random number from 0 to 100]",
+        "SET [distance sensor reading cm] TO distance_cm",
         "SET distance_cm TO distance_cm + 40"
       ],
       "correct": 0,
-      "explanation": "We must copy the latest reading from the sensor into the variable distance_cm so that the IF test uses the current value. In TTC pseudocode, sensor values are written in square brackets, like [distance sensor reading].",
+      "explanation": "Copy the valid current distance reading into distance_cm before testing it. This is an external sensor or extension value, not a built-in micro:bit sensor block.",
       "difficulty": "medium",
       "hint": "Which line brings information from the sensor into the variable we are testing?"
     },
@@ -2253,7 +2260,7 @@
     },
     {
       "id": "w11-q11",
-      "question": "Match each comparison to a value that makes it true.",
+      "question": "Match each comparison to a value that makes it true. Use each value exactly once.",
       "type": "drag-drop",
       "terms": [
         "d < 10",
@@ -2282,7 +2289,7 @@
       "question": "Pseudocode — how many increments of 'count' variable happen in total?",
       "type": "multiple-choice",
       "codeLabel": "Pseudocode",
-      "code": "SET count TO 0\nSET readings TO [5, 18, 22, 8, 40]\nFOR EACH r IN readings DO\n    IF r < 20 THEN\n        CHANGE count BY 1\n    END IF\nEND\nSHOW NUMBER count",
+      "code": "SET count TO 0\nSET readings TO [5, 18, 22, 8, 40]\nFOR EACH r IN readings DO\n    IF r < 20 THEN\n        CHANGE count BY 1\n    END IF\nEND FOR\nSHOW NUMBER count",
       "options": [
         "1",
         "2",
