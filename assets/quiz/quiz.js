@@ -23,6 +23,10 @@
   const state = {
     weeks: {},
     currentWeek: null,
+    mode: 'weeks',
+    topics: null,
+    topicSession: null,
+    topicSettings: {topic:'all',skill:'all',length:'12'},
     idx: 0,
     score: 0,
     selected: null,     // MCQ selected index
@@ -204,6 +208,239 @@
     return p.get(name);
   }
 
+
+  // ---------- topic-based practice: same bank, separate metadata ----------
+  const skillLabels = {
+    knowledge:'Knowledge', 'trace/predict':'Trace / predict', debug:'Debug',
+    arrange:'Arrange', modify:'Modify', complete:'Complete', match:'Match',
+    'output-drawing':'Draw output'
+  };
+  let topicLoad = null;
+
+  function currentSet(){
+    return state.mode==='topics' ? state.topicSession : state.weeks[state.currentWeek];
+  }
+
+  async function loadTopicData(){
+    if (state.topics) return state.topics;
+    if (topicLoad) return topicLoad;
+    topicLoad = (async()=>{
+      const paths=['/assets/quiz/topic-index.json','/assets/quiz/topic-questions.json'];
+      const docs=await Promise.all(paths.map(async path=>{
+        const response=await fetch(path,{cache:'no-store'});
+        if (!response.ok) throw new Error('Could not load topic practice');
+        return response.json();
+      }));
+      const [index,extension]=docs;
+      if (index.version!==1 || extension.version!==1 || !Array.isArray(index.groups) || !Array.isArray(extension.questions))
+        throw new Error('Unsupported topic index');
+      const topicList=index.groups.flatMap(g=>g.topics);
+      const topics=new Map(topicList.map(t=>[t.id,t]));
+      if (topics.size!==topicList.length) throw new Error('Duplicate topic');
+      const allQuestions=new Map(), available=[];
+      for (const [week,w] of Object.entries(state.weeks)){
+        for (const q of w.questions){
+          if (allQuestions.has(q.id)) throw new Error('Duplicate question ID');
+          allQuestions.set(q.id,q);
+          if (!w.locked) available.push({q,origin:'Week '+week});
+        }
+      }
+      for (const raw of extension.questions){
+        const q=normalizeQuestion(raw);
+        if (!q.id || allQuestions.has(q.id)) throw new Error('Duplicate extension ID');
+        allQuestions.set(q.id,q);
+        available.push({q,origin:'CS extension'});
+      }
+      for(const id of allQuestions.keys()){
+        const m=index.questions?.[id];
+        if (!m || !topics.has(m.topic) || !skillLabels[m.skill] ||
+            (m.secondary||[]).some(t=>!topics.has(t)))
+          throw new Error('Missing or invalid metadata for '+id);
+      }
+      if (Object.keys(index.questions).length!==allQuestions.size)
+        throw new Error('Topic index does not match the question bank');
+      state.topics={groups:index.groups,topics,items:available.map(item=>({...item,meta:index.questions[item.q.id]}))};
+      return state.topics;
+    })();
+    try{return await topicLoad;} finally {topicLoad=null;}
+  }
+
+  function matchingItems(topic='all',skill='all'){
+    return state.topics.items.filter(item=>
+      (topic==='all'||item.meta.topic===topic||(item.meta.secondary||[]).includes(topic)) &&
+      (skill==='all'||item.meta.skill===skill));
+  }
+
+  function mixedPractice(items,max){
+    const ranks={easy:0,medium:1,'medium-hard':2,hard:3};
+    const sorted=[...items].sort((a,b)=>(ranks[a.meta.difficulty]??1)-(ranks[b.meta.difficulty]??1));
+    const buckets=new Map();
+    for(const item of sorted){
+      if (!buckets.has(item.meta.skill)) buckets.set(item.meta.skill,[]);
+      buckets.get(item.meta.skill).push(item);
+    }
+    const chosen=[];
+    while(chosen.length<max && Array.from(buckets.values()).some(bucket=>bucket.length)){
+      for(const bucket of buckets.values()){
+        if (bucket.length && chosen.length<max) chosen.push(bucket.shift());
+      }
+    }
+    return chosen;
+  }
+
+  function writePracticeURL(){
+    try {
+      const url=new URL(location.href);
+      if (state.mode==='topics'){
+        url.searchParams.delete('week');
+        url.searchParams.set('topic',state.topicSettings.topic);
+        url.searchParams.set('skill',state.topicSettings.skill);
+        url.searchParams.set('length',state.topicSettings.length);
+      } else {
+        url.searchParams.delete('topic');
+        url.searchParams.delete('skill');
+        url.searchParams.delete('length');
+        url.searchParams.set('week',state.currentWeek);
+      }
+      history.replaceState(null,'',url);
+    } catch(error){log('Practice URL unchanged',error);}
+  }
+
+  function startTopic(settings,container,updateURL=true){
+    const topic=state.topics.topics.has(settings.topic)?settings.topic:'all';
+    let skill=skillLabels[settings.skill]?settings.skill:'all';
+    let items=matchingItems(topic,skill);
+    if (!items.length){skill='all';items=matchingItems(topic);}
+    if (!items.length) return false;
+    const length=['8','12','all'].includes(settings.length)?settings.length:'12';
+    const max=length==='all'?items.length:Math.min(Number(length),items.length);
+    const selected=mixedPractice(items,max);
+    const title=topic==='all'?'Mixed topic practice':state.topics.topics.get(topic).label;
+    const summary=topic==='all'?'A mix of computing concepts and question formats.':state.topics.topics.get(topic).summary;
+    state.mode='topics';
+    state.topicSettings={topic,skill,length};
+    state.topicSession={title,description:summary+' '+selected.length+' of '+items.length+' available questions.',
+      questions:selected.map(item=>item.q),items:selected};
+    state.idx=0;state.score=0;state.selected=null;state.dragAnswers={};state.hintUsed=false;state.locked=false;
+    if(updateURL)writePracticeURL();
+    render(container);
+    return true;
+  }
+
+  function modeBar(card,container){
+    const bar=el('div','tqc-mode-bar');
+    bar.setAttribute('role','group');
+    bar.setAttribute('aria-label','Quiz practice mode');
+    const weekBtn=el('button','tqc-btn','By week');
+    const topicBtn=el('button','tqc-btn','By topic');
+    weekBtn.type=topicBtn.type='button';
+    weekBtn.setAttribute('aria-pressed',String(state.mode==='weeks'));
+    topicBtn.setAttribute('aria-pressed',String(state.mode==='topics'));
+    const status=el('span','tqc-mode-status');
+    status.setAttribute('role','status');
+    weekBtn.addEventListener('click',()=>{
+      if(state.mode!=='weeks')selectWeek(state.currentWeek,container);
+    });
+    topicBtn.addEventListener('click',async()=>{
+      if(state.mode==='topics')return;
+      topicBtn.disabled=true;
+      status.textContent='Loading topic index…';
+      try{
+        await loadTopicData();
+        if (bar.isConnected) startTopic(state.topicSettings,container);
+      }catch(error){
+        if(bar.isConnected)status.textContent='Topic practice is unavailable. You can still use every week.';
+        console.error(error);
+      }finally{topicBtn.disabled=false;}
+    });
+    bar.append(weekBtn,topicBtn,status);
+    card.appendChild(bar);
+  }
+
+  function topicControls(card,container){
+    const panel=el('div','tqc-topic-panel');
+    const title=el('h2','tqc-topic-heading','Computing learning pathway');
+    const note=el('p','tqc-topic-note','Choose a topic from the pathway, or mix all topics. The original weekly quizzes are still available.');
+    panel.append(title,note);
+    const fields=el('div','tqc-topic-fields');
+    function field(label,id){
+      const holder=el('div','tqc-topic-field');
+      const tag=el('label','');tag.textContent=label;tag.htmlFor=id;
+      const select=el('select','');select.id=id;holder.append(tag,select);fields.appendChild(holder);return select;
+    }
+    function option(parent,value,label){
+      const o=document.createElement('option');o.value=value;o.textContent=label;parent.appendChild(o);return o;
+    }
+    const topic=field('Topic','tqc-topic-select');
+    option(topic,'all','All topics ('+matchingItems().length+')');
+    for(const group of state.topics.groups){
+      const optGroup=document.createElement('optgroup');optGroup.label=group.title;
+      for(const t of group.topics){
+        const count=matchingItems(t.id).length;
+        const opt=option(optGroup,t.id,t.label+' ('+count+')');
+        opt.disabled=count===0;
+      }
+      topic.appendChild(optGroup);
+    }
+    topic.value=state.topicSettings.topic;
+    const skill=field('Question skill','tqc-skill-select');
+    const length=field('Practice length','tqc-length-select');
+    const start=el('button','tqc-btn tqc-topic-start','Start practice');
+    start.type='button';
+    const coverage=el('p','tqc-topic-coverage');
+    coverage.setAttribute('role','status');
+    function fillSkills(){
+      const previous=skill.value||state.topicSettings.skill;
+      skill.replaceChildren();
+      option(skill,'all','All skills');
+      const eligible=matchingItems(topic.value);
+      for(const [id,label] of Object.entries(skillLabels)){
+        const n=eligible.filter(x=>x.meta.skill===id).length;
+        if(n)option(skill,id,label+' ('+n+')');
+      }
+      skill.value=Array.from(skill.options).some(o=>o.value===previous)?previous:'all';
+      fillLengths();
+    }
+    function fillLengths(){
+      const previous=length.value||state.topicSettings.length;
+      const n=matchingItems(topic.value,skill.value).length;
+      length.replaceChildren();
+      if(n>=8)option(length,'8','8 questions');
+      if(n>=12)option(length,'12','12 questions');
+      option(length,'all','All '+n+' available');
+      length.value=Array.from(length.options).some(o=>o.value===previous)?previous:'all';
+      coverage.textContent=n+' questions available. '+(length.value==='all'?'Use all of them.':'Mixed skills where available. Choose All for the full set.');
+      start.disabled=n===0;
+    }
+    topic.addEventListener('change',fillSkills);
+    skill.addEventListener('change',fillLengths);
+    length.addEventListener('change',()=>{coverage.textContent=matchingItems(topic.value,skill.value).length+' questions available.';});
+    start.addEventListener('click',()=>startTopic({topic:topic.value,skill:skill.value,length:length.value},container));
+    panel.append(fields,coverage,start);
+    const pathway=el('details','tqc-pathway');
+    pathway.appendChild(el('summary','','Browse pathway and coverage'));
+    for(const group of state.topics.groups){
+      const section=el('div','tqc-pathway-group');
+      const h=el('h3','');h.textContent=group.title;section.appendChild(h);
+      for(const t of group.topics){
+        const count=matchingItems(t.id).length;
+        const b=el('button','tqc-btn tqc-pathway-topic');
+        b.type='button';
+        b.textContent=t.label+' · '+count;
+        b.disabled=!count;
+        b.title=t.summary;
+        b.addEventListener('click',()=>{topic.value=t.id;fillSkills();topic.focus();});
+        section.appendChild(b);
+      }
+      pathway.appendChild(section);
+    }
+    const ext=el('p','tqc-topic-note','CS extension is introductory enrichment for upper KS2 / early KS3, not a claim of full curriculum coverage. Testing & debugging includes cross-topic questions, so some counts overlap.');
+    pathway.appendChild(ext);
+    panel.appendChild(pathway);
+    card.appendChild(panel);
+    fillSkills();
+  }
+
   // ---------- render root ----------
   function render(container){
     container.innerHTML = '';
@@ -213,12 +450,15 @@
     // Header
     const header = el('div','tqc-header');
     header.appendChild(el('h1','tqc-title','Tech Tinker Club'));
-    header.appendChild(el('p','tqc-sub','Micro:bit learning adventures — choose a week!'));
+    header.appendChild(el('p','tqc-sub',state.mode==='topics'?'Micro:bit and computer science — practise by topic!':'Micro:bit learning adventures — choose a week!'));
     card.appendChild(header);
 
     // Insert the Instructions button (opens modal)
     addInstructionsButtonTo(header);
-
+    modeBar(card,container);
+    if(state.mode==='topics'){
+      topicControls(card,container);
+    }else{
    // Weeks bar – show all 14; greyed if locked or no questions
    const weeksBar = el('div','tqc-weeks');
    
@@ -244,11 +484,14 @@
    });
 
     card.appendChild(weeksBar);
+    }
 
-    // Week info (title/desc)
-    const w = state.weeks[state.currentWeek];
-    const info = el('div','tqc-info');
-    info.innerHTML = `<div><strong>${w.title}</strong></div><div>${w.description || ''}</div>`;
+    // Active week or topic exercise
+    const w = currentSet();
+    const info=el('div','tqc-info');
+    const infoTitle=el('strong','');infoTitle.textContent=w.title;
+    const infoText=el('div','');infoText.textContent=w.description||'';
+    info.append(infoTitle,infoText);
     card.appendChild(info);
 
     // Score strip
@@ -278,7 +521,7 @@
   }
 
   function pct(){
-    const w = state.weeks[state.currentWeek];
+    const w = currentSet();
     return Math.round(((state.idx+1)/w.questions.length)*100);
   }
 
@@ -632,7 +875,7 @@
 
   // ---------- render a question ----------
   function renderQuestion(){
-    const w = state.weeks[state.currentWeek];
+    const w = currentSet();
     const q = w.questions[state.idx];
 
     // reset per-question state
@@ -650,6 +893,12 @@
     const card = el('div','tqc-qcard');
 
     card.appendChild(el('div','tqc-qnum',`Question ${state.idx+1}`));
+    if(state.mode==='topics'){
+      const item=w.items[state.idx];
+      const tag=el('p','tqc-question-tag');
+      tag.textContent=item.origin+' · '+skillLabels[item.meta.skill]+' · '+item.meta.difficulty;
+      card.appendChild(tag);
+    }
     card.appendChild(el('div','tqc-qtext', q.question));
 
     if (q.code) appendProgram(card,q);
@@ -794,7 +1043,7 @@
   function submitAnswer(){
     if (state.locked) return; // block double submit
 
-    const w = state.weeks[state.currentWeek];
+    const w = currentSet();
     const q = w.questions[state.idx];
     let isCorrect = false;
 
@@ -922,8 +1171,10 @@
     });
   }
 
+  function escapeText(value){const e=el('span','');e.textContent=value;return e.innerHTML;}
+
   function renderFinal(){
-    const w = state.weeks[state.currentWeek];
+    const w = currentSet();
     const percent = Math.round((state.score / w.questions.length) * 100);
     let msg = '';
     if (percent >= 95) msg = "🏆 Phenomenal!";
@@ -937,13 +1188,13 @@
     const box = qs('#tqc-qwrap'); box.innerHTML = '';
     const card = el('div','tqc-final');
     card.innerHTML = `
-      <h2>🎉 ${w.title} Complete!</h2>
+      <h2>🎉 ${escapeText(w.title)} Complete!</h2>
       <div class="tqc-big">${percent}%</div>
       <p><strong>You got ${state.score} out of ${w.questions.length} correct.</strong></p>
       <p><strong>${msg}</strong></p>
       <div class="tqc-final-actions">
-        <button class="tqc-restart">Try This Week Again</button>
-        ${Number(state.currentWeek) < Math.max(...Object.keys(state.weeks).map(n=>Number(n)))
+        <button class="tqc-restart">${state.mode==='topics'?'Try This Topic Again':'Try This Week Again'}</button>
+        ${state.mode==='weeks' && Number(state.currentWeek) < Math.max(...Object.keys(state.weeks).map(n=>Number(n)))
           ? '<button class="tqc-next-week">Next Week →</button>' : ''}
       </div>
     `;
@@ -963,7 +1214,10 @@
 
   // ---------- select week ----------
   function selectWeek(weekKey, container){
+    const leavingTopics=state.mode==='topics';
+    state.mode='weeks';
     state.currentWeek = String(weekKey);
+    if(leavingTopics)writePracticeURL();
     state.idx = 0;
     state.score = 0;
     state.selected = null;
@@ -988,6 +1242,13 @@
       let initial = wkParam && state.weeks[wkParam] ? wkParam : weekKeys.find(k => state.weeks[k].questions.length > 0 && !state.weeks[k].locked);
       if (!initial) initial = weekKeys[0]; // fallback
       selectWeek(initial, container);
+      const requestedTopic=getParam('topic');
+      if(requestedTopic!==null){
+        try{
+          await loadTopicData();
+          startTopic({topic:requestedTopic,skill:getParam('skill')||'all',length:getParam('length')||'all'},container,false);
+        }catch(error){console.error(error);}
+      }
     } catch (e){
       console.error(e);
     }
