@@ -360,6 +360,7 @@ Before committing a new week’s quiz, go through this checklist:
 - [ ] Pseudocode follows TTC style (ALL CAPS keywords, `[sensor]` notation, etc.).  
 - [ ] Difficulty is roughly medium to medium‑hard; suitable for Year 4–6.  
 - [ ] Question wording is short and clear.
+- [ ] Use a concrete, age-appropriate physical or computing purpose when it helps explain the task. Prefer meaningful variable names tied to that purpose; avoid unnecessary abstract jargon or decorative storytelling.
 
 ### 10.3 Answer & Logic
 
