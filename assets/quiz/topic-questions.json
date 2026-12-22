@@ -876,7 +876,7 @@
       "type": "multiple-choice",
       "question": "A sports club stores four scores and wants to count those above a chosen qualifying score. What number will the micro:bit display when the program runs?",
       "code": "SET values TO [5, 1, 8, 4]\nFUNCTION count_high(threshold)\n    SET count TO 0\n    FOR EACH value IN values DO\n        IF value > threshold THEN\n            CHANGE count BY 1\n        END IF\n    END FOR\n    RETURN count\nEND FUNCTION\nSHOW NUMBER count_high(4)",
-      "makecode": "let values = [5,1,8,4]\nfunction count_high(threshold: number) {\n    let count = 0\n    for (let value of values) {\n        if (value > threshold) {\n            count += 1\n        }\n    }\n    return count\n}\nbasic.showNumber(count_high(4))",
+      "makecode": "let values = [5, 1, 8, 4]\nlet count = 0\nfunction count_high(threshold: number) {\n    count = 0\n    for (let value of values) {\n        if (value > threshold) {\n            count += 1\n        }\n    }\n    return count\n}\nbasic.showNumber(count_high(4))",
       "options": [
         "3",
         "4",
@@ -885,7 +885,7 @@
       ],
       "correct": 2,
       "hint": "Check each stored value against the condition inside the function, including an equal value.",
-      "explanation": "Only 5 and 8 exceed 4, so the function returns 2.",
+      "explanation": "Each function call starts by resetting count to 0. Only 5 and 8 exceed 4, so the function returns 2.",
       "preferredView": "blocks"
     },
     {
@@ -1059,16 +1059,16 @@
     {
       "id": "cs-q110",
       "type": "led-grid",
-      "question": "A student is using a micro:bit to count birds during a wildlife survey. Button A starts or pauses recording. When a bird is spotted, the student presses B; a bird is recorded only while counting is active. The display shows the birds recorded so far. After startup, press A, B, B, A, B, A, B, waiting for each click to finish. Tap all LEDs that will be lit at the end.",
+      "question": "A student is using a micro:bit to count birds during a wildlife survey. It starts paused with zero birds recorded. Button A starts or pauses recording. When a bird is spotted, the student presses B; a bird is recorded only while counting is active. After startup, press A, B, B, A, B, A, B, waiting for each click to finish. Tap all LEDs that will be lit at the end.",
       "code": "ON START\n    CLEAR SCREEN\n    SET counting TO FALSE\n    SET birds TO 0\nEND ON START\nWHEN BUTTON A PRESSED DO\n    SET counting TO NOT counting\nEND WHEN\nWHEN BUTTON B PRESSED DO\n    IF counting THEN\n        CHANGE birds BY 1\n    END IF\n    CLEAR SCREEN\n    SET x TO 0\n    WHILE x < birds DO\n        PLOT x 4\n        CHANGE x BY 1\n    END WHILE\nEND WHEN",
-      "makecode": "basic.clearScreen()\nlet counting = false\nlet birds = 0\ninput.onButtonPressed(Button.A, function () {\n    counting = !counting\n})\ninput.onButtonPressed(Button.B, function () {\n    if (counting) {\n        birds += 1\n    }\n    basic.clearScreen()\n    let x = 0\n    while (x < birds) {\n        led.plot(x, 4)\n        x += 1\n    }\n})",
+      "makecode": "let counting = false\nlet birds = 0\nlet x = 0\nbasic.clearScreen()\ncounting = false\nbirds = 0\ninput.onButtonPressed(Button.A, function () {\n    counting = !counting\n})\ninput.onButtonPressed(Button.B, function () {\n    if (counting) {\n        birds += 1\n    }\n    basic.clearScreen()\n    x = 0\n    while (x < birds) {\n        led.plot(x, 4)\n        x += 1\n    }\n})",
       "lit": [
         20,
         21,
         22
       ],
       "hint": "Trace whether counting is active and how many birds have been recorded after each click.",
-      "explanation": "The first A starts recording. The next two B clicks record two birds. The next A pauses recording, so the following B click is ignored. The last A resumes recording and the final B records a third bird. The display lights the first three LEDs along the bottom row: (0,4), (1,4) and (2,4).",
+      "explanation": "NOT flips the Boolean value: FALSE becomes TRUE and TRUE becomes FALSE. The first A starts recording, so the next two B clicks record two birds. The next A pauses recording, so B does not add a bird. The last A resumes recording and the final B adds the third bird. Each B redraws the display from x = 0, leaving LEDs (0,4), (1,4) and (2,4) lit.",
       "difficulty": "hard",
       "preferredView": "blocks"
     },
