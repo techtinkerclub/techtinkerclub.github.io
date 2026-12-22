@@ -251,8 +251,9 @@ Field: `hint`
 
 Hints must **not**:
 
-- Contain the full correct answer text verbatim.  
-- Give away the numerical result directly.
+- Contain the correct answer text or numerical result directly.
+- Repeat the required ordering, explicitly identify the correct branch/block, or complete the decisive trace.
+- Replace the thinking with the solution; direct attention to a method, not the result.
 
 ### 7.2 Explanations (mandatory)
 
@@ -306,7 +307,9 @@ Plus:
 - `pieces` and `correctOrder` for `order`.
 - `options`, `blockOptions`, `correct` for `block-choice`.
 - `lit`, `code`, `makecode` for `led-grid`.
-- Optional `codeLabel`, `code`, `makecode`, `definition`.
+- Optional `codeLabel`, `code`, `makecode`, `preferredView`, `definition`.
+
+`preferredView` is optional for questions with both `code` (TTC pseudocode) and `makecode` (native MakeCode source). Use `"pseudo"` when the exercise develops textual algorithm reading; use `"blocks"` when physical programming in MakeCode is the intended starting point. The initial view is set separately for that question; the learner can always toggle to its equivalent. Questions without the field retain the learner’s existing view preference. Never use a native equivalent if it would expose the answer or misrepresent an unverified extension.
 
 Do **not** introduce new fields unless the quiz engine is updated accordingly.
 
@@ -365,6 +368,12 @@ Before committing a new week’s quiz, go through this checklist:
 - [ ] All loops, conditions, and mappings have been traced manually to confirm the right answer.  
 - [ ] Arrays use 0‑based indexing consistently.  
 - [ ] No unreachable branches or logic that is too confusing for KS2.
+- [ ] A reviewer solves the question without access to the answer key, using only information visible to a learner before submission (including hints, block labels, diagrams, and alternatives).
+- [ ] The stem and pre-answer materials do not repeat the exact answer, spell out the required sequence, expose a missing-line completion, or otherwise eliminate the need to reason. Specify the observable goal, constraints, or test cases rather than narrating the solution. Keep appropriate introductory questions, but avoid copying tasks.
+- [ ] Ordering tasks admit exactly one required order under the stated assumptions; check all permutations or explicitly support all equivalent orders. Confirm other answer types likewise have one valid answer or an intentional complete set.
+- [ ] Distractors represent plausible mistakes, not giveaway wording, absurd options, or answer-length patterns. Check that another question or its pre-answer labels do not directly reveal the key in the same fixed exercise.
+- [ ] Native MakeCode blocks faithfully depict the given code or candidate only, never a completed solution in a missing-line prompt. Keep the parallel pseudocode. External sensor extensions require explicit hardware, package and unit assumptions and verification; do not invent built-in blocks.
+- [ ] Explanations that reveal the answer or worked reasoning remain visible only after submission.
 
 If all boxes are ticked, the quiz for that week is ready to use.
 
