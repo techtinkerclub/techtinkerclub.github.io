@@ -9,6 +9,7 @@ header:
   show_overlay_text: false
 ---
 
+<p style="text-align:center;margin:12px auto 0"><a href="/quiz/map/" class="tqc-btn" style="display:inline-block;text-decoration:none;color:#fff">🗺 Explore the Computing Realm</a></p>
 <div id="tqc-root"></div>
 <div id="tqc-debug" style="font:14px/1.45 system-ui, -apple-system, Segoe UI, Roboto, sans-serif; padding:10px; color:#600"></div>
 
