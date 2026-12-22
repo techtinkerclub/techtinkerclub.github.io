@@ -2420,7 +2420,7 @@
         {
           "id": "w13-q1",
           "type": "order",
-          "question": "Build a countdown message. On startup, display 7, keep it visible for one second, then make the display blank. Arrange the three blocks from top to bottom.",
+          "question": "Build a short number display. On startup, display 7, keep it visible for one second, then make the display blank. Arrange the three blocks from top to bottom.",
           "pieces": [
             {
               "id": "clear",
