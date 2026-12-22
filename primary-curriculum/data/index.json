@@ -1,0 +1,162 @@
+[
+  {
+    "id": "art-and-design",
+    "name": "Art and design",
+    "oldURL": "https://www.gov.uk/government/publications/national-curriculum-in-england-art-and-design-programmes-of-study",
+    "draftURL": "https://nationalcurriculum.uk/subjects/art-and-design/by-keystage/overview",
+    "summary": "Flexible KS1 sketchbook expectation and clearer progression in technical and creative skills.",
+    "rows": 13,
+    "reviewed": 1,
+    "oldRows": 7
+  },
+  {
+    "id": "citizenship",
+    "name": "Citizenship",
+    "oldURL": "https://www.gov.uk/government/publications/national-curriculum-in-england-citizenship-programmes-of-study",
+    "draftURL": "https://nationalcurriculum.uk/subjects/citizenship/by-keystage/overview",
+    "summary": "Proposed compulsory subject at KS1 and KS2, subject to Parliamentary approval. May be taught separately or through other subjects.",
+    "rows": 24,
+    "reviewed": 24,
+    "oldRows": 0
+  },
+  {
+    "id": "computing",
+    "name": "Computing",
+    "oldURL": "https://www.gov.uk/government/publications/national-curriculum-in-england-computing-programmes-of-study",
+    "draftURL": "https://nationalcurriculum.uk/subjects/computing/by-keystage/overview",
+    "summary": "More explicit digital literacy, AI at both primary key stages and data analysis at KS2.",
+    "rows": 41,
+    "reviewed": 22,
+    "oldRows": 13
+  },
+  {
+    "id": "design-and-technology",
+    "name": "Design and technology",
+    "oldURL": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study",
+    "draftURL": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/overview",
+    "summary": "More explicit iterative design, material choices and sustainability; fewer, deeper projects.",
+    "rows": 38,
+    "reviewed": 0,
+    "oldRows": 19
+  },
+  {
+    "id": "food-and-nutrition",
+    "name": "Food and nutrition",
+    "oldURL": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study",
+    "draftURL": "https://nationalcurriculum.uk/subjects/food-and-nutrition/by-keystage/overview",
+    "summary": "Distinct programme of study within D&T, with clearer food safety, cooking and nutrition progression.",
+    "rows": 29,
+    "reviewed": 3,
+    "oldRows": 5
+  },
+  {
+    "id": "english",
+    "name": "English",
+    "oldURL": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study",
+    "draftURL": "https://nationalcurriculum.uk/subjects/english/by-keystage/overview",
+    "summary": "Greater prominence of spoken communication, with drama embedded at primary; explicit foundational literacy and oracy.",
+    "rows": 110,
+    "reviewed": 0,
+    "oldRows": 153
+  },
+  {
+    "id": "geography",
+    "name": "Geography",
+    "oldURL": "https://www.gov.uk/government/publications/national-curriculum-in-england-geography-programmes-of-study",
+    "draftURL": "https://nationalcurriculum.uk/subjects/geography/by-keystage/overview",
+    "summary": "Reduced case-study requirements; clearer fieldwork, local geography and disciplinary knowledge.",
+    "rows": 29,
+    "reviewed": 0,
+    "oldRows": 19
+  },
+  {
+    "id": "history",
+    "name": "History",
+    "oldURL": "https://www.gov.uk/government/publications/national-curriculum-in-england-history-programmes-of-study",
+    "draftURL": "https://nationalcurriculum.uk/subjects/history/by-keystage/overview",
+    "summary": "KS2 content reorganised from nine headings into five; local history and disciplinary reasoning made more explicit.",
+    "rows": 17,
+    "reviewed": 3,
+    "oldRows": 13
+  },
+  {
+    "id": "languages",
+    "name": "Languages",
+    "oldURL": "https://www.gov.uk/government/publications/national-curriculum-in-england-languages-progammes-of-study",
+    "draftURL": "https://nationalcurriculum.uk/subjects/languages/by-keystage/overview",
+    "summary": "KS2 core phonics, vocabulary and grammar for French, German and Spanish; equivalent content for other languages.",
+    "rows": 175,
+    "reviewed": 0,
+    "oldRows": 12
+  },
+  {
+    "id": "mathematics",
+    "name": "Mathematics",
+    "oldURL": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study",
+    "draftURL": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/overview",
+    "summary": "Formal algebraic notation deferred to KS3; less Roman numeral emphasis; strengthened mental calculation and mathematical reasoning.",
+    "rows": 244,
+    "reviewed": 0,
+    "oldRows": 235
+  },
+  {
+    "id": "music",
+    "name": "Music",
+    "oldURL": "https://www.gov.uk/government/publications/national-curriculum-in-england-music-programmes-of-study",
+    "draftURL": "https://nationalcurriculum.uk/subjects/music/by-keystage/overview",
+    "summary": "Clearer progression and earlier connections between sound and symbol; stronger composition.",
+    "rows": 44,
+    "reviewed": 2,
+    "oldRows": 10
+  },
+  {
+    "id": "physical-education",
+    "name": "Physical education",
+    "oldURL": "https://www.gov.uk/government/publications/national-curriculum-in-england-physical-education-programmes-of-study",
+    "draftURL": "https://nationalcurriculum.uk/subjects/physical-education/by-keystage/overview",
+    "summary": "Three learning strands and four activity areas; greater emphasis on inclusive practical movement and water safety.",
+    "rows": 29,
+    "reviewed": 1,
+    "oldRows": 15
+  },
+  {
+    "id": "relationships-sex-and-health-education",
+    "name": "Relationships and health education",
+    "oldURL": "https://www.gov.uk/government/publications/relationships-education-relationships-and-sex-education-rse-and-health-education",
+    "draftURL": "https://nationalcurriculum.uk/subjects/relationships-sex-and-health-education/by-keystage/overview",
+    "summary": "The statutory guidance effective September 2026 remains authoritative. The digital prototype is a navigation aid, not a new 2028 RSHE requirement.",
+    "rows": 81,
+    "reviewed": 0,
+    "oldRows": 0
+  },
+  {
+    "id": "biology",
+    "name": "Science: Biology",
+    "oldURL": "https://www.gov.uk/government/publications/national-curriculum-in-england-science-programmes-of-study",
+    "draftURL": "https://nationalcurriculum.uk/subjects/biology/by-keystage/overview",
+    "summary": "Re-sequenced biological concepts and more explicit practical enquiry, within a separately organised science subject.",
+    "rows": 76,
+    "reviewed": 0,
+    "oldRows": 59
+  },
+  {
+    "id": "chemistry",
+    "name": "Science: Chemistry",
+    "oldURL": "https://www.gov.uk/government/publications/national-curriculum-in-england-science-programmes-of-study",
+    "draftURL": "https://nationalcurriculum.uk/subjects/chemistry/by-keystage/overview",
+    "summary": "Resequenced material concepts; proposed reduction of KS1 material-properties detail and KS2 comparison of rock types.",
+    "rows": 38,
+    "reviewed": 0,
+    "oldRows": 39
+  },
+  {
+    "id": "physics",
+    "name": "Science: Physics",
+    "oldURL": "https://www.gov.uk/government/publications/national-curriculum-in-england-science-programmes-of-study",
+    "draftURL": "https://nationalcurriculum.uk/subjects/physics/by-keystage/overview",
+    "summary": "Resequenced core physics and more explicit practical scientific enquiry.",
+    "rows": 47,
+    "reviewed": 0,
+    "oldRows": 58
+  }
+]
