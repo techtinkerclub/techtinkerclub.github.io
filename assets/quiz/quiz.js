@@ -17,7 +17,17 @@
   const log = (...a)=>console.debug('[TTC-QUIZ]', ...a);
 
   // Read JSON URL from <script data-questions="...">
-  const embedMode = new URLSearchParams(location.search).get('embed')==='1';
+  const quizParams=new URLSearchParams(location.search);
+  const embedMode = quizParams.get('embed')==='1';
+  const adventureRequested=quizParams.get('adventure')==='1';
+  const adventureId=quizParams.get('qid'), adventureToken=quizParams.get('attempt');
+  const adventureMode=(()=>{try{
+    const ref=new URL(document.referrer);
+    return adventureRequested&&embedMode&&window.parent!==window&&ref.origin===location.origin&&ref.pathname.replace(/\/$/,'')==='/quiz/adventure'&&
+      quizParams.get('module')==='m11'&&quizParams.get('activity')==='practice'&&quizParams.get('level')==='core'&&
+      ['w8-q1','cs-q111','cs-q112'].includes(adventureId)&&/^[A-Za-z0-9_-]{12,80}$/.test(adventureToken||'');
+  }catch{return false;}})();
+  const adventureMessage=(type,correct)=>{if(adventureMode)window.parent.postMessage({type,id:adventureId,attemptId:adventureToken,correct},location.origin);};
   if(embedMode)document.documentElement.classList.add('tqc-embed');
   const dataURL = document.currentScript.getAttribute('data-questions') || '/assets/quiz/questions.json';
 
@@ -407,13 +417,14 @@
   function startModule(settings,container,updateURL=true){
     const set=TTCModuleAssignments.assignment(state.modules,settings);
     if(!set)return false;
+    if(adventureMode){const chosen=set.chosen.find(e=>e.q.id===adventureId&&e.course.module==='m11'&&e.course.level==='core');if(!chosen)return false;set.chosen=[chosen];set.count=1;set.shortfall=0;set.currentSelected=1;}
     state.mode='modules';state.moduleSettings=set;state.moduleResults=[];
     const activity=TTCModuleAssignments.activities[set.activity].label;
     const scope=set.module.id==='m12'?'Cumulative taught modules.':set.activity==='practice'?'Current module only.':set.currentSelected+' current-module question(s); remaining questions are retrieval of earlier modules.';
-    const desc=scope+' '+set.chosen.length+' of '+set.count+' requested. '+(set.shortfall?'Shortfall: '+set.shortfall+'; no untaught questions added. ':'')+(set.level==='extension'?'Optional extension only.':'Core learning.');
+    const desc=adventureMode?'One core crystal challenge. Read the explanation before returning to the mine.':scope+' '+set.chosen.length+' of '+set.count+' requested. '+(set.shortfall?'Shortfall: '+set.shortfall+'; no untaught questions added. ':'')+(set.level==='extension'?'Optional extension only.':'Core learning.');
     state.moduleSession={title:set.module.id.toUpperCase()+' — '+set.module.title+' · '+activity,description:desc,questions:set.chosen.map(e=>e.q),items:set.chosen};
     state.idx=0;state.score=0;state.selected=null;state.dragAnswers={};state.hintUsed=false;state.locked=false;
-    if(updateURL){try{history.replaceState(null,'',TTCModuleAssignments.url({module:set.module.id,activity:set.activity,level:set.level,count:set.count,seed:set.seed},embedMode));}catch(e){log(e);}}
+    if(updateURL&&!adventureMode){try{history.replaceState(null,'',TTCModuleAssignments.url({module:set.module.id,activity:set.activity,level:set.level,count:set.count,seed:set.seed},embedMode));}catch(e){log(e);}}
     if(!set.chosen.length){
       container.replaceChildren();const card=el('div','tqc-card ttc-quiz');
       card.append(el('h2','',escapeText(state.moduleSession.title)),el('p','',escapeText(desc)));
@@ -1258,7 +1269,7 @@
         ${isCorrect ? '🎉 Correct!' : '❌ Not quite.'}
         ${exp}${defn}
         <div class="tqc-next-row">
-          ${state.idx < w.questions.length-1
+          ${adventureMode?(isCorrect?'<button class="tqc-next">Collect crystal →</button>':'<button class="tqc-next">Try again →</button>'):state.idx < w.questions.length-1
             ? '<button class="tqc-next">Next Question →</button>'
             : '<button class="tqc-next">See Final Score →</button>'}
         </div>
@@ -1266,7 +1277,9 @@
     `;
 
     const nextBtn = qs('.tqc-next', fb);
+    if(adventureMode)adventureMessage('ttc-adventure-result',isCorrect);
     nextBtn.addEventListener('click', ()=>{
+      if(adventureMode){adventureMessage('ttc-adventure-continue',isCorrect);return;}
       if (state.idx < w.questions.length-1){
         state.idx++;
         renderQuestion();
@@ -1351,11 +1364,13 @@
       let initial = wkParam && state.weeks[wkParam] ? wkParam : weekKeys.find(k => state.weeks[k].questions.length > 0 && !state.weeks[k].locked);
       if (!initial) initial = weekKeys[0]; // fallback
       state.currentWeek=String(initial);
+      if(adventureRequested&&!adventureMode){container.textContent='This crystal challenge must be opened from the Mine Adventure.';return;}
       const requestedModule=getParam('module');
       if(requestedModule!==null||getParam('view')==='modules'){
         try{
           await loadModuleData();
           if(requestedModule!==null&&startModule({module:requestedModule,activity:getParam('activity'),level:getParam('level'),count:getParam('count'),seed:getParam('seed')},container,false))return;
+          if(adventureMode){container.textContent='The requested crystal question is unavailable.';return;}
           showModuleCatalogue(container,false);return;
         }catch(error){console.error(error);if(embedMode){container.textContent='The requested module is unavailable. Open the quiz again or try later.';return;}}
       }

@@ -62,10 +62,20 @@ for(const m of catalog.modules)for(const activity of Object.keys(api.activities)
  if(activity==='practice'&&m.id!=='m12')assert.ok(a.chosen.every(e=>e.course.module===m.id));
  tests++;
 }
+const mineGen=(await import('../assets/quiz/mine-generator.js')).default||globalThis.TTCMine;
+assert.deepEqual([...mineGen.QUESTION_IDS].sort(),Object.entries(catalog.questions).filter(([,q])=>q.module==='m11'&&q.level==='core').map(([id])=>id).sort());
+for(let i=0;i<1000;i++){
+ const seed='mine-test-'+i,b=mineGen.generate(seed),c=mineGen.generate(seed);
+ assert.equal(mineGen.serial(b),mineGen.serial(c));assert.equal(mineGen.reachable(b).size,b.floors.size);
+ assert.equal(b.resources.length,3);assert.equal(new Set(b.resources.map(r=>r.id)).size,3);
+ assert.equal(new Set([b.start,b.exit,...b.resources].map(p=>mineGen.key(p.x,p.y))).size,5);
+ assert.ok([b.exit,...b.resources].every(p=>mineGen.path(b,b.start,p).length>0));assert.equal(b.connections.length,6);
+}
 const markup=read('_pages/quiz.md').replace(/^---[\s\S]*?---\s*/,'');
 const shell='<!doctype html><html><body><div class="masthead">Site navigation</div><div class="page__hero--overlay">Banner</div><main id="main"><article class="page__content">'+markup+'</article></main><footer class="page__footer">Footer</footer></body></html>';
 const server=http.createServer((req,res)=>{
  const p=new URL(req.url,'http://localhost').pathname;
+ if(p==='/quiz/adventure/'||p==='/quiz/adventure'){res.setHeader('Content-Type','text/html');res.end(read('quiz/adventure/index.html'));return;}
  if(p==='/quiz/'||p==='/quiz'){res.setHeader('Content-Type','text/html');res.end(shell);return;}
  if(!p.startsWith('/assets/quiz/')||p.includes('..')){res.statusCode=404;res.end('Not found');return;}
  try{res.setHeader('Content-Type',p.endsWith('.js')?'application/javascript':p.endsWith('.json')?'application/json':p.endsWith('.css')?'text/css':'text/html');res.end(fs.readFileSync('.'+p));}catch{res.statusCode=404;res.end();}
@@ -76,7 +86,7 @@ const browser=await chromium.launch({headless:true});
 const page=await browser.newPage({viewport:{width:390,height:780}});
 try {
  const open=async query=>{await page.goto(base+'/quiz/'+query,{waitUntil:'domcontentloaded'});};
- const check=async(sel,text)=>{await page.locator(sel).waitFor();assert.ok((await page.locator(sel).innerText()).includes(text),sel+' expected '+text);};
+ const check=async(sel,text)=>{await page.locator(sel).waitFor();await page.waitForFunction(({sel,text})=>document.querySelector(sel)?.innerText.includes(text),{sel,text});assert.ok((await page.locator(sel).innerText()).includes(text),sel+' expected '+text);};
  await open('?view=modules');await check('.tqc-module-catalogue','Teaching modules');assert.equal(await page.locator('#tqc-module-select option').count(),12);
  await page.selectOption('#tqc-module-select','m10');assert.ok((await page.locator('.tqc-module-detail').innerText()).includes('Radio and communicating systems'));
  const href=await page.locator('.tqc-module-activity a').nth(1).getAttribute('href');assert.ok(href.includes('module=m10')&&href.includes('activity=practice'));
@@ -95,5 +105,63 @@ try {
  await open('?week=2');await check('.tqc-qtext',clickCounter.question);await page.locator('.tqc-option').filter({hasText:/^2$/}).click();await page.locator('.tqc-submit').click();await check('#qscore','1');await check('#tqc-fb','Correct!');
  await open('?week=1');await check('.tqc-info',weekly['1'].title);await page.getByRole('button',{name:'By topic',exact:true}).click();await check('.tqc-topic-panel','Computing learning pathway');
  assert.equal(await page.getByRole('button',{name:'By module',exact:true}).count(),1);
+ // Real Mine Adventure fixture, same-origin quiz iframe and actual inputs.
+ await page.setViewportSize({width:1366,height:850});
+ const mineSeed='qa-mine-20261222',mineBoard=mineGen.generate(mineSeed);
+ await page.goto(base+'/quiz/adventure/?place=mine&seed='+mineSeed,{waitUntil:'domcontentloaded'});
+ await check('#seed-label',mineSeed);await check('#collected','0 / 3');
+ const local=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('ttc-mine-adventure-v1')));
+ const initial=await local();assert.equal(initial.x,mineBoard.start.x);assert.equal(initial.y,mineBoard.start.y);
+ assert.equal(await page.locator('#cave').isVisible(),true);
+ if(await page.locator('#full').isVisible()){await page.locator('#full').click();await page.waitForFunction(()=>document.fullscreenElement?.id==='mine');}
+ await page.locator('#guide').click();assert.equal(await page.locator('#guide').getAttribute('aria-pressed'),'true');
+ await page.screenshot({path:'mine-desktop.png'});
+ const walk=async target=>{
+   let state=await local(),route=mineGen.path(mineBoard,state,target);
+   for(let i=1;i<route.length;i++){let a=route[i-1],b=route[i];const d=mineGen.DIRS.findIndex(([dx,dy])=>b.x-a.x===dx&&b.y-a.y===dy);
+     await page.keyboard.press(['ArrowUp','ArrowRight','ArrowDown','ArrowLeft'][d]);
+     await page.waitForFunction(({x,y})=>{const p=JSON.parse(localStorage.getItem('ttc-mine-adventure-v1'));return p.x===x&&p.y===y},b,{timeout:3000});
+     if(await page.locator('#challenge').isVisible())break;
+   }
+ };
+ const challenge=page.frameLocator('#challenge-frame');
+ const solve=async (id,wrong=false)=>{
+   const q=items.find(e=>e.q.id===id).q;
+   await challenge.locator('.tqc-qtext').waitFor({timeout:12000});
+   assert.equal(await challenge.locator('.tqc-qtext').innerText(),q.question);
+   assert.equal(await challenge.locator('#qtot').innerText(),'1');
+   await challenge.locator('.tqc-option').nth(wrong?(q.correct+1)%q.options.length:q.correct).click();
+   await challenge.locator('.tqc-submit').click();
+   await challenge.locator('#tqc-fb').waitFor();
+   assert.ok((await challenge.locator('#tqc-fb').innerText()).includes(wrong?'Not quite':'Correct'));
+ };
+ const resourceOrder=[];
+ for(let i=0;i<3;i++){
+   let current=await local();
+   let target=mineBoard.resources.filter(r=>!resourceOrder.includes(r.id)).map(r=>({r,path:mineGen.path(mineBoard,current,r)})).sort((a,b)=>a.path.length-b.path.length)[0].r;
+   await walk(target);await page.locator('#challenge').waitFor();
+   let state=await local(),actual=mineBoard.resources.find(r=>r.x===state.x&&r.y===state.y);
+   assert.ok(actual&&!resourceOrder.includes(actual.id));
+   if(i===0){await solve(actual.id,true);await check('#collected','0 / 3');await check('#first-score','0 / 1');
+     await challenge.locator('.tqc-next').click();
+     await challenge.locator('.tqc-qcard').waitFor();await challenge.locator('.tqc-submit').waitFor();
+   }
+   await solve(actual.id);await check('#collected',(i+1)+' / 3');
+   if(i===0){await page.screenshot({path:'mine-crystal.png'});assert.equal((await local()).first[actual.id],false);}
+   await challenge.locator('.tqc-next').click();await page.locator('#challenge').waitFor({state:'hidden'});
+   resourceOrder.push(actual.id);
+   if(await page.locator('#full').isVisible())assert.equal(await page.evaluate(()=>document.fullscreenElement?.id),'mine');
+ }
+ await check('#first-score','2 / 3');await walk(mineBoard.exit);await page.locator('#finish').waitFor();await check('#finish-title','Mine completed!');
+ assert.equal((await local()).completed,true);
+ await page.locator('#finish-close').click();if(await page.evaluate(()=>!!document.fullscreenElement))await page.locator('#full').click();
+ await page.reload({waitUntil:'domcontentloaded'});await check('#collected','3 / 3');await check('#first-score','2 / 3');
+ // Narrow-screen actual browser layout and touch movement controls.
+ await page.setViewportSize({width:390,height:760});await page.goto(base+'/quiz/adventure/?seed=qa-mobile',{waitUntil:'domcontentloaded'});
+ await check('#seed-label','qa-mobile');assert.equal(await page.locator('#cave').isVisible(),true);
+ assert.ok(await page.locator('.dpad button').count()===4);assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+ await page.screenshot({path:'mine-mobile.png'});
+ await open('?module=m11&activity=practice&level=core&count=3&embed=1&adventure=1&qid=w8-q1&attempt=bad-token-12345');await check('#tqc-root','must be opened from the Mine Adventure');
+ console.log('MINE_QA: 1000 connected deterministic seeds; real keyboard routes, incorrect/retry and three actual module question submissions, fullscreen return, exit and local persistence, narrow layout, direct-embed rejection.');
  console.log('MODULE_QA: '+tests+' deterministic cases; live Chromium quiz navigation, 12 modules, assignment completion, thin pool, empty extension, checkpoint, legacy week/topic and revised ordinary-tap counter verified.');
 }finally{await browser.close();await new Promise(r=>server.close(r));}
