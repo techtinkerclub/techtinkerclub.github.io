@@ -1,0 +1,905 @@
+{
+  "version": 1,
+  "groups": [
+    {
+      "title": "1 · Foundations",
+      "topics": [
+        {
+          "id": "device",
+          "label": "Microcontrollers, input & output",
+          "summary": "Connect input, processing and output."
+        },
+        {
+          "id": "sequence",
+          "label": "Programs & sequencing",
+          "summary": "Arrange instructions in a working order."
+        },
+        {
+          "id": "variables",
+          "label": "Variables & calculations",
+          "summary": "Store, update and calculate values."
+        },
+        {
+          "id": "random",
+          "label": "Randomness & probability",
+          "summary": "Understand random decisions and outcomes."
+        }
+      ]
+    },
+    {
+      "title": "2 · Decisions",
+      "topics": [
+        {
+          "id": "logic",
+          "label": "Logic, conditions & comparisons",
+          "summary": "Use comparisons and Boolean conditions to choose behaviour."
+        }
+      ]
+    },
+    {
+      "title": "3 · Control",
+      "topics": [
+        {
+          "id": "events",
+          "label": "Events & execution",
+          "summary": "React to inputs and understand when code runs."
+        },
+        {
+          "id": "loops",
+          "label": "Repetition & iteration",
+          "summary": "Trace repeats, while and for loops."
+        },
+        {
+          "id": "timing",
+          "label": "Timing & speed",
+          "summary": "Reason about pauses and timing."
+        },
+        {
+          "id": "display",
+          "label": "LEDs, coordinates & sprites",
+          "summary": "Predict and change display behaviour."
+        }
+      ]
+    },
+    {
+      "title": "4 · Sensing",
+      "topics": [
+        {
+          "id": "sensors",
+          "label": "Sensors, thresholds & mapping",
+          "summary": "Read, assess and scale sensor data."
+        }
+      ]
+    },
+    {
+      "title": "5 · Larger programs",
+      "topics": [
+        {
+          "id": "functions",
+          "label": "Functions & parameters",
+          "summary": "Break programs into reusable parts."
+        },
+        {
+          "id": "arrays",
+          "label": "Arrays & iteration",
+          "summary": "Store and process collections."
+        },
+        {
+          "id": "radio",
+          "label": "Systems, radio & communication",
+          "summary": "Send information between devices and reason about messages."
+        }
+      ]
+    },
+    {
+      "title": "CS extension · Upper KS2 enrichment / early KS3",
+      "topics": [
+        {
+          "id": "algorithms",
+          "label": "Algorithms, decomposition & abstraction",
+          "summary": "Break down problems and keep the information that matters."
+        },
+        {
+          "id": "search-sort",
+          "label": "Search & sort algorithms",
+          "summary": "Trace simple searches and sorting passes."
+        },
+        {
+          "id": "data",
+          "label": "Data representation",
+          "summary": "Encode simple patterns as bits."
+        },
+        {
+          "id": "state",
+          "label": "State machines",
+          "summary": "Track and change the operating state."
+        },
+        {
+          "id": "testing",
+          "label": "Testing & debugging",
+          "summary": "Identify mistakes, verify behaviour and use a simulator.",
+          "crossTopic": true
+        }
+      ]
+    }
+  ],
+  "questions": {
+    "w1-q1": {
+      "topic": "device",
+      "skill": "knowledge",
+      "difficulty": "medium"
+    },
+    "w1-q2": {
+      "topic": "device",
+      "skill": "knowledge",
+      "difficulty": "hard"
+    },
+    "w1-q3": {
+      "topic": "events",
+      "skill": "trace/predict",
+      "difficulty": "medium-hard"
+    },
+    "w1-q4": {
+      "topic": "loops",
+      "skill": "trace/predict",
+      "difficulty": "medium-hard"
+    },
+    "w1-q5": {
+      "topic": "device",
+      "skill": "knowledge",
+      "difficulty": "medium-hard"
+    },
+    "w1-q6": {
+      "topic": "device",
+      "skill": "match",
+      "difficulty": "medium"
+    },
+    "w1-q7": {
+      "topic": "testing",
+      "skill": "knowledge",
+      "difficulty": "medium-hard"
+    },
+    "w1-q8": {
+      "topic": "events",
+      "skill": "knowledge",
+      "difficulty": "hard"
+    },
+    "w1-q9": {
+      "topic": "sequence",
+      "skill": "knowledge",
+      "difficulty": "hard"
+    },
+    "w1-q10": {
+      "topic": "device",
+      "skill": "debug",
+      "difficulty": "hard",
+      "secondary": [
+        "testing"
+      ]
+    },
+    "w1-q11": {
+      "topic": "device",
+      "skill": "knowledge",
+      "difficulty": "hard"
+    },
+    "w1-q12": {
+      "topic": "loops",
+      "skill": "knowledge",
+      "difficulty": "medium"
+    },
+    "w2-q1": {
+      "topic": "events",
+      "skill": "knowledge",
+      "difficulty": "medium"
+    },
+    "w2-q2": {
+      "topic": "random",
+      "skill": "knowledge",
+      "difficulty": "easy"
+    },
+    "w2-q3": {
+      "topic": "events",
+      "skill": "knowledge",
+      "difficulty": "easy"
+    },
+    "w2-q4": {
+      "topic": "random",
+      "skill": "trace/predict",
+      "difficulty": "medium-hard"
+    },
+    "w2-q5": {
+      "topic": "random",
+      "skill": "knowledge",
+      "difficulty": "medium"
+    },
+    "w2-q6": {
+      "topic": "random",
+      "skill": "trace/predict",
+      "difficulty": "medium"
+    },
+    "w2-q7": {
+      "topic": "events",
+      "skill": "knowledge",
+      "difficulty": "medium"
+    },
+    "w2-q8": {
+      "topic": "events",
+      "skill": "match",
+      "difficulty": "medium"
+    },
+    "w2-q9": {
+      "topic": "random",
+      "skill": "trace/predict",
+      "difficulty": "medium-hard"
+    },
+    "w2-q10": {
+      "topic": "random",
+      "skill": "trace/predict",
+      "difficulty": "hard"
+    },
+    "w2-q11": {
+      "topic": "random",
+      "skill": "trace/predict",
+      "difficulty": "hard"
+    },
+    "w2-q12": {
+      "topic": "variables",
+      "skill": "trace/predict",
+      "difficulty": "hard"
+    },
+    "w3-q1": {
+      "topic": "logic",
+      "skill": "knowledge",
+      "difficulty": "easy"
+    },
+    "w3-q2": {
+      "topic": "logic",
+      "skill": "trace/predict",
+      "difficulty": "hard"
+    },
+    "w3-q3": {
+      "topic": "logic",
+      "skill": "knowledge",
+      "difficulty": "medium-hard"
+    },
+    "w3-q4": {
+      "topic": "logic",
+      "skill": "trace/predict",
+      "difficulty": "medium"
+    },
+    "w3-q5": {
+      "topic": "logic",
+      "skill": "trace/predict",
+      "difficulty": "medium"
+    },
+    "w3-q6": {
+      "topic": "random",
+      "skill": "knowledge",
+      "difficulty": "medium"
+    },
+    "w3-q7": {
+      "topic": "logic",
+      "skill": "complete",
+      "difficulty": "medium"
+    },
+    "w3-q8": {
+      "topic": "logic",
+      "skill": "match",
+      "difficulty": "medium"
+    },
+    "w3-q9": {
+      "topic": "logic",
+      "skill": "trace/predict",
+      "difficulty": "hard"
+    },
+    "w3-q10": {
+      "topic": "logic",
+      "skill": "trace/predict",
+      "difficulty": "hard"
+    },
+    "w3-q11": {
+      "topic": "logic",
+      "skill": "debug",
+      "difficulty": "hard",
+      "secondary": [
+        "testing"
+      ]
+    },
+    "w3-q12": {
+      "topic": "logic",
+      "skill": "trace/predict",
+      "difficulty": "hard"
+    },
+    "w4-q1": {
+      "topic": "variables",
+      "skill": "knowledge",
+      "difficulty": "medium"
+    },
+    "w4-q2": {
+      "topic": "variables",
+      "skill": "knowledge",
+      "difficulty": "easy"
+    },
+    "w4-q3": {
+      "topic": "sensors",
+      "skill": "knowledge",
+      "difficulty": "medium"
+    },
+    "w4-q4": {
+      "topic": "sensors",
+      "skill": "trace/predict",
+      "difficulty": "hard"
+    },
+    "w4-q5": {
+      "topic": "variables",
+      "skill": "trace/predict",
+      "difficulty": "medium"
+    },
+    "w4-q6": {
+      "topic": "variables",
+      "skill": "match",
+      "difficulty": "medium"
+    },
+    "w4-q7": {
+      "topic": "logic",
+      "skill": "trace/predict",
+      "difficulty": "medium"
+    },
+    "w4-q8": {
+      "topic": "sensors",
+      "skill": "complete",
+      "difficulty": "medium-hard"
+    },
+    "w4-q9": {
+      "topic": "sensors",
+      "skill": "knowledge",
+      "difficulty": "hard"
+    },
+    "w4-q10": {
+      "topic": "logic",
+      "skill": "complete",
+      "difficulty": "hard"
+    },
+    "w4-q11": {
+      "topic": "logic",
+      "skill": "debug",
+      "difficulty": "hard",
+      "secondary": [
+        "testing"
+      ]
+    },
+    "w4-q12": {
+      "topic": "variables",
+      "skill": "trace/predict",
+      "difficulty": "hard"
+    },
+    "w5-q1": {
+      "topic": "loops",
+      "skill": "knowledge",
+      "difficulty": "easy"
+    },
+    "w5-q2": {
+      "topic": "loops",
+      "skill": "knowledge",
+      "difficulty": "easy"
+    },
+    "w5-q3": {
+      "topic": "loops",
+      "skill": "knowledge",
+      "difficulty": "easy"
+    },
+    "w5-q4": {
+      "topic": "loops",
+      "skill": "trace/predict",
+      "difficulty": "medium-hard"
+    },
+    "w5-q5": {
+      "topic": "loops",
+      "skill": "trace/predict",
+      "difficulty": "medium"
+    },
+    "w5-q6": {
+      "topic": "timing",
+      "skill": "knowledge",
+      "difficulty": "medium"
+    },
+    "w5-q7": {
+      "topic": "display",
+      "skill": "trace/predict",
+      "difficulty": "medium-hard"
+    },
+    "w5-q8": {
+      "topic": "loops",
+      "skill": "match",
+      "difficulty": "medium-hard"
+    },
+    "w5-q9": {
+      "topic": "loops",
+      "skill": "trace/predict",
+      "difficulty": "hard"
+    },
+    "w5-q10": {
+      "topic": "timing",
+      "skill": "trace/predict",
+      "difficulty": "hard"
+    },
+    "w5-q11": {
+      "topic": "loops",
+      "skill": "trace/predict",
+      "difficulty": "hard"
+    },
+    "w5-q12": {
+      "topic": "timing",
+      "skill": "trace/predict",
+      "difficulty": "hard"
+    },
+    "w6-q1": {
+      "topic": "timing",
+      "skill": "trace/predict",
+      "difficulty": "medium"
+    },
+    "w6-q2": {
+      "topic": "display",
+      "skill": "trace/predict",
+      "difficulty": "medium"
+    },
+    "w6-q3": {
+      "topic": "variables",
+      "skill": "knowledge",
+      "difficulty": "medium"
+    },
+    "w6-q4": {
+      "topic": "display",
+      "skill": "trace/predict",
+      "difficulty": "hard"
+    },
+    "w6-q5": {
+      "topic": "logic",
+      "skill": "trace/predict",
+      "difficulty": "medium-hard"
+    },
+    "w6-q6": {
+      "topic": "loops",
+      "skill": "trace/predict",
+      "difficulty": "medium"
+    },
+    "w6-q7": {
+      "topic": "timing",
+      "skill": "trace/predict",
+      "difficulty": "hard"
+    },
+    "w6-q8": {
+      "topic": "display",
+      "skill": "trace/predict",
+      "difficulty": "easy"
+    },
+    "w6-q9": {
+      "topic": "display",
+      "skill": "trace/predict",
+      "difficulty": "hard"
+    },
+    "w6-q10": {
+      "topic": "loops",
+      "skill": "debug",
+      "difficulty": "medium",
+      "secondary": [
+        "testing"
+      ]
+    },
+    "w6-q11": {
+      "topic": "display",
+      "skill": "trace/predict",
+      "difficulty": "medium-hard"
+    },
+    "w6-q12": {
+      "topic": "logic",
+      "skill": "complete",
+      "difficulty": "medium"
+    },
+    "w7-q1": {
+      "topic": "functions",
+      "skill": "knowledge",
+      "difficulty": "medium-hard"
+    },
+    "w7-q2": {
+      "topic": "functions",
+      "skill": "trace/predict",
+      "difficulty": "medium-hard"
+    },
+    "w7-q3": {
+      "topic": "sensors",
+      "skill": "trace/predict",
+      "difficulty": "medium-hard"
+    },
+    "w7-q4": {
+      "topic": "sensors",
+      "skill": "trace/predict",
+      "difficulty": "medium"
+    },
+    "w7-q5": {
+      "topic": "variables",
+      "skill": "trace/predict",
+      "difficulty": "medium-hard"
+    },
+    "w7-q6": {
+      "topic": "variables",
+      "skill": "trace/predict",
+      "difficulty": "medium"
+    },
+    "w7-q7": {
+      "topic": "functions",
+      "skill": "trace/predict",
+      "difficulty": "medium"
+    },
+    "w7-q8": {
+      "topic": "timing",
+      "skill": "trace/predict",
+      "difficulty": "hard"
+    },
+    "w7-q9": {
+      "topic": "logic",
+      "skill": "trace/predict",
+      "difficulty": "medium"
+    },
+    "w7-q10": {
+      "topic": "loops",
+      "skill": "complete",
+      "difficulty": "medium"
+    },
+    "w7-q11": {
+      "topic": "sensors",
+      "skill": "trace/predict",
+      "difficulty": "medium"
+    },
+    "w7-q12": {
+      "topic": "events",
+      "skill": "debug",
+      "difficulty": "medium",
+      "secondary": [
+        "testing"
+      ]
+    },
+    "w8-q1": {
+      "topic": "radio",
+      "skill": "trace/predict",
+      "difficulty": "medium-hard"
+    },
+    "w8-q2": {
+      "topic": "radio",
+      "skill": "match",
+      "difficulty": "medium"
+    },
+    "w8-q3": {
+      "topic": "sensors",
+      "skill": "trace/predict",
+      "difficulty": "medium"
+    },
+    "w8-q4": {
+      "topic": "radio",
+      "skill": "trace/predict",
+      "difficulty": "medium"
+    },
+    "w8-q5": {
+      "topic": "timing",
+      "skill": "trace/predict",
+      "difficulty": "medium-hard"
+    },
+    "w8-q6": {
+      "topic": "device",
+      "skill": "match",
+      "difficulty": "medium"
+    },
+    "w8-q7": {
+      "topic": "display",
+      "skill": "trace/predict",
+      "difficulty": "medium-hard"
+    },
+    "w8-q8": {
+      "topic": "radio",
+      "skill": "trace/predict",
+      "difficulty": "medium"
+    },
+    "w8-q9": {
+      "topic": "logic",
+      "skill": "debug",
+      "difficulty": "hard",
+      "secondary": [
+        "testing"
+      ]
+    },
+    "w8-q10": {
+      "topic": "loops",
+      "skill": "trace/predict",
+      "difficulty": "hard"
+    },
+    "w8-q11": {
+      "topic": "functions",
+      "skill": "trace/predict",
+      "difficulty": "medium-hard"
+    },
+    "w8-q12": {
+      "topic": "sequence",
+      "skill": "match",
+      "difficulty": "medium"
+    },
+    "w9-q1": {
+      "topic": "radio",
+      "skill": "knowledge",
+      "difficulty": "medium-hard"
+    },
+    "w9-q2": {
+      "topic": "loops",
+      "skill": "trace/predict",
+      "difficulty": "medium-hard"
+    },
+    "w9-q3": {
+      "topic": "radio",
+      "skill": "match",
+      "difficulty": "medium-hard"
+    },
+    "w9-q4": {
+      "topic": "radio",
+      "skill": "trace/predict",
+      "difficulty": "medium-hard"
+    },
+    "w9-q5": {
+      "topic": "radio",
+      "skill": "knowledge",
+      "difficulty": "medium-hard"
+    },
+    "w9-q6": {
+      "topic": "variables",
+      "skill": "trace/predict",
+      "difficulty": "medium-hard"
+    },
+    "w9-q7": {
+      "topic": "sensors",
+      "skill": "trace/predict",
+      "difficulty": "medium-hard"
+    },
+    "w9-q8": {
+      "topic": "radio",
+      "skill": "knowledge",
+      "difficulty": "medium-hard"
+    },
+    "w9-q9": {
+      "topic": "radio",
+      "skill": "match",
+      "difficulty": "medium-hard"
+    },
+    "w9-q10": {
+      "topic": "logic",
+      "skill": "debug",
+      "difficulty": "medium-hard",
+      "secondary": [
+        "testing"
+      ]
+    },
+    "w9-q11": {
+      "topic": "variables",
+      "skill": "trace/predict",
+      "difficulty": "medium-hard"
+    },
+    "w9-q12": {
+      "topic": "display",
+      "skill": "trace/predict",
+      "difficulty": "medium-hard"
+    },
+    "w10-q1": {
+      "topic": "arrays",
+      "skill": "knowledge",
+      "difficulty": "medium"
+    },
+    "w10-q2": {
+      "topic": "arrays",
+      "skill": "knowledge",
+      "difficulty": "medium"
+    },
+    "w10-q3": {
+      "topic": "arrays",
+      "skill": "knowledge",
+      "difficulty": "medium"
+    },
+    "w10-q4": {
+      "topic": "arrays",
+      "skill": "trace/predict",
+      "difficulty": "medium-hard"
+    },
+    "w10-q5": {
+      "topic": "arrays",
+      "skill": "complete",
+      "difficulty": "medium"
+    },
+    "w10-q6": {
+      "topic": "arrays",
+      "skill": "trace/predict",
+      "difficulty": "medium"
+    },
+    "w10-q7": {
+      "topic": "loops",
+      "skill": "trace/predict",
+      "difficulty": "medium-hard"
+    },
+    "w10-q8": {
+      "topic": "arrays",
+      "skill": "complete",
+      "difficulty": "medium-hard"
+    },
+    "w10-q9": {
+      "topic": "arrays",
+      "skill": "complete",
+      "difficulty": "medium-hard"
+    },
+    "w10-q10": {
+      "topic": "sensors",
+      "skill": "knowledge",
+      "difficulty": "medium"
+    },
+    "w10-q11": {
+      "topic": "arrays",
+      "skill": "knowledge",
+      "difficulty": "medium"
+    },
+    "w10-q12": {
+      "topic": "arrays",
+      "skill": "trace/predict",
+      "difficulty": "medium"
+    },
+    "w11-q1": {
+      "topic": "sensors",
+      "skill": "knowledge",
+      "difficulty": "medium"
+    },
+    "w11-q2": {
+      "topic": "sensors",
+      "skill": "trace/predict",
+      "difficulty": "medium-hard"
+    },
+    "w11-q3": {
+      "topic": "sensors",
+      "skill": "trace/predict",
+      "difficulty": "medium"
+    },
+    "w11-q4": {
+      "topic": "sensors",
+      "skill": "complete",
+      "difficulty": "medium-hard"
+    },
+    "w11-q5": {
+      "topic": "sensors",
+      "skill": "knowledge",
+      "difficulty": "medium-hard"
+    },
+    "w11-q6": {
+      "topic": "sensors",
+      "skill": "match",
+      "difficulty": "medium"
+    },
+    "w11-q7": {
+      "topic": "sensors",
+      "skill": "trace/predict",
+      "difficulty": "medium-hard"
+    },
+    "w11-q8": {
+      "topic": "sensors",
+      "skill": "trace/predict",
+      "difficulty": "medium"
+    },
+    "w11-q9": {
+      "topic": "sensors",
+      "skill": "complete",
+      "difficulty": "medium"
+    },
+    "w11-q10": {
+      "topic": "sensors",
+      "skill": "knowledge",
+      "difficulty": "hard"
+    },
+    "w11-q11": {
+      "topic": "logic",
+      "skill": "match",
+      "difficulty": "medium"
+    },
+    "w11-q12": {
+      "topic": "sensors",
+      "skill": "trace/predict",
+      "difficulty": "medium-hard"
+    },
+    "w12-q1": {
+      "topic": "events",
+      "skill": "trace/predict",
+      "difficulty": "medium"
+    },
+    "w12-q2": {
+      "topic": "display",
+      "skill": "trace/predict",
+      "difficulty": "medium"
+    },
+    "w12-q3": {
+      "topic": "loops",
+      "skill": "trace/predict",
+      "difficulty": "medium"
+    },
+    "w12-q4": {
+      "topic": "sensors",
+      "skill": "trace/predict",
+      "difficulty": "medium"
+    },
+    "w12-q5": {
+      "topic": "display",
+      "skill": "debug",
+      "difficulty": "medium",
+      "secondary": [
+        "testing"
+      ]
+    },
+    "w12-q6": {
+      "topic": "loops",
+      "skill": "trace/predict",
+      "difficulty": "medium"
+    },
+    "w13-q1": {
+      "topic": "sequence",
+      "skill": "arrange",
+      "difficulty": "easy"
+    },
+    "w13-q2": {
+      "topic": "display",
+      "skill": "debug",
+      "difficulty": "medium",
+      "secondary": [
+        "testing"
+      ]
+    },
+    "w13-q3": {
+      "topic": "sequence",
+      "skill": "arrange",
+      "difficulty": "medium"
+    },
+    "w13-q4": {
+      "topic": "timing",
+      "skill": "modify",
+      "difficulty": "medium"
+    },
+    "w13-q5": {
+      "topic": "display",
+      "skill": "output-drawing",
+      "difficulty": "medium"
+    },
+    "w13-q6": {
+      "topic": "loops",
+      "skill": "modify",
+      "difficulty": "medium"
+    },
+    "cs-q1": {
+      "topic": "algorithms",
+      "skill": "knowledge",
+      "difficulty": "medium"
+    },
+    "cs-q2": {
+      "topic": "algorithms",
+      "skill": "knowledge",
+      "difficulty": "easy"
+    },
+    "cs-q3": {
+      "topic": "search-sort",
+      "skill": "trace/predict",
+      "difficulty": "medium-hard"
+    },
+    "cs-q4": {
+      "topic": "search-sort",
+      "skill": "trace/predict",
+      "difficulty": "medium-hard"
+    },
+    "cs-q5": {
+      "topic": "data",
+      "skill": "knowledge",
+      "difficulty": "easy"
+    },
+    "cs-q6": {
+      "topic": "state",
+      "skill": "trace/predict",
+      "difficulty": "medium"
+    }
+  }
+}
