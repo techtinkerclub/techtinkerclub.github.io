@@ -225,7 +225,7 @@
           "difficulty": "medium",
           "hint": "Think about how this event defines a normal tap, and do not count a continuous reading of the held button.",
           "code": "ON START\n    SET count TO 0\nEND ON START\nWHEN BUTTON A PRESSED DO\n    CHANGE count BY 1\nEND WHEN",
-          "makecode": "let count = 0\ninput.onButtonPressed(Button.A, function () {\n    count += 1\n})",
+          "makecode": "let count = 0\ncount = 0\ninput.onButtonPressed(Button.A, function () {\n    count += 1\n})",
           "preferredView": "pseudo"
         },
         {
@@ -1650,7 +1650,7 @@
           "explanation": "Follow c step by step: start 0 → loop 1: c = 2 → loop 2: c becomes 4, then resets to 1 → loop 3: c becomes 3 (no reset) → loop 4: c becomes 5, then resets to 1. Final c = 1.",
           "difficulty": "hard",
           "hint": "Record the frame number after every instruction, not just the change by 2.",
-          "makecode": "let c = 0\nfor (let index = 0; index < 4; index++) {\n    c += 2\n    if (c > 3) {\n        c = 1\n    }\n}\nbasic.showNumber(c)",
+          "makecode": "let c = 0\nc = 0\nfor (let index = 0; index < 4; index++) {\n    c += 2\n    if (c > 3) {\n        c = 1\n    }\n}\nbasic.showNumber(c)",
           "preferredView": "pseudo"
         },
         {
@@ -1734,7 +1734,7 @@
           "explanation": "clock starts at 0. Each loop adds 1. It stops when clock becomes 6, so it runs exactly 6 times.",
           "difficulty": "medium-hard",
           "hint": "Record clock after each completed pass and check whether the next pass starts.",
-          "makecode": "let clock = 0\nwhile (clock < 6) {\n    basic.pause(100)\n    clock += 1\n}",
+          "makecode": "let clock = 0\nclock = 0\nwhile (clock < 6) {\n    basic.pause(100)\n    clock += 1\n}",
           "preferredView": "pseudo"
         },
         {
@@ -1828,7 +1828,7 @@
           "explanation": "Values less than 60 are 45 and 30 → 2 increments. (70 and 60 are not counted.)",
           "difficulty": "medium-hard",
           "hint": "Check the condition separately for every reading, including the value exactly on the boundary.",
-          "makecode": "let counter = 0\nlet readings = [70, 45, 30, 60]\nfor (let r of readings) {\n    if (r < 60) {\n        counter += 1\n    }\n}\nbasic.showNumber(counter)",
+          "makecode": "let counter = 0\ncounter = 0\nlet readings = [70, 45, 30, 60]\nfor (let r of readings) {\n    if (r < 60) {\n        counter += 1\n    }\n}\nbasic.showNumber(counter)",
           "preferredView": "pseudo"
         },
         {
@@ -2044,7 +2044,7 @@
           "explanation": "i takes values 0, 1, 2, 3, 4. Even numbers have remainder 0 when divided by 2. The even values are 0, 2 and 4 → score increases 3 times.",
           "difficulty": "medium-hard",
           "hint": "Work out the result of the remainder calculation on each pass, then track the score.",
-          "makecode": "let score = 0\nfor (let i = 0; i <= 4; i++) {\n    if (i % 2 == 0) {\n        score += 1\n    }\n}\nbasic.showNumber(score)",
+          "makecode": "let score = 0\nscore = 0\nfor (let i = 0; i <= 4; i++) {\n    if (i % 2 == 0) {\n        score += 1\n    }\n}\nbasic.showNumber(score)",
           "preferredView": "pseudo"
         },
         {
@@ -2127,7 +2127,7 @@
           "explanation": "We add 2 + 4 + 6, giving a total of 12.",
           "difficulty": "medium",
           "hint": "Track total after each visit to the list.",
-          "makecode": "let arr = [2, 4, 6]\nlet total = 0\nfor (let n of arr) {\n    total += n\n}\nbasic.showNumber(total)",
+          "makecode": "let arr = [2, 4, 6]\nlet total = 0\ntotal = 0\nfor (let n of arr) {\n    total += n\n}\nbasic.showNumber(total)",
           "preferredView": "pseudo"
         }
       ]
@@ -2404,7 +2404,7 @@
           "difficulty": "medium",
           "question": "A game calculates a running bonus during startup. What number will the display eventually show?",
           "code": "ON START\n    SET total TO 0\n    FOR i FROM 0 TO 3 DO\n        SET total TO total + (i + 1)\n    END FOR\n    SHOW NUMBER total\nEND ON START",
-          "makecode": "let total = 0\nfor (let i = 0; i <= 3; i++) {\n    total = total + (i + 1)\n}\nbasic.showNumber(total)",
+          "makecode": "let total = 0\ntotal = 0\nfor (let i = 0; i <= 3; i++) {\n    total = total + (i + 1)\n}\nbasic.showNumber(total)",
           "options": [
             "4",
             "6",
@@ -2420,7 +2420,7 @@
           "id": "w12-q4",
           "type": "multiple-choice",
           "difficulty": "medium",
-          "question": "A classroom light monitor reads exactly 100 when button A is clicked. Which icon does its program show?",
+          "question": "A classroom light monitor is being tested in the simulator. Assume its light-level block returns exactly 100 when button A is clicked. Which icon does its program show?",
           "code": "WHEN BUTTON A PRESSED DO\n    IF [light level] > 100 THEN\n        SHOW ICON happy\n    ELSE\n        SHOW ICON sad\n    END IF\nEND WHEN",
           "makecode": "input.onButtonPressed(Button.A, function () {\n    if (input.lightLevel() > 100) {\n        basic.showIcon(IconNames.Happy)\n    } else {\n        basic.showIcon(IconNames.Sad)\n    }\n})",
           "options": [
