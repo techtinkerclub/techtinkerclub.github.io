@@ -2081,228 +2081,336 @@
       ]
     },
     "11": {
-  "title": "Week 11: Ultrasonic Sensors & Mapping",
-  "description": "Ultrasonic distance sensing, mapping and constrain, plus recap of variables, comparisons and loops.",
-  "locked": false,
-  "questions": [
-    {
-      "id": "w11-q1",
-      "question": "What does an ultrasonic sensor measure?",
-      "type": "multiple-choice",
-      "options": [
-        "Temperature of the room",
-        "Distance by timing an echo",
-        "Brightness of light in the area",
-        "How fast the micro:bit is shaking"
-      ],
-      "correct": 1,
-      "explanation": "An ultrasonic sensor measures how long a sound pulse takes to go out, bounce off an object, and come back. From that time, the program can calculate distance.",
-      "difficulty": "medium",
-      "hint": "Think of how bats use sound to locate things in the dark."
+      "title": "Week 11: Ultrasonic Sensors & Mapping",
+      "description": "Ultrasonic distance sensing, mapping and constrain, plus recap of variables, comparisons and loops.",
+      "locked": false,
+      "questions": [
+        {
+          "id": "w11-q1",
+          "question": "What does an ultrasonic sensor measure?",
+          "type": "multiple-choice",
+          "options": [
+            "Temperature of the room",
+            "Distance by timing an echo",
+            "Brightness of light in the area",
+            "How fast the micro:bit is shaking"
+          ],
+          "correct": 1,
+          "explanation": "An ultrasonic sensor measures how long a sound pulse takes to go out, bounce off an object, and come back. From that time, the program can calculate distance.",
+          "difficulty": "medium",
+          "hint": "Think of how bats use sound to locate things in the dark."
+        },
+        {
+          "id": "w11-q2",
+          "question": "In pseudocode, what does this block do?",
+          "type": "multiple-choice",
+          "codeLabel": "Pseudocode",
+          "code": "SET delay_ms TO MAP distance_cm FROM 10..300 TO 100..1000",
+          "options": [
+            "It copies distance_cm without changing it",
+            "It adds 100 to distance_cm",
+            "It checks whether distance_cm is between 100 and 1000",
+            "It converts the distance range into a new range of delay values"
+          ],
+          "correct": 3,
+          "explanation": "MAP scales 10–300 cm to the corresponding 100–1000 ms range. Values beyond the input limits can map outside the output range; use CONSTRAIN if strict bounds are needed.",
+          "difficulty": "medium-hard",
+          "hint": "Think: new range with the same proportion."
+        },
+        {
+          "id": "w11-q3",
+          "question": "Which statement about this pseudocode is true?",
+          "type": "multiple-choice",
+          "codeLabel": "Pseudocode",
+          "code": "SET x TO CONSTRAIN x BETWEEN 10 AND 100",
+          "options": [
+            "It keeps x inside the range 10 to 100",
+            "It randomly changes x on every loop",
+            "It only works when x is negative",
+            "It always sets x to 10, no matter what"
+          ],
+          "correct": 0,
+          "explanation": "CONSTRAIN forces the value to stay between a minimum and a maximum. If x is smaller than 10, it becomes 10; if bigger than 100, it becomes 100; otherwise it stays the same.",
+          "difficulty": "medium",
+          "hint": "Think of CONSTRAIN as squeezing a value into a safe range."
+        },
+        {
+          "id": "w11-q4",
+          "question": "Choose the condition that detects a valid distance reading of less than 20 cm.",
+          "type": "missing-line",
+          "codeLabel": "Pseudocode",
+          "code": "SET d TO [distance sensor reading cm]\nIF ____ THEN\n    SHOW TEXT \"Close!\"\nEND IF",
+          "options": [
+            "d < 20",
+            "d = 20 OR d = 30",
+            "d > 200 AND d < 10",
+            "REMAINDER OF d DIVIDED BY 2 = 0"
+          ],
+          "correct": 0,
+          "explanation": "The test d < 20 becomes true when the distance is less than 20 units (for example, centimetres), which is a good way to flag that something is very near.",
+          "difficulty": "medium-hard",
+          "hint": "Which condition means “nearer than a limit” rather than “bigger than a limit”?"
+        },
+        {
+          "id": "w11-q5",
+          "question": "When using an ultrasonic distance sensor in a program, why might you ignore readings where distance_cm is 0 or much bigger than the maximum range (for example, 300 cm)?",
+          "type": "multiple-choice",
+          "options": [
+            "Because 0 and very big numbers are always the safest values",
+            "Because the sensor can only send 0 or 300, nothing in between",
+            "Because ignoring them makes the sensor completely turn off",
+            "Because those readings often mean 'no echo' or 'out of range', not a real distance"
+          ],
+          "correct": 3,
+          "explanation": "Depending on the sensor and driver, these values can represent no echo or an out-of-range result. Check the sensor's specified valid range and error convention rather than assuming every 0 is valid.",
+          "difficulty": "medium-hard",
+          "hint": "Think about what happens if the sound never comes back to the sensor."
+        },
+        {
+          "id": "w11-q6",
+          "question": "Match each term to what it does in a program.",
+          "type": "drag-drop",
+          "terms": [
+            "mapping",
+            "constrain",
+            "variable",
+            "sensor"
+          ],
+          "definitions": [
+            "Converts one range to another",
+            "Keeps a value inside limits",
+            "Stores a changing value",
+            "Reads information from the environment"
+          ],
+          "correctMatches": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "explanation": "Mapping converts a value from one range into a matching value in another range; CONSTRAIN keeps a value between a minimum and a maximum; a variable stores a value that can change; a sensor reads data from the outside world.",
+          "difficulty": "medium",
+          "hint": "Think: who rescales values, who squeezes them into a safe zone, who remembers them, and who senses the world."
+        },
+        {
+          "id": "w11-q7",
+          "question": "Pseudocode — what number is shown?",
+          "type": "multiple-choice",
+          "codeLabel": "Pseudocode",
+          "code": "SET x TO 5\nSET y TO MAP x FROM 0..10 TO 0..100\nSHOW NUMBER y",
+          "options": [
+            "5",
+            "10",
+            "50",
+            "100"
+          ],
+          "correct": 2,
+          "explanation": "5 is halfway between 0 and 10, so the mapped value is halfway between 0 and 100 → 50.",
+          "difficulty": "medium-hard",
+          "hint": "MAP keeps the proportion the same."
+        },
+        {
+          "id": "w11-q8",
+          "question": "After constraining, what is the value of distance_cm?",
+          "type": "multiple-choice",
+          "codeLabel": "Pseudocode",
+          "code": "SET distance_cm TO 350\nSET distance_cm TO CONSTRAIN distance_cm BETWEEN 10 AND 300",
+          "options": [
+            "10",
+            "50",
+            "250",
+            "300"
+          ],
+          "correct": 3,
+          "explanation": "350 is above the maximum of 300, so the constrained value becomes 300.",
+          "difficulty": "medium",
+          "hint": "Values above the maximum boundary are clipped to that maximum."
+        },
+        {
+          "id": "w11-q9",
+          "question": "Which line correctly reads a sensor distance value into distance_cm before checking it?",
+          "type": "missing-line",
+          "codeLabel": "Pseudocode",
+          "code": "____\nIF distance_cm < 40 THEN\n    SHOW ICON skull\nEND IF",
+          "options": [
+            "SET distance_cm TO [distance sensor reading cm]",
+            "SET distance_cm TO [random number from 0 to 100]",
+            "SET [distance sensor reading cm] TO distance_cm",
+            "SET distance_cm TO distance_cm + 40"
+          ],
+          "correct": 0,
+          "explanation": "Copy the valid current distance reading into distance_cm before testing it. This is an external sensor or extension value, not a built-in micro:bit sensor block.",
+          "difficulty": "medium",
+          "hint": "Which line brings information from the sensor into the variable we are testing?"
+        },
+        {
+          "id": "w11-q10",
+          "question": "A program maps distance to LED brightness. Why is mapping needed here?",
+          "type": "multiple-choice",
+          "options": [
+            "Because the LED grid only accepts values from 0 to 9",
+            "Because mapping automatically plays sound at the same time",
+            "Because brightness uses a different value range than distance",
+            "Because mapping prevents the program from crashing"
+          ],
+          "correct": 2,
+          "explanation": "Distance is usually measured in centimetres, while LED brightness uses a range like 0–255. Mapping scales the distance values into a range that the brightness setting can use.",
+          "difficulty": "hard",
+          "hint": "Think about how a value measured in centimetres can be turned into a brightness level."
+        },
+        {
+          "id": "w11-q11",
+          "question": "Match each comparison to a value that makes it true. Use each value exactly once.",
+          "type": "drag-drop",
+          "terms": [
+            "d < 10",
+            "d = 30",
+            "d > 50",
+            "d ≠ 20"
+          ],
+          "definitions": [
+            "d is 3",
+            "d is 30",
+            "d is 60",
+            "d is 10"
+          ],
+          "correctMatches": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "explanation": "3 is less than 10; 30 equals 30; 60 is greater than 50; 10 is a value that is not 20.",
+          "difficulty": "medium",
+          "hint": "Try plugging each value into the comparison and see if it is true."
+        },
+        {
+          "id": "w11-q12",
+          "question": "Pseudocode — how many increments of 'count' variable happen in total?",
+          "type": "multiple-choice",
+          "codeLabel": "Pseudocode",
+          "code": "SET count TO 0\nSET readings TO [5, 18, 22, 8, 40]\nFOR EACH r IN readings DO\n    IF r < 20 THEN\n        CHANGE count BY 1\n    END IF\nEND FOR\nSHOW NUMBER count",
+          "options": [
+            "1",
+            "2",
+            "4",
+            "3"
+          ],
+          "correct": 3,
+          "explanation": "Values less than 20 are 5, 18 and 8. That makes three increments of count, so the final value shown is 3.",
+          "difficulty": "medium-hard",
+          "hint": "Only count readings that are strictly smaller than 20, not equal to 20."
+        }
+      ]
     },
-    {
-      "id": "w11-q2",
-      "question": "In pseudocode, what does this block do?",
-      "type": "multiple-choice",
-      "codeLabel": "Pseudocode",
-      "code": "SET delay_ms TO MAP distance_cm FROM 10..300 TO 100..1000",
-      "options": [
-        "It copies distance_cm without changing it",
-        "It adds 100 to distance_cm",
-        "It checks whether distance_cm is between 100 and 1000",
-        "It converts the distance range into a new range of delay values"
-      ],
-      "correct": 3,
-      "explanation": "MAP scales 10–300 cm to the corresponding 100–1000 ms range. Values beyond the input limits can map outside the output range; use CONSTRAIN if strict bounds are needed.",
-      "difficulty": "medium-hard",
-      "hint": "Think: new range with the same proportion."
-    },
-    {
-      "id": "w11-q3",
-      "question": "Which statement about this pseudocode is true?",
-      "type": "multiple-choice",
-      "codeLabel": "Pseudocode",
-      "code": "SET x TO CONSTRAIN x BETWEEN 10 AND 100",
-      "options": [
-        "It keeps x inside the range 10 to 100",
-        "It randomly changes x on every loop",
-        "It only works when x is negative",
-        "It always sets x to 10, no matter what"
-      ],
-      "correct": 0,
-      "explanation": "CONSTRAIN forces the value to stay between a minimum and a maximum. If x is smaller than 10, it becomes 10; if bigger than 100, it becomes 100; otherwise it stays the same.",
-      "difficulty": "medium",
-      "hint": "Think of CONSTRAIN as squeezing a value into a safe range."
-    },
-    {
-      "id": "w11-q4",
-      "question": "Choose the condition that detects a valid distance reading of less than 20 cm.",
-      "type": "missing-line",
-      "codeLabel": "Pseudocode",
-      "code": "SET d TO [distance sensor reading cm]\nIF ____ THEN\n    SHOW TEXT \"Close!\"\nEND IF",
-      "options": [
-        "d < 20",
-        "d = 20 OR d = 30",
-        "d > 200 AND d < 10",
-        "REMAINDER OF d DIVIDED BY 2 = 0"
-      ],
-      "correct": 0,
-      "explanation": "The test d < 20 becomes true when the distance is less than 20 units (for example, centimetres), which is a good way to flag that something is very near.",
-      "difficulty": "medium-hard",
-      "hint": "Which condition means “nearer than a limit” rather than “bigger than a limit”?"
-    },
-    {
-      "id": "w11-q5",
-      "question": "When using an ultrasonic distance sensor in a program, why might you ignore readings where distance_cm is 0 or much bigger than the maximum range (for example, 300 cm)?",
-      "type": "multiple-choice",
-      "options": [
-        "Because 0 and very big numbers are always the safest values",
-        "Because the sensor can only send 0 or 300, nothing in between",
-        "Because ignoring them makes the sensor completely turn off",
-        "Because those readings often mean 'no echo' or 'out of range', not a real distance"
-      ],
-      "correct": 3,
-      "explanation": "Depending on the sensor and driver, these values can represent no echo or an out-of-range result. Check the sensor's specified valid range and error convention rather than assuming every 0 is valid.",
-      "difficulty": "medium-hard",
-      "hint": "Think about what happens if the sound never comes back to the sensor."
-    },
-    {
-      "id": "w11-q6",
-      "question": "Match each term to what it does in a program.",
-      "type": "drag-drop",
-      "terms": [
-        "mapping",
-        "constrain",
-        "variable",
-        "sensor"
-      ],
-      "definitions": [
-        "Converts one range to another",
-        "Keeps a value inside limits",
-        "Stores a changing value",
-        "Reads information from the environment"
-      ],
-      "correctMatches": [
-        0,
-        1,
-        2,
-        3
-      ],
-      "explanation": "Mapping converts a value from one range into a matching value in another range; CONSTRAIN keeps a value between a minimum and a maximum; a variable stores a value that can change; a sensor reads data from the outside world.",
-      "difficulty": "medium",
-      "hint": "Think: who rescales values, who squeezes them into a safe zone, who remembers them, and who senses the world."
-    },
-    {
-      "id": "w11-q7",
-      "question": "Pseudocode — what number is shown?",
-      "type": "multiple-choice",
-      "codeLabel": "Pseudocode",
-      "code": "SET x TO 5\nSET y TO MAP x FROM 0..10 TO 0..100\nSHOW NUMBER y",
-      "options": [
-        "5",
-        "10",
-        "50",
-        "100"
-      ],
-      "correct": 2,
-      "explanation": "5 is halfway between 0 and 10, so the mapped value is halfway between 0 and 100 → 50.",
-      "difficulty": "medium-hard",
-      "hint": "MAP keeps the proportion the same."
-    },
-    {
-      "id": "w11-q8",
-      "question": "After constraining, what is the value of distance_cm?",
-      "type": "multiple-choice",
-      "codeLabel": "Pseudocode",
-      "code": "SET distance_cm TO 350\nSET distance_cm TO CONSTRAIN distance_cm BETWEEN 10 AND 300",
-      "options": [
-        "10",
-        "50",
-        "250",
-        "300"
-      ],
-      "correct": 3,
-      "explanation": "350 is above the maximum of 300, so the constrained value becomes 300.",
-      "difficulty": "medium",
-      "hint": "Values above the maximum boundary are clipped to that maximum."
-    },
-    {
-      "id": "w11-q9",
-      "question": "Which line correctly reads a sensor distance value into distance_cm before checking it?",
-      "type": "missing-line",
-      "codeLabel": "Pseudocode",
-      "code": "____\nIF distance_cm < 40 THEN\n    SHOW ICON skull\nEND IF",
-      "options": [
-        "SET distance_cm TO [distance sensor reading cm]",
-        "SET distance_cm TO [random number from 0 to 100]",
-        "SET [distance sensor reading cm] TO distance_cm",
-        "SET distance_cm TO distance_cm + 40"
-      ],
-      "correct": 0,
-      "explanation": "Copy the valid current distance reading into distance_cm before testing it. This is an external sensor or extension value, not a built-in micro:bit sensor block.",
-      "difficulty": "medium",
-      "hint": "Which line brings information from the sensor into the variable we are testing?"
-    },
-    {
-      "id": "w11-q10",
-      "question": "A program maps distance to LED brightness. Why is mapping needed here?",
-      "type": "multiple-choice",
-      "options": [
-        "Because the LED grid only accepts values from 0 to 9",
-        "Because mapping automatically plays sound at the same time",
-        "Because brightness uses a different value range than distance",
-        "Because mapping prevents the program from crashing"
-      ],
-      "correct": 2,
-      "explanation": "Distance is usually measured in centimetres, while LED brightness uses a range like 0–255. Mapping scales the distance values into a range that the brightness setting can use.",
-      "difficulty": "hard",
-      "hint": "Think about how a value measured in centimetres can be turned into a brightness level."
-    },
-    {
-      "id": "w11-q11",
-      "question": "Match each comparison to a value that makes it true. Use each value exactly once.",
-      "type": "drag-drop",
-      "terms": [
-        "d < 10",
-        "d = 30",
-        "d > 50",
-        "d ≠ 20"
-      ],
-      "definitions": [
-        "d is 3",
-        "d is 30",
-        "d is 60",
-        "d is 10"
-      ],
-      "correctMatches": [
-        0,
-        1,
-        2,
-        3
-      ],
-      "explanation": "3 is less than 10; 30 equals 30; 60 is greater than 50; 10 is a value that is not 20.",
-      "difficulty": "medium",
-      "hint": "Try plugging each value into the comparison and see if it is true."
-    },
-    {
-      "id": "w11-q12",
-      "question": "Pseudocode — how many increments of 'count' variable happen in total?",
-      "type": "multiple-choice",
-      "codeLabel": "Pseudocode",
-      "code": "SET count TO 0\nSET readings TO [5, 18, 22, 8, 40]\nFOR EACH r IN readings DO\n    IF r < 20 THEN\n        CHANGE count BY 1\n    END IF\nEND FOR\nSHOW NUMBER count",
-      "options": [
-        "1",
-        "2",
-        "4",
-        "3"
-      ],
-      "correct": 3,
-      "explanation": "Values less than 20 are 5, 18 and 8. That makes three increments of count, so the final value shown is 3.",
-      "difficulty": "medium-hard",
-      "hint": "Only count readings that are strictly smaller than 20, not equal to 20."
+    "12": {
+      "title": "Week 12: Program Detective (pilot)",
+      "description": "Read real MakeCode blocks, predict outputs, trace variables and spot bugs.",
+      "locked": false,
+      "questions": [
+        {
+          "id": "w12-q1",
+          "type": "multiple-choice",
+          "difficulty": "medium",
+          "question": "After startup finishes, button A is clicked twice, button B once, then button A once. Wait for each number to finish displaying before the next click. Which number is displayed at the end?",
+          "code": "ON START\n    SET score TO 1\n    SHOW NUMBER score\nEND ON START\nWHEN BUTTON A PRESSED DO\n    CHANGE score BY 2\n    SHOW NUMBER score\nEND WHEN\nWHEN BUTTON B PRESSED DO\n    SET score TO 1\n    SHOW NUMBER score\nEND WHEN",
+          "makecode": "let score = 1\nbasic.showNumber(score)\ninput.onButtonPressed(Button.A, function () {\n    score += 2\n    basic.showNumber(score)\n})\ninput.onButtonPressed(Button.B, function () {\n    score = 1\n    basic.showNumber(score)\n})",
+          "options": [
+            "3",
+            "5",
+            "7",
+            "1"
+          ],
+          "correct": 0,
+          "hint": "Follow the clicks in order. Button B resets the variable.",
+          "explanation": "The values are 1 at startup, then 3, 5, 1 and finally 3."
+        },
+        {
+          "id": "w12-q2",
+          "type": "multiple-choice",
+          "difficulty": "medium",
+          "question": "After startup completes, how many LEDs are lit?",
+          "code": "ON START\n    CLEAR SCREEN\n    FOR x FROM 0 TO 4 DO\n        PLOT x, 2\n    END FOR\nEND ON START",
+          "makecode": "basic.clearScreen()\nfor (let x = 0; x <= 4; x++) {\n    led.plot(x, 2)\n}",
+          "options": [
+            "4",
+            "10",
+            "5",
+            "1"
+          ],
+          "correct": 2,
+          "hint": "The loop includes both 0 and 4, and the row number stays the same.",
+          "explanation": "The five coordinates are (0,2), (1,2), (2,2), (3,2) and (4,2). They form the middle row."
+        },
+        {
+          "id": "w12-q3",
+          "type": "multiple-choice",
+          "difficulty": "medium",
+          "question": "What number will eventually scroll across the display?",
+          "code": "ON START\n    SET total TO 0\n    FOR i FROM 1 TO 4 DO\n        SET total TO total + i\n    END FOR\n    SHOW NUMBER total\nEND ON START",
+          "makecode": "let total = 0\nfor (let i = 1; i <= 4; i++) {\n    total = total + i\n}\nbasic.showNumber(total)",
+          "options": [
+            "4",
+            "6",
+            "16",
+            "10"
+          ],
+          "correct": 3,
+          "hint": "Add each loop value to the previous total.",
+          "explanation": "The total changes to 1, 3, 6 and 10. It is displayed only after the loop has finished."
+        },
+        {
+          "id": "w12-q4",
+          "type": "multiple-choice",
+          "difficulty": "medium",
+          "question": "The micro:bit reads light level 100 when button A is clicked. Which icon will it show?",
+          "code": "WHEN BUTTON A PRESSED DO\n    IF [light level] > 100 THEN\n        SHOW ICON happy\n    ELSE\n        SHOW ICON sad\n    END IF\nEND WHEN",
+          "makecode": "input.onButtonPressed(Button.A, function () {\n    if (input.lightLevel() > 100) {\n        basic.showIcon(IconNames.Happy)\n    } else {\n        basic.showIcon(IconNames.Sad)\n    }\n})",
+          "options": [
+            "Happy",
+            "Sad",
+            "Both",
+            "Neither"
+          ],
+          "correct": 1,
+          "hint": "Is 100 strictly greater than 100?",
+          "explanation": "The condition uses >, not ≥. At exactly 100, the condition is false and the else branch displays the sad icon."
+        },
+        {
+          "id": "w12-q5",
+          "type": "multiple-choice",
+          "difficulty": "medium",
+          "question": "The aim is to light exactly the four corner LEDs. Which statement best describes the mistake in this program?",
+          "code": "ON START\n    CLEAR SCREEN\n    PLOT 0, 0\n    PLOT 4, 0\n    PLOT 0, 4\n    PLOT 4, 3\nEND ON START",
+          "makecode": "basic.clearScreen()\nled.plot(0, 0)\nled.plot(4, 0)\nled.plot(0, 4)\nled.plot(4, 3)",
+          "options": [
+            "The first plot should be (1,1).",
+            "The final plot should be (4,4).",
+            "The clear screen block should go at the end.",
+            "The coordinates should run from 1 to 5."
+          ],
+          "correct": 1,
+          "hint": "On the 5 × 5 LED grid, x and y range from 0 to 4.",
+          "explanation": "The last LED is one row above the bottom-right corner. Plotting (4,4) completes the four corners."
+        },
+        {
+          "id": "w12-q6",
+          "type": "multiple-choice",
+          "difficulty": "medium",
+          "question": "How many times does the program play the C tone after button A is clicked once? Assume the program has finished starting and no further buttons are clicked.",
+          "code": "WHEN BUTTON A PRESSED DO\n    REPEAT 3 TIMES\n        PLAY TONE C FOR 1 beat\n        PLAY TONE D FOR 1 beat\n    END REPEAT\nEND WHEN",
+          "makecode": "input.onButtonPressed(Button.A, function () {\n    for (let index = 0; index < 3; index++) {\n        music.playTone(262, music.beat(BeatFraction.Whole))\n        music.playTone(294, music.beat(BeatFraction.Whole))\n    }\n})",
+          "options": [
+            "2",
+            "6",
+            "1",
+            "3"
+          ],
+          "correct": 3,
+          "hint": "Each repetition contains exactly one C and one D.",
+          "explanation": "The sequence is C, D, C, D, C, D. The C tone plays three times."
+        }
+      ]
     }
-  ]
-}
-
   }
 }
