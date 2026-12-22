@@ -42,6 +42,25 @@ function generate(seed){
 }
 function path(board,start,end){const src=key(start.x,start.y),dst=key(end.x,end.y);if(!board.floors.has(src)||!board.floors.has(dst))return[];let queue=[src],prev=new Map([[src,null]]);for(let i=0;i<queue.length;i++){const k=queue[i];if(k===dst)break;let[x,y]=k.split(',').map(Number);for(let[dx,dy]of DIRS){const n=key(x+dx,y+dy);if(board.floors.has(n)&&!prev.has(n)){prev.set(n,k);queue.push(n);}}}if(!prev.has(dst))return[];let result=[];for(let k=dst;k!==null;k=prev.get(k)){let[x,y]=k.split(',').map(Number);result.push({x,y});}return result.reverse();}
 function reachable(board){let seen=new Set([key(board.start.x,board.start.y)]),todo=[board.start];for(let i=0;i<todo.length;i++){const p=todo[i];for(const[dx,dy]of DIRS){const x=p.x+dx,y=p.y+dy,k=key(x,y);if(board.floors.has(k)&&!seen.has(k)){seen.add(k);todo.push({x,y});}}}return seen;}
+// Supercover-like line of sight across traversable cells. At a diagonal
+// corner both orthogonal neighbour cells must be open; walls stop vision.
+function lineOfSight(board,from,to){
+ let x=from.x,y=from.y,dx=Math.abs(to.x-x),dy=Math.abs(to.y-y),sx=x<to.x?1:-1,sy=y<to.y?1:-1,err=dx-dy;
+ if(!board.floors.has(key(x,y))||!board.floors.has(key(to.x,to.y)))return false;
+ while(x!==to.x||y!==to.y){
+  const e=2*err,ox=x,oy=y;
+  if(e>-dy){err-=dy;x+=sx;}if(e<dx){err+=dx;y+=sy;}
+  if(x!==ox&&y!==oy&&(!board.floors.has(key(x,oy))||!board.floors.has(key(ox,y))))return false;
+  if(!board.floors.has(key(x,y)))return false;
+ }
+ return true;
+}
+function visibility(board,from,radius=6){
+ const seen=new Set();for(let y=from.y-radius;y<=from.y+radius;y++)for(let x=from.x-radius;x<=from.x+radius;x++){
+  if((x-from.x)**2+(y-from.y)**2<=radius*radius&&lineOfSight(board,from,{x,y}))seen.add(key(x,y));
+ }
+ return seen;
+}
 function serial(board){return JSON.stringify({seed:board.seed,floors:[...board.floors],track:[...board.track].map(([k,v])=>[k,[...v]]),start:board.start,exit:board.exit,resources:board.resources,decor:board.decor});}
-return {generate,path,reachable,serial,key,DIRS,QUESTION_IDS};
+return {generate,path,reachable,lineOfSight,visibility,serial,key,DIRS,QUESTION_IDS};
 });
