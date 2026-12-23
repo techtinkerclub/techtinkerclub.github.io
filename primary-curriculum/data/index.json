@@ -114,10 +114,11 @@
     "name": "Physical education",
     "oldURL": "https://www.gov.uk/government/publications/national-curriculum-in-england-physical-education-programmes-of-study",
     "draftURL": "https://nationalcurriculum.uk/subjects/physical-education/by-keystage/overview",
-    "summary": "Three learning strands and four activity areas; greater emphasis on inclusive practical movement and water safety.",
+    "summary": "Three learning strands and four activity areas at each stage; explicit pupil leadership and active habits. KS2 water safety outcomes are specified in detail; current stroke range becomes proposed guidance.",
     "rows": 29,
-    "reviewed": 1,
-    "oldRows": 15
+    "reviewed": 29,
+    "oldRows": 15,
+    "auditedCurrent": 12
   },
   {
     "id": "relationships-sex-and-health-education",
