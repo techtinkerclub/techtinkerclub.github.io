@@ -7,6 +7,7 @@ on:
       - 'tools/hardware-world-qa.cjs'
       - 'tools/hardware-adventure-qa.cjs'
       - 'tools/hardware-processor-qa.cjs'
+      - 'tools/hardware-floor-qa.cjs'
       - '.github/workflows/hardware-world-qa.yml'
   workflow_dispatch:
 jobs:
@@ -19,6 +20,7 @@ jobs:
         with:
           node-version: '22'
       - run: node assets/quiz/hardware-world/validate-architecture.mjs
+      - run: node tools/hardware-floor-qa.cjs
       - run: npm install --no-save --no-package-lock playwright
       - run: npx playwright install chromium --with-deps
       - run: node tools/hardware-world-qa.cjs
@@ -29,3 +31,18 @@ jobs:
         with:
           name: hardware-world-visual-qa
           path: hardware-*.png
+
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hardware-pcb-art-review
+          path: |
+            hardware-play-first-1440.png
+            hardware-play-first-390.png
+            hardware-play-corridor-1440.png
+            hardware-wall-*-1440.png
+            hardware-processor-first-1440.png
+            hardware-processor-first-390.png
+            hardware-processor-first-768.png
+            hardware-processor-vault-room-*-1440.png
+            hardware-processor-vault-room-*-390.png
