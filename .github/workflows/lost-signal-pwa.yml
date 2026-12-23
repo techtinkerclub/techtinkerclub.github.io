@@ -1,0 +1,22 @@
+name: Lost Signal PWA QA
+on:
+  pull_request:
+    paths:
+      - 'quiz/lost-signal/**'
+      - 'assets/quiz/questions.json'
+      - '.github/workflows/lost-signal-pwa.yml'
+  push:
+    branches: [master]
+    paths:
+      - 'quiz/lost-signal/**'
+      - 'assets/quiz/questions.json'
+      - '.github/workflows/lost-signal-pwa.yml'
+jobs:
+  pwa-static:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node quiz/lost-signal/verify.mjs
