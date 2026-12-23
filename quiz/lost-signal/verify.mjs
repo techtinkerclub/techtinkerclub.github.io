@@ -2,9 +2,9 @@
 import fs from 'node:fs';import crypto from 'node:crypto';import path from 'node:path';import vm from 'node:vm';import assert from 'node:assert/strict';import {fileURLToPath} from 'node:url';
 const dir=path.dirname(fileURLToPath(import.meta.url)),root=path.join(dir,'../..');
 const read=x=>fs.readFileSync(path.join(dir,x),'utf8'),html=read('index.html'),sw=read('sw.js'),manifest=JSON.parse(read('manifest.webmanifest'));
-const gameFile=html.match(/src="\.\/(game-[a-f0-9]{12}\.js)"/)[1],game=read(gameFile),artFile=game.match(/fetch\('\.\/(art-[a-f0-9]{12}\.json)'\)/)[1],art=JSON.parse(read(artFile));
+const gameFile=html.match(/src="\.\/(game-[a-f0-9]{12}\.js)"/)[1],game=read(gameFile),artFile=game.match(/fetch\('\.\/(art-[a-f0-9]{12}\.json)'\)/)[1],dungeonFile=game.match(/fetch\('\.\/(dungeon-art-[a-f0-9]{12}\.json)'\)/)[1],art={...JSON.parse(read(artFile)),...JSON.parse(read(dungeonFile))};
 const hash=f=>crypto.createHash('sha256').update(fs.readFileSync(path.join(dir,f))).digest('hex').slice(0,12);
-assert.equal(gameFile,'game-'+hash(gameFile)+'.js');assert.equal(artFile,'art-'+hash(artFile)+'.json');
+assert.equal(gameFile,'game-'+hash(gameFile)+'.js');assert.equal(artFile,'art-'+hash(artFile)+'.json');assert.equal(dungeonFile,'dungeon-art-'+hash(dungeonFile)+'.json');
 const bankPath=process.env.TTC_CANONICAL_BANK||path.join(root,'assets/quiz/questions.json'),bank=JSON.parse(fs.readFileSync(bankPath,'utf8'));
 assert(html.includes('rel="manifest"')&&html.includes('apple-touch-icon')&&html.includes('src="./'+gameFile+'"'));assert(manifest.start_url==='./'&&manifest.scope==='./'&&manifest.display==='standalone');
 for(const s of manifest.icons){assert(fs.existsSync(path.join(dir,s.src)));if(s.type==='image/png'){const b=fs.readFileSync(path.join(dir,s.src));assert(b.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10])));const n=parseInt(s.sizes);assert.equal(b.readUInt32BE(16),n);assert.equal(b.readUInt32BE(20),n)}}
@@ -15,13 +15,25 @@ for (const scene of ['story-intro','story-restored']) {assert(game.includes("pic
 assert(html.includes('.story-frame img:only-child')&&html.includes('aspect-ratio:400/224'));assert(!game.includes("picture('rover_robot','Stranded rover')"));
 const routeSource=game.slice(game.indexOf('const ROUTES='),game.indexOf('const colors=',game.indexOf('const ROUTES=')));const logic={};vm.createContext(logic);vm.runInContext(routeSource+'this.ROUTES=ROUTES;this.evalRoute=evaluateRoute;',logic);
 for(const d of Object.values(logic.ROUTES)){assert(!logic.evalRoute(d,d.scramble).pass);assert(logic.evalRoute(d,d.masks.map(()=>0)).pass)}
+// Dungeon integrity: independently enumerate 4×4 Latin grids and prove each logical puzzle has one solution.
+const dp=JSON.parse(game.match(/const DUNGEON_PUZZLES=(.+?);\nconst DUNGEONS/)[1]),perms=[];
+function perm(a=[],left=[1,2,3,4]){if(!left.length){perms.push(a);return}for(const v of left)perm([...a,v],left.filter(x=>x!==v))}perm();
+function unique(p){let answers=[];function visit(rows){if(rows.length===4){let ok=p.engineId==='futoshiki'?p.hSigns.every((row,r)=>row.every((s,c)=>!s||(s==='<'?rows[r][c]<rows[r][c+1]:rows[r][c]>rows[r][c+1])))&&p.vSigns.every((row,r)=>row.every((s,c)=>!s||(s==='^'?rows[r][c]<rows[r+1][c]:rows[r][c]>rows[r+1][c]))):p.cages.every(c=>c.cells.reduce((sum,[r,x])=>sum+rows[r][x],0)===c.target);if(ok)answers.push(rows);return}let r=rows.length;for(let a of perms)if(a.every((n,c)=>(!p.displayGrid[r][c]||p.displayGrid[r][c]===n)&&!rows.some(row=>row[c]===n)))visit([...rows,a])}visit([]);assert.equal(answers.length,1);assert.deepEqual(answers[0],p.solutionGrid)}
+for(const p of Object.values(dp))unique(p);
+const cfg=JSON.parse(game.slice(game.indexOf('CFG=')+4,game.indexOf(',QUESTIONS=')));
+const obj=new Map(cfg.objects.filter(o=>o.id).map(o=>[o.id,o]));assert.equal(new Set(cfg.objects.filter(o=>o.id).map(o=>o.id)).size,cfg.objects.filter(o=>o.id).length);
+const blocked=new Set();for(const o of cfg.objects){for(let x=o.x;x<o.x+o.w;x++)for(let y=o.y;y<o.y+o.h;y++){assert(Object.hasOwn(cfg.floors,x+','+y),o.id+' outside floor');if(o.id!=='cache'&&!o.pickup)blocked.add(x+','+y)}}
+function reachable(start,closed){let seen=new Set([start.join(',')]),q=[start],gates=new Set(cfg.gates.filter(g=>closed.includes(g.id)).flatMap(g=>g.cells.map(c=>c.join(','))));for(let i=0;i<q.length;i++){let [x,y]=q[i];for(let [dx,dy]of [[0,1],[1,0],[0,-1],[-1,0]]){let a=x+dx,b=y+dy,k=a+','+b;if(Object.hasOwn(cfg.floors,k)&&!blocked.has(k)&&!gates.has(k)&&!seen.has(k)){seen.add(k);q.push([a,b])}}}return seen}
+function nearSet(s,o){for(let x=o.x-1;x<=o.x+o.w;x++)for(let y=o.y-1;y<=o.y+o.h;y++)if(Math.max(o.x-x,0,x-(o.x+o.w-1))+Math.max(o.y-y,0,y-(o.y+o.h-1))===1&&s.has(x+','+y))return true;return false}
+for(const [k,dy] of [['store',0],['archive',14]]){let start=[36,3+dy],both=[k+'Gate1',k+'Gate2'],first=reachable(start,both),second=reachable(start,[both[1]]),full=reachable(start,[]);assert(nearSet(first,obj.get(k+'Return'))&&nearSet(first,obj.get(k+'Parts'))&&nearSet(first,obj.get(k+'Conduit')));assert(!nearSet(first,obj.get(k+'Logic')));assert(nearSet(second,obj.get(k+'Logic'))&&!nearSet(second,obj.get(k+'Reward')));assert(nearSet(full,obj.get(k+'Reward'))&&full.size>=220);let b=cfg.bots.find(b=>b.id===k+'Bot');for(let i=0;i<b.path.length;i++){let [x,y]=b.path[i],[u,v]=b.path[(i+1)%b.path.length];assert.equal(Math.abs(x-u)+Math.abs(y-v),1);assert(second.has(x+','+y));}}
+
 const cacheContent=new Map(),handlers={},deleted=[],scope='https://techtinker.club/quiz/lost-signal/';let online=true;
 const cache={addAll:async requests=>{for(const r of requests){assert.equal(r.cache,'reload');cacheContent.set(r.url,'cached:'+r.url)}},put:async(r,x)=>cacheContent.set(r.url,x),match:async r=>cacheContent.get(typeof r==='string'?r:r.url)};
 const caches={open:async()=>cache,keys:async()=>['other-app-cache','ttc-lost-signal-old'],delete:async x=>{deleted.push(x);return true},match:async()=>{throw Error('Global cache lookup would mix releases')}};
 const swCtx={URL,Request,Set,Map,Promise,console,self:{registration:{scope},location:{origin:'https://techtinker.club'},addEventListener:(k,v)=>handlers[k]=v,skipWaiting:()=>{},clients:{claim:async()=>{}}},caches,fetch:async r=>{if(!online)throw Error('offline');return {ok:true,clone:()=>({ok:true})}}};
 vm.createContext(swCtx);vm.runInContext(sw,swCtx);
 let p;handlers.install({waitUntil:x=>p=x});await p;
-for(const file of [gameFile,artFile,'index.html'])assert(cacheContent.has(new URL(file,scope).href));
+for(const file of [gameFile,artFile,dungeonFile,'index.html'])assert(cacheContent.has(new URL(file,scope).href));
 assert(cacheContent.has('https://techtinker.club/assets/quiz/questions.json'));
 assert(!cacheContent.has(new URL('art.json',scope).href)&&!cacheContent.has(new URL('game.js',scope).href));
 // Old worker only intercepts its exact unversioned URLs. New names must bypass it.
@@ -29,6 +41,6 @@ const oldUrls=new Set(['./','./index.html','./game.js','./art.json','./manifest.
 assert(!oldUrls.has(new URL(gameFile,scope).href)&&!oldUrls.has(new URL(artFile,scope).href));
 handlers.activate({waitUntil:x=>p=x});await p;assert.deepEqual(deleted,['ttc-lost-signal-old']);
 function request(url,mode='cors'){let result;handlers.fetch({request:{url,method:'GET',mode},respondWith:x=>result=x});return result}
-online=false;assert.equal(await request(scope,'navigate'),'cached:'+scope+'index.html');assert.equal(await request('https://techtinker.club/assets/quiz/questions.json'),'cached:https://techtinker.club/assets/quiz/questions.json');assert.equal(await request(scope+artFile),'cached:'+scope+artFile);assert.equal(await request(scope+gameFile),'cached:'+scope+gameFile);
+online=false;assert.equal(await request(scope,'navigate'),'cached:'+scope+'index.html');assert.equal(await request('https://techtinker.club/assets/quiz/questions.json'),'cached:https://techtinker.club/assets/quiz/questions.json');assert.equal(await request(scope+artFile),'cached:'+scope+artFile);assert.equal(await request(scope+dungeonFile),'cached:'+scope+dungeonFile);assert.equal(await request(scope+gameFile),'cached:'+scope+gameFile);
 assert.equal(request(scope+'game.js'),undefined);assert.equal(request(scope+'art.json'),undefined);assert.equal(request('https://techtinker.club/quiz/'),undefined);
 console.log('PWA immutable build assets, old-worker bypass, scoped offline cache, manifest/icons, canonical question IDs, scene art and route repairs: PASS');
