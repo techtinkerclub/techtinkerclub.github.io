@@ -1,5 +1,5 @@
 'use strict';
-const PREFIX='ttc-lost-signal-', CACHE=PREFIX+'ff025467f42c';
+const PREFIX='ttc-lost-signal-', CACHE=PREFIX+'de41290368fb';
 const ASSETS=["./", "./index.html", "./game.js", "./art.json", "./manifest.webmanifest", "./icon.svg", "./icon-192.png", "./icon-512.png", "/assets/quiz/questions.json"], urls=new Set(ASSETS.map(s=>new URL(s,self.registration.scope).href));
 self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith(PREFIX)&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
