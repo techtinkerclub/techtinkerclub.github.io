@@ -52,6 +52,12 @@ The [micro:bit 2.2x hardware overview](https://tech.microbit.org/hardware/2-2-re
 
 Keep the board fixed. Each fictional wing reuses one of three blocked fixtures, one of three token positions and one of two gated shortcuts. Preserve the order of seed draws in plans() across updates so existing saves keep the same rooms and games. Older saves inherit a seed and get credit for completed challenges.
 
-Use Journal inside a wing to track a power cell, memory chip and control pad. Fit them at the cabinet, then match the three linked dials from left to right. Save the installation and unlock separately from local best scores. Each wing draws a different original game. Playing earns no mission XP.
+Use Journal inside a wing to track a power cell, memory chip and control pad. Fit them at the cabinet, then match the three linked dials from left to right. Save the installation and unlock separately from local best scores. Each wing draws a different original game. Winning the third stage earns a title-specific Retro Champion badge in the Journal and 75 mission XP once per cabinet per campaign. Replays improve the local best score.
 
-Before release, check all 18 placements per wing from the entrance with gates closed and opened in order. Check an older save inside a wing, a new campaign, offline reload, all three games with touch and keyboard, pause, restart and exit. Complete the main mission both with and without optional exploration.
+Before release, check all 18 placements per wing from the entrance with gates closed and opened in order. Check an older save inside a wing, a new campaign, offline reload, all six games with touch and keyboard, pause, restart and exit. Complete the main mission both with and without optional exploration.
+
+### Cartridge progression
+
+Keep the existing three title indices and RNG draw order. Saves with an arcade seed and no pool marker use the original pool of three. New campaigns use six. Never reroll a repaired cabinet. Keep stage clear counts per wing and derive XP from them, including after reload. Exit saves the best score and retains cleared stages. A new attempt starts at the first uncleared stage or the final stage for champions. Replay after victory starts at stage one.
+
+Use three lives per stage, an explicit Start and a visible target. Increase formation pressure, pursuer speed, debris density, brick targets, snake speed or crossing count. Test all 18 stages with ordinary inputs, lose and retry, reload offline, win again and check the same XP total. Confirm all 30 ordered title pairs can occur without changing the board.
