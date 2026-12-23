@@ -78,3 +78,25 @@ assert.equal(coll.suits.length,7);assert.equal(coll.pets.length,6);
 coll.skin='gold';coll.pet='comet';let re=wardrobeVM.normalise(normal(coll));assert.equal(re.skin,'gold');assert.equal(re.pet,'comet');assert.equal(wardrobeVM.earn(re,{}).length,0);
 assert(game.includes("ttc-lostsignal-wardrobe-v1")&&game.includes("petStep(from,t)")&&game.includes("companionPose(t)")&&game.includes("Wardrobe & companions")&&game.includes("Star Invaders")&&!game.includes("Comet Orchard"));
 console.log('Wardrobe achievement unlocks, no duplicate rewards, locked selection rejection, persisted collection and champion flags: PASS');
+
+// Exploration and updates: preserve hidden rooms, gates, migration, and the player's local data.
+const mapModel=game.slice(game.indexOf('// EXPLORATION MODEL START'),game.indexOf('// EXPLORATION MODEL END'));
+const mapVM={};vm.createContext(mapVM);
+vm.runInContext(mapModel+';this.fresh=newMap;this.restore=restoreMap;this.survey=surveyMap;this.corners=cornerPieces;',mapVM);
+const plain=x=>JSON.parse(JSON.stringify(x));
+const tileSet=new Set(['1,1','2,1','3,1','4,1','5,1','1,2','1,3','3,3','4,3']);
+const has=(x,y)=>tileSet.has(x+','+y),passed=(x,y)=>has(x,y)&&x!==3;
+let found=mapVM.survey([1,1],6,has,passed);
+assert(found.includes('3,1'));assert(!found.includes('4,1'));assert(!found.includes('3,3'));assert(found.includes('1,3'));
+found=mapVM.survey([1,1],2,has,has);assert(!found.includes('4,1'));
+let oldMap=mapVM.restore(null);assert(oldMap.legacy);assert.equal(oldMap.walked.length,0);
+assert.deepEqual(plain(mapVM.restore({seen:['1,1','1,1','-5,2','99,30'],walked:['2,1','1,1'],show:false,initialised:true})),{seen:['1,1','2,1'],walked:['2,1','1,1'],show:false,legacy:false,initialised:true});
+for(let room of cfg.rooms)for(let corner of mapVM.corners(room,(x,y)=>Object.hasOwn(cfg.floors,x+','+y)))assert(!Object.hasOwn(cfg.floors,corner.x+','+corner.y));
+const regRoom=cfg.rooms.find(r=>r.id==='reg');assert(mapVM.corners(regRoom,(x,y)=>Object.hasOwn(cfg.floors,x+','+y)).some(c=>c.x===29&&c.y===7));
+const releaseModel=game.slice(game.indexOf('// RELEASE DETECTION START'),game.indexOf('// RELEASE DETECTION END'));
+const releaseVM={};vm.createContext(releaseVM);vm.runInContext(releaseModel+';this.diff=releaseDiff;',releaseVM);
+assert.equal(releaseVM.diff(gameFile,html),'current');assert.equal(releaseVM.diff(gameFile,'<script src="./game-0123456789ab.js" defer></script>'),'game-0123456789ab.js');
+assert.equal(releaseVM.diff(gameFile,'<html><h1>Not available</h1></html>'),null);
+assert(html.includes('id="minimap"')&&html.includes('id="check-update"')&&html.includes('id="reload-update"'));
+assert(game.includes('drawJoinedCorners(c,CFG.rooms,k)')&&game.includes('discoverExploration();save();refreshMiniMap()'));
+console.log('Exploration: fog stops at locked gates, migration validates keys, corner joins never paint floor, explicit update detects immutable build: PASS');
