@@ -27,22 +27,31 @@ function generate(seed){
  let start=transform(rooms[0].c.x-2,rooms[0].c.y),tool=transform(rooms[0].c.x-1,rooms[0].c.y+2),probe=transform(rooms[5].c.x-2,rooms[5].c.y-1);
  let bots=[{id:'courier',type:'patrol',cells:[-1,0,1].map(j=>transform(rooms[1].c.x+2,rooms[1].c.y+j))},{id:'maintenance',type:'static',cells:[transform(rooms[5].c.x+1,rooms[5].c.y+1)]},{id:'sentry',type:'patrol',cells:[-2,-1,0,1,2].map(j=>transform(rooms[13].c.x+2,rooms[13].c.y+j))}];
  const reserved=new Set([start,tool,probe,...stations,...bots.flatMap(b=>b.cells)].map(p=>key(p.x,p.y)));
- const addDecor=(x,y,type)=>{let p=transform(x,y),k=key(p.x,p.y);if(floors.has(k)&&!reserved.has(k)&&!decor.some(d=>key(d.x,d.y)===k))decor.push({...p,type})};
- for(let r of rooms){const {x,y,w,h,c,id}=r;const kinds=({'board.usb':['diode','mlcc','qfn','resistor','testpad','inspection'],'board.interface':['transistor','diode','qfn','crystal','inspection','testpad'],'board.target':['qfn','mlcc','resistor','crystal','inspection','testpad'],'target.flash':['mlcc','resistor','qfn','mlcc','testpad','inspection'],'target.ram':['resistor','mlcc','qfn','resistor','inspection','testpad'],'target.cpu':['qfn','mlcc','resistor','qfn','testpad','inspection'],'target.gpio':['transistor','diode','mlcc','resistor','inspection','testpad'],'board.button_a':['resistor','diode','transistor','mlcc','testpad','inspection'],'board.leds':['diode','mlcc','transistor','resistor','testpad','inspection'],'game.scanner-vault':['diode','mlcc','qfn','resistor','testpad','inspection'],'game.jammer-dungeon':['transistor','diode','qfn','mlcc','inspection','testpad']})[id]||['diode','testpad','qfn','resistor','inspection','mlcc'];for(let [a,b,type] of [[x+1,y,kinds[0]],[x+w-2,y,kinds[1]],[x+1,y+h-1,kinds[2]],[x+w-2,y+h-1,kinds[3]],[x+1,y+2,kinds[4]],[x+w-2,y+h-3,kinds[5]]])addDecor(a,b,type);
-   if(id==='target.flash'){for(let a=-4;a<=4;a+=2){addDecor(c.x+a,c.y-3,'archive');addDecor(c.x+a,c.y+3,'archive')}}
-   else if(id==='target.ram'){for(let a=-3;a<=3;a+=2){addDecor(c.x-4,c.y+a,'bench');addDecor(c.x+a,c.y+4,'bench')}}
-   else if(id==='target.cpu'){for(let a of [-3,3])for(let b of [-3,3])addDecor(c.x+a,c.y+b,a===b?'die':'core');for(let a of [-2,2])addDecor(c.x+a,c.y-3,'inspection')}
-   else if(id==='board.leds'){for(let a of [-3,3])for(let b of [-2,2])addDecor(c.x+a,c.y+b,'display')}
-   else if(id==='game.scanner-vault'){for(let a of [-3,3])for(let b of [-2,2])addDecor(c.x+a,c.y+b,'display')}
-   else if(id==='game.jammer-dungeon'){for(let a of [-3,3])for(let b of [-3,3])addDecor(c.x+a,c.y+b,'core')}
-   else if(id==='game.exit-terminal'||id==='game.exit'){for(let a of [-2,2])for(let b of [-3,3])addDecor(c.x+a,c.y+b,'testpad')}
- }
  let b={width:W,height:H,seed:String(seed),floors,start,stations,rooms:rooms.map(r=>({...r,c:transform(r.c.x,r.c.y)})),tool,probe,bots,bot:bots[0].cells,decor,track,links:LINKS.map(([id,from,to,kind])=>({id,from,to,kind}))};
  const at=id=>stations.find(s=>s.id===id);
  for(let l of b.links){l.cells=mine.path(b,at(l.from),at(l.to));for(let i=1;i<l.cells.length;i++){let a=l.cells[i-1],c=l.cells[i],d=DIRS.findIndex(([x,y])=>c.x-a.x===x&&c.y-a.y===y);for(let [k,j]of [[key(a.x,a.y),d],[key(c.x,c.y),(d+2)%4]]){if(!track.has(k))track.set(k,new Map());let map=track.get(k);if(!map.has(j))map.set(j,new Set());map.get(j).add(l.id)}}}
  const lineGate=b.links.find(l=>l.id==='d.swd').cells;
  b.gate=lineGate.slice(2,-2).sort((a,c)=>Math.abs(lineGate.indexOf(a)-lineGate.length/2)-Math.abs(lineGate.indexOf(c)-lineGate.length/2)).find(p=>{let copy={...b,floors:new Set(floors)};copy.floors.delete(key(p.x,p.y));return !mine.path(copy,start,at('board.target')).length});
- if(!b.gate)throw Error('No valid access gate');const exitPath=mine.path(b,at('game.exit-terminal'),at('game.exit'));b.exitGate=exitPath.slice(2,-2).sort((a,c)=>Math.abs(exitPath.indexOf(a)-exitPath.length/2)-Math.abs(exitPath.indexOf(c)-exitPath.length/2)).find(p=>{let copy={...b,floors:new Set(floors)};copy.floors.delete(key(p.x,p.y));return !mine.path(copy,start,at('game.exit')).length});if(!b.exitGate)throw Error('No valid exit gate');return b;
+ if(!b.gate)throw Error('No valid access gate');const exitPath=mine.path(b,at('game.exit-terminal'),at('game.exit'));b.exitGate=exitPath.slice(2,-2).sort((a,c)=>Math.abs(exitPath.indexOf(a)-exitPath.length/2)-Math.abs(exitPath.indexOf(c)-exitPath.length/2)).find(p=>{let copy={...b,floors:new Set(floors)};copy.floors.delete(key(p.x,p.y));return !mine.path(copy,start,at('game.exit')).length});if(!b.exitGate)throw Error('No valid exit gate');
+ const die=[[-3,-3],[3,-3],[-3,3],[3,3]].map(([dx,dy])=>transform(rooms[6].c.x+dx,rooms[6].c.y+dy)).find(p=>floors.has(key(p.x,p.y))&&!reserved.has(key(p.x,p.y))&&!track.has(key(p.x,p.y))),dieOK=!!die,dieKey=dieOK?key(die.x,die.y):null;
+ const avoid=new Set([...reserved,key(b.gate.x,b.gate.y),key(b.exitGate.x,b.exitGate.y),...(dieOK?[dieKey]:[])]);
+ b.decor=base.mountBanks(rooms,transform,floors,avoid,track,id=>({
+ 'board.usb':['resistor','mlcc','diode','qfn','crystal','mlcc'],
+ 'board.interface':['qfn','crystal','mlcc','diode','transistor','resistor'],
+ 'board.target':['qfn','crystal','mlcc','resistor','mlcc','diode'],
+ 'target.bus':['qfn','resistor','mlcc','testpad','mlcc','resistor'],
+ 'target.flash':['qfn','mlcc','resistor','qfn','mlcc','resistor'],
+ 'target.ram':['qfn','resistor','mlcc','mlcc','qfn','resistor'],
+ 'target.cpu':['qfn','resistor','mlcc','qfn','mlcc','resistor'],
+ 'target.gpio':['transistor','diode','mlcc','resistor','transistor','mlcc'],
+ 'board.button_a':['resistor','diode','transistor','mlcc','resistor','testpad'],
+ 'board.leds':['diode','resistor','mlcc','transistor','mlcc','resistor'],
+ 'game.scanner-vault':['testpad','mlcc','diode','qfn','resistor','mlcc'],
+ 'game.jammer-dungeon':['transistor','diode','qfn','mlcc','resistor','transistor'],
+ 'game.exit-terminal':['testpad','resistor','mlcc','diode','resistor','mlcc'],
+ 'game.exit':['testpad','mlcc','resistor','diode','mlcc','resistor']
+ })[id]||['resistor','mlcc','diode','qfn','resistor','mlcc']);
+ if(dieOK)b.decor.push({...die,type:'die',bank:'target.cpu-die'});return b;
 }
 function walkBoard(board,open,exitOpen=false){if(open&&exitOpen)return board;let floors=new Set(board.floors);if(!open)floors.delete(key(board.gate.x,board.gate.y));if(!exitOpen)floors.delete(key(board.exitGate.x,board.exitGate.y));return{...board,floors}}
 function initial(){return {host:false,interface:false,target:false,flash:false,ram:false,cpu:false,button:false,display:false,archiveCache:false,ramCache:false,cpuCache:false,ioCache:false,exitControl:false,exit:false,completed:false}}

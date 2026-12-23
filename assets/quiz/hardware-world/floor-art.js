@@ -33,10 +33,53 @@ function paintTile(ctx,board,x,y,geometry,P,hash){
  const light=['#243638','#27393a','#293b3c','#26383a'][hash%4];ctx.fillStyle=light;ctx.fill();ctx.strokeStyle='#12262b';ctx.lineWidth=.7;ctx.stroke();
  // Stable subtle matte grain; no randomized, disconnected line textures.
  for(let i=0;i<3;i++){const ox=((hash>>>(i*6))%13-6)*.10,oy=((hash>>>(i*5+9))%13-6)*.10,p=P([2*x+ox,2*y+oy]);ctx.fillStyle=i===1?'#34464a':'#263b3e';ctx.fillRect(Math.round(p[0]),Math.round(p[1]),1,1);}
- // Fine muted copper under solder mask, clearly darker than live paths.
- const t=ornament(board,x,y);ctx.lineCap='round';for(const seg of t.lines){const a=P(seg[0]),b=P(seg[1]);stroke(ctx,a,b,'#192b2f',2.8);stroke(ctx,a,b,'#75684d',1.1);}
- for(const v of t.vias){const p=P(v);circle(ctx,p,2.6,'#83724f');circle(ctx,p,1.1,'#13272b')}
  ctx.restore();
+}
+function paintOrnament(ctx,board,x,y,P,layer){
+ const t=ornament(board,x,y);ctx.save();ctx.lineCap='round';
+ if(layer==='via'){for(const v of t.vias){const p=P(v);circle(ctx,p,2.6,'#83724f');circle(ctx,p,1.1,'#13272b')}}
+ else for(const seg of t.lines){const a=P(seg[0]),b=P(seg[1]);stroke(ctx,a,b,layer==='outline'?'#192b2f':'#75684d',layer==='outline'?2.8:1.1);}
+ ctx.restore();
+}
+// Every wall face, bonded foot, substrate cutaway and corner uses exactly
+// the same fractional projector as the neighboring floor polygon.
+function wallGeometry(edge,P){
+ const a=P(edge.a),b=P(edge.b),h=edge.height,inside={west:[1,0],north:[0,1],east:[-1,0],south:[0,-1]}[edge.side],inset=.20;
+ const ai=P([edge.a[0]+inside[0]*inset,edge.a[1]+inside[1]*inset]),bi=P([edge.b[0]+inside[0]*inset,edge.b[1]+inside[1]*inset]);
+ const sign=edge.rear?-1:1,p=[a[0],a[1]+sign*h],q=[b[0],b[1]+sign*h];return{a,b,ai,bi,p,q,h}
+}
+function polygon(ctx,vs,fill,strokeColor=null,width=.65){ctx.beginPath();ctx.moveTo(...vs[0]);for(let i=1;i<vs.length;i++)ctx.lineTo(...vs[i]);ctx.closePath();ctx.fillStyle=fill;ctx.fill();if(strokeColor){ctx.strokeStyle=strokeColor;ctx.lineWidth=width;ctx.stroke()}}
+function wallFace(ctx,edge,P){
+ const {a,b,ai,bi,p,q,h}=wallGeometry(edge,P);ctx.save();ctx.lineCap='butt';ctx.lineJoin='miter';
+ // Solder-mask bonded foot has actual inward floor area, not a suspended rail.
+ polygon(ctx,[a,b,bi,ai],'#172927','#101e20',.6);
+ stroke(ctx,ai,bi,'#625943',.65);
+ if(!edge.rear){
+  polygon(ctx,[a,b,q,p],'#162829','#081719',.6);
+  // Exposed board stack at the cutaway edge: copper foil sandwiched in dark core.
+  stroke(ctx,[a[0],a[1]+1.9],[b[0],b[1]+1.9],'#92784b',.75);
+  stroke(ctx,[a[0],a[1]+4.0],[b[0],b[1]+4.0],'#47605b',.65);
+  stroke(ctx,a,b,'#384a43',.9);ctx.restore();return;
+ }
+ // Upright matte PCB-like bulkhead. Continuous copper-clad top and base
+ // rails are restrained; dark mask face and engraved silkscreen keep it
+ // in the same world as the floor and actual components.
+ polygon(ctx,[a,b,q,p],'#253c3b','#102525',.75);
+ const at=(t,z)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t-z];
+ polygon(ctx,[at(.08,5),at(.92,5),at(.92,h-5),at(.08,h-5)],'#1d3332','#3a4f49',.65);
+ stroke(ctx,at(0,2),at(1,2),'#88734d',1.3);
+ stroke(ctx,at(0,5),at(1,5),'#43554a',.65);
+ stroke(ctx,at(0,h-4),at(1,h-4),'#7d6b49',1.2);
+ polygon(ctx,[p,q,[q[0],q[1]-2.4],[p[0],p[1]-2.4]],'#566052','#87774f',.5);
+ stroke(ctx,[p[0],p[1]-2.4],[q[0],q[1]-2.4],'#a08a58',.65);
+ // Small plated contacts and subtle face traces; these are scenery, not real nets.
+ for(const t of [.22,.52,.78]){const bottom=at(t,7),top=at(t,h-9);stroke(ctx,bottom,top,'#5e5742',.9);for(const v of [bottom,top]){ctx.beginPath();ctx.ellipse(v[0],v[1],1.8,1.8,0,0,Math.PI*2);ctx.fillStyle='#978056';ctx.fill();ctx.beginPath();ctx.ellipse(v[0],v[1],.7,.7,0,0,Math.PI*2);ctx.fillStyle='#273b37';ctx.fill();}}
+ stroke(ctx,at(.10,h-7),at(.31,h-7),'#9ba69a',.65);stroke(ctx,at(.69,7),at(.90,7),'#9ba69a',.65);
+ // Base seam is the exact original boundary, including fractional camera phases.
+ stroke(ctx,a,b,'#111f20',1.1);ctx.restore();
+}
+function wallCorner(ctx,vertex,h,P){
+ const a=P(vertex),p=[a[0],a[1]-h];ctx.save();ctx.lineCap='butt';stroke(ctx,a,p,'#142625',2.1);stroke(ctx,[a[0],a[1]-2],[p[0],p[1]-2.4],'#85734d',.75);stroke(ctx,[p[0],p[1]-2.4],[p[0],p[1]+2.5],'#b29a63',1);ctx.restore();
 }
 function paintHalf(ctx,half,P,tw,th,style,layer){
  const a=P(half.a),b=P(half.b);ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
@@ -46,5 +89,5 @@ function paintHalf(ctx,half,P,tw,th,style,layer){
  if(style.dashed){ctx.lineCap='butt';ctx.setLineDash([4,3]);ctx.lineDashOffset=-half.phase*Math.hypot(tw/2,th/2);}
  stroke(ctx,a,b,style.color,style.width);ctx.restore();
 }
-return{project,trackHalf,routeHalf,routeIndex,ornament,paintTile,paintHalf};
+return{project,trackHalf,routeHalf,routeIndex,ornament,paintTile,paintOrnament,wallGeometry,wallFace,wallCorner,paintHalf};
 });

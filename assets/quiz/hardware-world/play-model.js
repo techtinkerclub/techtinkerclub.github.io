@@ -4,6 +4,15 @@ const LINKS=[['p.usb','board.usb','board.powerpath'],['p.bat','board.battery','b
 const names={'board.usb':'USB','board.battery':'BATTERY','board.powerpath':'SOURCE SELECTOR','board.regulator':'REGULATOR','board.target':'MAIN CHIP U2','board.interface':'INTERFACE U5'};
 function verify(m){for(const [id,a,b]of LINKS){let e=m.edges.find(e=>e.id===id);if(!e||e.kind!=='power'||e.from!==a||e.to!==b||e.direction!=='directed')throw Error('Architecture mismatch '+id)}return m}
 function rng(seed){let n=2166136261;for(const c of String(seed))n=Math.imul(n^c.charCodeAt(0),16777619);return()=>{n+=0x6D2B79F5;let t=n;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return ((t^(t>>>14))>>>0)/4294967296}}
+// Components are decorative, grouped along interior board edges. No part
+// occupies any functional route, interactive terminal, access gate or object.
+function mountBanks(rooms,transform,floors,reserved,track,typesFor){
+ const decor=[],used=new Set(reserved),ok=p=>floors.has(key(p.x,p.y))&&!used.has(key(p.x,p.y))&&!track.has(key(p.x,p.y));for(const r of rooms){let {x,y,w,h}=r,types=typesFor(r.id);if(!types?.length)continue;
+  const groups=[[[x+1,y+1],[x+2,y+1],[x+3,y+1]],[[x+w-2,y+h-2],[x+w-3,y+h-2],[x+w-4,y+h-2]],[[x+1,y+1],[x+1,y+2],[x+1,y+3]],[[x+w-2,y+h-2],[x+w-2,y+h-3],[x+w-2,y+h-4]]].map((g,index)=>({index,items:g.map(([a,b])=>transform(a,b))}));
+  for(let pass=0;pass<2;pass++){let candidates=groups.map(g=>({...g,free:g.items.filter(ok)})).sort((a,b)=>b.free.length-a.free.length||a.index-b.index);let best=candidates[0];if(!best||!best.free.length)break;for(let i=0;i<best.free.length;i++){let pos=best.free[i];used.add(key(pos.x,pos.y));decor.push({...pos,type:types[(pass*3+i)%types.length],bank:String(r.id)+'-'+pass})}groups.splice(groups.findIndex(g=>g.index===best.index),1);}
+ }
+ return decor;
+}
 function generate(seed){let rnd=rng(seed),int=(a,b)=>a+Math.floor(rnd()*(b-a+1)),rotation=int(0,3),mirror=int(0,1);
  const transform=(x,y)=>{if(mirror)x=W-1-x;for(let i=0;i<rotation;i++)[x,y]=[W-1-y,x];return{x,y}};
  const floors=new Set(),rooms=[],decor=[],stations=[],track=new Map();
@@ -18,7 +27,6 @@ function generate(seed){let rnd=rng(seed),int=(a,b)=>a+Math.floor(rnd()*(b-a+1))
  join(0,1,true);join(1,2,true);join(2,3,false);join(2,4,false);
  const c=rooms[0].c;for(let [id,x,y] of [['board.usb',c.x,c.y-2],['board.battery',c.x,c.y+2],['board.powerpath',rooms[1].c.x,rooms[1].c.y],['board.regulator',rooms[2].c.x,rooms[2].c.y],['board.target',rooms[3].c.x,rooms[3].c.y],['board.interface',rooms[4].c.x,rooms[4].c.y]])stations.push({id,...transform(x,y)});
  const start=transform(c.x-1,c.y),reserved=new Set([key(start.x,start.y),...stations.map(s=>key(s.x,s.y))]);
- for(let r of rooms){let kinds=[['diode','mlcc','resistor','qfn','testpad'],['diode','transistor','mlcc','resistor','inspection'],['mlcc','transistor','qfn','resistor','testpad'],['qfn','crystal','mlcc','qfn','inspection'],['qfn','mlcc','resistor','crystal','testpad']][r.id];let choices=[[r.x,r.y,kinds[0]],[r.x+r.w-1,r.y,kinds[1]],[r.x,r.y+r.h-1,kinds[2]],[r.x+r.w-1,r.y+r.h-1,kinds[3]],[r.x+1,r.y,kinds[4]]];for(let [x,y,type] of choices){let p=transform(x,y),k=key(p.x,p.y);if(floors.has(k)&&!reserved.has(k)&&!decor.some(d=>key(d.x,d.y)===k))decor.push({...p,type});}}
  let board={width:W,height:H,seed:String(seed),floors,start,stations,rooms:rooms.map(r=>({...r,c:transform(r.c.x,r.c.y)})),decor,track,links:LINKS.map(([id,from,to])=>({id,from,to}))};
  const at=id=>stations.find(s=>s.id===id);
  for(let l of board.links){l.cells=mine.path(board,at(l.from),at(l.to));for(let i=1;i<l.cells.length;i++){let a=l.cells[i-1],b=l.cells[i],d=DIRS.findIndex(([x,y])=>b.x-a.x===x&&b.y-a.y===y),ak=key(a.x,a.y),bk=key(b.x,b.y);if(!track.has(ak))track.set(ak,new Map());if(!track.has(bk))track.set(bk,new Map());for(const [k,j]of [[ak,d],[bk,(d+2)%4]]){let map=track.get(k);if(!map.has(j))map.set(j,new Set());map.get(j).add(l.id)}}}
@@ -27,7 +35,7 @@ function generate(seed){let rnd=rng(seed),int=(a,b)=>a+Math.floor(rnd()*(b-a+1))
  board.gate=candidate.find(p=>!reachableFrom(start,key(p.x,p.y)).has(key(at('board.regulator').x,at('board.regulator').y)));if(!board.gate)throw Error('No gate cut cell');
  const r=rooms[0],tool=transform(r.c.x-2,r.c.y-1);board.tool=tool;
  const bot=[transform(r.c.x+2,r.c.y-1),transform(r.c.x+2,r.c.y),transform(r.c.x+2,r.c.y+1)];board.bot=bot.filter(p=>floors.has(key(p.x,p.y))&&!reserved.has(key(p.x,p.y)));
- const avoid=new Set([key(tool.x,tool.y),key(board.gate.x,board.gate.y),...board.bot.map(p=>key(p.x,p.y))]);board.decor=board.decor.filter(p=>!avoid.has(key(p.x,p.y)));
+ const avoid=new Set([key(tool.x,tool.y),key(board.gate.x,board.gate.y),...board.bot.map(p=>key(p.x,p.y))]);board.decor=mountBanks(rooms,transform,floors,new Set([...reserved,...avoid]),track,id=>[['resistor','mlcc','diode','qfn','mlcc','resistor'],['diode','transistor','mlcc','resistor','diode','mlcc'],['mlcc','transistor','qfn','mlcc','resistor','diode'],['qfn','crystal','mlcc','resistor','mlcc','qfn'],['qfn','crystal','mlcc','resistor','mlcc','diode']][id]);
  return board;
 }
 // Grid vertices have doubled integer coordinates; every shared endpoint is
@@ -59,5 +67,5 @@ function arrive(s,id){if(!goals(s).includes(id))return{state:s,ok:false};let nex
  next.completed=next.target&&next.interface;return{state:next,message,ok:true}}
 function objective(s){if(s.completed)return 'Board powered! Both processors are online.';if(!s.source)return'Tap a glowing USB or battery station to connect power.';if(!s.selector)return'Follow the amber light to the source selector.';if(!s.regulator)return'Follow the amber trail to the regulator.';return'Power both processors. Follow the glowing branches to each chip.'}
 function restore(ids){let s=initial();if(!Array.isArray(ids))return s;for(let id of ids.slice(0,5)){let r=arrive(s,id);if(r.ok)s=r.state}return s}
-return{generate,tileGeometry,projectVertex,WALL_HEIGHT,FRONT_LIP,walkBoard,verify,initial,count,goals,powered,liveLinks,nextLinks,arrive,objective,restore,key,DIRS,path:mine.path,visibility:mine.visibility,reachable:mine.reachable,LINKS,names};
+return{generate,mountBanks,tileGeometry,projectVertex,WALL_HEIGHT,FRONT_LIP,walkBoard,verify,initial,count,goals,powered,liveLinks,nextLinks,arrive,objective,restore,key,DIRS,path:mine.path,visibility:mine.visibility,reachable:mine.reachable,LINKS,names};
 });
