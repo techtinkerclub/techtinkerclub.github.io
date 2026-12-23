@@ -28,14 +28,14 @@ function generate(seed){
  let bots=[{id:'courier',type:'patrol',cells:[-1,0,1].map(j=>transform(rooms[1].c.x+2,rooms[1].c.y+j))},{id:'maintenance',type:'static',cells:[transform(rooms[5].c.x+1,rooms[5].c.y+1)]},{id:'sentry',type:'patrol',cells:[-2,-1,0,1,2].map(j=>transform(rooms[13].c.x+2,rooms[13].c.y+j))}];
  const reserved=new Set([start,tool,probe,...stations,...bots.flatMap(b=>b.cells)].map(p=>key(p.x,p.y)));
  const addDecor=(x,y,type)=>{let p=transform(x,y),k=key(p.x,p.y);if(floors.has(k)&&!reserved.has(k)&&!decor.some(d=>key(d.x,d.y)===k))decor.push({...p,type})};
- for(let r of rooms){const {x,y,w,h,c,id}=r;for(let [a,b,type] of [[x+1,y,'lamp'],[x+w-2,y,'lamp'],[x+1,y+h-1,'rack'],[x+w-2,y+h-1,'rack'],[x+1,y+2,'console'],[x+w-2,y+h-3,'console']])addDecor(a,b,type);
+ for(let r of rooms){const {x,y,w,h,c,id}=r;const kinds=({'board.usb':['diode','mlcc','qfn','resistor','testpad','inspection'],'board.interface':['transistor','diode','qfn','crystal','inspection','testpad'],'board.target':['qfn','mlcc','resistor','crystal','inspection','testpad'],'target.flash':['mlcc','resistor','qfn','mlcc','testpad','inspection'],'target.ram':['resistor','mlcc','qfn','resistor','inspection','testpad'],'target.cpu':['qfn','mlcc','resistor','qfn','testpad','inspection'],'target.gpio':['transistor','diode','mlcc','resistor','inspection','testpad'],'board.button_a':['resistor','diode','transistor','mlcc','testpad','inspection'],'board.leds':['diode','mlcc','transistor','resistor','testpad','inspection'],'game.scanner-vault':['diode','mlcc','qfn','resistor','testpad','inspection'],'game.jammer-dungeon':['transistor','diode','qfn','mlcc','inspection','testpad']})[id]||['diode','testpad','qfn','resistor','inspection','mlcc'];for(let [a,b,type] of [[x+1,y,kinds[0]],[x+w-2,y,kinds[1]],[x+1,y+h-1,kinds[2]],[x+w-2,y+h-1,kinds[3]],[x+1,y+2,kinds[4]],[x+w-2,y+h-3,kinds[5]]])addDecor(a,b,type);
    if(id==='target.flash'){for(let a=-4;a<=4;a+=2){addDecor(c.x+a,c.y-3,'archive');addDecor(c.x+a,c.y+3,'archive')}}
    else if(id==='target.ram'){for(let a=-3;a<=3;a+=2){addDecor(c.x-4,c.y+a,'bench');addDecor(c.x+a,c.y+4,'bench')}}
-   else if(id==='target.cpu'){for(let a of [-3,3])for(let b of [-3,3])addDecor(c.x+a,c.y+b,'core');for(let a of [-2,2])addDecor(c.x+a,c.y-3,'console')}
+   else if(id==='target.cpu'){for(let a of [-3,3])for(let b of [-3,3])addDecor(c.x+a,c.y+b,a===b?'die':'core');for(let a of [-2,2])addDecor(c.x+a,c.y-3,'inspection')}
    else if(id==='board.leds'){for(let a of [-3,3])for(let b of [-2,2])addDecor(c.x+a,c.y+b,'display')}
    else if(id==='game.scanner-vault'){for(let a of [-3,3])for(let b of [-2,2])addDecor(c.x+a,c.y+b,'display')}
    else if(id==='game.jammer-dungeon'){for(let a of [-3,3])for(let b of [-3,3])addDecor(c.x+a,c.y+b,'core')}
-   else if(id==='game.exit-terminal'||id==='game.exit'){for(let a of [-2,2])for(let b of [-3,3])addDecor(c.x+a,c.y+b,'lamp')}
+   else if(id==='game.exit-terminal'||id==='game.exit'){for(let a of [-2,2])for(let b of [-3,3])addDecor(c.x+a,c.y+b,'testpad')}
  }
  let b={width:W,height:H,seed:String(seed),floors,start,stations,rooms:rooms.map(r=>({...r,c:transform(r.c.x,r.c.y)})),tool,probe,bots,bot:bots[0].cells,decor,track,links:LINKS.map(([id,from,to,kind])=>({id,from,to,kind}))};
  const at=id=>stations.find(s=>s.id===id);
