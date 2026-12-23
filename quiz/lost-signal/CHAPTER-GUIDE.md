@@ -47,3 +47,11 @@ The [micro:bit 2.2x hardware overview](https://tech.microbit.org/hardware/2-2-re
 - Make the room recognisable by a surface and a working object. Use copper pipes and stencil stripes for stores, blue cooling fins and fine traces for the archive. Reserve gold dots for the current route. A closed gate carries a padlock. An open gate exposes a walkable deck between two mint lights.
 - Place light at its source. Keep faces and labels legible through the fog. Cache static details, stop decorative movement with reduced motion and give owner-local sprite keys priority.
 - Compare equal-sized browser captures before release. Check all four facings, a bot beside the player, a locked and unlocked door, both dungeon palettes and a cleared room. Check the workbench heart still aligns with the matrix.
+
+## Optional repair cabinets
+
+Keep the board fixed. Each fictional wing reuses one of three blocked fixtures, one of three token positions and one of two gated shortcuts. Preserve the order of seed draws in plans() across updates so existing saves keep the same rooms and games. Older saves inherit a seed and get credit for completed challenges.
+
+Use Journal inside a wing to track a power cell, memory chip and control pad. Fit them at the cabinet, then match the three linked dials from left to right. Save the installation and unlock separately from local best scores. Each wing draws a different original game. Playing earns no mission XP.
+
+Before release, check all 18 placements per wing from the entrance with gates closed and opened in order. Check an older save inside a wing, a new campaign, offline reload, all three games with touch and keyboard, pause, restart and exit. Complete the main mission both with and without optional exploration.
