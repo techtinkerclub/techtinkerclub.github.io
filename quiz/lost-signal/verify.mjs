@@ -59,3 +59,22 @@ for(const route of Object.values(logic.ROUTES)){
  assert.match(hints.hint(route,route.scramble,result),/IN|row|branch/);
 }
 console.log('Chapter 1 IDs, terminal groups, rooms, save keys, guide and unsolved conduit feedback: PASS');
+
+// Collection contract: earned-only, validated selection, persistent cosmetics independent of campaign.
+const wardrobeModel=game.slice(game.indexOf('// WARDROBE MODEL START'),game.indexOf('// WARDROBE MODEL END'));
+const wardrobeVM={};vm.createContext(wardrobeVM);
+vm.runInContext(wardrobeModel+';this.normalise=normaliseCollection;this.earn=earnCollection;this.suits=SUITS;this.pets=PETS;',wardrobeVM);
+const normal=x=>JSON.parse(JSON.stringify(x));
+let coll=wardrobeVM.normalise({suits:['gold','invalid'],pets:['invalid'],skin:'invalid',pet:'comet'});
+assert.deepEqual(normal(coll),{suits:['explorer','gold'],pets:['none'],skin:'explorer',pet:'none',unseen:false});
+coll=wardrobeVM.normalise(null);assert.equal(wardrobeVM.earn(coll,{}).length,0);
+assert.deepEqual(normal(wardrobeVM.earn(coll,{toolkit:true,bridge:true})).sort(),['copper','pip']);
+assert.equal(wardrobeVM.earn(coll,{toolkit:true,bridge:true}).length,0);
+assert.equal(wardrobeVM.earn(coll,{arc:{cleared:[2,2]}}).length,0);
+assert.deepEqual(normal(wardrobeVM.earn(coll,{arc:{cleared:[3,0]}})).sort(),['orbit','violet']);
+assert.deepEqual(normal(wardrobeVM.earn(coll,{arc:{cleared:[3,3]}})).sort(),['comet','gold']);
+wardrobeVM.earn(coll,{vault:true,scanner:true,complete:true,storeReward:true,archiveReward:true});
+assert.equal(coll.suits.length,7);assert.equal(coll.pets.length,6);
+coll.skin='gold';coll.pet='comet';let re=wardrobeVM.normalise(normal(coll));assert.equal(re.skin,'gold');assert.equal(re.pet,'comet');assert.equal(wardrobeVM.earn(re,{}).length,0);
+assert(game.includes("ttc-lostsignal-wardrobe-v1")&&game.includes("petStep(from,t)")&&game.includes("companionPose(t)")&&game.includes("Wardrobe & companions")&&game.includes("Star Invaders")&&!game.includes("Comet Orchard"));
+console.log('Wardrobe achievement unlocks, no duplicate rewards, locked selection rejection, persisted collection and champion flags: PASS');
