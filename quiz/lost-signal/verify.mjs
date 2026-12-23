@@ -13,7 +13,7 @@ const ids=JSON.parse(game.match(/QUESTION_IDS=(\[[^;]+?\]), LOCAL_KEY/)[1]);cons
 const keys=JSON.parse(game.match(/ART_KEYS=(\[[^;]+?\]), QUESTION_IDS/)[1]);assert(keys.every(k=>art[k]));for(const [k,v] of Object.entries(art)){assert(v.startsWith('data:image/png;base64,'),k);const b=Buffer.from(v.split(',')[1],'base64');assert(b.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10])),k)}
 for (const scene of ['story-intro','story-restored']) {assert(game.includes("picture('"+scene+"'"));const b=Buffer.from(art[scene].split(',')[1],'base64');assert.equal(b.readUInt32BE(16),400);assert.equal(b.readUInt32BE(20),224)}
 assert(html.includes('.story-frame img:only-child')&&html.includes('aspect-ratio:400/224'));assert(!game.includes("picture('rover_robot','Stranded rover')"));
-const routeSource=game.slice(game.indexOf('const ROUTES='),game.indexOf('const colors=',game.indexOf('const ROUTES=')));const logic={};vm.createContext(logic);vm.runInContext(routeSource+'this.ROUTES=ROUTES;this.evalRoute=evaluateRoute;',logic);
+const routeSource=game.slice(game.indexOf('const ROUTES='),game.indexOf('const colors=',game.indexOf('const ROUTES=')));const logic={IS_PROCESSOR:false};vm.createContext(logic);vm.runInContext(routeSource+'this.ROUTES=ROUTES;this.evalRoute=evaluateRoute;',logic);
 for(const d of Object.values(logic.ROUTES)){assert(!logic.evalRoute(d,d.scramble).pass);assert(logic.evalRoute(d,d.masks.map(()=>0)).pass)}
 // Dungeon integrity: independently enumerate 4×4 Latin grids and prove each logical puzzle has one solution.
 const dp=JSON.parse(game.match(/const DUNGEON_PUZZLES=(.+?);\nconst DUNGEONS/)[1]),perms=[];
@@ -52,7 +52,7 @@ assert.deepEqual(Object.values(groups).flat().sort(),[...ids].sort());
 assert.equal(cfg.rooms.length,21);assert.equal(cfg.bots.length,5);
 assert.ok(html.includes('id="playfield"')&&html.includes('id="guide"')&&html.includes('safe-area-inset-bottom'));
 assert.ok(game.includes('ttc-lostsignal-chapter1-expanded-v2')&&game.includes('ttc-lost-signal-art-v1'));
-const hints={};vm.createContext(hints);
+const hints={IS_PROCESSOR:false};vm.createContext(hints);
 vm.runInContext(routeSource+'\n'+game.slice(game.indexOf('function wireHint('),game.indexOf('function openWire('))+';this.hint=wireHint',hints);
 for(const route of Object.values(logic.ROUTES)){
  const result=logic.evalRoute(route,route.scramble);
@@ -81,7 +81,7 @@ console.log('Wardrobe achievement unlocks, no duplicate rewards, locked selectio
 
 // Exploration and updates: preserve hidden rooms, gates, migration, and the player's local data.
 const mapModel=game.slice(game.indexOf('// EXPLORATION MODEL START'),game.indexOf('// EXPLORATION MODEL END'));
-const mapVM={};vm.createContext(mapVM);
+const mapVM={IS_PROCESSOR:false};vm.createContext(mapVM);
 vm.runInContext(mapModel+';this.fresh=newMap;this.restore=restoreMap;this.survey=surveyMap;this.corners=cornerPieces;',mapVM);
 const plain=x=>JSON.parse(JSON.stringify(x));
 const tileSet=new Set(['1,1','2,1','3,1','4,1','5,1','1,2','1,3','3,3','4,3']);
@@ -112,3 +112,33 @@ for(let [tile,neighbors] of wallGraph){
 assert(degree[3]>0&&degree[4]>0);assert([...wallGraph].some(([k,n])=>n.size===2&&mapVM.junction(k,n)));
 assert(game.includes('c.getImageData(px,py,S,S)')&&game.includes('profile(cell,n)')&&game.includes('c.putImageData(out,px,py)'));
 console.log('Connected wall network: L corners, T intersections and four-way intersections all present; no floor or gate painted:',degree);
+
+// Chapter 2 extends the same runtime; separate content and saves.
+const chapter2=JSON.parse(game.match(/const CHAPTER2_CFG=(.+?);\nif\(IS_PROCESSOR\)/)[1]);
+const secondIds=JSON.parse(game.match(/const CHAPTER2_IDS=(\[[^;]+?\]);/)[1]);
+const secondGroups=JSON.parse(game.match(/const CHAPTER2_GROUPS=(.+?);/)[1]);
+assert.deepEqual(Object.values(secondGroups).flat(),secondIds);assert.equal(secondIds.length,8);assert.equal(new Set(secondIds).size,8);
+for(let id of secondIds){assert(all.has(id));assert(!game.includes(all.get(id).question))}
+const processorArtFile=game.match(/fetch\('\.\/(processor-art-[a-f0-9]{12}\.json)'\)/)[1];assert.equal(processorArtFile,'processor-art-'+hash(processorArtFile)+'.json');
+assert(cacheContent.has(new URL(processorArtFile,scope).href));assert.equal(await request(scope+processorArtFile),'cached:'+scope+processorArtFile);const processorBackground=Buffer.from(JSON.parse(read(processorArtFile)).background.split(',')[1],'base64');assert.equal(processorBackground.readUInt32BE(16),32*32);assert.equal(processorBackground.readUInt32BE(20),25*32);
+assert.equal(chapter2.rooms.length,21);assert.equal(chapter2.bots.length,5);assert.equal(chapter2.cols,cfg.cols);assert.equal(chapter2.rows,cfg.rows);
+assert.notDeepEqual(chapter2.rooms.slice(0,9),cfg.rooms.slice(0,9));assert.deepEqual(chapter2.objects.filter(o=>o.x>=32),cfg.objects.filter(o=>o.x>=32));
+const objects2=new Map(chapter2.objects.filter(o=>o.id).map(o=>[o.id,o])),blocked2=new Set();
+for(const o of chapter2.objects)for(let x=o.x;x<o.x+o.w;x++)for(let y=o.y;y<o.y+o.h;y++){let k=x+','+y;assert(Object.hasOwn(chapter2.floors,k));if(o.id!=='cache'&&!o.pickup){assert(!blocked2.has(k),'overlapping objects: '+k);blocked2.add(k)}}
+const reach2=closed=>{let gates=new Set(chapter2.gates.filter(g=>closed.includes(g.id)).flatMap(g=>g.cells.map(c=>c.join(',')))),q=[chapter2.start],seen=new Set([chapter2.start.join(',')]);for(let i=0;i<q.length;i++)for(let [dx,dy]of [[1,0],[-1,0],[0,1],[0,-1]]){let a=q[i][0]+dx,b=q[i][1]+dy,k=a+','+b;if(!seen.has(k)&&Object.hasOwn(chapter2.floors,k)&&!gates.has(k)&&!blocked2.has(k)){seen.add(k);q.push([a,b])}}return seen};
+const closed2=['selector','reg','target','interface','vault'],start2=reach2(closed2),link2=reach2(['reg','target','interface']),flash2=reach2(['target','interface']),full2=reach2([]);
+for(let id of ['toolkit','bridge','usb','battery','io'])assert(nearSet(start2,objects2.get(id)),id);
+assert(!nearSet(start2,objects2.get('selector')));assert(nearSet(link2,objects2.get('selector')));assert(!nearSet(link2,objects2.get('reg')));assert(nearSet(flash2,objects2.get('reg'))&&nearSet(flash2,objects2.get('rail')));assert(!nearSet(flash2,objects2.get('target'))&&!nearSet(flash2,objects2.get('interface')));
+for(let id of ['target','quiz','interface','usbquiz','exit','vault','scanner','storeEnter','archiveEnter'])assert(nearSet(full2,objects2.get(id)),id);
+for(let bot of chapter2.bots.filter(b=>!b.id.startsWith('store')&&!b.id.startsWith('archive'))){for(let i=0;i<bot.path.length;i++){let [x,y]=bot.path[i],[u,v]=bot.path[(i+1)%bot.path.length];assert(full2.has(x+','+y));assert.equal(Math.abs(x-u)+Math.abs(y-v),1)}}
+let graph2=mapVM.wallGraph(chapter2.rooms,(x,y)=>Object.hasOwn(chapter2.floors,x+','+y));
+for(let [tile,next]of graph2){assert(!Object.hasOwn(chapter2.floors,tile));for(let n of next)assert(graph2.get(n).has(tile))}
+const p2=JSON.parse(game.match(/const CHAPTER2_PUZZLES=(.+?);\nif\(IS_PROCESSOR\)/)[1]);
+unique(p2.storeLogic);unique(p2.archiveLogic);
+let p2path=p2.vault,locs=new Map(p2path.solutionGrid.flatMap((r,y)=>r.map((v,x)=>[v,[x,y]])));for(let i=1;i<16;i++){let [a,b]=locs.get(i),[c,d]=locs.get(i+1);assert.equal(Math.abs(a-c)+Math.abs(b-d),1)}assert(p2path.displayGrid.flat().filter(v=>!v).length>=4);
+let p2non=p2.scanner;const rows=a=>a.map(r=>{let n=r.join('').split(/0+/).filter(Boolean).map(s=>s.length);return n.length?n:[0]});assert.deepEqual(rows(p2non.solutionGrid),p2non.rowClues);assert.deepEqual(rows(p2non.solutionGrid[0].map((_,x)=>p2non.solutionGrid.map(r=>r[x]))),p2non.colClues);
+const simVM={};vm.createContext(simVM);vm.runInContext(game.match(/const CODE_TILES=\[[\s\S]*?\];/)[0]+game.slice(game.indexOf('function normalCode('),game.indexOf('function processorCodeText('))+';this.working=workingCode;this.trial=trialCode;this.normal=normalCode;',simVM);
+let choices=['zero','one','two','show','setone'];for(let step of [1,2]){let counts=0;for(let a of choices)for(let b of choices.filter(z=>z!==a))for(let c of choices.filter(z=>z!==a&&z!==b))if(simVM.working([a,b,c],step))counts++;assert.equal(counts,1);assert(simVM.working(['zero',step===1?'one':'two','show'],step));assert(!simVM.working(['zero','show',step===1?'one':'two'],step))}
+assert.deepEqual(plain(simVM.normal(['zero','zero','INVALID'])),['zero',null,null]);
+assert(game.includes('ttc-lostsignal-chapter2-v1')&&game.includes("url.searchParams.set('chapter',String(CHAPTER_NUMBER))")&&game.includes('Continue to Chapter 2 · Processor Core'));
+console.log('Chapter 2: immutable theme, eight canonical IDs, distinct reachable 14-objective layout, patrol/wall topology, four 99 Studio puzzles, two executable code variants, independent saves and chapter navigation: PASS');

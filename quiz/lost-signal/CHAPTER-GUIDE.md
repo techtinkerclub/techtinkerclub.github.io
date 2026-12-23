@@ -100,3 +100,23 @@ Take one cell per encounter and allow five seconds of protection. Never drain ce
 Record the latest safe step away from patrol paths in the current area. On depletion or free Journal recharge, return the player there with three cells and six seconds of protection. Fall back to the area entrance. Preserve inventory, XP, exploration, puzzles, companions and arcade state. Older saves start full.
 
 Check both routes, warning and escape, standing still through cooldown, shielded guidance, depletion in a wing, returning from a panel, saving one cell and reloading, and a 320 px header with all cells visible.
+
+
+## Chapter 2: Processor Core
+
+This is the next playable chapter in the same app. Chapter 1's closing scene and Journal → Chapters open it; the developer/playtest entry `?chapter=2` opens it independently. Each chapter retains its own state, active chapter preference, exploration, puzzle drafts and seeded arcade assignments. Returning to Chapter 1 does not modify its save. Wardrobe, companions and the strongest previously earned light/scanner/remote-repair abilities carry forward. Chapter 1's restart behavior remains as before. Chapter 2 earns a Code Runner outfit for completion and Bytelet companion for the optional Signal Archive.
+
+**Scenario and real path:** Power is restored but the stranded rover needs a working pulse counter. Choose to count single items or pairs, build a short MakeCode-style program with startup initialization and an A-button handler, run it with A/B/A in a limited local interpreter, trace computer → USB J3 → U5/DAPLink → SWD → U2 flash, load the prepared program, repair the fictional access lock, then test CPU execution and volatile RAM in either chamber order. The power-cycle experiment shows that the program persists in flash and the ordinary working count is reinitialised by startup. No actual firmware is flashed, no physical chip is opened, and the fictional room links are not physical nets or a verified die floorplan. Use the [Foundation interface specification](https://tech.microbit.org/firmware/daplink-interface/) and [Nordic target memory specification](https://docs.nordicsemi.com/r/bundle/ps_nrf52833/page/memory.html?section=topic); the target's physical flash and RAM are inside U2, not removable boards.
+
+| Tasks | Observable change |
+|---|---|
+| 1–2 kit, depot conduit | access restored and ability to repair bots |
+| 3–4 counting job, Block Workbench | tap or drag blocks into event containers, step through a real simulated program, reject an incorrect arrangement, preserve draft; show equivalent TTC pseudocode and MakeCode JavaScript |
+| 5–7 rover, USB/SWD trace, flash programmer | follow the correct programming path and store the tested program |
+| 8–9 flash bot, processor access conduit | open independent CPU and RAM chambers; fictional lock only |
+| 10–13 CPU and RAM experiments/checks | execute a changing variable; observe power removal, retained program, reset count and restarted code |
+| 14 transfer | operational program report, unlocked outfit and next story beat (Control Room not yet playable) |
+
+Use only the eight existing bank records w1-q9, w1-q3, w2-q1, w2-q3, w1-q11, w4-q1, w4-q2, w4-q6, with original code, options, hints and explanations. The code console is a clearly limited simulator and the program repair is a practical action, not a new graded question bank. Blocks are offline original training representations with MakeCode instruction names; tap-to-place and drag/drop are equivalent, and every slot has an accessible label. Optional vaults reuse the 99 Club Studio numeric logic engine's four independently seeded validated exercises; both wings retain the shared cabinet, repair and collectible rules. The Processor Core deck is original composition using the same verified CC0 station building tiles, different floor palette, room arrangement and equipment roles. The fixed story route follows a real information flow; optional shortcuts and patrols are fictional.
+
+**Acceptance:** verify both count variants, all 14 objectives, both CPU/RAM diagnostic orders, canonical ID legality and literal source integrity, program execution against wrong event or step, code draft/reload, Chapter 1 save isolation, unique puzzle solutions, all required room access and closed gates, existing energy/checkpoint and arcade contracts, wardrobe reward, and offline cache inclusion for the immutable new chapter artwork. A basic browser touch and small-phone check remains necessary; first-time children and physical iPhone testing establish real enjoyment and duration, not automated paths.
