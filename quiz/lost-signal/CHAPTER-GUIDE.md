@@ -1,0 +1,42 @@
+# The Lost Signal • Chapter design and release checks
+
+## What to carry forward
+
+1. Start on the same workbench where the last chapter ended. Show one broken behaviour, one reason to care and one first action. Byte can point to the repair kit in a sentence. Let the player move immediately after that.
+2. Give each room a job, a landmark and a visible change when restored. Map a reachable route through open doors. Offer touch, keyboard and an optional walking guide. Make shortcuts cancellable, keep choices explicit and put optional routes in the Journal. A corridor needs a decision, a reveal or a shortcut.
+3. Follow one real process. Name the board revision in the Journal. Distinguish the fictional station from hardware at entry and when introducing a new repair. Keep component references as labels. Never gate progress on memorising them.
+4. Let a player try something, observe a result, then apply the idea. Use existing bank IDs for every conventional question. Read the prompt, options, hint, answer and explanation at runtime. Use 99 Club Studio puzzles for fictional locks. Check a puzzle can be solved and give a local clue on failure. Preserve work, allow retries and avoid timers.
+5. Give patrols short, readable routes. Stop them near the player and while a panel is open. Make failure recoverable. Teach the relay rule on a small bot before offering a larger optional one. Reward a repair once.
+6. Put useful gear where it can still change play. Allow the main route without any detour. Keep the strongest upgrade active and count side finds separately. Let a player leave a wing, resume, collect missed items and revisit the ending without farming XP.
+7. Save position, answers, puzzle grids and rewards locally. Migrate older saves with defaults. Treat a single robot attempt as a short retry. Confirm destructive restarts and leave imported art alone. Show a storage failure.
+8. Close on the opening image with a visible change, a usable reward and one unresolved story beat. The next chapter stays outside the playable route until it is ready.
+
+## Chapter 1 audit
+
+| Main steps | Observable result | Learning check |
+| --- | --- | --- |
+| 1–2 • Kit and auxiliary conduit | Gold trail leads to the kit. Rotating the connected pipe opens the source choice. | Fictional orientation and spatial reasoning. No circuitry claim. |
+| 3–4 • Socket and lab | Choose either source. Shake and change light on the virtual test board to open Protection. | w1-q2 senses motion. w1-q5 distinguishes the two LED matrix roles. |
+| 5–7 • Patrol, protection and U3 | Stop the rover, trace the chosen socket and check one shared supply. | J3 → R13 → D51 or J2 → D59 → D57, then combined supply → U3. Nominal 3.3 V with enough input. No battery boost. |
+| 8–9 • Robot and branch monitor | Both destinations light on a fictional monitoring panel. | U2 and U5 already share the supply. This puzzle changes no PCB wiring. |
+| 10–13 • Chips and terminals in either order | Inspect U2, run a duplicate warning and retry it. Inspect U5, compare the light and drive with two cables. | w1-q1 processing, w1-q9 instructions, w1-q6 event, sequence and debugging. w1-q10 USB power versus data, w1-q7 simulator. Keep answer wording out of briefings. |
+| 14 • Transfer node | A heart glows. The rover is still silent. Disconnect the simulated supply in the recovered schematic and both indicators go dark. | Replay the cause and effect without changing progress. |
+
+The lamp and scanner vaults use Number Path and Nonogram. Emergency Stores adds sum cages and a floodlight. Signal Archive adds inequalities and a three-tile repair module. Each wing also has a conduit, a patrol, two optional finds and a way out. The spare component and interface patrol complete the ten extras.
+
+## Acceptance before reusing a level
+
+- Run `node quiz/lost-signal/verify.mjs` from the repository root. Preserve scoped cache checks, question IDs, graph reachability, unique logic grids and solvable conduit tests. Change the executable name with the first 12 hex digits of its SHA-256. Keep previous releases immutable. Ship HTML and worker together. Publish only original or verified CC0 art. Keep the owner-local importer separate.
+- From the public entry, test fresh start, upgrade from a prior worker, offline reopen and resume mid-puzzle. At widths 320, 390, 768 and desktop check controls, focus, safe-area margins, reduced motion and scrollable dialogs. Rotate a phone. Test a physical installed iPhone separately.
+- Play both sources and both chip orders. Test a wrong answer, a wrong wire, a collision and a retry. Skip both wings, then finish them in either order. Verify 14/14, seven unique answers, 415 XP main-only and 1,135 XP with all extras. Replay and confirm XP is unchanged.
+- Watch a first-time 11-year-old find the kit, explain why the two chips lose power together, and distinguish a lit board from a working USB connection. Record where they ask for help, use Guide or abandon an optional lock. Measure main and side play separately. Automated completion does not establish duration or learning.
+
+## Chapter 1 review record
+
+The previous 320 × 568 layout placed the bottom of the controls at 643 px. The new layout ends at 560 px, or 534 px with 44 px top and 34 px bottom test insets. Chromium layout checks also covered 390 × 844, 768 × 1024, 1366 × 768 and two landscape sizes. A local 390 px touch run used Guide, chose batteries, reloaded mid-conduit, tried a wrong answer, finished 14/14 with 415 XP and replayed the ending without extra XP. Native-canvas tests with a simulated DOM covered USB, both wings, both chip orders, skips, save and reset. Neither test is a child playtest or a physical iPhone run.
+
+## Basis for decisions
+
+The [micro:bit 2.2x hardware overview](https://tech.microbit.org/hardware/2-2-revision/) and [power supply notes](https://tech.microbit.org/hardware/powersupply/) anchor the component roles. Use the [V2.21 production schematic](https://tech.microbit.org/hardware/schematic/) for individual net and part labels.
+
+[Habgood and Ainsworth](https://doi.org/10.1080/10508406.2010.508029) give a reason to connect learning with play. Here the learner changes cables and sees what happens before the bank check. [EEF guidance on feedback](https://educationendowmentfoundation.org.uk/16-19/developing-independent-learners/feedback) informs the next-action clues. A failed pipe test identifies an edge to inspect. These are design choices to evaluate with children.

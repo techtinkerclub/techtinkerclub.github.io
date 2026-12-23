@@ -44,3 +44,18 @@ function request(url,mode='cors'){let result;handlers.fetch({request:{url,method
 online=false;assert.equal(await request(scope,'navigate'),'cached:'+scope+'index.html');assert.equal(await request('https://techtinker.club/assets/quiz/questions.json'),'cached:https://techtinker.club/assets/quiz/questions.json');assert.equal(await request(scope+artFile),'cached:'+scope+artFile);assert.equal(await request(scope+dungeonFile),'cached:'+scope+dungeonFile);assert.equal(await request(scope+gameFile),'cached:'+scope+gameFile);
 assert.equal(request(scope+'game.js'),undefined);assert.equal(request(scope+'art.json'),undefined);assert.equal(request('https://techtinker.club/quiz/'),undefined);
 console.log('PWA immutable build assets, old-worker bypass, scoped offline cache, manifest/icons, canonical question IDs, scene art and route repairs: PASS');
+
+// Chapter contract. No question text, solutions or executable test hooks in the app shell.
+assert.deepEqual([...ids].sort(),['w1-q1','w1-q10','w1-q2','w1-q5','w1-q6','w1-q7','w1-q9']);
+const groups=vm.runInNewContext('('+game.match(/const GROUPS=(.+?),QMAP=/)[1]+')');
+assert.deepEqual(Object.values(groups).flat().sort(),[...ids].sort());
+assert.equal(cfg.rooms.length,21);assert.equal(cfg.bots.length,5);
+assert.ok(html.includes('id="playfield"')&&html.includes('id="guide"')&&html.includes('safe-area-inset-bottom'));
+assert.ok(game.includes('ttc-lostsignal-chapter1-expanded-v2')&&game.includes('ttc-lost-signal-art-v1'));
+const hints={};vm.createContext(hints);
+vm.runInContext(routeSource+'\n'+game.slice(game.indexOf('function wireHint('),game.indexOf('function openWire('))+';this.hint=wireHint',hints);
+for(const route of Object.values(logic.ROUTES)){
+ const result=logic.evalRoute(route,route.scramble);
+ assert.match(hints.hint(route,route.scramble,result),/IN|row|branch/);
+}
+console.log('Chapter 1 IDs, terminal groups, rooms, save keys, guide and unsolved conduit feedback: PASS');
