@@ -92,5 +92,44 @@ radial-gradient(ellipse 3.2% 6% at 26% 65.63%,#fff6d6 5%,#ff8f78 12%,#ff3026d9 2
 .wardrobe-item button{width:100%;margin-top:auto;min-height:44px;font-size:13px;padding:5px;white-space:normal}
 .wardrobe-item button[aria-pressed="true"]{background:#375a4b;border-color:#abd9b5}.wardrobe-none{font-size:34px;color:#87aaa8}
 @media(max-width:350px){.wardrobe-grid{gap:4px}.wardrobe-item{padding:5px}.wardrobe-art{height:64px}.wardrobe-art img{width:56px;max-height:63px}.wardrobe-current{font-size:12px}}
-</style></head><body><main><section class="console"><header class="titlebar"><div><div class="eyebrow">THE LOST SIGNAL · 01 / 09</div><div class="title">THE POWER STATION</div></div><div class="status" id="status">0 XP<small>0/5 checks</small></div></header><div class="map" id="pathbar" aria-label="Power path progress"><div id="p0" class="zone">SOURCE</div><div id="p1" class="zone">PROTECT</div><div id="p2" class="zone">REGULATE</div><div id="p3" class="zone">MAIN U2</div><div id="p4" class="zone">USB U5</div></div><div class="navigation"><div><div id="dungeon-status" class="dungeon-status"></div><div id="mission" class="mission" role="status" aria-live="polite">Incoming transmission…</div></div><button id="guide" aria-keyshortcuts="G">Guide</button></div><div id="playfield"><div class="stage"><canvas id="scene" tabindex="0" aria-label="Explore the Power Station. Tap equipment to walk and interact."></canvas></div></div><div class="controls"><div class="dpad"><button data-dir="up" aria-label="Move up">▲</button><button data-dir="left" aria-label="Move left">◀</button><button data-dir="down" aria-label="Move down">▼</button><button data-dir="right" aria-label="Move right">▶</button></div><button class="action" id="action" disabled>INTERACT · E</button><div><button id="journal">Journal</button> <button id="reset" aria-label="Restart chapter">↻</button></div></div></section><div class="hint">Tap equipment to walk and interact · Arrows / WASD move · G guide · C wardrobe · E interact · Esc back</div><footer>Fictional interior of a real micro:bit V2.21. Shared supply topology grounded in <a href="https://tech.microbit.org/hardware/2-2-revision/">official hardware documentation</a>. Original micro:bit models;  <a href="https://jonik9i.itch.io/free-space-station-game-asset">Jonik9i CC0</a>. Original public artwork; optional owner-local artwork import.</footer><details class="local-settings"><summary>Install / settings</summary><p id="offline-status">Preparing offline cache…</p><p>Build 2a420d33c492</p><p>On iPhone: open in Safari, tap Share, then Add to Home Screen. Once installed, you can play offline after the first online load.</p><p>Artwork: the default version uses original game art and CC0 station sprites. Owners with the licensed local artwork file can install it here. It stays in this browser; no file is uploaded or sent to the website.</p><label for="art-file">Import local artwork (.json)</label> <input id="art-file" type="file" accept=".json,application/json"><p id="art-status" role="status"></p><button id="art-reload" hidden>Reload with local artwork</button> <button id="art-clear">Use original artwork</button></details></main><div class="shade" id="shade" hidden></div><section id="dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden><h2 id="modalTitle" tabindex="-1"></h2><div id="content"></div><div id="feedback" class="feedback" aria-live="polite"></div><div class="closebar"><button id="close">Return to station</button></div></section>
-<script src="./game-2a420d33c492.js" defer></script></body></html>
+
+#dialog:has(.patch){padding:12px}
+.patch{margin:9px 0 0;padding:10px;background:#091823;border:1px solid #4f727a;border-radius:6px}
+.patchTop{display:flex;justify-content:space-between;font:bold 14px monospace;letter-spacing:.04em;color:#83e5df}
+.patchTop b{color:#ffda94;letter-spacing:0}
+.patchNote{margin:5px 0 9px;color:#edf7ff;font-size:15px;line-height:1.25}
+.sockets{--gap:68px;display:grid;position:relative;grid-template-columns:29% 1fr;column-gap:var(--gap);grid-auto-rows:1fr;align-items:center}
+.sockets canvas{pointer-events:none;position:absolute;left:29%;top:0;width:var(--gap);height:100%}
+#dialog .jack{position:relative;z-index:1;line-height:1.25;min-height:48px;min-width:0;padding:7px;font-size:16px;text-align:left;overflow-wrap:anywhere;background:#182e40;color:#f1f6fa;border-color:var(--lead);margin:4px 0}
+#dialog .term{font-weight:700;text-align:center;padding:5px 1px}
+.jack:after{content:attr(data-link);position:absolute;top:50%;transform:translateY(-50%);width:15px;height:15px;border:2px solid var(--lead);background:#08151e;box-shadow:0 0 0 2px #071726;color:var(--lead);font:700 12px/15px monospace;text-align:center;box-sizing:content-box;border-radius:50%}
+.term:after{right:-17px}.example:after{left:-17px}
+#dialog .jack.armed{background:#534129;color:#fff0bb;outline:2px solid #ffce73}
+#dialog .jack:focus-visible{outline:3px dashed white;outline-offset:2px}
+#dialog .jack:disabled{opacity:1}
+#dialog .patch>button{width:100%;margin-top:8px;font-weight:bold}
+.patch>button:enabled{background:#86e6d8;color:#0d2733}
+#dialog .choices .miss{border-color:#ffab80;background:#512f32}
+#dialog .choices .miss:after{content:' ×';color:#ffbf9f}
+#dialog .choices .hit{opacity:1;background:#17504a}
+#dialog .choices .hit:after{content:' ✓'}
+@media(max-width:440px){
+ #dialog:has(.patch){padding:8px}
+ .patch{padding:6px}.sockets{--gap:54px}
+ #dialog .jack{font-size:14px;padding:5px 6px}
+ #dialog .term{padding:4px 1px}
+ .patchNote{font-size:14px}
+ #dialog:has(.patch) h2{font-size:16px}
+ #dialog:has(.patch) p{font-size:15px;line-height:1.23}
+}
+
+@media(max-width:350px){
+ #dialog:has(.patch) p{font-size:14px;margin:3px 0}
+ #dialog .patch .jack{margin:3px 0;padding-block:4px}
+ #dialog .patch .example{padding-inline:5px}
+ .patchNote{margin:4px 0}
+ .patch{margin-top:5px}
+ #dialog:has(.patch) .closebar{margin-top:4px}
+}
+</style></head><body><main><section class="console"><header class="titlebar"><div><div class="eyebrow">THE LOST SIGNAL · 01 / 09</div><div class="title">THE POWER STATION</div></div><div class="status" id="status">0 XP<small>0/5 checks</small></div></header><div class="map" id="pathbar" aria-label="Power path progress"><div id="p0" class="zone">SOURCE</div><div id="p1" class="zone">PROTECT</div><div id="p2" class="zone">REGULATE</div><div id="p3" class="zone">MAIN U2</div><div id="p4" class="zone">USB U5</div></div><div class="navigation"><div><div id="dungeon-status" class="dungeon-status"></div><div id="mission" class="mission" role="status" aria-live="polite">Incoming transmission…</div></div><button id="guide" aria-keyshortcuts="G">Guide</button></div><div id="playfield"><div class="stage"><canvas id="scene" tabindex="0" aria-label="Explore the Power Station. Tap equipment to walk and interact."></canvas></div></div><div class="controls"><div class="dpad"><button data-dir="up" aria-label="Move up">▲</button><button data-dir="left" aria-label="Move left">◀</button><button data-dir="down" aria-label="Move down">▼</button><button data-dir="right" aria-label="Move right">▶</button></div><button class="action" id="action" disabled>INTERACT · E</button><div><button id="journal">Journal</button> <button id="reset" aria-label="Restart chapter">↻</button></div></div></section><div class="hint">Tap equipment to walk and interact · Arrows / WASD move · G guide · C wardrobe · E interact · Esc back</div><footer>Fictional interior of a real micro:bit V2.21. Shared supply topology grounded in <a href="https://tech.microbit.org/hardware/2-2-revision/">official hardware documentation</a>. Original micro:bit models;  <a href="https://jonik9i.itch.io/free-space-station-game-asset">Jonik9i CC0</a>. Original public artwork; optional owner-local artwork import.</footer><details class="local-settings"><summary>Install / settings</summary><p id="offline-status">Preparing offline cache…</p><p>Build b008f437c6c8</p><p>On iPhone: open in Safari, tap Share, then Add to Home Screen. Once installed, you can play offline after the first online load.</p><p>Artwork: the default version uses original game art and CC0 station sprites. Owners with the licensed local artwork file can install it here. It stays in this browser; no file is uploaded or sent to the website.</p><label for="art-file">Import local artwork (.json)</label> <input id="art-file" type="file" accept=".json,application/json"><p id="art-status" role="status"></p><button id="art-reload" hidden>Reload with local artwork</button> <button id="art-clear">Use original artwork</button></details></main><div class="shade" id="shade" hidden></div><section id="dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden><h2 id="modalTitle" tabindex="-1"></h2><div id="content"></div><div id="feedback" class="feedback" aria-live="polite"></div><div class="closebar"><button id="close">Return to station</button></div></section>
+<script src="./game-b008f437c6c8.js" defer></script></body></html>
