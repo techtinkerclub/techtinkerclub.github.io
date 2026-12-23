@@ -142,3 +142,12 @@ let choices=['zero','one','two','show','setone'];for(let step of [1,2]){let coun
 assert.deepEqual(plain(simVM.normal(['zero','zero','INVALID'])),['zero',null,null]);
 assert(game.includes('ttc-lostsignal-chapter2-v1')&&game.includes("url.searchParams.set('chapter',String(CHAPTER_NUMBER))")&&game.includes('Continue to Chapter 2 · Processor Core'));
 console.log('Chapter 2: immutable theme, eight canonical IDs, distinct reachable 14-objective layout, patrol/wall topology, four 99 Studio puzzles, two executable code variants, independent saves and chapter navigation: PASS');
+
+// Chapter 2 has a genuinely separate environment, not a tint on the old station.
+assert(game.includes('if(IS_PROCESSOR)return processorDeck(k)'));
+assert(game.includes('if(IS_PROCESSOR)return processorGate(g)'));
+assert(game.includes('IS_PROCESSOR?processorMachine(o,live):machine(o,live)'));
+assert(game.includes("stamps.delete('processor:deck:dungeon')"));
+assert(game.includes("c.restore();drawJoinedCorners(c,CFG.rooms,k)"));
+assert(game.includes('siliconPalette')&&game.includes('lithographic')&&game.includes('SRAM field'));
+console.log('Independent Processor Core substrate, silicon equipment, bus gates and matching junction contract: PASS');

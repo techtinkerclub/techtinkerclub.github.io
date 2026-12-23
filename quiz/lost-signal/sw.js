@@ -1,6 +1,6 @@
 'use strict';
-const PREFIX='ttc-lost-signal-', CACHE=PREFIX+'060227dffbab';
-const ASSETS=["./", "./index.html", "./game-e659918def87.js", "./art-72756492e0df.json", "./dungeon-art-6360982f59fe.json", "./processor-art-f186179a68b8.json", "./manifest.webmanifest", "./icon.svg", "./icon-192.png", "./icon-512.png", "/assets/quiz/questions.json"], urls=new Set(ASSETS.map(s=>new URL(s,self.registration.scope).href));
+const PREFIX='ttc-lost-signal-', CACHE=PREFIX+'f2b9213f3ae5';
+const ASSETS=["./", "./index.html", "./game-65c9f238ae81.js", "./art-72756492e0df.json", "./dungeon-art-6360982f59fe.json", "./processor-art-f186179a68b8.json", "./manifest.webmanifest", "./icon.svg", "./icon-192.png", "./icon-512.png", "/assets/quiz/questions.json"], urls=new Set(ASSETS.map(s=>new URL(s,self.registration.scope).href));
 const absolute=p=>new URL(p,self.registration.scope).href;
 const currentMatch=async r=>(await caches.open(CACHE)).match(r);
 self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS.map(p=>new Request(absolute(p),{cache:'reload'})))).then(()=>self.skipWaiting()))});
