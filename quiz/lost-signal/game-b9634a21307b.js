@@ -1,0 +1,1453 @@
+
+'use strict';
+const ART_KEYS=["power_panel", "battery_cabinet", "ups_cabinet", "control_console", "soldering_station", "network_rack", "bench_psu", "oscilloscope", "motor_driver", "tool_caddy", "kvm_console", "rover_robot", "tracked_robot", "scope0", "scope1", "scope2", "scope3", "scope4", "scope5", "scope6", "scope7"], QUESTION_IDS=["w1-q1", "w1-q2", "w1-q5", "w1-q6", "w1-q7", "w1-q9", "w1-q10"], LOCAL_KEY='ttc-lost-signal-art-v1', MAX_IMPORT=3*1024*1024;
+const status=document.getElementById('art-status');
+function readLocal(){try{const raw=localStorage.getItem(LOCAL_KEY);if(!raw||raw.length>MAX_IMPORT)return {};const o=JSON.parse(raw);return safeSprites(o.sprites)}catch{return {}}}
+function safeSprites(o){if(!o||typeof o!=='object'||Array.isArray(o))return {};const result={};for(const k of ART_KEYS){const v=o[k];if(typeof v==='string'&&v.length<200000&&/^data:image\/png;base64,[A-Za-z0-9+/]+={0,2}$/.test(v))result[k]=v}return result}
+function checkPng(src,k){return new Promise((resolve,reject)=>{let im=new Image();im.onload=()=>{if(im.naturalWidth!==im.naturalHeight||![32,64].includes(im.naturalWidth)){reject(Error('Unexpected sprite dimensions for '+k));return}resolve()};im.onerror=()=>reject(Error('Invalid PNG '+k));im.src=src})}
+const local=readLocal();
+status.textContent=Object.keys(local).length?'Private artwork installed on this device.':'Original / CC0 artwork (default).';
+document.getElementById('art-file').addEventListener('change',async e=>{const file=e.target.files?.[0];if(!file)return;try{if(file.size>MAX_IMPORT)throw Error('Artwork file too large.');const pack=JSON.parse(await file.text());if(pack.format!=='ttc-lost-signal-local-art-v1')throw Error('Not the Lost Signal local artwork file.');const clean=safeSprites(pack.sprites);if(Object.keys(clean).length!==ART_KEYS.length)throw Error('Wrong or incomplete artwork file.');await Promise.all(Object.entries(clean).map(([k,v])=>checkPng(v,k)));localStorage.setItem(LOCAL_KEY,JSON.stringify({sprites:clean}));status.textContent='Installed locally. Reload to use your licensed artwork.';document.getElementById('art-reload').hidden=false}catch(err){status.textContent='Artwork not installed: '+err.message}});
+document.getElementById('art-clear').onclick=()=>{try{localStorage.removeItem(LOCAL_KEY)}catch{};location.reload()};
+document.getElementById('art-reload').onclick=()=>location.reload();
+if('serviceWorker' in navigator){
+ const off=document.getElementById('offline-status');
+ const runtimeURL=document.currentScript.src; const currentOffline=async()=>{try{
+  const ok=await caches.match(runtimeURL);
+  off.textContent=ok?'Offline cache ready (after first load).':'Preparing this version for offline use…';
+ }catch{off.textContent='Offline caching unavailable; online play still works.'}};
+ navigator.serviceWorker.addEventListener('controllerchange',currentOffline);
+ navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).then(async registration=>{
+  await navigator.serviceWorker.ready;
+  // A rapid reopen may still be controlled by yesterday's worker.
+  if(!registration.installing&&!registration.waiting&&!(await caches.match(runtimeURL)))await registration.update();
+  await currentOffline()
+ }).catch(()=>{off.textContent='Offline caching unavailable; online play still works.'});
+}
+// RELEASE DETECTION START
+function releaseFile(markup){
+ let match=String(markup).match(/<script\b[^>]*\bsrc=["']\.\/(game-[a-f0-9]{12}\.js)["']/i);return match?match[1]:null
+}
+function releaseDiff(current,markup){let next=releaseFile(markup);return next?next!==current?next:'current':null}
+// RELEASE DETECTION END
+const activeRelease=new URL(document.currentScript.src,location.href).pathname.split('/').pop();
+const updateButton=document.getElementById('check-update'),reloadUpdate=document.getElementById('reload-update'),updateResult=document.getElementById('update-result'),settingsSummary=document.querySelector('.local-settings summary'),updateChip=document.getElementById('update-chip');
+let lastCheck=0,checking=false,nextRelease=null;
+function announceUpdate(found){
+ nextRelease=found;
+ reloadUpdate.hidden=!found;updateChip.hidden=!found;
+ settingsSummary.textContent=found?'Install / settings · Update ready':'Install / settings'
+}
+async function checkGameUpdate(manual=false){
+ if(checking)return;if(!navigator.onLine){if(manual)updateResult.textContent='Connect to the internet to check for a new version.';return}
+ checking=true;lastCheck=Date.now();updateButton.disabled=true;if(manual)updateResult.textContent='Checking the latest release…';
+ let cancel=new AbortController(),timer=setTimeout(()=>cancel.abort(),7000);
+ try{
+  let res=await fetch(new URL('./index.html?update-check='+Date.now(),location.href),{cache:'no-store',signal:cancel.signal});
+  if(!res.ok)throw Error('Network unavailable');
+  let result=releaseDiff(activeRelease,await res.text());if(!result)throw Error('Release could not be confirmed');
+  if(result==='current'){announceUpdate(null);updateResult.textContent='You have the latest version.'}
+  else{announceUpdate(result);updateResult.textContent='A new version is available. Update when you’re ready; your saved progress stays.'}
+ }catch{if(manual)updateResult.textContent='Could not check for updates. Please try again online.'}
+ finally{clearTimeout(timer);checking=false;updateButton.disabled=false;updateButton.textContent='Check for update'}
+}
+let doingReload=false;
+async function applyGameUpdate(){
+ if(!nextRelease||doingReload)return;
+ if(!navigator.onLine){updateResult.textContent='Reconnect to the internet before updating.';return}
+ doingReload=true;reloadUpdate.disabled=true;updateChip.disabled=true;updateResult.textContent='Updating… Your saved progress is kept.';
+ // The new immutable entry and scoped worker can load over the old cache. Do not delete local data.
+ try{if('serviceWorker' in navigator){let registration=await navigator.serviceWorker.getRegistration();if(registration)await Promise.race([registration.update(),new Promise(r=>setTimeout(r,1200))])}}catch{}
+ // Use a fresh navigation URL inside the installed scope. Old worker handles navigation network-first.
+ let url=new URL('./',location.href);url.searchParams.set('release',nextRelease.slice(5,-3));location.replace(url.href)
+}
+updateButton.onclick=()=>checkGameUpdate(true);reloadUpdate.onclick=applyGameUpdate;
+updateChip.onclick=()=>{let settings=document.querySelector('.local-settings');settings.open=true;settings.scrollIntoView({block:'center',behavior:'smooth'})};
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&Date.now()-lastCheck>60000)checkGameUpdate(false)});
+window.addEventListener('online',()=>checkGameUpdate(false));
+
+async function startAdventure(){
+ const responses=await Promise.all([fetch('./art-72756492e0df.json'),fetch('/assets/quiz/questions.json',{cache:'no-cache'}),fetch('./dungeon-art-6360982f59fe.json')]);if(responses.some(r=>!r.ok))throw Error('Game data could not load.');
+ const [base,bank,dungeonArt]=await Promise.all(responses.map(r=>r.json()));
+ const map=new Map(Object.values(bank.weeks||{}).filter(w=>!w.locked).flatMap(w=>w.questions||[]).map(q=>[q.id,q]));
+ const canonicalQuestions=QUESTION_IDS.map(id=>{let q=map.get(id);if(!q)throw Error('Canonical question unavailable: '+id);return q});
+ const publicAndLocalArt={...base,...dungeonArt,...local};
+ 
+const SRC=publicAndLocalArt,CFG={"cols":60,"rows":28,"floors":{"1,1":0,"2,1":0,"3,1":0,"4,1":0,"5,1":0,"6,1":0,"7,1":0,"8,1":0,"9,1":0,"1,2":0,"2,2":0,"3,2":0,"4,2":0,"5,2":0,"6,2":0,"7,2":0,"8,2":0,"9,2":0,"1,3":0,"2,3":0,"3,3":0,"4,3":0,"5,3":0,"6,3":0,"7,3":0,"8,3":0,"9,3":0,"1,4":0,"2,4":0,"3,4":0,"4,4":0,"5,4":0,"6,4":0,"7,4":0,"8,4":0,"9,4":0,"1,5":0,"2,5":0,"3,5":0,"4,5":0,"5,5":0,"6,5":0,"7,5":0,"8,5":0,"9,5":0,"1,19":2,"2,19":2,"3,19":2,"4,19":2,"5,19":2,"6,19":2,"7,19":2,"8,19":2,"9,19":2,"1,20":2,"2,20":2,"3,20":2,"4,20":2,"5,20":2,"6,20":2,"7,20":2,"8,20":2,"9,20":2,"1,21":2,"2,21":2,"3,21":2,"4,21":2,"5,21":2,"6,21":2,"7,21":2,"8,21":2,"9,21":2,"1,22":2,"2,22":2,"3,22":2,"4,22":2,"5,22":2,"6,22":2,"7,22":2,"8,22":2,"9,22":2,"1,23":2,"2,23":2,"3,23":2,"4,23":2,"5,23":2,"6,23":2,"7,23":2,"8,23":2,"9,23":2,"11,19":3,"12,19":3,"13,19":3,"14,19":3,"15,19":3,"16,19":3,"17,19":3,"18,19":3,"11,20":3,"12,20":3,"13,20":3,"14,20":3,"15,20":3,"16,20":3,"17,20":3,"18,20":3,"11,21":3,"12,21":3,"13,21":3,"14,21":3,"15,21":3,"16,21":3,"17,21":3,"18,21":3,"11,22":3,"12,22":3,"13,22":3,"14,22":3,"15,22":3,"16,22":3,"17,22":3,"18,22":3,"11,23":3,"12,23":3,"13,23":3,"14,23":3,"15,23":3,"16,23":3,"17,23":3,"18,23":3,"1,7":0,"2,7":0,"3,7":0,"4,7":0,"5,7":0,"6,7":0,"7,7":0,"8,7":0,"9,7":0,"1,8":0,"2,8":0,"3,8":0,"4,8":0,"5,8":0,"6,8":0,"7,8":0,"8,8":0,"9,8":0,"1,9":0,"2,9":0,"3,9":0,"4,9":0,"5,9":0,"6,9":0,"7,9":0,"8,9":0,"9,9":0,"1,10":0,"2,10":0,"3,10":0,"4,10":0,"5,10":0,"6,10":0,"7,10":0,"8,10":0,"9,10":0,"1,11":0,"2,11":0,"3,11":0,"4,11":0,"5,11":0,"6,11":0,"7,11":0,"8,11":0,"9,11":0,"1,12":0,"2,12":0,"3,12":0,"4,12":0,"5,12":0,"6,12":0,"7,12":0,"8,12":0,"9,12":0,"1,13":0,"2,13":0,"3,13":0,"4,13":0,"5,13":0,"6,13":0,"7,13":0,"8,13":0,"9,13":0,"1,14":0,"2,14":0,"3,14":0,"4,14":0,"5,14":0,"6,14":0,"7,14":0,"8,14":0,"9,14":0,"1,15":0,"2,15":0,"3,15":0,"4,15":0,"5,15":0,"6,15":0,"7,15":0,"8,15":0,"9,15":0,"1,16":0,"2,16":0,"3,16":0,"4,16":0,"5,16":0,"6,16":0,"7,16":0,"8,16":0,"9,16":0,"1,17":0,"2,17":0,"3,17":0,"4,17":0,"5,17":0,"6,17":0,"7,17":0,"8,17":0,"9,17":0,"11,8":1,"12,8":1,"13,8":1,"14,8":1,"15,8":1,"16,8":1,"17,8":1,"18,8":1,"11,9":1,"12,9":1,"13,9":1,"14,9":1,"15,9":1,"16,9":1,"17,9":1,"18,9":1,"11,10":1,"12,10":1,"13,10":1,"14,10":1,"15,10":1,"16,10":1,"17,10":1,"18,10":1,"11,11":1,"12,11":1,"13,11":1,"14,11":1,"15,11":1,"16,11":1,"17,11":1,"18,11":1,"11,12":1,"12,12":1,"13,12":1,"14,12":1,"15,12":1,"16,12":1,"17,12":1,"18,12":1,"11,13":1,"12,13":1,"13,13":1,"14,13":1,"15,13":1,"16,13":1,"17,13":1,"18,13":1,"11,14":1,"12,14":1,"13,14":1,"14,14":1,"15,14":1,"16,14":1,"17,14":1,"18,14":1,"11,15":1,"12,15":1,"13,15":1,"14,15":1,"15,15":1,"16,15":1,"17,15":1,"18,15":1,"11,16":1,"12,16":1,"13,16":1,"14,16":1,"15,16":1,"16,16":1,"17,16":1,"18,16":1,"20,8":2,"21,8":2,"22,8":2,"23,8":2,"24,8":2,"25,8":2,"26,8":2,"27,8":2,"28,8":2,"20,9":2,"21,9":2,"22,9":2,"23,9":2,"24,9":2,"25,9":2,"26,9":2,"27,9":2,"28,9":2,"20,10":2,"21,10":2,"22,10":2,"23,10":2,"24,10":2,"25,10":2,"26,10":2,"27,10":2,"28,10":2,"20,11":2,"21,11":2,"22,11":2,"23,11":2,"24,11":2,"25,11":2,"26,11":2,"27,11":2,"28,11":2,"20,12":2,"21,12":2,"22,12":2,"23,12":2,"24,12":2,"25,12":2,"26,12":2,"27,12":2,"28,12":2,"20,13":2,"21,13":2,"22,13":2,"23,13":2,"24,13":2,"25,13":2,"26,13":2,"27,13":2,"28,13":2,"20,14":2,"21,14":2,"22,14":2,"23,14":2,"24,14":2,"25,14":2,"26,14":2,"27,14":2,"28,14":2,"20,15":2,"21,15":2,"22,15":2,"23,15":2,"24,15":2,"25,15":2,"26,15":2,"27,15":2,"28,15":2,"20,16":2,"21,16":2,"22,16":2,"23,16":2,"24,16":2,"25,16":2,"26,16":2,"27,16":2,"28,16":2,"20,1":3,"21,1":3,"22,1":3,"23,1":3,"24,1":3,"25,1":3,"26,1":3,"27,1":3,"28,1":3,"29,1":3,"20,2":3,"21,2":3,"22,2":3,"23,2":3,"24,2":3,"25,2":3,"26,2":3,"27,2":3,"28,2":3,"29,2":3,"20,3":3,"21,3":3,"22,3":3,"23,3":3,"24,3":3,"25,3":3,"26,3":3,"27,3":3,"28,3":3,"29,3":3,"20,4":3,"21,4":3,"22,4":3,"23,4":3,"24,4":3,"25,4":3,"26,4":3,"27,4":3,"28,4":3,"29,4":3,"20,5":3,"21,5":3,"22,5":3,"23,5":3,"24,5":3,"25,5":3,"26,5":3,"27,5":3,"28,5":3,"29,5":3,"20,19":4,"21,19":4,"22,19":4,"23,19":4,"24,19":4,"25,19":4,"26,19":4,"27,19":4,"28,19":4,"29,19":4,"20,20":4,"21,20":4,"22,20":4,"23,20":4,"24,20":4,"25,20":4,"26,20":4,"27,20":4,"28,20":4,"29,20":4,"20,21":4,"21,21":4,"22,21":4,"23,21":4,"24,21":4,"25,21":4,"26,21":4,"27,21":4,"28,21":4,"29,21":4,"20,22":4,"21,22":4,"22,22":4,"23,22":4,"24,22":4,"25,22":4,"26,22":4,"27,22":4,"28,22":4,"29,22":4,"20,23":4,"21,23":4,"22,23":4,"23,23":4,"24,23":4,"25,23":4,"26,23":4,"27,23":4,"28,23":4,"29,23":4,"11,1":1,"12,1":1,"13,1":1,"14,1":1,"15,1":1,"16,1":1,"17,1":1,"18,1":1,"11,2":1,"12,2":1,"13,2":1,"14,2":1,"15,2":1,"16,2":1,"17,2":1,"18,2":1,"11,3":1,"12,3":1,"13,3":1,"14,3":1,"15,3":1,"16,3":1,"17,3":1,"18,3":1,"11,4":1,"12,4":1,"13,4":1,"14,4":1,"15,4":1,"16,4":1,"17,4":1,"18,4":1,"11,5":1,"12,5":1,"13,5":1,"14,5":1,"15,5":1,"16,5":1,"17,5":1,"18,5":1,"10,11":0,"10,12":0,"19,11":2,"19,12":2,"24,6":3,"25,6":3,"24,7":3,"25,7":3,"24,17":4,"25,17":4,"24,18":4,"25,18":4,"14,6":1,"15,6":1,"14,7":1,"15,7":1,"5,6":0,"6,6":0,"5,18":2,"6,18":2,"14,17":3,"15,17":3,"14,18":3,"15,18":3,"34,1":5,"35,1":5,"36,1":5,"37,1":5,"38,1":5,"39,1":5,"40,1":5,"34,2":5,"35,2":5,"36,2":5,"37,2":5,"38,2":5,"39,2":5,"40,2":5,"34,3":5,"35,3":5,"36,3":5,"37,3":5,"38,3":5,"39,3":5,"40,3":5,"34,4":5,"35,4":5,"36,4":5,"37,4":5,"38,4":5,"39,4":5,"40,4":5,"34,5":5,"35,5":5,"36,5":5,"37,5":5,"38,5":5,"39,5":5,"40,5":5,"34,6":5,"35,6":5,"36,6":5,"37,6":5,"38,6":5,"39,6":5,"40,6":5,"42,1":5,"43,1":5,"44,1":5,"45,1":5,"46,1":5,"47,1":5,"48,1":5,"49,1":5,"42,2":5,"43,2":5,"44,2":5,"45,2":5,"46,2":5,"47,2":5,"48,2":5,"49,2":5,"42,3":5,"43,3":5,"44,3":5,"45,3":5,"46,3":5,"47,3":5,"48,3":5,"49,3":5,"42,4":5,"43,4":5,"44,4":5,"45,4":5,"46,4":5,"47,4":5,"48,4":5,"49,4":5,"42,5":5,"43,5":5,"44,5":5,"45,5":5,"46,5":5,"47,5":5,"48,5":5,"49,5":5,"42,6":5,"43,6":5,"44,6":5,"45,6":5,"46,6":5,"47,6":5,"48,6":5,"49,6":5,"42,8":5,"43,8":5,"44,8":5,"45,8":5,"46,8":5,"47,8":5,"48,8":5,"49,8":5,"42,9":5,"43,9":5,"44,9":5,"45,9":5,"46,9":5,"47,9":5,"48,9":5,"49,9":5,"42,10":5,"43,10":5,"44,10":5,"45,10":5,"46,10":5,"47,10":5,"48,10":5,"49,10":5,"42,11":5,"43,11":5,"44,11":5,"45,11":5,"46,11":5,"47,11":5,"48,11":5,"49,11":5,"42,12":5,"43,12":5,"44,12":5,"45,12":5,"46,12":5,"47,12":5,"48,12":5,"49,12":5,"51,1":5,"52,1":5,"53,1":5,"54,1":5,"55,1":5,"56,1":5,"57,1":5,"51,2":5,"52,2":5,"53,2":5,"54,2":5,"55,2":5,"56,2":5,"57,2":5,"51,3":5,"52,3":5,"53,3":5,"54,3":5,"55,3":5,"56,3":5,"57,3":5,"51,4":5,"52,4":5,"53,4":5,"54,4":5,"55,4":5,"56,4":5,"57,4":5,"51,5":5,"52,5":5,"53,5":5,"54,5":5,"55,5":5,"56,5":5,"57,5":5,"51,6":5,"52,6":5,"53,6":5,"54,6":5,"55,6":5,"56,6":5,"57,6":5,"34,8":5,"35,8":5,"36,8":5,"37,8":5,"38,8":5,"39,8":5,"40,8":5,"34,9":5,"35,9":5,"36,9":5,"37,9":5,"38,9":5,"39,9":5,"40,9":5,"34,10":5,"35,10":5,"36,10":5,"37,10":5,"38,10":5,"39,10":5,"40,10":5,"34,11":5,"35,11":5,"36,11":5,"37,11":5,"38,11":5,"39,11":5,"40,11":5,"34,12":5,"35,12":5,"36,12":5,"37,12":5,"38,12":5,"39,12":5,"40,12":5,"51,8":5,"52,8":5,"53,8":5,"54,8":5,"55,8":5,"56,8":5,"57,8":5,"51,9":5,"52,9":5,"53,9":5,"54,9":5,"55,9":5,"56,9":5,"57,9":5,"51,10":5,"52,10":5,"53,10":5,"54,10":5,"55,10":5,"56,10":5,"57,10":5,"51,11":5,"52,11":5,"53,11":5,"54,11":5,"55,11":5,"56,11":5,"57,11":5,"51,12":5,"52,12":5,"53,12":5,"54,12":5,"55,12":5,"56,12":5,"57,12":5,"41,3":5,"41,4":5,"50,3":5,"50,4":5,"45,7":5,"46,7":5,"36,7":5,"37,7":5,"54,7":5,"55,7":5,"34,15":6,"35,15":6,"36,15":6,"37,15":6,"38,15":6,"39,15":6,"40,15":6,"34,16":6,"35,16":6,"36,16":6,"37,16":6,"38,16":6,"39,16":6,"40,16":6,"34,17":6,"35,17":6,"36,17":6,"37,17":6,"38,17":6,"39,17":6,"40,17":6,"34,18":6,"35,18":6,"36,18":6,"37,18":6,"38,18":6,"39,18":6,"40,18":6,"34,19":6,"35,19":6,"36,19":6,"37,19":6,"38,19":6,"39,19":6,"40,19":6,"34,20":6,"35,20":6,"36,20":6,"37,20":6,"38,20":6,"39,20":6,"40,20":6,"42,15":6,"43,15":6,"44,15":6,"45,15":6,"46,15":6,"47,15":6,"48,15":6,"49,15":6,"42,16":6,"43,16":6,"44,16":6,"45,16":6,"46,16":6,"47,16":6,"48,16":6,"49,16":6,"42,17":6,"43,17":6,"44,17":6,"45,17":6,"46,17":6,"47,17":6,"48,17":6,"49,17":6,"42,18":6,"43,18":6,"44,18":6,"45,18":6,"46,18":6,"47,18":6,"48,18":6,"49,18":6,"42,19":6,"43,19":6,"44,19":6,"45,19":6,"46,19":6,"47,19":6,"48,19":6,"49,19":6,"42,20":6,"43,20":6,"44,20":6,"45,20":6,"46,20":6,"47,20":6,"48,20":6,"49,20":6,"42,22":6,"43,22":6,"44,22":6,"45,22":6,"46,22":6,"47,22":6,"48,22":6,"49,22":6,"42,23":6,"43,23":6,"44,23":6,"45,23":6,"46,23":6,"47,23":6,"48,23":6,"49,23":6,"42,24":6,"43,24":6,"44,24":6,"45,24":6,"46,24":6,"47,24":6,"48,24":6,"49,24":6,"42,25":6,"43,25":6,"44,25":6,"45,25":6,"46,25":6,"47,25":6,"48,25":6,"49,25":6,"42,26":6,"43,26":6,"44,26":6,"45,26":6,"46,26":6,"47,26":6,"48,26":6,"49,26":6,"51,15":6,"52,15":6,"53,15":6,"54,15":6,"55,15":6,"56,15":6,"57,15":6,"51,16":6,"52,16":6,"53,16":6,"54,16":6,"55,16":6,"56,16":6,"57,16":6,"51,17":6,"52,17":6,"53,17":6,"54,17":6,"55,17":6,"56,17":6,"57,17":6,"51,18":6,"52,18":6,"53,18":6,"54,18":6,"55,18":6,"56,18":6,"57,18":6,"51,19":6,"52,19":6,"53,19":6,"54,19":6,"55,19":6,"56,19":6,"57,19":6,"51,20":6,"52,20":6,"53,20":6,"54,20":6,"55,20":6,"56,20":6,"57,20":6,"34,22":6,"35,22":6,"36,22":6,"37,22":6,"38,22":6,"39,22":6,"40,22":6,"34,23":6,"35,23":6,"36,23":6,"37,23":6,"38,23":6,"39,23":6,"40,23":6,"34,24":6,"35,24":6,"36,24":6,"37,24":6,"38,24":6,"39,24":6,"40,24":6,"34,25":6,"35,25":6,"36,25":6,"37,25":6,"38,25":6,"39,25":6,"40,25":6,"34,26":6,"35,26":6,"36,26":6,"37,26":6,"38,26":6,"39,26":6,"40,26":6,"51,22":6,"52,22":6,"53,22":6,"54,22":6,"55,22":6,"56,22":6,"57,22":6,"51,23":6,"52,23":6,"53,23":6,"54,23":6,"55,23":6,"56,23":6,"57,23":6,"51,24":6,"52,24":6,"53,24":6,"54,24":6,"55,24":6,"56,24":6,"57,24":6,"51,25":6,"52,25":6,"53,25":6,"54,25":6,"55,25":6,"56,25":6,"57,25":6,"51,26":6,"52,26":6,"53,26":6,"54,26":6,"55,26":6,"56,26":6,"57,26":6,"41,17":6,"41,18":6,"50,17":6,"50,18":6,"45,21":6,"46,21":6,"36,21":6,"37,21":6,"54,21":6,"55,21":6},"rooms":[{"id":"maintenance","label":"MAINTENANCE BAY","r":[1,1,9,5],"theme":0},{"id":"training","label":"HARDWARE LAB","r":[1,19,9,23],"theme":2},{"id":"scanner","label":"SCANNER VAULT","r":[11,19,18,23],"theme":3},{"id":"source","label":"SOURCE BAY","r":[1,7,9,17],"theme":0},{"id":"diodes","label":"PROTECTION","r":[11,8,18,16],"theme":1},{"id":"reg","label":"REGULATOR","r":[20,8,28,16],"theme":2},{"id":"target","label":"MAIN CHIP \u2022 U2","r":[20,1,29,5],"theme":3},{"id":"interface","label":"USB INTERFACE \u2022 U5","r":[20,19,29,23],"theme":4},{"id":"vault","label":"SPARE LAMP VAULT","r":[11,1,18,5],"theme":1},{"id":"storeDock","label":"EMERGENCY STORES","r":[34,1,40,6],"theme":5},{"id":"storeWorkshop","label":"FUSE WORKSHOP","r":[42,1,49,6],"theme":5},{"id":"storeAnnex","label":"SERVICE TUNNEL","r":[42,8,49,12],"theme":5},{"id":"storeTreasure","label":"SECURE STORAGE","r":[51,1,57,6],"theme":5},{"id":"storeSupply","label":"SPARE PARTS","r":[34,8,40,12],"theme":5},{"id":"storeReward","label":"FLOODLIGHT CACHE","r":[51,8,57,12],"theme":5},{"id":"archiveDock","label":"SIGNAL ARCHIVE","r":[34,15,40,20],"theme":6},{"id":"archiveWorkshop","label":"PATTERN LAB","r":[42,15,49,20],"theme":6},{"id":"archiveAnnex","label":"RELAY CHAMBER","r":[42,22,49,26],"theme":6},{"id":"archiveTreasure","label":"SIGNAL STORAGE","r":[51,15,57,20],"theme":6},{"id":"archiveSupply","label":"DATA WORKBENCH","r":[34,22,40,26],"theme":6},{"id":"archiveReward","label":"REMOTE REPAIR CACHE","r":[51,22,57,26],"theme":6}],"objects":[{"id":"toolkit","x":2,"y":2,"w":2,"h":2,"sprite":"tool_caddy","label":"REPAIR KIT","action":"Collect repair kit","theme":0},{"id":"bridge","x":7,"y":2,"w":2,"h":2,"sprite":"control_console","label":"AUXILIARY CONDUIT","action":"Repair conduit","theme":0},{"id":"io","x":2,"y":20,"w":2,"h":2,"sprite":"control_console","label":"INPUT / OUTPUT LAB","action":"Run diagnostic","theme":2},{"x":7,"y":20,"w":2,"h":2,"sprite":"oscilloscope","theme":2},{"id":"scanner","x":14,"y":20,"w":2,"h":2,"sprite":"orange_crate","label":"SCANNER VAULT","action":"Solve puzzle","theme":3},{"id":"rail","x":24,"y":14,"w":2,"h":2,"sprite":"control_console","label":"DUAL-RAIL MONITOR","action":"Repair display","theme":2},{"id":"usb","x":3,"y":8,"w":2,"h":2,"sprite":"power_panel","label":"USB POWER","action":"Connect USB","theme":0},{"id":"battery","x":3,"y":14,"w":2,"h":2,"sprite":"battery_cabinet","label":"BATTERY","action":"Connect battery","theme":0},{"x":7,"y":8,"w":2,"h":2,"sprite":"ups_cabinet","theme":0},{"x":7,"y":15,"w":1,"h":1,"sprite":"barrel","theme":0},{"x":2,"y":11,"w":1,"h":1,"sprite":"tool_caddy","theme":0},{"id":"selector","x":13,"y":9,"w":2,"h":2,"sprite":"control_console","label":"PROTECTION CONSOLE","action":"Trace supply","theme":1},{"x":16,"y":9,"w":2,"h":2,"sprite":"soldering_station","theme":1},{"x":12,"y":14,"w":2,"h":2,"sprite":"network_rack","theme":1},{"id":"vault","x":13,"y":2,"w":2,"h":2,"sprite":"orange_crate","label":"LAMP VAULT","action":"Solve puzzle","theme":1},{"id":"cache","x":17,"y":3,"w":1,"h":1,"sprite":"mini_box","label":"SPARE PART","action":"Collect spare","theme":1},{"id":"reg","x":22,"y":9,"w":2,"h":2,"sprite":"bench_psu","label":"REGULATOR U3","action":"Restore regulator","theme":2},{"x":26,"y":9,"w":2,"h":2,"sprite":"oscilloscope","theme":2},{"x":21,"y":14,"w":2,"h":2,"sprite":"power_panel","theme":2},{"x":27,"y":14,"w":1,"h":1,"sprite":"motor_driver","theme":2},{"id":"target","x":22,"y":2,"w":2,"h":2,"sprite":"control_console","label":"TARGET U2","action":"Check main chip","theme":3},{"id":"quiz","x":27,"y":2,"w":2,"h":2,"sprite":"kvm_console","label":"DIAGNOSTIC","action":"Check knowledge","theme":3},{"id":"interface","x":22,"y":20,"w":2,"h":2,"sprite":"network_rack","label":"INTERFACE U5","action":"Check USB chip","theme":4},{"id":"usbquiz","x":27,"y":20,"w":2,"h":2,"sprite":"kvm_console","label":"USB DIAGNOSTIC","action":"Test knowledge","theme":4},{"id":"exit","x":28,"y":23,"w":1,"h":1,"sprite":"mini_box","label":"TRANSFER NODE","action":"Finish chapter","theme":4},{"x":35,"y":2,"w":1,"h":1,"sprite":"mini_box","theme":5,"portal":true,"id":"storeReturn","label":"RETURN TO STATION","action":"Return"},{"x":38,"y":2,"w":2,"h":2,"sprite":"control_console","theme":5,"id":"storeConduit","label":"RESTORE CONDUIT","action":"Repair conduit"},{"x":43,"y":2,"w":2,"h":2,"sprite":"kvm_console","theme":5,"id":"storeLogic","label":"STOCK CONTROL","action":"Solve puzzle"},{"x":47,"y":2,"w":2,"h":2,"sprite":"battery_cabinet","theme":5},{"x":43,"y":11,"w":1,"h":1,"sprite":"motor_driver","theme":5},{"x":48,"y":10,"w":1,"h":1,"sprite":"mini_box","theme":5,"pickup":true,"id":"storeSpare","label":"SPARE FUSE","action":"Collect bonus"},{"x":54,"y":9,"w":2,"h":2,"sprite":"orange_crate","theme":5,"id":"storeReward","label":"FLOODLIGHT","action":"Claim reward"},{"x":56,"y":1,"w":2,"h":1,"sprite":"network_rack","theme":5},{"x":35,"y":9,"w":2,"h":2,"sprite":"soldering_station","theme":5},{"x":39,"y":10,"w":1,"h":1,"sprite":"mini_box","theme":5,"pickup":true,"id":"storeParts","label":"REPAIR TOKEN","action":"Collect token"},{"x":52,"y":9,"w":1,"h":1,"sprite":"tool_caddy","theme":5},{"x":52,"y":2,"w":2,"h":2,"sprite":"ups_cabinet","theme":5},{"x":35,"y":16,"w":1,"h":1,"sprite":"mini_box","theme":6,"portal":true,"id":"archiveReturn","label":"RETURN TO STATION","action":"Return"},{"x":38,"y":16,"w":2,"h":2,"sprite":"control_console","theme":6,"id":"archiveConduit","label":"RESTORE DATA LOCK","action":"Repair conduit"},{"x":43,"y":16,"w":2,"h":2,"sprite":"kvm_console","theme":6,"id":"archiveLogic","label":"SIGNAL LOGIC","action":"Solve puzzle"},{"x":47,"y":16,"w":2,"h":2,"sprite":"network_rack","theme":6},{"x":43,"y":25,"w":1,"h":1,"sprite":"tool_caddy","theme":6},{"x":48,"y":24,"w":1,"h":1,"sprite":"mini_box","theme":6,"pickup":true,"id":"archiveSpare","label":"DATA CRYSTAL","action":"Collect bonus"},{"x":54,"y":23,"w":2,"h":2,"sprite":"orange_crate","theme":6,"id":"archiveReward","label":"REMOTE REPAIR MODULE","action":"Claim reward"},{"x":56,"y":15,"w":2,"h":1,"sprite":"battery_cabinet","theme":6},{"x":35,"y":23,"w":2,"h":2,"sprite":"oscilloscope","theme":6},{"x":39,"y":24,"w":1,"h":1,"sprite":"mini_box","theme":6,"pickup":true,"id":"archiveParts","label":"SIGNAL TOKEN","action":"Collect token"},{"x":52,"y":23,"w":1,"h":1,"sprite":"motor_driver","theme":6},{"x":52,"y":16,"w":2,"h":2,"sprite":"control_console","theme":6},{"x":17,"y":1,"w":1,"h":1,"sprite":"mini_box","theme":1,"portal":true,"id":"storeEnter","label":"EMERGENCY STORES","action":"Enter dungeon"},{"x":17,"y":22,"w":1,"h":1,"sprite":"mini_box","theme":3,"portal":true,"id":"archiveEnter","label":"SIGNAL ARCHIVE","action":"Enter dungeon"}],"gates":[{"id":"selector","cells":[[10,11],[10,12]]},{"id":"reg","cells":[[19,11],[19,12]]},{"id":"target","cells":[[24,7],[25,7]]},{"id":"interface","cells":[[24,17],[25,17]]},{"id":"vault","cells":[[14,7],[15,7]]},{"id":"storeGate1","cells":[[41,3],[41,4]]},{"id":"storeGate2","cells":[[50,3],[50,4]]},{"id":"archiveGate1","cells":[[41,17],[41,18]]},{"id":"archiveGate2","cells":[[50,17],[50,18]]}],"start":[6,12],"bots":[{"id":"botA","label":"FAULTY ROVER","path":[[15,12],[16,12],[17,12],[16,13],[15,13]],"theme":1},{"id":"botB","label":"FAULTY MAINTENANCE BOT","path":[[25,11],[26,11],[27,11],[27,12],[26,12],[25,12]],"theme":2},{"id":"botC","label":"FAULTY INTERFACE BOT","path":[[25,21],[26,21],[26,22],[25,22]],"theme":4},{"id":"storeBot","label":"FAULTY STOCK BOT","path":[[43,9],[44,9],[45,9],[46,9],[47,9],[47,10],[46,10],[45,10],[44,10],[43,10]],"theme":5},{"id":"archiveBot","label":"FAULTY RELAY BOT","path":[[43,23],[44,23],[45,23],[46,23],[47,23],[47,24],[46,24],[45,24],[44,24],[43,24]],"theme":6}]},QUESTIONS=canonicalQuestions,NONOGRAM={"engineId":"nonogram","title":"Nonogram \u00b7 Number Picture","difficulty":"easy","size":5,"solutionGrid":[[0,0,0,0,0],[1,0,1,0,1],[0,1,0,1,0],[0,1,1,1,0],[0,0,1,0,0]],"rowClues":[[0],[1,1,1],[1,1],[3],[1]],"colClues":[[1],[2],[1,2],[2],[1]],"pictureStyle":"random","instruction":"Use the number clues to decide which squares to shade. Each number is a consecutive block; separate blocks have at least one empty square between them.","seed":"power-scanner-0","options":{"difficulty":"easy","gridSize":"5","pictureStyle":"auto"}},PUZZLE={"engineId":"numberpath","title":"Number Path","difficulty":"easy","size":4,"solutionGrid":[[4,3,2,1],[5,6,7,8],[12,11,10,9],[13,14,15,16]],"displayGrid":[[0,3,0,1],[5,0,0,8],[12,11,0,9],[13,0,15,16]],"givens":[{"r":0,"c":3,"v":1},{"r":0,"c":1,"v":3},{"r":1,"c":0,"v":5},{"r":1,"c":3,"v":8},{"r":2,"c":3,"v":9},{"r":2,"c":1,"v":11},{"r":2,"c":0,"v":12},{"r":3,"c":0,"v":13},{"r":3,"c":2,"v":15},{"r":3,"c":3,"v":16}],"instruction":"Fill the missing numbers from 1 to 16. Consecutive numbers must touch along an edge \u2014 up, down, left or right.","seed":"power-vault-0","options":{"difficulty":"easy","gridSize":"4","clueLevel":"auto","givenLevel":"more"}},S=32,COLS=CFG.cols,ROWS=CFG.rows,W=COLS*S,H=ROWS*S,DIRS={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]},$=i=>document.getElementById(i),canvas=$('scene'),ctx=canvas.getContext('2d',{alpha:false}),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,key=(x,y)=>x+','+y;
+const objects=CFG.objects,byId=Object.fromEntries(objects.filter(o=>o.id).map(o=>[o.id,o])),floors=new Set(Object.keys(CFG.floors)),gateByCell=new Map(),blocked=new Set();
+for(let g of CFG.gates)for(let [x,y] of g.cells)gateByCell.set(key(x,y),g.id);for(let o of objects.filter(o=>o.id!=='cache'&&!o.pickup))for(let i=0;i<o.w;i++)for(let j=0;j<o.h;j++)blocked.add(key(o.x+i,o.y+j));
+const DUNGEON_PUZZLES={"storeLogic":{"engineId":"arithmeticcages","title":"Arithmetic Cages","difficulty":"easy","size":4,"solutionGrid":[[3,1,2,4],[4,2,1,3],[1,4,3,2],[2,3,4,1]],"cages":[{"cells":[[2,0]],"op":"=","target":1},{"cells":[[2,1],[2,2]],"op":"+","target":7},{"cells":[[1,2]],"op":"=","target":1},{"cells":[[0,2]],"op":"=","target":2},{"cells":[[1,1]],"op":"=","target":2},{"cells":[[0,1],[0,0]],"op":"+","target":4},{"cells":[[2,3],[1,3]],"op":"+","target":5},{"cells":[[3,3]],"op":"=","target":1},{"cells":[[1,0]],"op":"=","target":4},{"cells":[[0,3]],"op":"=","target":4},{"cells":[[3,1],[3,0]],"op":"+","target":5},{"cells":[[3,2]],"op":"=","target":4}],"instruction":"Fill the grid with 1\u20134, using each number once in every row and column. Each outlined cage must make its target using the operation shown.","seed":"lost-signal-dungeons-arithmeticcages-2","options":{"difficulty":"easy","gridSize":"4","operations":"add","cageSize":"balanced","signLevel":"more","givenLevel":"more"},"displayGrid":[[0,0,2,4],[4,2,1,0],[1,0,0,0],[0,0,4,1]]},"archiveLogic":{"engineId":"futoshiki","title":"Futoshiki \u00b7 Inequality Grid","difficulty":"easy","size":4,"solutionGrid":[[2,4,3,1],[3,1,4,2],[1,3,2,4],[4,2,1,3]],"displayGrid":[[0,0,3,0],[3,0,0,0],[1,3,2,0],[0,0,0,3]],"hSigns":[["<","",""],["","<",""],["","",""],[">",">","<"]],"vSigns":[["","","","^"],["","","v","^"],["","v","","v"]],"givens":[{"r":2,"c":2,"v":2},{"r":1,"c":0,"v":3},{"r":2,"c":0,"v":1},{"r":0,"c":2,"v":3},{"r":2,"c":1,"v":3},{"r":3,"c":3,"v":3}],"instruction":"Fill the 4 \u00d7 4 grid with 1\u20134. Use each number once in every row and column. The point of each inequality sign faces the smaller number.","seed":"lost-signal-dungeons-futoshiki-0","options":{"difficulty":"easy","gridSize":"4","signLevel":"more","givenLevel":"more","operations":"add","cageSize":"balanced"}}};
+const DUNGEONS={store:{name:"Emergency Stores",enter:[36,3],back:[16,1],reward:"Floodlight",theme:5},archive:{name:"Signal Archive",enter:[36,17],back:[16,22],reward:"Remote repair module",theme:6}};
+const GROUPS={io:['w1-q2','w1-q5'],quiz:['w1-q1','w1-q9','w1-q6'],usbquiz:['w1-q10','w1-q7']},QMAP=Object.fromEntries(QUESTIONS.map(q=>[q.id,q]));
+const ROUTES={storeConduit:{"n":4,"masks":[0,0,0,0,0,6,12,0,10,9,5,0,0,0,3,10],"start":[8,8],"ends":[[15,2,"LOCK"]],"scramble":[0,0,0,0,0,0,1,0,3,0,1,0,0,0,1,2],"title":"Emergency shutter conduit"},archiveConduit:{"n":5,"masks":[0,0,6,10,10,0,0,5,0,0,10,10,13,0,0,0,0,3,12,0,0,0,0,3,10],"start":[10,8],"ends":[[4,2,"A"],[24,2,"B"]],"scramble":[0,0,1,0,3,0,0,0,0,0,1,0,3,0,0,0,0,2,1,0,0,0,0,0,3],"title":"Archive dual lock"},
+ bridge:{n:4,masks:[6,10,12,0,9,5,3,12,0,3,5,3,0,10,0,0],start:[4,8],ends:[[11,2,'OUT']],scramble:[1,1,2,0,2,1,3,1,0,1,2,3,0,1,0,0],title:'Auxiliary conduit'},
+ rail:{n:5,masks:[0,0,6,10,10,0,3,5,12,0,10,10,13,0,0,0,6,5,0,0,0,0,3,10,10],start:[10,8],ends:[[4,2,'U2'],[24,2,'U5']],scramble:[0,0,1,1,1,0,1,1,2,0,1,0,3,0,0,0,2,1,0,0,0,0,2,1,0],title:'Dual-rail monitor'}
+};
+const rotate=(m,r=1)=>{for(let i=0;i<(r%4+4)%4;i++)m=(m<<1&15)|(m>>3&1);return m};
+const bits=[[0,-1,1,4],[1,0,2,8],[0,1,4,1],[-1,0,8,2]];
+function evaluateRoute(def,rot){let m=def.masks.map((v,i)=>rotate(v,rot[i]||0)),seen=new Set(),hits=new Set(),leaks=0;let [start,edge]=def.start;if(!(m[start]&edge))return {pass:false,seen,hits,leaks:1};let queue=[start];seen.add(start);for(let k=0;k<queue.length;k++){let i=queue[k],x=i%def.n,y=Math.floor(i/def.n);for(let [dx,dy,b,op] of bits){if(!(m[i]&b))continue;let nx=x+dx,ny=y+dy;if(nx<0||nx>=def.n||ny<0||ny>=def.n){if(i===start&&b===edge)continue;let end=def.ends.find(([a,e])=>a===i&&e===b);if(end)hits.add(end[2]);else leaks++;continue}let j=ny*def.n+nx;if(!(m[j]&op)){leaks++;continue}if(!seen.has(j)){seen.add(j);queue.push(j)}}}return {pass:leaks===0&&hits.size===def.ends.length,seen,hits,leaks}}
+const colors=['#e1a65d' ,'#c9a282','#86d3b6','#6fc6df','#97cbe0','#f0bd72','#76d0ed'];
+
+// Optional salvage only. Existing fixtures keep their footprints, including on legacy saves.
+const wings=['store','archive'],titles=['Star Invaders','Vault Runner','Ion Drift','Prism Break','Coil Garden','Rush Relay'];
+function newRun(){return {seed:1+Math.floor(Math.random()*2147483646),pool:6,cleared:[0,0],fitted:[0,0],online:[false,false]}}
+function restoreRun(a){
+ if(!a||!Number.isSafeInteger(a.seed)||a.seed<1)return newRun();
+ return {seed:a.seed,pool:a.pool===6?6:3,cleared:wings.map((_,i)=>Math.min(3,Math.max(0,a.cleared?.[i]|0))),fitted:wings.map((_,i)=>(a.fitted?.[i]|0)&7),online:wings.map((_,i)=>a.online?.[i]===true)}
+}
+function plans(seed,pool=6){
+ let n=seed;function pick(m){n=n*48271%2147483647;return Math.floor(n/2147483647*m)}
+ let first=pick(pool),second=(first+1+pick(pool-1))%pool;
+ return wings.map((k,i)=>({k,i,game:i?second:first,slot:pick(3),lane:pick(2),token:pick(3),chip:pick(2),pad:pick(2),tune:[pick(5),pick(5),pick(5)]}))
+}
+let bays=[],session=null;
+function configure(){
+ bays=plans(state.arc.seed,state.arc.pool);
+ for(let b of bays){
+  let {k,i,slot,token,lane}=b,dy=i*14;
+  let fixtures=[[35,9],[47,2],[52,2]].map(([x,y])=>objects.find(o=>o.x===x&&o.y===y+dy));
+  for(let f of fixtures)if(f.arcade){delete f.id;delete f.arcade;delete f.action;delete f.label}
+  let f=fixtures[slot];Object.assign(f,{id:k+'Cab',arcade:b,label:'RETRO CABINET',action:'Inspect cabinet'});byId[f.id]=f;b.fixture=f;
+  for(let room of CFG.rooms.filter(r=>r.id.startsWith(k))){
+   room.original??=room.label;room.label=room.original;
+   if(room.label===roomAt(f))b.room=room
+  }
+  b.room.label=i?'PIXEL LOUNGE':'RETRO WORKSHOP';
+  let [x,y]=[[39,10],[37,11],[39,8]][token];Object.assign(byId[k+'Parts'],{x,y:y+dy});
+  // A service door links the lower rooms. It shares the existing gate prerequisites.
+  for(let x of [41,50])for(let y of [9,10]){
+   let cell=key(x,y+dy);floors.delete(cell);gateByCell.delete(cell)
+  }
+  let sx=lane?50:41;b.door={id:k+(lane?'Gate2':'Gate1'),cells:[[sx,9+dy],[sx,10+dy]]};
+  for(let [x,y] of b.door.cells){floors.add(key(x,y));gateByCell.set(key(x,y),b.door.id)}
+ }
+ stamps.delete('deck:dungeon-background')
+}
+function salvage(b){
+ let k=b.k;
+ return [['Power cell','Parts','Find the supply token in '+roomAt(byId[k+'Parts'])],
+ ['Memory chip',b.chip?'Logic':'Conduit',b.chip?'Solve the workshop grid':'Repair the entrance conduit'],
+ ['Control pad',b.pad?'Spare':'Bot',b.pad?'Collect the spare after fixing the bot':'Repair the patrol robot']]
+}
+function cabinet(b){
+ let mask=state.arc.fitted[b.i],online=state.arc.online[b.i];
+ return stamp('arcade'+b.i+mask+online,64,64,({p,plate,cut,oval})=>{
+  let hue=b.i?'#77deff':'#ffac55';
+  oval(33,58,25,5,'#030a129e');plate(12,4,40,56,4,hue,'#564675','#1a1d34');
+  plate(9,2,46,10,3,'#ffddf7','#af538f',deep);
+  for(let i=0;i<5;i++)p(17+7*i,5,3,3,online?mint:hue);
+  cut(15,13,34,23,3,ink);cut(18,15,28,17,2,online?'#194667':'#101724');
+  if(online){for(let i=0;i<5;i++)p(24+i*3,19+Math.abs(i-2)*2,4,5,mint)}
+  else {p(30,18,4,7,hue);p(30,27,4,3,hue)}
+  plate(8,35,48,11,2,silver,'#626884',deep);p(19,33,2,8,silver);oval(20,33,3,3,'#ff685f');
+  for(let x of [36,43])p(x,38,4,3,hue);
+  for(let i=0;i<3;i++){p(19+i*9,49,7,6,ink);p(20+i*9,50,5,4,mask&(1<<i)?mint:'#a25054')}
+ })
+}
+function rack(b,atCab){
+ let {i,k}=b,a=state.arc,c=$('content'),list=salvage(b);
+ openPanel('repair',b.room.label);let face=elem('div',undefined,'retro');
+ let picture=elem('img');picture.src=cabinet(b).toDataURL();picture.alt='Retro cabinet with three module indicators';
+ face.append(picture,elem('b',a.online[i]?titles[b.game]:'Mystery cartridge · '+list.filter((_,j)=>a.fitted[i]&(1<<j)).length+'/3 fitted'));c.append(face);
+ if(a.online[i]&&atCab){playBay(b);return}
+ c.append(elem('p','Optional fictional console. Recover its three modules to reveal the game. Your micro:bit stays unchanged.','faint'));
+ list.forEach(([part,id,how],j)=>{
+  let bit=1<<j,has=state[k+id],installed=a.fitted[i]&bit;
+  let row=elem('div',undefined,'module'),icon=elem('span',['▥','▦','✚'][j]);row.append(icon,elem('div',part+' · '+(installed?'Fitted':has?'Ready':how)));
+  if(!installed&&has&&atCab)row.append(button('Fit '+part,()=>{a.fitted[i]|=bit;save();rack(b,true)}));
+  c.append(row)
+ });
+ if(!atCab){
+  let path=toObject(b.fixture);
+  c.append(path?button('Walk to cabinet',()=>{closePanel();goTo(b.fixture)}):elem('p','Open the dungeon shutters to reach this room.'))
+ }else if(a.fitted[i]===7){
+  let values=b.tune.map((v,j)=>(v+j+1)%5),row=elem('div',undefined,'tune');
+  c.append(elem('p','Sync the screen. Match each left number to its target on the right. Tap to add 1 to this dial and the next. After 4 comes 0. Start on the left.'),row);
+  function paint(){for(let j=0;j<3;j++){row.children[j].textContent=values[j]+' → '+b.tune[j]+(values[j]===b.tune[j]?' ✓':'');row.children[j].setAttribute('aria-label','Dial '+(j+1)+', now '+values[j]+', target '+b.tune[j])}}
+  for(let j=0;j<3;j++)row.append(button('',()=>{$('feedback').textContent='';values[j]=(values[j]+1)%5;if(j<2)values[j+1]=(values[j+1]+1)%5;paint()}));
+  paint();c.append(button('Boot cartridge',()=>{if(!values.every((v,j)=>v===b.tune[j]))return feedback('Match each left number to the target beside it. Earlier dials affect later ones.',false);
+   a.online[i]=true;save();playBay(b)}))
+ }
+}
+function stopArc(){if(session){session.dispose();session=null}}
+
+// 260 x 220 logical pixels. All physics use fixed 40 ms steps.
+function cartridge(mode,s){
+ const lanes=[2,3,4,6,7,8],dir=[[1,0],[0,1],[-1,0],[0,-1]],eq=(a,b)=>a.x===b.x&&a.y===b.y;
+ let v={s,mode,t:0,hp:3,points:0,goal:[(s+1)*7,0,4+s,7+s*3,2+s,s][mode],got:0,flash:0,shield:0,dx:0,dy:0,
+  foes:[],items:[],shots:[],trail:[],walls:[],speed:1,won:false,wait:0};
+ let p=v.p={x:130,y:198},A=v.foes,B=v.items,T=v.trail,W=v.walls;
+ function reset(){
+  p.x=130;p.y=198;v.dx=v.dy=0;v.turn=null;
+  if(mode===1||mode>=4){p.x=6;p.y=10}
+  if(mode===1)A.forEach((a,i)=>{a.x=i*12;a.y=0});
+  if(mode===2)B.splice(0);
+  if(mode===3)Object.assign(p,{x:130,y:202,bx:130,by:194,vx:2.1,vy:-2.8-s*.5});
+  if(mode===4){p.y=5;T.splice(0,T.length,{x:6,y:5},{x:5,y:5},{x:4,y:5});v.dx=1}
+ }
+ function fruit(){
+  let n=v.got*37+s*23;
+  for(let j=0;j<143;j++){
+   let z=(n+j)%143,q={x:z%13,y:~~(z/13)};
+   if(!T.some(a=>eq(q,a))&&!W.some(a=>eq(q,a))){B[0]=q;break}
+  }
+ }
+ if(mode===0)for(let j=0;j<=s;j++)for(let i=0;i<7;i++)A.push({x:30+i*29,y:22+j*19,row:j});
+ if(mode===1){
+  for(let y=0;y<11;y++)for(let x=0;x<13;x++){
+   let wall=y%2&&x%2||y%2&&[2,10].includes(x)&&y!==s*2-1||[4,8].includes(x)&&y===2*s;
+   if(wall)W.push({x,y});else if((x+y)%2===0&&!(x===6&&y===10))B.push({x,y})
+  }
+  v.goal=B.length;A.push({});if(s>1)A.push({})
+ }
+ if(mode===3)for(let j=0;j<s+2;j++)for(let i=0;i<9;i++)B.push({x:14+i*26,y:21+j*13,row:j});
+ if(mode===4&&s>1)for(let y of [2,8])for(let x=4;x<=s+2;x++)W.push({x,y});
+ if(mode===5)for(let y of lanes)for(let i=0;i<(s===3&&[4,7].includes(y)?3:2);i++)A.push({x:(i*(s===3&&[4,7].includes(y)?100:150)+y*47)%300-20,y,vx:(y%2?1:-1)*(1+s*.23+y%3*.32)});
+ reset();if(mode===4)fruit();
+ function hit(){
+  if(v.shield)return;
+  v.hp--;v.flash=6;v.shield=mode===5?12:48;v.wait=15;reset();
+ }
+ function point(){
+  v.points+=10*s;v.got++;v.flash=3;
+  if(v.got>=v.goal){v.won=true;v.points+=v.hp*25+Math.max(0,100-~~(v.t/10))}
+ }
+ function valid(x,y){return x>=0&&y>=0&&x<13&&y<11&&!W.some(a=>a.x===x&&a.y===y)}
+ function traffic(){return A.some(a=>a.y===p.y&&Math.abs(a.x-p.x*20-10)<19)}
+ v.input=(x,y)=>{
+  if(v.wait||!v.hp||v.won)return;
+  if(mode===5){
+   if(valid(p.x+x,p.y+y)){p.x+=x;p.y+=y;if(traffic())hit();else if(!p.y){point();reset();v.wait=10}}
+  }else if(mode===1||mode===4){
+   if(mode===1||x!==-v.dx||y!==-v.dy)v.turn=[x,y]
+  }else{let r=mode===3?30:10;p.x=Math.max(r,Math.min(260-r,p.x+x*9));v.dx=x}
+ };
+ v.step=()=>{
+  if(!v.hp||v.won)return;
+  if(v.flash)v.flash--;if(v.wait){v.wait--;return}
+  let t=++v.t;if(v.shield)v.shield--;
+  if(mode===0){
+   if(t%(10-2*s)===0){
+    if(A.some(a=>Math.abs(a.x+v.speed*5-130)>118)){v.speed*=-1;for(let a of A)a.y+=7}
+    for(let a of A){a.x+=v.speed*5;if(a.y>=187){v.hp=0;return}}
+   }
+   if(t%8===1)v.shots.push({x:p.x,y:190});
+   if(t%(37-s*6)===0){let a=A[(t*7+~~(t/(37-s*6)))%A.length];B.push({x:a.x,y:a.y})}
+   v.shots=v.shots.filter(q=>{
+    q.y-=6;let i=A.findIndex(a=>Math.abs(a.x-q.x)<=10&&Math.abs(a.y-q.y)<9);
+    if(i<0)return q.y>0;A.splice(i,1);point();return false
+   });
+   for(let q of B)if((q.y+=2+s*.45)>218)q.y=500;else if(!v.won&&Math.abs(q.x-p.x)<10&&Math.abs(q.y-p.y)<10){q.y=500;hit()}
+   while(B[0]?.y>220)B.shift()
+  }else if(mode===1){
+   if(t%5===0){
+    if(v.turn&&valid(p.x+v.turn[0],p.y+v.turn[1])){[v.dx,v.dy]=v.turn;v.turn=null}
+    if(valid(p.x+v.dx,p.y+v.dy)){p.x+=v.dx;p.y+=v.dy}
+    if(A.some(a=>eq(a,p))&&!v.shield)return hit();
+    let i=B.findIndex(a=>eq(a,p));if(i>=0){B.splice(i,1);point()}
+   }
+   if(!v.won&&t%(13-s*2)===0)for(let [i,a] of A.entries()){
+    let moves=dir.map(([x,y])=>({x:a.x+x,y:a.y+y})).filter(q=>valid(q.x,q.y));
+    let d=q=>Math.abs(q.x-p.x)+Math.abs(q.y-p.y);
+    Object.assign(a,t%3===0?moves[(t+i)%moves.length]:moves.sort((a,b)=>d(a)-d(b))[0]);
+    if(eq(p,a)&&!v.shield)return hit()
+   }
+  }else if(mode===2){
+   let gap=23-3*s;
+   if(t%gap===1){
+    let n=~~(t/gap),x=22+(n*89+s*29)%212;
+    B.push({x,y:-10,star:n%2===0},{x:(x+113)%220+20,y:-10})
+   }
+   for(let a of B){
+    a.y+=1.9+s*.42;
+    if(Math.abs(a.y-p.y)<14&&Math.abs(a.x-p.x)<16){a.y=500;if(a.star){point();if(v.won)return}else if(!v.shield)return hit()}
+   }
+   for(let j=B.length-1;j>=0;j--)if(B[j].y>235)B.splice(j,1)
+  }else if(mode===3){
+   let old=p.by;p.bx+=p.vx;p.by+=p.vy;
+   if(p.bx<4||p.bx>256){p.vx*=-1;p.bx=Math.max(4,Math.min(256,p.bx))}
+   if(p.by<4)p.vy=Math.abs(p.vy);
+   let i=B.findIndex(a=>Math.abs(a.x+12-p.bx)<15&&Math.abs(a.y+5-p.by)<8);
+   if(i>=0){let a=B.splice(i,1)[0];if(old<=a.y-2||old>=a.y+12)p.vy*=-1;else p.vx*=-1;point()}
+   if(p.vy>0&&old<198&&p.by>=198&&Math.abs(p.bx-p.x)<=33){p.vy*=-1;p.vx=Math.sign(p.bx-p.x||1)*Math.max(.85,Math.abs(p.bx-p.x)*.13)}
+   if(p.by>224)hit()
+  }else if(mode===4&&t%(9-s)===0){
+   if(v.turn){[v.dx,v.dy]=v.turn;v.turn=null}
+   let x=p.x+v.dx,y=p.y+v.dy,eat=eq({x,y},B[0]);
+   if(!valid(x,y)||T.slice(0,T.length-1).some(a=>eq(a,{x,y})))return hit();
+   p.x=x;p.y=y;T.unshift({x,y});if(eat){point();fruit()}else T.pop()
+  }else if(mode===5){
+   for(let a of A)a.x=(a.x+a.vx+320)%300-20;
+   if(traffic())hit()
+  }
+ };
+ return v
+}
+
+function tube(g,v,banner){
+ const {mode:m,t,p,foes:A,items:B}=v,ice='#53faff',pink='#ff527a',gold='#ffdb53',lime='#69ff94',white='#f5ffff',black='#030412',colors=[pink,'#ff914d',gold,lime,ice];
+ function r(x,y,w,h,c){g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),w,h)}
+ function pix(x,y,rows,c){
+  rows.forEach((n,j)=>{for(let i=0;i<9;i++)if(n&1<<i)r(x+i*2-9,y+j*2-7,2,2,c)})
+ }
+ function line(x,y,rot,points,c){
+  g.save();g.translate(x,y);g.rotate(rot);g.strokeStyle=c;g.lineWidth=1.6;g.beginPath();
+  points.forEach(([u,w])=>g.lineTo(u,w));g.closePath();g.stroke();g.restore()
+ }
+ r(0,0,260,220,black);
+ if(m===0||m===2||m===3)for(let i=0;i<85;i++)r(i*157%260,(i*83+~~(t/(i%4+2)))%220,1,i%4===0?2:1,i%5?'#343868':'#8a8dc5');
+ if(m===0){
+  for(let a of A){
+   pix(a.x,a.y,[[56,124,254,403,511,170,257],[130,68,254,471,254,68,130],[16,186,511,325,254,170,68],[198,108,254,443,511,40,68]][a.row].map((n,i)=>i===6&&t%16<8?40:n),colors[a.row]);
+   r(a.x-4,a.y-1,2,2,white);r(a.x+2,a.y-1,2,2,white)
+  }
+  for(let q of B){r(q.x-2,q.y-6,4,8,pink);r(q.x-1,q.y,2,3,gold)}
+  for(let q of v.shots)r(q.x-1,q.y,2,7,ice);
+  pix(p.x,p.y,[16,16,56,186,511,495,387],lime);r(p.x-1,p.y-1,2,5,white);r(p.x-3,p.y+6,6,3+t%4,gold)
+ }else if(m===1||m===4){
+  if(m===4)for(let y=0;y<11;y++)for(let x=0;x<13;x++)r(20*x,20*y,19,19,(x+y)%2?'#0c1f29':'#0c1921');
+  for(let a of v.walls){
+   let x=a.x*20,y=a.y*20;r(x,y,20,20,m===1?'#475bff':'#ad62fc');r(x+2,y+2,16,16,'#10113a');r(x+4,y+3,11,1,'#5c68f9')
+  }
+  if(m===1){
+   for(let a of B)r(a.x*20+8,a.y*20+8,4,4,'#ffdeae');
+   for(let [i,a] of A.entries()){
+    let x=a.x*20+10,y=a.y*20+10;pix(x,y,[56,254,511,257,511,254,t%10<5?198:108],i?ice:pink);r(x-5,y-1,10,2,white);r(x-1,y-1,2,2,black)
+   }
+   pix(p.x*20+10,p.y*20+10,[16,56,124,238,124,56,16],gold)
+  }else{
+   v.trail.forEach(({x,y},i)=>{r(x*20+1,y*20+1,18,18,i?lime:gold);r(x*20+3,y*20+3,14,3,white);if(i===0)for(let j of [4,12])r(x*20+j,y*20+8,4,5,black)});
+   let x=B[0].x*20+10,y=B[0].y*20+10;pix(x,y,[0,108,254,254,254,124,108],pink);r(x,y-9,6,4,lime);r(x-4,y-2,3,3,white)
+  }
+ }else if(m===2){
+  for(let a of B)if(a.star)pix(a.x,a.y,[16,56,511,254,124,238,130],gold);
+  else line(a.x,a.y,t*.042+a.x,[[2,-10],[9,-7],[7,-2],[12,3],[5,11],[-3,8],[-9,10],[-12,-2],[-6,-9]],white);
+  line(p.x,p.y,v.dx*.22,[[0,-14],[-10,10],[0,5],[10,10]],ice);line(p.x,p.y,v.dx*.22,[[-3,9],[0,15+t%4],[3,9]],pink)
+ }else if(m===3){
+  for(let {x,y,row} of B){r(x,y,24,10,colors[row]);r(x,y,24,2,'#ffffff99');r(x,y+8,24,2,'#00000066')}
+  r(p.x-30,202,60,8,ice);for(let x of [-30,22])r(p.x+x,202,8,8,pink);r(p.x-29,202,58,2,white);
+  r(p.bx-3,p.by-3,7,7,white)
+ }else{
+  for(let y of [0,1,5,9,10]){r(0,y*20,260,20,y?'#124034':'#0d8063');for(let i=0;i<24;i++)r(i*37%260,y*20+i*13%18,4,2,'#237c59')}
+  for(let x=0;x<260;x+=10)r(x,x%20?0:10,10,10,white);
+  for(let y of [3,4,7,8])for(let x=0;x<260;x+=22)r(x,y*20,11,1,'#76869c');
+  for(let {x,y,vx} of A){y=y*20+10;let d=Math.sign(vx);r(x-13,y-8,26,16,'#354160');r(x-14,y-6,28,12,colors[~~(y/20)%5]);r(x-9,y-5,17,10,black);r(x-6,y-5,9,10,'#5880ad');for(let j of [-5,3])r(x+d*12-1,y+j,3,3,white)}
+  pix(p.x*20+10,p.y*20+10,[56,124,198,254,56,238,198],gold)
+ }
+ if(v.shield&&t%6<4){g.strokeStyle=ice;g.strokeRect((m===1||m>=4?p.x*20+10:p.x)-10,(m===1||m>=4?p.y*20+10:p.y)-10,20,20)}
+ for(let y=1;y<220;y+=2)r(0,y,260,1,'#00000019');
+ if(v.flash){g.strokeStyle=v.wait?pink:gold;g.lineWidth=3;g.strokeRect(1,1,258,218);g.lineWidth=1}
+ if(banner){r(12,90,236,39,'#101230fa');r(12,90,236,2,ice);r(12,127,236,2,pink);g.fillStyle=gold;g.font='bold 15px monospace';g.textAlign='center';g.fillText(banner,130,115)}
+}
+
+function playBay(b){
+ stopArc();let m=b.game,a=state.arc,i=b.i,stage=Math.min(3,a.cleared[i]+1),v=cartridge(m,stage),run=false,down=0,heldTicks=0;
+ openPanel('retro',titles[m],true);
+ const c=$('content'),screen=elem('canvas'),g=screen.getContext('2d'),hud=elem('div',undefined,'marquee'),pad=elem('div',undefined,'tune'),bar=elem('div',undefined,'tune');
+ screen.width=260;screen.height=220;screen.className='crt';screen.setAttribute('aria-label',titles[m]+' game screen');
+ const info=elem('div',['Dodge fire and clear the fleet with your auto-cannon.','Collect every dot and evade the sentries.','Steer between rocks to catch the gold stars.','Bounce the ball to smash the target number of bricks.','Eat the fruit and avoid walls and your tail.','Cross to the flags between passing cars.'][m],'arcHint');
+ let bestKey='ttc-lostsignal-best-'+m,best=0,wonPrize=false;
+ try{best=Number(localStorage.getItem(bestKey))||0}catch{}
+ function record(){if(v.points>best){best=v.points;try{localStorage.setItem(bestKey,best)}catch{}}}
+ function draw(){
+  let msg=v.won?(stage<3?'STAGE CLEAR':wonPrize?'CHAMPION  +75 XP':'CHAMPION'):!v.hp?'GAME OVER':run?'':v.t?'PAUSED':'PRESS START';
+  toggle.textContent=v.won?(stage<3?'Next':'Replay'):!v.hp?'Retry':run?'Pause':v.t?'Resume':'Start';
+  hud.textContent='STAGE '+stage+'/3   ♥ ×'+v.hp+'   '+v.got+'/'+v.goal+'\nSCORE '+v.points+'   BEST '+Math.max(best,v.points);
+  tube(g,v,msg)
+ }
+ function pause(){down=0;if(run){run=false;record();draw()}}
+ function start(n){record();down=0;stage=n;v=cartridge(m,n);wonPrize=false;run=true;draw()}
+ const toggle=button('Start',()=>{
+  if(v.won)return start(stage%3+1);
+  if(!v.hp)return start(stage);
+  if(run)return pause();run=true;draw()
+ });
+ function moveArc(x,y){
+  if(!run)return;v.input(x,y);check();draw()
+ }
+ function check(){
+  if(v.won||!v.hp){
+   run=false;down=0;record();
+   if(v.won){wonPrize=stage===3&&a.cleared[i]<3;a.cleared[i]=Math.max(stage,a.cleared[i]);save()}
+  }
+ }
+ const sideways=[0,2,3].includes(m);
+ for(let [label,x,y] of [['◀',-1,0],['▲',0,-1],['▼',0,1],['▶',1,0]])if(x||!sideways){
+  let btn=button(label,()=>{});btn.setAttribute('aria-label',x<0?'Left':x?'Right':y<0?'Up':'Down');
+  btn.onpointerdown=e=>{if(!run)return;btn.setPointerCapture(e.pointerId);down=sideways?x:0;heldTicks=0;moveArc(x,y)};
+  btn.onlostpointercapture=btn.onpointercancel=btn.onpointerup=()=>{down=0};
+  btn.onclick=e=>{if(!e.detail)moveArc(x,y)};pad.append(btn)
+ }
+ bar.append(toggle,button('Restart',()=>start(stage)),button('Exit',closePanel));c.append(hud,screen,pad,bar,info);toggle.focus({preventScroll:true});
+ function keyDown(e){let d=DIRS[keys[e.key]];if(d){e.preventDefault();if(e.repeat||!run)return;down=sideways?d[0]:0;heldTicks=0;moveArc(...d)}else if(e.key.toLowerCase()==='p'&&!e.repeat&&v.hp&&!v.won)toggle.click()}
+ function keyUp(e){if(DIRS[keys[e.key]]?.[0]===down)down=0}
+ let timer=setInterval(()=>{
+  if(!run)return;
+  if(down&&++heldTicks>3)v.input(down,0);else if(!down)v.dx=sideways?0:v.dx;
+  v.step();check();draw()
+ },40);
+ window.addEventListener('keydown',keyDown);window.addEventListener('keyup',keyUp);window.addEventListener('blur',pause);document.addEventListener('visibilitychange',pause);
+ session={dispose(){record();clearInterval(timer);window.removeEventListener('keydown',keyDown);window.removeEventListener('keyup',keyUp);window.removeEventListener('blur',pause);document.removeEventListener('visibilitychange',pause)}};draw()
+}
+
+function fresh(){return{explore:newMap(),arc:newRun(),storeConduit:false,storeLogic:false,storeBot:false,storeSpare:false,storeReward:false,storeVisited:false,storeParts:false,archiveParts:false,archiveConduit:false,archiveLogic:false,archiveBot:false,archiveSpare:false,archiveReward:false,archiveVisited:false,storeConduitRot:[...ROUTES.storeConduit.scramble],archiveConduitRot:[...ROUTES.archiveConduit.scramble],storeLogicGrid:DUNGEON_PUZZLES.storeLogic.displayGrid.map(a=>[...a]),archiveLogicGrid:DUNGEON_PUZZLES.archiveLogic.displayGrid.map(a=>[...a]),toolkit:false,bridge:false,io:false,rail:false,botA:false,botB:false,botC:false,usbquiz:false,scanner:false,testedIO:false,testedUSB:false,answers:[],bridgeRot:[...ROUTES.bridge.scramble],railRot:[...ROUTES.rail.scramble],nonogrid:Array.from({length:5},()=>Array(5).fill(0)),x:CFG.start[0],y:CFG.start[1],facing:'up',intro:false,source:null,selector:false,reg:false,target:false,interface:false,quiz:false,vault:false,cache:false,complete:false,grid:PUZZLE.displayGrid.map(row=>[...row])}}
+function load(){try{let v=JSON.parse(localStorage.getItem('ttc-lostsignal-chapter1-expanded-v2'));if(v&&Number.isInteger(v.x)&&Number.isInteger(v.y)&&(floors.has(key(v.x,v.y))||v.arc&&[41,50].includes(v.x)&&[9,10,23,24].includes(v.y))){let s=fresh();s.explore=restoreMap(v.explore);s.arc=restoreRun(v.arc);if(v.patch&&QMAP[v.patch.id]?.type==="drag-drop")s.patch=v.patch;for(let k of ['storeConduit','storeLogic','storeBot','storeSpare','storeReward','storeVisited','storeParts','archiveParts','archiveConduit','archiveLogic','archiveBot','archiveSpare','archiveReward','archiveVisited','intro','toolkit','bridge','io','selector','reg','rail','target','interface','quiz','usbquiz','vault','scanner','cache','botA','botB','botC','complete','testedIO','testedUSB'])s[k]=v[k]===true;s.source=['usb','battery'].includes(v.source)?v.source:null;s.x=v.x;s.y=v.y;s.facing=DIRS[v.facing]?v.facing:'up';s.answers=Array.isArray(v.answers)?v.answers.filter(id=>QMAP[id]):[];for(let id of ['bridge','rail','storeConduit','archiveConduit'])if(Array.isArray(v[id+'Rot'])&&v[id+'Rot'].length===ROUTES[id].masks.length)s[id+'Rot']=v[id+'Rot'].map(n=>(Math.floor(Number(n)||0)%4+4)%4);if(Array.isArray(v.grid)&&v.grid.length===4&&v.grid.every(a=>Array.isArray(a)&&a.length===4))s.grid=v.grid.map((a,r)=>a.map((n,c)=>PUZZLE.displayGrid[r][c]||Math.max(0,Math.min(16,Math.floor(Number(n)||0)))));if(Array.isArray(v.nonogrid)&&v.nonogrid.length===5&&v.nonogrid.every(a=>Array.isArray(a)&&a.length===5))s.nonogrid=v.nonogrid.map(a=>a.map(n=>+!!n));for(let id of ["storeLogic","archiveLogic"]){let p=DUNGEON_PUZZLES[id],vGrid=v[id+"Grid"];if(Array.isArray(vGrid)&&vGrid.length===4&&vGrid.every(a=>Array.isArray(a)&&a.length===4))s[id+"Grid"]=vGrid.map((a,r)=>a.map((n,c)=>p.displayGrid[r][c]||Math.max(0,Math.min(4,Math.floor(Number(n)||0)))))}return s}}catch{}return fresh()}
+let saveOK=true, trail=[], guideKey='', guideTarget=null;
+// WARDROBE MODEL START
+const WARDROBE_KEY='ttc-lostsignal-wardrobe-v1';
+const SUITS=[
+ {id:'explorer',name:'Explorer',hint:'Your original station suit.',rule:'always',swatches:['#fff3d0','#d4e1dd','#f89342']},
+ {id:'copper',name:'Copper Mechanic',hint:'Repair the auxiliary conduit.',rule:'bridge',swatches:['#fff2ca','#d89b5e','#ee8947']},
+ {id:'glacier',name:'Glacier Scout',hint:'Recover the portable lamp.',rule:'vault',swatches:['#ddffff','#7ac9ea','#7addff']},
+ {id:'circuit',name:'Circuit Ranger',hint:'Unlock the scanner.',rule:'scanner',swatches:['#d7ffcf','#72bd88','#75edb8']},
+ {id:'violet',name:'Neon Champion',hint:'Clear all three stages on either arcade cabinet.',rule:'champion',swatches:['#ffdaff','#a486db','#ef9cff']},
+ {id:'commander',name:'Signal Commander',hint:'Restore power and complete Chapter 1.',rule:'complete',swatches:['#e0efff','#738abc','#ffcc68']},
+ {id:'gold',name:'Golden Legend',hint:'Beat both arcade cabinets in one campaign.',rule:'doubleChampion',swatches:['#fff0b1','#eab54f','#ffc848']}
+];
+const PETS=[
+ {id:'none',name:'No companion',hint:'Explore on your own.',rule:'always',swatches:['#9daea8']},
+ {id:'pip',name:'Pip',hint:'Collect the repair kit.',rule:'toolkit',swatches:['#c4f2ed','#64c4d4']},
+ {id:'mochi',name:'Mochi',hint:'Recover the floodlight in Emergency Stores.',rule:'storeReward',swatches:['#f6c18a','#f4dfb7']},
+ {id:'pixel',name:'Pixel',hint:'Recover the remote repair module in Signal Archive.',rule:'archiveReward',swatches:['#b3e7ff','#6d91d5']},
+ {id:'orbit',name:'Orbit',hint:'Clear all three stages on either arcade cabinet.',rule:'champion',swatches:['#c7b5ff','#eab1ff']},
+ {id:'comet',name:'Comet',hint:'Beat both arcade cabinets in one campaign.',rule:'doubleChampion',swatches:['#fbd472','#d68d4c']}
+];
+function ruleEarned(rule,s){
+ if(rule==='always')return true;
+ if(rule==='champion')return Array.isArray(s.arc?.cleared)&&s.arc.cleared.some(v=>v===3);
+ if(rule==='doubleChampion')return Array.isArray(s.arc?.cleared)&&s.arc.cleared.length===2&&s.arc.cleared.every(v=>v===3);
+ return s[rule]===true
+}
+function normaliseCollection(raw){
+ let value=raw&&typeof raw==='object'?raw:{};
+ const allowed=(defs,found)=>defs.filter(x=>x.rule==='always'||Array.isArray(found)&&found.includes(x.id)).map(x=>x.id);
+ let suits=allowed(SUITS,value.suits),pets=allowed(PETS,value.pets);
+ return {suits,pets,skin:suits.includes(value.skin)?value.skin:'explorer',pet:pets.includes(value.pet)?value.pet:'none',unseen:value.unseen===true}
+}
+function earnCollection(coll,s){
+ let added=[];
+ for(let [defs,owned] of [[SUITS,coll.suits],[PETS,coll.pets]])for(let item of defs)
+  if(!owned.includes(item.id)&&ruleEarned(item.rule,s)){owned.push(item.id);added.push(item.id)}
+ if(added.length)coll.unseen=true;
+ return added
+}
+// WARDROBE MODEL END
+function loadCollection(){try{return normaliseCollection(JSON.parse(localStorage.getItem(WARDROBE_KEY)))}catch{return normaliseCollection(null)}}
+let collection=loadCollection(),collectionSaved=true,petTrail=null,wardrobeTab='suits';
+function saveCollection(){try{localStorage.setItem(WARDROBE_KEY,JSON.stringify(collection));collectionSaved=true}catch{collectionSaved=false}}
+function syncWardrobe(){if(earnCollection(collection,state).length)saveCollection()}
+
+let state=load(),ready=false,anim=null,route=[],queued=null,held=null,panel=null,busy=false,notice='',until=0,last=0,worldTime=0,worldLast=0,vw=320,vh=288,cx=0,cy=0,puzzleSelected=null;let bots=CFG.bots.map(b=>({...b,index:0,last:0})),bumpUntil=0;
+function save(){try{localStorage.setItem('ttc-lostsignal-chapter1-expanded-v2',JSON.stringify(state));saveOK=true}catch{saveOK=false}syncWardrobe()}
+const img={};function init(){return Promise.all(Object.entries(SRC).map(([k,src])=>new Promise((res,rej)=>{let a=new Image();img[k]=a;a.onload=res;a.onerror=rej;a.src=src})))}
+function resize(){
+ let k=innerWidth>=820&&innerHeight>=600?2:1;
+ let area=$('playfield'), frame=area?.getBoundingClientRect(),w=frame?.width||innerWidth-22,h=frame?.height||innerHeight-274;
+ vw=Math.min((dungeonAt()?28:32)*S,Math.max(160,Math.floor((w-4)/k)));
+ vh=Math.min((dungeonAt()?14:25)*S,Math.max(128,Math.floor((h-4)/k)));
+ canvas.width=vw;canvas.height=vh;canvas.style.width=vw*k+'px';canvas.style.height=vh*k+'px';ctx.imageSmoothingEnabled=false
+}
+if(typeof ResizeObserver!=='undefined')new ResizeObserver(resize).observe($('playfield'));
+addEventListener('resize',resize);resize();
+function gateOpen(id){if(id==='storeGate1')return state.storeConduit;if(id==='archiveGate1')return state.archiveConduit;if(id==='storeGate2')return state.storeConduit&&state.storeLogic&&state.storeBot;if(id==='archiveGate2')return state.archiveConduit&&state.archiveLogic&&state.archiveBot;return id==='selector'?!!state.source&&state.io:id==='vault'?!!state.source:id==='reg'?state.selector:state.reg&&state.rail}
+function walkable(x,y){let k=key(x,y);return Number.isInteger(x)&&Number.isInteger(y)&&floors.has(k)&&!blocked.has(k)&&(!gateByCell.has(k)||gateOpen(gateByCell.get(k)))}
+function near(o){let xx=Math.max(o.x,Math.min(state.x,o.x+o.w-1)),yy=Math.max(o.y,Math.min(state.y,o.y+o.h-1));return Math.abs(state.x-xx)+Math.abs(state.y-yy)<=1}
+function done(id){return id==='usb'||id==='battery'?state.source===id:id==='exit'?state.complete:!!state[id]}
+function available(id){if(byId[id]?.arcade)return true;for(let k of Object.keys(DUNGEONS)){if(id===k+'Enter')return k==='store'?!!state.source:state.io;if(id===k+'Return')return true;if(id===k+'Parts')return !state[id];if(id===k+'Conduit')return !state[id];if(id===k+'Logic')return state[k+'Conduit']&&!state[id];if(id===k+'Bot')return state[k+'Conduit']&&!state[id];if(id===k+'Spare')return state[k+'Bot']&&!state[id];if(id===k+'Reward')return state[k+'Conduit']&&state[k+'Logic']&&state[k+'Bot']&&!state[id]}return id==='toolkit'?!state.toolkit:id==='bridge'?state.toolkit&&!state.bridge:id==='usb'||id==='battery'?state.bridge&&!state.source:id==='io'?!!state.source&&!state.io:id==='botA'?state.io&&!state.botA:id==='botB'?state.reg&&!state.botB:id==='botC'?state.rail&&!state.botC:id==='selector'?state.io&&state.botA&&!state.selector:id==='reg'?state.selector&&!state.reg:id==='rail'?state.reg&&state.botB&&!state.rail:id==='target'?state.rail&&!state.target:id==='interface'?state.rail&&!state.interface:id==='vault'?!!state.source&&!state.vault:id==='scanner'?state.io&&!state.scanner:id==='cache'?state.vault&&!state.cache:id==='quiz'?state.target&&!state.quiz:id==='usbquiz'?state.interface&&!state.usbquiz:id==='exit'?state.target&&state.interface&&state.quiz&&state.usbquiz&&!state.complete:false}
+function botActive(b){if(b.id==='storeBot')return state.storeConduit&&!state.storeBot;if(b.id==='archiveBot')return state.archiveConduit&&!state.archiveBot;return !state[b.id]&&(b.id==='botA'?state.io:b.id==='botB'?state.reg:state.rail)}
+function botObj(b){let [x,y]=b.path[b.index];return {id:b.id,x,y,w:1,h:1,label:b.label,action:'Repair robot',sprite:b.id==='botB'||b.id==='archiveBot'?'tracked_robot':'rover_robot',theme:b.theme,bot:true}}
+function botAt(x,y){return bots.find(b=>botActive(b)&&b.path[b.index][0]===x&&b.path[b.index][1]===y)}
+function nearBot(o){return Math.abs(state.x-o.x)+Math.abs(state.y-o.y)<=(state.archiveReward?3:state.scanner?2:1)}
+function tickBots(){if(panel||!ready)return;for(let b of bots){if(!botActive(b)||worldTime-b.last<(b.id.endsWith('Bot')?540:720))continue;let p=botObj(b);if(Math.abs(state.x-p.x)+Math.abs(state.y-p.y)<=2){b.last=worldTime;continue}let next=(b.index+1)%b.path.length,[x,y]=b.path[next];if(state.x===x&&state.y===y){if(worldTime>=bumpUntil){bumpUntil=worldTime+1800;ping('Byte: Keep clear! Repair the faulty robot with your kit.')}continue}b.index=next;b.last=worldTime;if(b.id===guideTarget?.id||nearBot(p)||nearBot(botObj(b)))refresh()}}
+function allObjects(){return [...objects,...bots.filter(b=>botActive(b)||state[b.id]).map(botObj)]}
+
+// One breadth-first search for all sides of a target. Avoid re-scanning the whole map per side.
+function findRoute(x,y,o=null){
+ let queue=[[state.x,state.y,-1,'']],seen=new Set([key(state.x,state.y)]);
+ for(let i=0;i<queue.length;i++){
+  let [a,b]=queue[i];
+  let hit=o?Math.max(o.x-a,0,a-o.x-o.w+1)+Math.max(o.y-b,0,b-o.y-o.h+1)===1:a===x&&b===y;
+  if(hit){let result=[];for(let j=i;j>0;j=queue[j][2])result.push(queue[j][3]);return result.reverse()}
+  for(let dir in DIRS){
+   let [dx,dy]=DIRS[dir],u=a+dx,v=b+dy,k=key(u,v);
+   if(!seen.has(k)&&walkable(u,v)&&!botAt(u,v)){seen.add(k);queue.push([u,v,i,dir])}
+  }
+ }
+ return null
+}
+function toObject(o){return findRoute(0,0,o)}
+function target(){if(guideTarget&&available(guideTarget.id)&&(guideTarget.bot?nearBot(guideTarget):near(guideTarget)))return guideTarget;return allObjects().find(o=>o.id&&(o.bot?nearBot(o):near(o))&&available(o.id))||null}
+function move(d,t=performance.now()){if(!ready||panel||anim||!DIRS[d])return false;state.facing=d;let [dx,dy]=DIRS[d],x=state.x+dx,y=state.y+dy;if(!walkable(x,y)){refresh();return false}if(botAt(x,y)){bumpUntil=worldTime+1600;ping('Faulty rover blocked the way! Approach from the side and repair it.');return false}let from=[state.x,state.y];state.x=x;state.y=y;petStep(from,t);if(!reduce)anim={from,at:t};refresh();return true}
+function box(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(Math.round(x),Math.round(y),w,h)}
+function draw(n,x,y,w,h){let a=img[n];if(a)ctx.drawImage(a,Math.round(x),Math.round(y),w||a.naturalWidth,h||a.naturalHeight)}
+function glow(x,y,r,c,a=.6){ctx.save();ctx.globalCompositeOperation='screen';ctx.globalAlpha=a;let g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,c);g.addColorStop(.27,c+'88');g.addColorStop(1,'#00000000');ctx.fillStyle=g;ctx.fillRect(x-r,y-r,2*r,2*r);ctx.restore()}
+function hotLight(x,y,r,c){ctx.save();ctx.globalCompositeOperation='screen';let g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,'#fff6dedd');g.addColorStop(.09,c+'ef');g.addColorStop(.22,c+'8a');g.addColorStop(.55,c+'29');g.addColorStop(1,c+'00');ctx.fillStyle=g;ctx.fillRect(x-r,y-r,2*r,2*r);ctx.restore()}
+// Original native-grid pixel art. Keep the 32 px world grid and a single upper-left key light.
+// Stamp the scene once per asset. Live animation changes the sprite frame or a small light only.
+const stamps=new Map();
+function stamp(id,w,h,paint){
+ if(stamps.has(id))return stamps.get(id);
+ const surface=document.createElement('canvas');surface.width=w;surface.height=h;
+ const c=surface.getContext('2d');c.imageSmoothingEnabled=false;
+ function p(x,y,w,h,col){c.fillStyle=col;c.fillRect(Math.round(x),Math.round(y),w,h)}
+ function cut(x,y,w,h,r,col){
+  p(x,y+r,w,h-2*r,col);
+  for(let i=1;i<=r;i++){p(x+i,y+r-i,w-2*i,1,col);p(x+i,y+h-r+i-1,w-2*i,1,col)}
+ }
+ function plate(x,y,w,h,r,top,face,base){
+  cut(x,y,w,h,r,'#091320');cut(x+1,y+1,w-2,h-2,Math.max(0,r-1),base);
+  cut(x+1,y+1,w-3,h-4,Math.max(0,r-1),face);p(x+r,y+1,w-2*r,1,top);
+ }
+ function pool(x,y,r,col){
+  let g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,col);g.addColorStop(1,col.slice(0,7)+'00');p(x-r,y-r,2*r,2*r,g)
+ }
+ function oval(x,y,rx,ry,col){
+  for(let i=-ry;i<=ry;i++){let a=Math.round(rx*Math.sqrt(1-(i/(ry+.15))**2));p(x-a,y+i,2*a+1,1,col)}
+ }
+ paint({c,p,cut,plate,pool,oval});stamps.set(id,surface);return surface
+}
+const ink='#091422',ivory='#fff3d0',silver='#bfdbdf',steel='#698497',deep='#253b50',mint='#6cf3d9',orange='#f89342';
+function suit(facing,step,kit,skin='explorer'){
+ return stamp('suit'+facing+step+kit+':'+skin,32,36,({p:rawP,plate:rawPlate,cut:rawCut,c})=>{
+  const m=col=>suitMap(skin,col),p=(x,y,w,h,col)=>rawP(x,y,w,h,m(col)),plate=(x,y,w,h,r,a,b,d)=>rawPlate(x,y,w,h,r,m(a),m(b),m(d)),cut=(x,y,w,h,r,col)=>rawCut(x,y,w,h,r,m(col));
+  let side=facing==='left'||facing==='right',back=facing==='up';
+  if(facing==='left'){c.translate(32,0);c.scale(-1,1)}
+  // Boots, insulated joints, and separate articulated arms.
+  for(let i=0;i<2;i++){
+   let phase=(i?1:-1)*step,x=(side?12+i*3:9+i*8)+(side?phase*4:0),y=24+(phase>0?-2:0);
+   p(x,y,6,9,ink);p(x+1,y+1,4,5,steel);p(x+1,y+2,4,2,silver);
+   cut(x-1,y+5,8,5,1,ink);p(x,y+6,6,2,steel);p(x+1,y+6,4,1,ivory)
+  }
+  plate(side?5:7,13,side?14:18,14,3,silver,'#506377',deep);
+  plate(side?11:9,13,14,14,2,ivory,'#e2dfbf',steel);p(10,23,13,3,deep);
+  if(!side&&!back){p(13,18,7,5,deep);p(14,19,2,2,orange);p(17,19,2,1,mint);p(15,24,3,2,'#e7aa52')}
+  if(back||side){
+   let x=side?5:10;plate(x,15,side?7:12,12,2,ivory,'#728a9c',deep);p(x+2,18,side?3:8,4,ink);
+   p(x+2,19,side?3:8,1,mint);if(!side)p(x+3,23,6,1,silver)
+  }
+  for(let i of side?[0]:[-1,1]){
+   let x=side?12-step*3:i===-1?5:21,y=16+(side?0:i*step);
+   plate(x,y,7,10,2,ivory,'#ece4c5',steel);p(x+1,y+3,5,3,orange);p(x+1,y+3,3,1,'#ffcd6a');
+   cut(x+1,y+8,6,4,1,ink);p(x+2,y+8,4,2,'#52647c')
+  }
+  if(kit){let x=side?6:8;plate(x,23,7,6,1,'#ffdb7c',orange,'#9d502d');p(x+3,25,1,2,deep)}
+  // Helmet dome and directional visor. The reverse shows a recessed service panel.
+  plate(5,1,22,17,5,ivory,'#becbc6','#566f83');cut(7,2,16,12,4,'#f7eaca');p(10,2,10,2,'#ffffe6');
+  if(back){
+   cut(10,7,12,6,2,'#8b9d9e');p(11,8,10,3,deep);p(12,9,4,1,'#cbf9ef');p(18,9,2,1,orange);
+   p(9,14,14,1,'#657b86')
+  }else{
+   let x=side?14:8,w=side?13:16;
+   cut(x,6,w,10,3,ink);cut(x+1,7,w-2,7,2,'#15506a');cut(x+2,9,w-3,5,1,'#103045');
+   p(x+3,7,w-6,1,'#51c2cd');p(x+2,8,4,2,'#9beddf');p(x+3,8,2,1,ivory);
+   p(x+w-4,10,1,3,'#358da6');p(x+4,13,w-8,1,'#266b85')
+  }
+  for(let x of side?[7]:[4,24]){cut(x,8,4,7,1,deep);p(x,9,3,4,orange);p(x,9,2,1,'#ffdf93')}
+  if(side){p(8,2,2,6,deep);p(7,1,3,2,'#ffbd53')}
+  if(skin==='violet'||skin==='gold'||skin==='commander'){let color=skin==='violet'?'#f9a1e8':'#ffe58a',x=side?12:14,y=back?19:20;rawP(x+2,y,1,5,color);rawP(x,y+2,5,1,color);rawP(x+1,y+1,3,3,color)}
+  if(skin==='circuit'){rawP(side?10:13,2,6,1,'#65eeb6');rawP(side?10:13,3,2,1,'#d7fff0')}
+  if(skin==='glacier'){rawP(side?10:10,2,10,1,'#9cedff')}
+  if(skin==='copper'&&!back){rawP(side?15:10,3,7,1,'#ffa05e')}
+ })
+}
+// Palette substitutions preserve the original directional suit artwork and joint shading.
+const suitColors={
+ copper:['#fff2ca','#d89b5e','#a76b48','#f4c385','#fff1d5','#e6be9a','#e7a858','#a57451','#ff9f4c','#ffc680'],
+ glacier:['#e2ffff','#87c9e3','#426b9a','#bcecff','#f2ffff','#92cbdd','#88e1ef','#54758c','#75cef8','#aaf2fb'],
+ circuit:['#efffdd','#7dbf88','#456f6b','#b1dca9','#f6ffeb','#9acfa7','#9be6b5','#558572','#59d5b0','#a5ffd2'],
+ violet:['#f4dcff','#9d83d5','#534e8d','#c5a5f0','#fff1ff','#b7a2dd','#dcc1ff','#7967a0','#ed71c6','#ffadf2'],
+ commander:['#e1eeff','#7899cb','#3c557d','#b0c6ef','#f2f7ff','#97acdc','#c3dcfc','#4e679a','#ffce66','#ffe599'],
+ gold:['#fff5c2','#e0ab4a','#92652e','#f4d37c','#fffce3','#e9c475','#ffe29a','#ac8845','#fff085','#fff5aa']
+};
+function suitMap(id,col){
+ let c=suitColors[id];if(!c)return col;
+ const mapping={'#fff3d0':c[0],'#e2dfbf':c[1],'#ece4c5':c[1],'#506377':c[2],'#f7eaca':c[3],'#ffffe6':c[4],'#becbc6':c[5],'#bfdbdf':c[6],'#698497':c[7],'#f89342':c[8],'#ffcd6a':c[9],'#ffdf93':c[9],'#ffbd53':c[8],'#657b86':c[7],'#728a9c':c[2]};
+ return mapping[col]||col
+}
+function petSprite(id,facing,frame){
+ return stamp('companion:'+id+':'+facing+':'+frame,24,24,({p,plate,cut,oval,c})=>{
+  let side=facing==='left'||facing==='right',back=facing==='up',bob=frame?1:0;
+  if(facing==='left'){c.translate(24,0);c.scale(-1,1)}
+  const blink=frame===2,eye=(x,y)=>{p(x,y,3,3,'#15233a');p(x+(side?1:0),y,1,1,'#edfaff')};
+  if(id==='pip'){
+   // Pint-sized station droid with wide blinking eyes and tiny articulated feet.
+   oval(12,16,9,6,ink);plate(4,8,16,13,4,'#e1fbfd','#8bc9d3','#416f87');
+   for(let x of [5,17]){cut(x,18+bob,4,4,1,ink);p(x+1,19+bob,2,2,'#7ba7ae')}
+   p(11,3,2,5,ink);p(11,3,1,4,silver);oval(12,3,2,2,'#ffce64');
+   if(back){plate(7,11,10,7,2,silver,'#3d6878',ink);p(10,13,4,2,mint)}
+   else{cut(side?10:6,10,side?9:12,7,2,'#17384f');if(blink)p(side?12:8,13,6,1,'#a5fff7');else{p(side?12:8,11,3,3,'#8afff0');if(!side)p(14,11,3,3,'#8afff0')}p(10,16,4,1,'#83c4c8')}
+   p(10,6,4,1,'#ecffff')
+  }else if(id==='orbit'){
+   // Bubble-shaped floating satellite companion; the silhouette remains recognisable from behind.
+   oval(12,12+bob,10,9,ink);oval(12,11+bob,8,7,'#a992e4');oval(11,9+bob,6,5,'#e4caff');p(6,6+bob,3,1,'#fff4ff');
+   cut(3,2+bob,5,6,2,'#6b59a7');cut(16,2+bob,5,6,2,'#6b59a7');
+   if(back){p(9,9+bob,6,4,'#795fa8');p(10,10+bob,4,1,'#c8baff')}
+   else{let x=side?12:8;eye(x,10+bob);if(!side)eye(14,10+bob);p(11,15+bob,3,1,'#854879');p(7,14+bob,2,1,'#ea8ec7');p(16,14+bob,2,1,'#ea8ec7')}
+   p(4,19+bob,16,2,'#8773c8');p(6,21+bob,2,1,'#d2ebff');p(16,21+bob,2,1,'#d2ebff')
+  }else{
+   const fur=id==='mochi'?'#e8a36a':id==='pixel'?'#94b1ed':'#eab44d',light=id==='mochi'?'#ffe3b7':id==='pixel'?'#e3eaff':'#fff0bd',dark=id==='mochi'?'#8c4c39':id==='pixel'?'#4e6091':'#9a6535';
+   // Tail behind a squat body gives a distinct animal silhouette.
+   if(id==='mochi'){cut(1,10-bob,10,11,3,ink);cut(2,10-bob,7,9,2,fur);p(2,11-bob,4,3,light)}
+   else if(id==='pixel'){p(2,16,5,2,ink);p(1,11-bob,3,7,ink);p(2,10-bob,5,3,fur);p(2,15,3,2,fur)}
+   else {cut(1,11-bob,8,10,3,ink);cut(2,12-bob,5,7,2,fur);p(3,12-bob,3,2,light)}
+   oval(13,17,8,6,ink);oval(13,16,7,5,fur);p(9,19,9,3,light);
+   for(let x of [8,15]){cut(x,20+bob,4,3,1,ink);p(x+1,20+bob,2,2,light)}
+   // Pointy fox/cat ears, or soft floppy dog ears.
+   if(id==='comet'){cut(4,4,5,10,2,dark);cut(17,4,5,10,2,dark)}
+   else for(let x of [5,16]){for(let j=0;j<5;j++)p(x+(x===5?0:-j),2+j,3+j,1,ink);for(let j=0;j<4;j++)p(x+(x===5?1:-j),3+j,2+j,1,fur);p(x+(x===5?1:-1),5,2,2,'#eea0aa')}
+   cut(5,6,16,13,4,ink);cut(6,7,14,11,3,fur);p(9,8,8,1,light)
+   if(back){p(9,11,7,2,dark);p(12,14,4,1,light)}
+   else{let x=side?14:8;if(blink)p(x,12,3,1,ink);else eye(x,11);if(!side){if(blink)p(15,12,3,1,ink);else eye(15,11)}cut(side?14:9,14,side?5:8,4,1,light);p(side?17:12,14,2,2,ink);p(side?15:11,17,4,1,dark)}
+   if(id==='pixel'&&!back){p(6,14,3,1,light);p(18,14,3,1,light)}
+  }
+ })
+}
+function petReset(){
+ petTrail=null;
+ if(collection.pet==='none')return;
+ // Prefer one tile behind the player, then any adjacent walkable tile.
+ let [dx,dy]=DIRS[state.facing]||[0,-1],candidates=[[-dx,-dy],[0,1],[1,0],[-1,0],[0,-1]];
+ let a=candidates.find(([u,v])=>walkable(state.x+u,state.y+v)&&!botAt(state.x+u,state.y+v));
+ let x=a?state.x+a[0]:state.x,y=a?state.y+a[1]:state.y;
+ petTrail={x,y,from:[x,y],at:0,dir:state.facing}
+}
+function petStep(from,t){
+ if(collection.pet==='none')return;
+ if(!petTrail){petTrail={x:from[0],y:from[1],from:[from[0],from[1]],at:t,dir:state.facing};return}
+ let old=[petTrail.x,petTrail.y],x=from[0],y=from[1],dx=x-old[0],dy=y-old[1],dir=dx>0?'right':dx<0?'left':dy>0?'down':dy<0?'up':petTrail.dir;
+ if(Math.abs(dx)+Math.abs(dy)>2)old=[x,y];
+ petTrail={x,y,from:old,at:t,dir};
+}
+function companionPose(t){
+ if(collection.pet==='none')return null;
+ if(!petTrail||Math.abs(petTrail.x-state.x)+Math.abs(petTrail.y-state.y)>3)petReset();
+ let a=petTrail;if(!a)return null;
+ let f=reduce?1:Math.max(0,Math.min(1,(t-a.at)/135)),x=a.from[0]+(a.x-a.from[0])*f,y=a.from[1]+(a.y-a.from[1])*f;
+ return {x,y,dir:a.dir,frame:reduce?0:f<1?1:Math.floor(worldTime/170)%23===22?2:0}
+}
+function drawCompanion(pose){
+ let x=Math.round(pose.x*S)+4,y=Math.round(pose.y*S)+6;
+ if(pose.x===state.x&&pose.y===state.y)x+=10;
+ ctx.drawImage(shade(15),x-2,y+16);ctx.drawImage(petSprite(collection.pet,pose.dir,pose.frame),x,y)
+}
+function wardrobeImage(canvas,alt){let im=elem('img');im.src=canvas.toDataURL();im.alt=alt;return im}
+function wardrobePanel(){
+ openPanel('wardrobe','WARDROBE & COMPANIONS');
+ collection.unseen=false;saveCollection();$('journal').classList.toggle('collection-new',false);
+ paintWardrobe()
+}
+function paintWardrobe(){
+ let c=$('content');c.replaceChildren();
+ let preview=elem('div',undefined,'wardrobe-hero'),fig=elem('div',undefined,'wardrobe-pair');
+ fig.append(wardrobeImage(suit('down',0,state.toolkit,collection.skin),'Equipped '+SUITS.find(a=>a.id===collection.skin).name+' suit'));
+ if(collection.pet!=='none')fig.append(wardrobeImage(petSprite(collection.pet,'down',0),'Companion '+PETS.find(a=>a.id===collection.pet).name));
+ let skinName=SUITS.find(a=>a.id===collection.skin).name,petName=PETS.find(a=>a.id===collection.pet).name;
+ preview.append(fig,elem('div',skinName+' · '+petName,'wardrobe-current'));c.append(preview);
+ c.append(elem('p','Earn outfits and companions by exploring and completing challenges. Collectibles stay across campaign restarts. They are cosmetic only.','faint'));
+ let tabs=elem('div',undefined,'wardrobe-tabs');
+ for(let [kind,title] of [['suits','Suits'],['pets','Companions']]){
+  let b=button(title+' '+(kind==='suits'?collection.suits.length+'/'+SUITS.length:(collection.pets.length-1)+'/'+(PETS.length-1)),()=>{wardrobeTab=kind;paintWardrobe()});
+  b.setAttribute('aria-pressed',String(wardrobeTab===kind));tabs.append(b)
+ }
+ c.append(tabs);let list=elem('div',undefined,'wardrobe-grid');
+ let isSuit=wardrobeTab==='suits',defs=isSuit?SUITS:PETS,owned=isSuit?collection.suits:collection.pets,active=isSuit?collection.skin:collection.pet;
+ for(let item of defs){
+  let unlocked=owned.includes(item.id),equipped=item.id===active,card=elem('div',undefined,'wardrobe-item'+(!unlocked?' locked':'')+(equipped?' equipped':''));
+  let media=elem('div',undefined,'wardrobe-art');
+  if(item.id==='none')media.append(elem('span','○','wardrobe-none'));
+  else media.append(wardrobeImage(isSuit?suit('down',0,false,item.id):petSprite(item.id,'down',0),item.name));
+  let title=elem('b',item.name),detail=elem('p',item.hint,'faint'),b=button(equipped?'Equipped':unlocked?'Equip':'Locked',()=>{
+   if(!unlocked)return;if(isSuit)collection.skin=item.id;else{collection.pet=item.id;petReset()}saveCollection();paintWardrobe()
+  });
+  b.disabled=!unlocked;b.setAttribute('aria-pressed',String(equipped));b.setAttribute('aria-label',(equipped?'Equipped ':unlocked?'Equip ':'Locked ')+item.name);
+  card.append(media,title,detail,b);list.append(card)
+ }
+ c.append(list,elem('p',collectionSaved?'Collection is saved to this device.':'Storage unavailable: your collection is temporary.','faint'),button('Back to Journal',journal))
+}
+
+function drawHeroPolished(px,py,t){
+ const x=Math.round(px*S),y=Math.round(py*S),walking=anim&&!reduce,
+ lift=walking&&t-anim.at<93&&t-anim.at>16?1:0,step=lift?((state.x+state.y)%2?1:-1):0;
+ ctx.drawImage(shade(24),x,y+23);
+ ctx.drawImage(suit(state.facing,step,state.toolkit,collection.skin),x,y-4-lift)
+}
+function shade(w){
+ return stamp('shadow'+w,w+8,14,({oval})=>{oval(w/2+5,7,w/2+1,5,'#02061282');oval(w/2+3,6,w/2-2,4,'#030a11ac')})
+}
+function rover(track,fixed,frame){
+ return stamp('rover'+track+fixed+frame,32,32,({p,plate,cut})=>{
+  let light=fixed?mint:'#ff543f',body=track?'#9cafc4':'#ed9343',shine=track?'#def5ff':'#ffd183';
+  for(let x of [1,24]){
+   for(let y of track?[9]:[9,21]){
+    let h=track?21:9;plate(x,y,7,h,2,steel,deep,ink);
+    for(let j=2+frame;j<h-1;j+=3)p(x+1,y+j,5,1,'#658193')
+   }
+  }
+  plate(5,10,22,19,4,shine,body,deep);p(8,24,16,3,ink);p(9,25,4,1,ivory);p(19,25,4,1,ivory);
+  p(21,2,2,9,ink);p(21,2,1,7,steel);p(20,1,4,3,light);
+  plate(6,5,20,16,track?2:5,ivory,track?'#d4e5e1':'#ffb653','#765546');
+  cut(7,10,18,10,3,ink);p(10,11,12,1,'#49637c');
+  if(track){p(10,14,12,3,light);p(12+frame*5,14,4,2,ivory)}
+  else for(let x of [11,18]){p(x,13,3,4,light);p(x,13,2,2,ivory)}
+  p(12,7,8,2,deep);p(14,7,3,1,silver)
+ })
+}
+function machine(o,on){
+ const id=o.id||o.sprite;
+ return stamp('unit:'+id+on,64,64,({p,plate,cut,oval,pool,c})=>{
+  let cool=o.theme===6||o.theme===3||o.theme===4,metal=cool?'#7396b4':'#82999e',rim=cool?'#8ad8ff':'#ffb65f',light=on?mint:'#648393';
+  const vent=(x,y,n)=>{for(let i=0;i<n;i++){p(x,y+i*3,10,2,ink);p(x,y+i*3+2,10,1,'#91acb4')}};
+  const lamp=(x,y,col)=>{p(x-1,y-1,5,4,ink);p(x,y,3,2,col)};
+  function desk(){
+   cut(4,21,56,40,5,ink);cut(6,24,52,34,3,'#30435b');p(9,49,46,7,'#172636');
+   for(let x of [7,49]){p(x,35,8,22,'#567087');p(x,35,2,20,metal);p(x,51,8,3,rim)}
+   plate(3,18,58,30,4,silver,metal,deep);p(7,44,50,2,'#39495c');
+   p(10,46,44,1,'#a0b8bc');p(20,52,24,2,'#597283');lamp(40,51,light)
+  }
+  if(id==='toolkit'){
+   plate(8,17,48,33,4,'#ffe497','#dd7538','#83393a');plate(20,11,24,9,2,silver,deep,ink);
+   cut(12,20,40,22,2,ink);p(13,22,38,18,'#374959');
+   for(let i=0;i<4;i++){let x=17+i*5;p(x,23,2,13,ivory);p(x-1,31,4,8,i%2?'#e27139':'#66aaac')}
+   p(39,25,4,12,silver);p(36,24,10,6,silver);p(39,23,4,4,deep);
+   plate(6,37,52,18,3,'#ffdc76','#ec8a32','#994335');p(11,42,42,3,'#a24923');
+   for(let x of [14,44]){p(x,38,5,9,deep);p(x+1,40,3,5,ivory)}p(24,41,16,5,ink);p(26,42,12,2,silver)
+  }else if(o.sprite==='orange_crate'){
+   let hue=cool?'#4088b9':'#c97637';
+   plate(6,14,52,44,5,rim,hue,deep);plate(6,8,52,35,5,ivory,hue,'#4a4b50');
+   cut(14,13,36,23,3,deep);cut(16,15,32,19,2,'#142a3e');
+   for(let x of [10,48]){p(x,12,6,40,deep);p(x+1,13,2,36,metal);p(x-1,37,8,6,silver)}
+   for(let y of [44,48])p(20,y,24,2,deep);
+   if(id==='archiveReward'||id==='scanner'){for(let i=0;i<3;i++){p(24+i*6,26-i*4,4,4+i*4,rim)}}
+   else{oval(32,22,7,6,rim);p(29,27,7,4,rim);p(30,30,5,1,deep);p(30,19,4,2,ivory)}
+   lamp(30,38,light)
+  }else if(id==='ups_cabinet'||id==='battery_cabinet'||id==='power_panel'){
+   plate(10,8,44,49,3,silver,metal,deep);plate(13,12,38,26,2,steel,'#34465a',ink);
+   vent(18,17,5);vent(35,17,5);p(15,41,34,9,ink);
+   for(let i=0;i<3;i++)p(18+i*6,44,4,2,i?steel:rim);
+   lamp(42,44,light)
+  }else if(id==='battery'){
+   plate(8,8,48,49,5,silver,metal,deep);cut(12,12,40,32,3,ink);
+   for(let x of [15,34]){
+    p(x+5,13,6,4,silver);cut(x,16,15,25,2,'#9b552e');p(x+1,17,11,22,'#df863c');
+    p(x+2,17,3,22,'#ffd671');p(x,23,15,14,deep);p(x+2,23,3,14,'#55738b');
+    p(x+5,28,5,1,ivory);p(x+7,26,1,5,ivory)
+   }
+   p(14,46,36,6,deep);for(let i=0;i<4;i++)p(16+i*5,47,3,4,on?mint:rim);lamp(43,48,light)
+  }else if(id==='usb'){
+   plate(5,12,54,45,4,silver,metal,deep);plate(9,8,46,31,4,ivory,'#c4cfd3',steel);
+   cut(13,13,38,21,4,deep);cut(15,15,34,17,3,ink);p(20,23,24,5,steel);
+   for(let i=0;i<5;i++)p(22+i*4,22,2,5,'#ffcb70');
+   p(12,42,40,10,deep);for(let i=0;i<4;i++)p(15+i*4,44,2,6,metal);lamp(43,46,light)
+  }else if(id==='interface'||id==='network_rack'){
+   plate(9,5,46,54,3,silver,metal,deep);p(13,9,38,45,ink);
+   for(let i=0;i<5;i++){let y=10+i*9;p(14,y,36,7,deep);p(14,y,36,1,metal);lamp(17,y+3,i%2?rim:light);
+    for(let j=0;j<6;j++)p(26+3*j,y+2,2,4,ink);p(46,y+3,2,2,silver)}
+  }else if(id==='reg'||id==='soldering_station'){
+   desk();
+   if(id==='reg'){
+    plate(9,6,46,30,3,silver,'#526578',deep);cut(13,10,22,17,2,ink);
+    for(let i=0;i<5;i++)p(16+i*3,23-i*2,2,2+i*2,i<3?mint:orange);
+    oval(43,19,7,7,ink);oval(43,18,5,5,silver);p(44,13,2,5,deep);
+    for(let x of [15,22,29]){p(x,30,4,3,ink);p(x,30,3,2,rim)}
+    for(let x of [39,47]){oval(x,39,3,3,ink);oval(x,39,2,2,x===39?'#ff6a46':steel)}
+   }else{
+    plate(10,10,22,22,3,ivory,deep,ink);vent(16,15,3);lamp(16,26,rim);
+    p(35,14,17,17,ink);p(38,17,11,11,'#248271');p(41,20,5,5,ink);
+    for(let j=0;j<27;j++)p(19+j,43-j*.28,2,3,j<8?silver:orange)
+   }
+  }else if(id==='target'||id==='selector'||id==='rail'){
+   desk();plate(10,6,44,33,3,silver,'#206063','#213942');
+   if(id==='target'){
+    for(let i=0;i<6;i++)for(let j of [17,42]){p(21+i*4,j-6,2,5,ivory);p(j,14+i*3,5,2,ivory)}
+    plate(20,13,24,20,2,steel,deep,ink);p(23,16,3,3,rim);p(27,23,10,1,silver)
+   }else{
+    for(let y of [14,26]){p(14,y,36,2,'#c09958');for(let x of [19,34]){p(x,y-3,11,8,ink);p(x+2,y-2,8,2,steel);p(x+7,y-3,2,8,ivory)}}
+   }
+   lamp(12,40,light);lamp(19,40,orange);p(34,40,17,2,deep)
+  }else{
+   desk();let screen=id==='oscilloscope';
+   plate(9,4,46,30,4,silver,'#4c6a7e',deep);cut(12,8,40,22,2,ink);p(14,10,36,18,'#102f40');
+   let tint=on?'#74ffe2':cool?'#75bbe7':'#ebaa61';
+   if(screen){
+    for(let x=16;x<50;x+=5)p(x,10,1,18,'#204756');
+    for(let x=0;x<34;x++)p(15+x,18+Math.round(5*Math.sin(x*.45)),1,2,tint)
+   }else if(id.endsWith('Logic')){
+    for(let i=0;i<4;i++)for(let j=0;j<3;j++)p(19+i*7,12+j*5,5,3,(j+i)%3?tint:deep)
+   }else if(id.endsWith('Conduit')||id==='bridge'){
+    p(16,17,11,3,tint);p(25,12,3,8,tint);p(26,12,11,3,tint);
+    p(34,14,3,10,tint);p(36,21,10,3,tint);p(44,20,3,5,ivory)
+   }else if(id==='io'){
+    for(let i=0;i<25;i++)p(23+i%5*4,11+Math.floor(i/5)*3,2,2,[6,8,15,19,21,22,23].includes(i)?'#ff8462':'#436473')
+   }else{
+    for(let j=0;j<5;j++){p(17,12+j*3,2,1,tint);p(21,12+j*3,5+(j*7+id.length*3)%15,1,j===0?silver:tint)}
+    for(let i=0;i<4;i++)p(39+i*3,24-(i*7+id.length)%11,2,2+(i*7+id.length)%11,tint)
+   }
+   if(on)pool(31,18,19,'#67ffe339');
+   p(12,35,27,8,deep);for(let j=0;j<2;j++)for(let i=0;i<6;i++)p(14+i*4,36+j*3,3,2,silver);
+   lamp(42,38,light);lamp(49,38,orange)
+  }
+ })
+}
+
+function roomLive(id){for(let k of Object.keys(DUNGEONS)){if(id===k+'Dock')return state[k+'Visited'];if(id===k+'Workshop')return state[k+'Logic'];if(id===k+'Annex')return state[k+'Bot'];if(id===k+'Treasure'||id===k+'Reward')return state[k+'Reward'];if(id===k+'Supply')return state[k+'Parts']}return id==='maintenance'?state.bridge:id==='training'?state.io:id==='scanner'?state.scanner:id==='source'?!!state.source:id==='diodes'?state.selector:id==='reg'||id==='target'||id==='interface'?state.reg:id==='vault'?state.vault:false}
+function objLive(o){if(o.portal)return available(o.id);if(/^(store|archive)/.test(o.id||''))return done(o.id);return o.bot?state[o.id]:o.id==='toolkit'?state.toolkit:o.id==='bridge'?state.bridge:o.id==='io'?state.io:o.id==='rail'?state.rail:o.id==='scanner'?state.scanner:o.id==='usbquiz'?state.usbquiz:o.id==='usb'||o.id==='battery'?state.source===o.id:o.id==='target'||o.id==='interface'?state.reg:o.id==='selector'?state.selector:o.id==='reg'?state.reg:o.id==='quiz'?state.target:o.id==='vault'?state.vault:o.id==='exit'?state.target&&state.interface:false}
+// Room dressing is painted into the decoded scene once. Floor edges never cross a doorway.
+// EXPLORATION MODEL START
+const DISTRICTS={main:{name:'Power Station',x:0,y:0,w:32,h:25},store:{name:'Emergency Stores',x:32,y:0,w:28,h:14},archive:{name:'Signal Archive',x:32,y:14,w:28,h:14}};
+function validMapKey(k){if(typeof k!=='string'||!/^\d{1,2},\d{1,2}$/.test(k))return false;let [x,y]=k.split(',').map(Number);return x>=0&&x<60&&y>=0&&y<28}
+function newMap(legacy=false){return {seen:[],walked:[],show:true,legacy,initialised:false}}
+function restoreMap(raw){
+ if(!raw||typeof raw!=='object')return newMap(true);
+ const clean=a=>Array.isArray(a)?[...new Set(a.filter(validMapKey))].slice(0,1680):[];
+ let seen=clean(raw.seen),walked=clean(raw.walked);seen=[...new Set([...seen,...walked])];
+ return {seen,walked,show:raw.show!==false,legacy:raw.legacy===true,initialised:raw.initialised===true}
+}
+// Reveal nearby connected floor; never walk through a wall, a closed gate or disconnected chamber.
+function surveyMap(start,radius,hasFloor,canTraverse){
+ let [x,y]=start,seen=new Set([x+','+y]),visited=new Set([x+','+y]),queue=[[x,y,0]];
+ for(let i=0;i<queue.length;i++){
+  let [a,b,d]=queue[i];if(d===radius)continue;
+  for(let [dx,dy]of [[0,-1],[1,0],[0,1],[-1,0]]){
+   let u=a+dx,v=b+dy,k=u+','+v;if(!hasFloor(u,v))continue;seen.add(k);
+   if(!visited.has(k)&&canTraverse(u,v)){visited.add(k);queue.push([u,v,d+1])}
+  }
+ }
+ return [...seen]
+}
+function cornerPieces(room,hasFloor){
+ let [a,b,d,e]=room.r,parts=[];
+ // Four outside-diagonal cells. Never paint a door, floor or corridor.
+ for(let [x,y,ix,iy,flipX,flipY]of [[a-1,b-1,1,1,false,false],[d+1,b-1,-1,1,true,false],[a-1,e+1,1,-1,false,true],[d+1,e+1,-1,-1,true,true]]){
+  if(!hasFloor(x,y)&&!hasFloor(x+ix,y)&&!hasFloor(x,y+iy))parts.push({x,y,flipX,flipY,theme:room.theme})
+ }
+ return parts
+}
+// Build a wall-only adjacency graph. Multiple room borders can contribute to the
+// same wall tile, forming corner, T, or four-way intersections. Doors remain excluded.
+function wallConnections(rooms,hasFloor){
+ const graph=new Map(),link=(x,y,u,v)=>{
+  if(hasFloor(x,y)||hasFloor(u,v))return;
+  let a=x+','+y,b=u+','+v;if(!graph.has(a))graph.set(a,new Set());if(!graph.has(b))graph.set(b,new Set());graph.get(a).add(b);graph.get(b).add(a)
+ };
+ for(let room of rooms){
+  let [a,b,d,e]=room.r;
+  for(let y of [b-1,e+1])for(let x=a;x<d;x++)link(x,y,x+1,y);
+  for(let x of [a-1,d+1])for(let y=b;y<e;y++)link(x,y,x,y+1);
+  for(let j of cornerPieces(room,hasFloor)){
+   let ix=j.flipX?-1:1,iy=j.flipY?-1:1;link(j.x,j.y,j.x+ix,j.y);link(j.x,j.y,j.x,j.y+iy)
+  }
+ }
+ return graph
+}
+function isWallJunction(cell,neighbors){
+ let n=[...neighbors];if(n.length>2)return true;if(n.length!==2)return false;
+ let [x,y]=cell.split(',').map(Number),[a,b]=n[0].split(',').map(Number),[c,d]=n[1].split(',').map(Number);
+ return a+c!==2*x||b+d!==2*y
+}
+// EXPLORATION MODEL END
+let mapRef=null,seenMap=new Set(),walkedMap=new Set(),mapTab='main';
+function districtOf(x,y){return x<32?'main':y<14?'store':'archive'}
+function currentDistrict(){return districtOf(state.x,state.y)}
+function oldKnown(room){
+ const id=room.id,s=state;
+ const facts={maintenance:s.toolkit,training:s.io,source:!!s.source,diodes:s.selector,reg:s.reg,target:s.target,interface:s.interface,vault:s.vault,scanner:s.scanner};
+ if(Object.hasOwn(facts,id))return !!facts[id];
+ for(const k of ['store','archive']){
+  if(id===k+'Dock')return s[k+'Visited']||s[k+'Conduit'];
+  if(id===k+'Workshop')return s[k+'Logic'];
+  if(id===k+'Annex')return s[k+'Bot'];
+  if(id===k+'Supply')return s[k+'Parts'];
+  if(id===k+'Treasure'||id===k+'Reward')return s[k+'Reward'];
+ }
+ return false
+}
+function seedKnownExploration(){
+ let known=new Set(),roomTiles=new Map();
+ for(let r of CFG.rooms){
+  if(oldKnown(r))known.add(r.id);
+  for(let y=r.r[1];y<=r.r[3];y++)for(let x=r.r[0];x<=r.r[2];x++){let k=key(x,y);if(floors.has(k)){roomTiles.set(k,r.id);if(known.has(r.id))seenMap.add(k)}}
+ }
+ // Infer known connector geometry ONLY between two verified rooms via existing open floor.
+ // This makes migrated maps useful, without fabricating a prior walk or exposing an untouched wing.
+ let corridors=new Set([...floors].filter(k=>!roomTiles.has(k))),processed=new Set();
+ for(let start of corridors){
+  if(processed.has(start))continue;let [x,y]=start.split(',').map(Number);
+  if(!walkable(x,y))continue;let q=[[x,y]],touches=new Set(),keys=[];processed.add(start);
+  for(let i=0;i<q.length;i++){let [u,v]=q[i];keys.push(key(u,v));for(let [dx,dy]of [[1,0],[-1,0],[0,1],[0,-1]]){
+   let a=u+dx,b=v+dy,k=key(a,b),room=roomTiles.get(k);if(room&&known.has(room)&&walkable(a,b))touches.add(room);
+   if(corridors.has(k)&&!processed.has(k)&&walkable(a,b)){processed.add(k);q.push([a,b])}
+  }}
+  if(touches.size>=2)for(let k of keys)seenMap.add(k)
+ }
+}
+function discoverExploration(){
+ let m=state.explore;if(!m)return;
+ if(mapRef!==m){
+  mapRef=m;seenMap=new Set(m.seen.filter(k=>floors.has(k)));walkedMap=new Set(m.walked.filter(k=>floors.has(k)));
+  // A migrated save has no exact historical tile trail. Existing checked rooms can be marked known, not walked.
+  if(m.legacy&&!m.initialised)seedKnownExploration();
+  m.initialised=true;
+ }
+ let p=key(state.x,state.y),oldSeen=seenMap.size,oldWalked=walkedMap.size;
+ if(floors.has(p)){
+  walkedMap.add(p);
+  let radius=state.storeReward?6:state.vault?5:3;
+  for(let k of surveyMap([state.x,state.y],radius,(x,y)=>floors.has(key(x,y)),walkable))seenMap.add(k)
+ }
+ // Preserve arrays only when changed; no redundant conversion on every refresh.
+ if(m.seen.length!==seenMap.size||m.walked.length!==walkedMap.size||oldSeen!==seenMap.size||oldWalked!==walkedMap.size){m.seen=[...seenMap];m.walked=[...walkedMap]}
+}
+function mapCount(which){let n=0;for(let k of seenMap){let [x,y]=k.split(',').map(Number);if(districtOf(x,y)===which)n++}return n}
+function drawExploration(canvas,which,mini=false){
+ if(!canvas||!canvas.getContext)return;
+ let b=DISTRICTS[which],w=canvas.width,h=canvas.height,g=canvas.getContext('2d');
+ g.imageSmoothingEnabled=false;g.fillStyle='#06090e';g.fillRect(0,0,w,h);
+ let tile=Math.max(1,Math.floor(Math.min((w-8)/b.w,(h-8)/b.h))),ox=Math.floor((w-b.w*tile)/2),oy=Math.floor((h-b.h*tile)/2);
+ for(let k of seenMap){let [x,y]=k.split(',').map(Number);if(x<b.x||x>=b.x+b.w||y<b.y||y>=b.y+b.h||!floors.has(k))continue;
+  let xx=ox+(x-b.x)*tile,yy=oy+(y-b.y)*tile;
+  g.fillStyle=walkedMap.has(k)?'#73b8b2':'#2d4851';g.fillRect(xx,yy,tile, tile);
+  if(!mini&&tile>=5){g.fillStyle=walkedMap.has(k)?'#94d2c7':'#36535a';g.fillRect(xx+1,yy+1,tile-1,tile-1)}
+ }
+ if(!mini&&tile>=6){
+  const names={maintenance:'MAINT',training:'LAB',source:'SOURCE',diodes:'PROTECT',reg:'U3',target:'U2',interface:'U5',vault:'LAMP',scanner:'SCAN'};
+  g.font='bold 9px monospace';g.textAlign='center';g.textBaseline='middle';
+  for(let r of CFG.rooms){
+   let [a,c,d,e]=r.r;if(districtOf(a,c)!==which)continue;
+   let known=0,total=0;for(let y=c;y<=e;y++)for(let x=a;x<=d;x++)if(floors.has(key(x,y))){total++;if(seenMap.has(key(x,y)))known++}
+   if(!total||known/total<.66)continue;
+   let txt=names[r.id]||(r.label.includes('RETRO')||r.label.includes('PIXEL')?'ARCADE':r.label.split(' ')[0]);
+   let x=ox+((a+d+1)/2-b.x)*tile,y=oy+((c+e+1)/2-b.y)*tile;
+   g.fillStyle='#102a30';g.fillRect(x-Math.min((d-a+1)*tile-2,g.measureText(txt).width+6)/2,y-6,Math.min((d-a+1)*tile-2,g.measureText(txt).width+6),12);
+   g.fillStyle='#d4f4de';g.fillText(txt,x,y,(d-a+1)*tile-5)
+  }
+ }
+ for(let o of objects){if(!o.portal||!seenMap.has(key(o.x,o.y))||districtOf(o.x,o.y)!==which)continue;
+  let x=ox+(o.x-b.x)*tile,y=oy+(o.y-b.y)*tile;g.fillStyle='#80d7ea';g.fillRect(x,y,tile,tile)}
+ if(currentDistrict()===which){
+  let x=ox+(state.x-b.x)*tile+tile/2,y=oy+(state.y-b.y)*tile+tile/2;g.fillStyle='#0a1420';g.beginPath();g.arc(x,y,mini?4:6,0,Math.PI*2);g.fill();
+  g.fillStyle='#ffe47a';g.beginPath();g.arc(x,y,mini?2.5:4,0,Math.PI*2);g.fill();
+ }
+}
+let mapCorner=0;
+function placeMiniMap(px,py){
+ let el=$('map-button');if(!el)return;
+ let scale=innerWidth>=820&&innerHeight>=600?2:1,mw=(innerWidth<=360?84:104)/scale,mh=(state.explore.show?99:50)/scale,pad=7/scale;
+ let corners=[{x:vw-mw-pad,y:vh-mh-pad,right:true,bottom:true},{x:vw-mw-pad,y:pad,right:true,bottom:false},{x:pad,y:vh-mh-pad,right:false,bottom:true},{x:pad,y:pad,right:false,bottom:false}];
+ let hero={x:px*S+16-cx,y:py*S+16-cy,w:56,h:56};
+ let o=guideTarget,interest=[hero];
+ if(o){
+  // Keep the mini-map away from the active equipment and its floating label.
+  let x=(o.x+o.w/2)*S-cx,y=o.y*S-cy-8;
+  if(x>=0&&x<=vw&&y>=0&&y<=vh)interest.push({x,y:y+o.h*S/2,w:Math.max(160,o.w*S+20),h:o.h*S+48});
+ }
+ let overlap=(a,r)=>Math.max(0,Math.min(a.x+mw,r.x+r.w/2)-Math.max(a.x,r.x-r.w/2))*Math.max(0,Math.min(a.y+mh,r.y+r.h/2)-Math.max(a.y,r.y-r.h/2));
+ let scores=corners.map(a=>interest.reduce((n,r,i)=>n+overlap(a,r)*(i?1:3),0));
+ if(scores[mapCorner]>0){let best=Math.min(...scores);mapCorner=scores.indexOf(best)}
+ let q=corners[mapCorner];if(el.dataset.corner===String(mapCorner))return;
+ el.dataset.corner=String(mapCorner);el.style.right=q.right?'7px':'auto';el.style.left=q.right?'auto':'7px';el.style.bottom=q.bottom?'7px':'auto';el.style.top=q.bottom?'auto':'7px'
+}
+function refreshMiniMap(){
+ let b=$('map-button'),cv=$('minimap');if(!b||!cv)return;
+ cv.hidden=!state.explore.show;b.classList.toggle('collapsed-map',!state.explore.show);
+ b.title='Open exploration map';b.setAttribute('aria-label','Open exploration map · '+mapCount(currentDistrict())+' discovered tiles');
+ if(state.explore.show)drawExploration(cv,currentDistrict(),true)
+}
+function openExploration(){
+ mapTab=currentDistrict();openPanel('exploration','EXPLORATION MAP');paintMap()
+}
+function paintMap(){
+ let c=$('content');c.replaceChildren();let tabs=elem('div',undefined,'map-tabs');
+ for(let [id,d]of Object.entries(DISTRICTS)){
+  let b=button(d.name,()=>{mapTab=id;paintMap()});b.disabled=id!==currentDistrict()&&!mapCount(id);b.setAttribute('aria-pressed',String(id===mapTab));tabs.append(b)
+ }
+ let chart=elem('canvas');chart.width=320;chart.height=mapTab==='main'?250:178;chart.className='big-map';chart.setAttribute('role','img');chart.setAttribute('aria-label','Exploration map showing '+mapCount(mapTab)+' discovered tiles');drawExploration(chart,mapTab);
+ let legend=elem('div',undefined,'map-legend');for(let [cl,txt] of [['me','You'],['walked','Walked'],['seen','Discovered'],['unknown','Unknown']]){let line=elem('span',undefined,'map-legend-item');line.append(elem('i',undefined,cl),elem('span',txt));legend.append(line)}
+ let toggle=button(state.explore.show?'Hide mini-map':'Show mini-map',()=>{state.explore.show=!state.explore.show;save();refreshMiniMap();paintMap()});
+ c.append(tabs,chart,legend,elem('p','Black areas are unexplored. Walk through the station to reveal the connected rooms. The map does not reveal hidden puzzles or items.','faint'),toggle);
+ if(state.explore.legacy)c.append(elem('p','Your older save includes known completed rooms. The actual walking trail is recorded from this update onward.','faint'))
+}
+function drawJoinedCorners(c,rooms,k){
+ c.save();c.setTransform(1,0,0,1,0,0);
+ const district=!!k,offset=k?32:0,graph=wallConnections(rooms.filter(r=>(r.r[0]>=32)===district),(x,y)=>floors.has(key(x,y)));
+ const original=new Map(),junctions=new Set();
+ for(const [cell,near] of graph){
+  let [x,y]=cell.split(',').map(Number),px=(x-offset)*S,py=y*S;
+  if(px<0||py<0||px+S>c.canvas.width||py+S>c.canvas.height)continue;
+  original.set(cell,c.getImageData(px,py,S,S));
+  if(isWallJunction(cell,near))junctions.add(cell)
+ }
+ // A shared edge profile is sampled once so two neighbouring junctions meet
+ // exactly. For a junction-to-straight pair, use the untouched straight wall.
+ const links=new Map();
+ function dir(a,b){let [x,y]=a.split(',').map(Number),[u,v]=b.split(',').map(Number);return [u-x,v-y]}
+ const edgeKey=(a,b)=>[a,b].sort().join('|');
+ function pixel(tile,x,y){let i=(x+y*S)*4;return tile.data.subarray(i,i+4)}
+ function profile(a,b){
+  const id=edgeKey(a,b);if(links.has(id))return links.get(id);
+  let chosen=!junctions.has(a)?a:!junctions.has(b)?b:[a,b].sort()[0],other=chosen===a?b:a;
+  let [dx,dy]=dir(chosen,other),tile=original.get(chosen),p=[];
+  for(let t=0;t<S;t++){let x=dx===1?S-1:dx===-1?0:t,y=dy===1?S-1:dy===-1?0:t;p.push(Array.from(pixel(tile,x,y)))}
+  links.set(id,p);return p
+ }
+ const jobs=[];
+ for(let cell of junctions){
+  if(!original.has(cell))continue;let [x,y]=cell.split(',').map(Number),px=(x-offset)*S,py=y*S;
+  let legs=[...graph.get(cell)].filter(n=>original.has(n)).map(n=>({n,d:dir(cell,n),tile:original.get(n),edge:profile(cell,n)}));
+  if(legs.length<2)continue;
+  let out=c.createImageData(S,S);
+  for(let v=0;v<S;v++)for(let u=0;u<S;u++){
+   const distance=({d:[dx,dy]})=>dx===1?S-1-u:dx===-1?u:dy===1?S-1-v:v;
+   // Nearest-edge miter extends each neighbouring wall into this corner or joint.
+   let best=legs[0];for(let leg of legs.slice(1))if(distance(leg)<distance(best))best=leg;
+   let [dx,dy]=best.d,d=distance(best),t=dx===0?u:v,
+      sx=dx===1?d:dx===-1?S-1-d:u,sy=dy===1?d:dy===-1?S-1-d:v;
+   let color=d===0||junctions.has(best.n)&&d===1?best.edge[t]:pixel(best.tile,sx,sy);
+   let di=(u+v*S)*4;out.data.set(color,di)
+  }
+  // A small recessed junction cover conceals the meeting of three/four rail textures.
+  // It is completely inside the tile, so the mathematically matched edges remain intact.
+  if(legs.length>=3){
+   const rgba=(u,v,color)=>out.data.set([...color,255],(u+v*S)*4);
+   for(let v=7;v<=24;v++)for(let u=7;u<=24;u++){
+    let edge=Math.min(u-7,24-u,v-7,24-v),round=Math.min(u-7,24-u)+Math.min(v-7,24-v);
+    if(round<2)continue;
+    rgba(u,v,edge===0?[18,31,45]:edge===1?[74,99,117]:edge===2?[36,56,75]:[19,35,48])
+   }
+   for(let [u,v]of [[10,10],[21,10],[10,21],[21,21]]){rgba(u,v,[103,137,147]);rgba(u+1,v,[28,46,65])}
+   for(let v=13;v<=18;v+=2)for(let u=12;u<=19;u++)rgba(u,v,[44,70,85])
+  }
+  jobs.push({px,py,out})
+ }
+ for(let {px,py,out}of jobs)c.putImageData(out,px,py);c.restore()
+}
+
+function deck(k){
+ const name=k?'dungeon-background':'background',image=img[name],offset=k?32:0;
+ return stamp('deck:'+name,image.naturalWidth,image.naturalHeight,({c,p,cut,plate,pool,oval})=>{
+  c.drawImage(image,0,0);c.translate(-offset*S,0);
+  const stripe=(x,y,n,col)=>{for(let i=0;i<n;i++)for(let j=0;j<5;j++)p(x+8*i+j,y+4-j,4,1,col)};
+  for(let r of CFG.rooms){
+   let [a,b,d,e]=r.r;if((a>=32)!==!!k)continue;
+   let x=a*S,y=b*S,w=(d-a+1)*S,h=(e-b+1)*S,mid=x+w/2,
+    color=colors[r.theme],store=r.theme===5,archive=r.theme===6,active=r.id;
+   c.save();c.beginPath();c.rect(x,y,w,h);c.clip();
+   p(x,y,w,h,archive?'#06112842':store?'#251c1c35':'#0a21303b');
+   // Inset panels and contact darkening under each bulkhead.
+   for(let i=0;i<13;i++){p(x+i,y+i,w-2*i,1,'#030d1e36');p(x+i,y,1,h,'#05132118');p(x+w-1-i,y,1,h,'#04102127');p(x,y+h-1-i,w,1,'#05122224')}
+   for(let u=a;u<=d;u++)for(let v=b;v<=e;v++){
+    let tx=u*S,ty=v*S;
+    if((u*7+v*13)%11===2){p(tx+4,ty+4,24,24,'#060e1a33');for(let j=0;j<5;j++){p(tx+7,ty+7+4*j,18,2,'#0814218f');p(tx+7,ty+9+4*j,18,1,'#daffff1c')}}
+    for(let t of [0,1]){
+     if((u===(t?d:a))&&!floors.has(key(t?d+1:a-1,v))){
+      let xx=t?tx+28:tx;p(xx,ty,4,32,ink);p(xx+1,ty+1,2,30,'#435066');p(xx+1,ty+4,1,12,color+'81')
+     }
+     if((v===(t?e:b))&&!floors.has(key(u,t?e+1:b-1))){
+      let yy=t?ty+28:ty;p(tx,yy,32,4,ink);p(tx+1,yy+1,30,1,steel);
+      if(store)stripe(tx+3,t?yy-6:yy+4,3,'#eda1449a')
+     }
+    }
+   }
+   // The supply bay has a painted charging pad, regulator a turbine stencil, archive a fibre channel.
+   if(active==='source'||active==='reg'||active.endsWith('Reward')){
+    let xx=mid,yy=y+h/2;
+    c.globalAlpha=.37;
+    for(let i=0;i<2;i++){oval(xx,yy,37-i*6,26-i*4,color);oval(xx,yy,35-i*6,24-i*4,'#192735')}
+    if(active==='source'){
+     for(let j=0;j<13;j++){p(xx+1-j,yy-14+j,9,1,color);p(xx+1-j,yy+1+j,9,1,color)}p(xx-11,yy-2,22,4,color)
+    }else{for(let i=0;i<8;i++){p(xx+Math.round(Math.cos(i*.785)*17)-3,yy+Math.round(Math.sin(i*.785)*11)-2,6,4,color)}}
+    c.globalAlpha=1
+   }
+   if(archive||active==='interface'||active==='target'){
+    for(let i=0;i<3;i++){
+     let yy=y+h-18-4*i,xx=x+34+12*i;
+     p(xx,yy,w-74-12*i,1,'#85d5f275');p(xx,yy-24,1,25,'#85d5f275');
+     p(xx-2,yy-27,5,5,'#0a1d39');p(xx-1,yy-26,3,3,'#86d7f5')
+    }
+   }else if(store||active==='maintenance'){
+    let end=active.endsWith('Annex')||active.endsWith('Dock');
+    if(end){for(let yy of [y+h-49,y+h-27]){p(x+19,yy,w-38,4,'#191625a0');p(x+19,yy,w-38,1,'#dbad7380');for(let i=0;i<9;i++)p(x+24+i*20,yy+1,3,1,'#ffc37a85')}}
+    else stripe(x+w-88,y+h-28,8,'#d3955382')
+   }
+   for(let xx of [x+19,x+w-19])pool(xx,y+10,95,color+'37');
+   c.restore();
+   // Recessed copper cables in Emergency Stores, cool server fins in Signal Archive.
+   for(let u=a;u<=d;u++){
+    if(floors.has(key(u,b-1)))continue;
+    let xx=u*S,yy=y-32;
+    p(xx,yy,32,32,'#071422');p(xx,yy+2,32,2,'#34455a');p(xx,yy+28,32,2,'#607589');
+    if(store||r.id==='source'){
+     for(let j=0;j<2;j++){let q=yy+8+j*9;p(xx,q,32,7,'#713f2f');p(xx,q+1,32,3,'#c88347');p(xx,q+1,32,1,'#edbd72')}
+     plate(xx+3,yy+4,8,23,1,silver,steel,deep)
+    }else if(archive||r.id==='interface'){
+     plate(xx+1,yy+4,30,23,2,steel,deep,ink);
+     for(let i=0;i<5;i++){let a=xx+5+i*5;p(a,yy+7,3,15,ink);p(a,yy+11,2,10,'#326f92');p(a,yy+7,2,1,i===u%5?'#9beeff':'#457391')}
+    }else{
+     plate(xx+1,yy+5,30,21,3,steel,'#384759',deep);
+     for(let j=0;j<4;j++)p(xx+6,yy+9+j*3,20,2,'#101e2f')
+    }
+   }
+  }
+  drawJoinedCorners(c,CFG.rooms,k);
+ })
+}
+function drawGate(g){
+ let open=gateOpen(g.id),[a,b]=g.cells[0],vertical=g.cells[1][0]===a;
+ const gate=stamp('gate'+open,32,64,({p,plate,cut})=>{
+  p(0,0,32,64,'#172633');
+  for(let j=0;j<8;j++){p(1,j*8,30,2,deep);p(1,j*8+2,30,1,'#415765')}
+  if(!open){
+   for(let y of [0,32]){
+    plate(2,y,28,32,3,silver,'#576c7e',deep);p(6,y+3,20,25,'#253748');
+    for(let i=0;i<3;i++){p(7,y+6+i*7,18,5,'#526272');p(7,y+6+i*7,18,1,'#98acb1')}
+    for(let j=0;j<5;j++)for(let x of [0,27])p(x,y+j*6,5,3,'#f7b955')
+   }
+  }
+  for(let y of [0,57]){p(0,y,32,7,ink);p(5,y+2,22,2,open?mint:'#9b5029')}
+ });
+ ctx.save();ctx.translate(a*S,b*S);if(!vertical)ctx.transform(0,1,1,0,0,0);ctx.drawImage(gate,0,0);
+ if(open){for(let y of [3,60])glow(16,y,17,mint,.43)}
+ ctx.restore();
+ if(!open){
+  let x=a*S+(vertical?16:32),y=b*S+(vertical?32:16);
+  box(x-9,y-9,18,18,ink);box(x-4,y-6,8,7,'#ffae5d');box(x-2,y-4,4,4,ink);
+  box(x-6,y-1,12,8,'#ff7446');box(x-1,y+1,2,4,ink);glow(x,y,16,'#ff673c',.36)
+ }
+}
+function drawObject(o){
+ if(o.pickup&&(!available(o.id)||state[o.id])||o.id==='toolkit'&&state.toolkit||o.id==='cache'&&(!state.vault||state.cache))return;
+ if(o.arcade){let x=o.x*S,y=o.y*S;ctx.drawImage(cabinet(o.arcade),x,y);glow(x+32,y+19,29,state.arc.online[o.arcade.i]?mint:'#f576cb',.34);return}if(o.portal){drawPortal(o);return}
+ let xx=o.x*S,yy=o.y*S,w=o.w*S,h=o.h*S,x=xx+w/2,bottom=yy+h,live=objLive(o),ready=o.id&&available(o.id);
+ let name=o.sprite==='oscilloscope'&&state.reg?'scope'+(reduce?0:Math.floor(worldTime/130)%8):o.sprite;
+ let custom=typeof local!=='undefined'&&local[name];
+ if(o.bot){
+  let fixed=!!state[o.id];ctx.drawImage(shade(24),xx,yy+20);
+  if(custom)draw(name,xx,yy,32,32);
+  else ctx.drawImage(rover(o.sprite==='tracked_robot',fixed,reduce||fixed?0:Math.floor(worldTime/160)%2),xx,yy);
+  glow(x+6,yy+3,12,fixed?mint:'#ff382a',reduce||fixed?.35:.49+.16*Math.sin(worldTime/251));
+  if(!fixed&&nearBot(o))box(x-9,yy-2,18,2,'#ff9a6c');
+  return
+ }
+ if(w===64&&h===64){
+  ctx.drawImage(shade(56),xx+2,bottom-12);
+  if(!custom)ctx.drawImage(machine(o,live),xx,yy);
+  else draw(name,xx,yy,w,h);
+  if(name.startsWith('scope')&&!custom&&!reduce){let sx=xx+15+Number(name.slice(-1))*4;box(sx,yy+11,1,15,'#b0ffeaba')}
+  if(o.id){
+   let col=done(o.id)?mint:ready?'#ffc766':'#647785';
+   box(x-6,bottom-7,12,4,ink);box(x-4,bottom-6,8,2,col);
+   if(live||ready)glow(x,bottom-4,19,col,.39)
+  }
+ }else{
+  let size=Math.min(w,h);
+  ctx.drawImage(shade(22),x-14,bottom-12);
+  
+  if(!custom&&(name==='mini_box'||name==='barrel'||w>h)){
+   let style=name==='barrel'?'drum':w>h?'shelf':o.id==='exit'?'link':o.id==='archiveSpare'?'data':'case';
+   let mini=stamp('pick'+style,w,32,({p,plate,oval,cut})=>{
+    if(style==='drum'){
+     p(6,7,20,19,'#a25534');oval(16,25,10,4,'#87472f');
+     for(let y of [10,21])p(6,y,20,3,deep);p(9,7,3,19,'#ed9d48');oval(16,7,10,4,orange);oval(16,7,8,3,'#964c2c');p(19,5,4,3,ink)
+    }else if(style==='shelf'){
+     plate(1,5,62,23,3,silver,steel,deep);for(let x of [6,23,40]){p(x,10,16,11,ink);p(x+2,13,11,2,steel);p(x+2,17,4,2,mint)}
+    }else if(style==='link'||style==='data'){
+     plate(2,6,28,23,5,silver,steel,deep);cut(6,9,20,15,3,ink);
+     for(let i=0;i<3;i++)p(10+i*4,13+i*2,4,3,mint);p(14,19,4,2,mint);p(10,21,4,1,mint)
+    }else{
+     plate(4,9,24,18,3,'#fff0b5','#dd903e','#814727');p(6,17,20,3,deep);p(9,11,3,13,steel);p(20,11,3,13,steel);p(14,16,4,5,ivory)
+    }
+   });ctx.drawImage(mini,xx,yy)
+  }else draw(name,x-size/2,bottom-size,size,size);
+  if(o.id&&ready)glow(x,bottom-15,19,'#ffc878',.45)
+ }
+ if(ready&&o.id!==guideTarget?.id){
+  box(x-5,yy-3,11,11,ink);box(x,yy-1,2,7,mint);box(x-3,yy+2,8,2,mint)
+ }
+ if(ready&&near(o))for(let dx of [0,w-8]){box(xx+dx,bottom-2,8,2,'#ffe6a3');box(xx+dx+(dx?6:0),bottom-8,2,8,'#ffe6a3')}
+}
+function drawPortal(o){
+ let x=o.x*S,y=o.y*S,active=available(o.id),color=!active?'#5f7582':o.id.startsWith('store')?'#ffb95d':'#6edfff';
+ let hatch=stamp('hatch'+color,32,32,({p,plate,cut})=>{
+  plate(0,1,32,30,6,silver,'#576576',deep);cut(3,4,26,23,5,ink);
+  for(let i=0;i<4;i++){p(8,8+i*4,16,2,'#5c7a90');p(8,8+i*4,16,1,'#a6b5b9')}
+  for(let xx of [5,24])p(xx,8,3,16,color);
+  for(let i=0;i<4;i++)p(9+i*4,26,2,2,color)
+ });ctx.drawImage(hatch,x,y);if(active)glow(x+16,y+22,22,color,.24)
+}
+
+function dungeonAt(){return state.x<32?null:state.y<14?'store':'archive'}
+function dungeonCount(k){return ['Conduit','Logic','Bot','Reward'].filter(p=>state[k+p]).length}
+function dungeonMessage(k){return !state[k+'Conduit']?'Connect the lock to open the workshop.':!state[k+'Logic']?'Solve the workshop puzzle.':!state[k+'Bot']?'Fix the bot in the lower chamber.':!state[k+'Reward']?'Both locks clear. Claim your upgrade!':'Check the Journal for spare parts or head back.'}
+function seenBox(x,y,w,h,p=0){return (x+w+p)*S>=cx&&(x-p)*S<=cx+vw&&(y+h+p)*S>=cy&&(y-p)*S<=cy+vh}
+function portalLabels(){for(let o of objects){if(!o.portal||!available(o.id)||!seenBox(o.x,o.y,1,1)||o.x<32&&dungeonAt()||o.x>=32&&!dungeonAt())continue;let x=o.x*S+16,y=o.y*S+37,txt=o.id.endsWith('Return')?'◇ EXIT':'◇ '+(o.id.startsWith('store')?'STORES':'ARCHIVE');ctx.font='bold 9px monospace';ctx.textAlign='center';let w=ctx.measureText(txt).width+8;if(Math.abs(y-state.y*S-16)<21&&Math.abs(x-state.x*S-16)<w/2+10)continue;box(x-w/2,y-9,w,13,'#12222be8');ctx.fillStyle=o.id.startsWith('store')?'#ffe1a3':'#a9e9ff';ctx.fillText(txt,x,y)}}
+function teleport(coords){route=[];queued=null;held=null;anim=null;state.x=coords[0];state.y=coords[1];state.facing='up';petReset();resize();refresh()}
+function enterDungeon(k){let d=DUNGEONS[k];openPanel(k+'Enter',d.name.toUpperCase());let c=$('content');c.append(elem('div','OPTIONAL DUNGEON · '+d.reward.toUpperCase(),'byte'),speaker('Byte',k==='store'?'This abandoned supply wing has a locked workshop and a faulty stock robot. Restore its shutters, solve the stock-control puzzle and search the lower service tunnel. The floodlight will let us see further.':'The archive has two signal locks and a faulty relay robot. Restore its data conduit, solve the logic grid and repair the bot. A remote repair module is inside the final cache.'),elem('p','A mystery arcade is hidden here. Open the Journal inside for the parts list. These are fictional station challenges. You may return through the entrance at any time, and no core mission progress is lost.','faint'),button('Enter '+d.name,()=>{state[k+'Visited']=true;closePanel();teleport(d.enter);ping(dungeonMessage(k))}),button('Not now',closePanel))}
+function leaveDungeon(k){teleport(DUNGEONS[k].back);ping('Returned to the station. Dungeon progress saved.')}
+function claimDungeon(k){state[k+'Reward']=true;openPanel(k+'Reward','DUNGEON CLEARED');let c=$('content');let v=elem('div',undefined,'reward-emblem');v.append(elem('span',k==='store'?'✦':'◈'));c.append(v,elem('div',DUNGEONS[k].reward+' acquired · +100 XP','bigreward'),speaker('Byte',k==='store'?'The floodlight gives us a much wider field of view throughout the station. A useful reward for exploring!':'The remote repair module now lets us reach faulty robots from up to three tiles away. We can fix equipment without having to get quite so close.'),elem('p','The reward is saved permanently for this mission. Return through the entrance whenever you are ready.','faint'),button('Continue exploring',()=>finish('Reward equipped. Follow the exit marker.')),button('Return to station',()=>{closePanel();leaveDungeon(k)}))}
+function gridHint(g,p,cage){
+ for(let i=0;i<4;i++)for(let [kind,a] of [['row',g[i]],['column',g.map(row=>row[i])]]){
+  if(a.some((v,j)=>v&&a.indexOf(v)!==j))return 'Look for a repeated number in '+kind+' '+(i+1)+'.'
+ }
+ if(cage){for(let c of p.cages){let a=c.cells.map(([r,x])=>g[r][x]);if(a.every(Boolean)&&a.reduce((n,v)=>n+v,0)!==c.target)return 'Check the sum of the cage in row '+(1+c.cells[0][0])+', column '+(1+c.cells[0][1])+'.'}}
+ else for(let r=0;r<4;r++)for(let x=0;x<4;x++)for(let [s,v] of [[p.hSigns[r][x],g[r][x+1]],[p.vSigns[r]?.[x],g[r+1]?.[x]]]){
+  if(s&&v&&g[r][x]&&('<^'.includes(s)?g[r][x]>=v:g[r][x]<=v))return 'Check the sign by row '+(r+1)+', column '+(x+1)+'. The tip points to the smaller number.'
+ }
+ return 'Fill every square. Start with a row or column that has only one gap.'
+}
+function openDungeonLogic(id){
+ const p=DUNGEON_PUZZLES[id],cage=p.engineId==='arithmeticcages',g=state[id+'Grid'];openPanel(id,cage?'STOCK CONTROL · SUM CAGES':'SIGNAL LOCK · INEQUALITIES');
+ let c=$('content'),board=elem('div',undefined,'dlogic '+(cage?'cage-board':'ineq-board')),pal=elem('div',undefined,'dlogic-palette'),selected=null;
+ c.append(speaker('Byte',cage?'Every row and column uses 1, 2, 3 and 4 exactly once. The outlined cages show the sum the stock count must make.':'Every row and column uses 1, 2, 3 and 4 exactly once. Read each inequality: the pointed end faces the smaller number.'),elem('p','Tap an empty square then choose a number. Fixed clues cannot be changed.','faint'));
+ const owner=(r,x)=>p.cages?.findIndex(k=>k.cells.some(([a,b])=>a===r&&b===x));
+ function draw(){board.replaceChildren();pal.replaceChildren();for(let rr=0;rr<(cage?4:7);rr++){for(let cc=0;cc<(cage?4:7);cc++){
+  if(!cage&&(rr%2||cc%2)){let sign='';if(rr%2===0&&cc%2===1)sign=p.hSigns[rr/2][(cc-1)/2];if(rr%2===1&&cc%2===0)sign=p.vSigns[(rr-1)/2][cc/2];let a=elem('span',sign==='^'?'⌃':sign==='v'?'⌄':sign,'ineq-sign');board.append(a);continue}
+  let r=cage?rr:rr/2,x=cage?cc:cc/2,fixed=!!p.displayGrid[r][x],b=button(g[r][x]||'·',()=>{selected=[r,x];draw()});b.disabled=fixed;b.className='dlogic-cell'+(fixed?' given':'')+(selected&&selected[0]===r&&selected[1]===x?' selected':'');b.setAttribute('aria-label','Row '+(r+1)+' column '+(x+1)+(fixed?' fixed ':' value ')+(g[r][x]||'blank'));
+  if(cage){const idx=owner(r,x),cg=p.cages[idx],first=cg.cells.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1])[0];for(let [dir,dr,dx]of [['top',-1,0],['bottom',1,0],['left',0,-1],['right',0,1]])if(owner(r+dr,x+dx)!==idx)b.style['border'+dir[0].toUpperCase()+dir.slice(1)]='2px solid #d7b985';if(first[0]===r&&first[1]===x&&cg.cells.length>1)b.append(elem('small',String(cg.target)+cg.op,'cage-clue'))}
+  board.append(b)
+ }}
+ for(let n of [1,2,3,4,0]){let b=button(n||'⌫',()=>{if(selected){$('feedback').textContent='';g[selected[0]][selected[1]]=n;draw();save()}});b.disabled=!selected;pal.append(b)}
+ }
+ draw();c.append(board,pal,button('Test puzzle',()=>{if(g.every((a,r)=>a.every((v,x)=>v===p.solutionGrid[r][x]))){state[id]=true;finish('Logic lock restored! +75 XP. '+(state[id.replace('Logic','Bot')]?'The cache is open.':'Repair the bot downstairs.'))}else feedback(gridHint(g,p,cage),false)}),button('Reset grid',()=>{for(let r=0;r<4;r++)for(let x=0;x<4;x++)g[r][x]=p.displayGrid[r][x];selected=null;draw();save()}),elem('p','Puzzle from 99 Club Studio · '+p.title,'faint'))
+}
+function coreObjective(){let k=dungeonAt();if(k){if(!state[k+'Conduit'])return byId[k+'Conduit'];if(!state[k+'Logic'])return byId[k+'Logic'];if(!state[k+'Bot'])return botObj(bots.find(x=>x.id===k+'Bot'));if(!state[k+'Reward'])return byId[k+'Reward'];return byId[k+'Return']}return !state.toolkit?byId.toolkit:!state.bridge?byId.bridge:!state.source?(Math.abs(state.x-3)+Math.abs(state.y-8)<=Math.abs(state.x-3)+Math.abs(state.y-14)?byId.usb:byId.battery):!state.io?byId.io:!state.botA?botObj(bots[0]):!state.selector?byId.selector:!state.reg?byId.reg:!state.botB?botObj(bots[1]):!state.rail?byId.rail:state.interface&&!state.usbquiz&&(!state.target||state.y>12)?byId.usbquiz:!state.target?byId.target:!state.quiz?byId.quiz:!state.interface?byId.interface:!state.usbquiz?byId.usbquiz:state.complete?null:byId.exit}
+// Route hints follow open floor. Recompute only after movement or a change in the goal or patrol.
+function roomAt(o){return CFG.rooms.find(({r:[a,b,c,d]})=>o.x>=a&&o.x<=c&&o.y>=b&&o.y<=d)?.label||'LINK PASSAGE'}
+function updateTrail(){
+ let o=guideTarget=coreObjective(),k=[state.x,state.y,o?.id,o?.x,o?.y,coreCount(),bots.map(b=>b.index)].join('/');
+ if(k===guideKey)return;guideKey=k;trail=[];
+ if(!o||(o.bot?nearBot(o):near(o)))return;
+ let x=state.x,y=state.y;
+ for(let d of toObject(o)||[]){x+=DIRS[d][0];y+=DIRS[d][1];trail.push([x*S+16,y*S+16])}
+}
+// Recessed strip lights frame each room. The station changes from standby to a lit bay.
+function trim(r){
+ let [a,b,c,d]=r.r,live=roomLive(r.id),color=colors[r.theme],y=b*S+2;
+ if(y<cy-28||y>cy+vh+28)return;
+ for(let x of [a*S+18,(c+1)*S-18]){
+  box(x-14,y-3,28,7,'#0a181e');box(x-12,y-2,24,2,'#456169');
+  for(let i=-1;i<=1;i++)box(x+i*8-3,y,6,2,live||i===0?color:'#47545d');
+  glow(x,y,live?66:42,color,live?.52:reduce?.28:.28+.055*Math.sin(worldTime/352+x))
+ }
+}
+function drawTrail(){
+ for(let [x,y] of trail.slice(0,7)){
+  box(x-3,y-3,6,6,'#172228');box(x-2,y-2,4,4,'#ffda84')
+ }
+}
+function goTo(o){
+ if(!o)return;
+ if(o.bot?nearBot(o):near(o)){interact(o.id);return}
+ let p=toObject(o);
+ if(!p){ping('The path is blocked. Try the gold trail or wait for the patrol.');return}
+ route=p;queued=o;held=null;until=0;refresh()
+}
+function waypoint(){let o=guideTarget;if(!o)return;if(o.id==='usb'||o.id==='battery'){let other=o.id==='usb'?byId.battery:byId.usb,ox=(other.x+other.w/2)*S,oy=other.y*S-8;if(ox>cx+42&&ox<cx+vw-42&&oy>cy+12&&oy<cy+vh-10){ctx.font='bold 10px monospace';ctx.textAlign='center';let text='◇ '+other.label,w=ctx.measureText(text).width+8;box(ox-w/2,oy-9,w,14,'#142629dd');ctx.fillStyle='#e6d4a8';ctx.fillText(text,ox,oy+1)}}let x=(o.x+o.w/2)*S,y=o.y*S-8,visible=x>=cx&&x<=cx+vw&&y>=cy&&y<=cy+vh;
+ if(!visible)return;if(Math.abs(y-state.y*S-14)<25&&Math.abs(x-state.x*S-16)<85)y=(o.y+o.h)*S+10;
+ let txt='◆ '+o.label;ctx.font='bold 10px monospace';ctx.textAlign='center';let w=ctx.measureText(txt).width+10,tx=Math.max(cx+w/2+3,Math.min(cx+vw-w/2-3,x)),ty=Math.max(cy+13,Math.min(cy+vh-15,y));box(tx-w/2,ty-9,w,15,'#112126ed');ctx.strokeStyle='#d6bb84';ctx.strokeRect(tx-w/2+.5,ty-8.5,w-1,14);ctx.fillStyle='#ffe5ae';ctx.fillText(txt,tx,ty+1)}
+function render(t){if(!ready)return;let px=state.x,py=state.y;if(anim){let f=Math.min(1,(t-anim.at)/115);px=anim.from[0]+(state.x-anim.from[0])*f;py=anim.from[1]+(state.y-anim.from[1])*f}let k=dungeonAt(),b=k?(k==='store'?[32*S,0,28*S,14*S]:[32*S,14*S,28*S,14*S]):[0,0,32*S,25*S];cx=Math.round(Math.max(b[0],Math.min(b[0]+Math.max(0,b[2]-vw),px*S+16-vw/2)));cy=Math.round(Math.max(b[1],Math.min(b[1]+Math.max(0,b[3]-vh),py*S+16-vh/2)));placeMiniMap(px,py);ctx.save();ctx.translate(-cx,-cy);box(cx,cy,vw,vh,'#09121b');ctx.drawImage(deck(k),k?32*S:0,0);
+ for(let r of CFG.rooms){
+  let [x1,y1,x2,y2]=r.r;if((x1>=32)!==!!k||!seenBox(x1,y1,x2-x1+1,y2-y1+1,3))continue;
+  if(!roomLive(r.id))box(x1*S,y1*S,(x2-x1+1)*S,(y2-y1+1)*S,'#02091729');
+  trim(r)
+ }
+ for(let o of objects)if(seenBox(o.x,o.y,o.w,o.h,2)&&objLive(o))glow((o.x+o.w/2)*S,(o.y+o.h)*S-4,58,colors[o.theme],.28);
+ for(let g of [...CFG.gates,...bays.map(b=>b.door)])if(g.cells.some(([x,y])=>seenBox(x,y,1,1,2)))drawGate(g);drawTrail();let arr=allObjects().filter(o=>seenBox(o.x,o.y,o.w,o.h,2)).map(o=>({o,depth:(o.y+o.h)*S}));arr.push({hero:true,depth:py*S+29});let companion=companionPose(t);if(companion)arr.push({pet:companion,depth:companion.y*S+29.1});arr.sort((a,b)=>a.depth-b.depth);for(let p of arr)p.hero?drawHeroPolished(px,py,t):p.pet?drawCompanion(p.pet):drawObject(p.o);
+ ctx.font='bold 10px monospace';ctx.textAlign='center';for(let r of CFG.rooms){let[a,b,c,d]=r.r;if((a>=32)!==!!k)continue;let tx=(a+c+1)*S/2,ty=b*S+13;if(Math.abs(tx-px*S-16)<85&&Math.abs(ty-py*S-14)<24||guideTarget&&Math.abs(guideTarget.x*S+16-tx)<90&&Math.abs(guideTarget.y*S-8-ty)<17)continue;box(tx-ctx.measureText(r.label).width/2-4,ty-10,ctx.measureText(r.label).width+8,13,'#0b1721eb');ctx.fillStyle=colors[r.theme];ctx.fillText(r.label,tx,ty)}
+ let rad=state.storeReward?285:state.vault?215:k?76:112,outer=state.storeReward?530:state.vault?420:k?208:260,g=ctx.createRadialGradient(px*S+16,py*S+16,rad,px*S+16,py*S+16,outer);g.addColorStop(0,'rgba(3,8,15,0)');g.addColorStop(1,k?'rgba(2,5,10,.70)':'rgba(3,8,15,.53)');ctx.fillStyle=g;ctx.fillRect(cx,cy,vw,vh);portalLabels();waypoint();ctx.restore()}
+function count(){return Number(!!state.source)+Number(state.selector)+Number(state.reg)+Number(state.target)+Number(state.interface)}function coreCount(){return [state.toolkit,state.bridge,state.source,state.io,state.botA,state.selector,state.reg,state.botB,state.rail,state.target,state.quiz,state.interface,state.usbquiz,state.complete].filter(Boolean).length}
+function xp(){return 75*state.arc.cleared.filter(n=>n===3).length+25*count()+20*state.toolkit+50*state.bridge+10*state.answers.length+25*state.botA+25*state.botB+25*state.botC+50*state.rail+50*state.vault+50*state.scanner+15*state.cache+50*state.complete+50*state.storeConduit+75*state.storeLogic+25*state.storeBot+25*state.storeSpare+100*state.storeReward+50*state.archiveConduit+75*state.archiveLogic+25*state.archiveBot+25*state.archiveSpare+100*state.archiveReward+15*state.storeParts+15*state.archiveParts}
+function ping(s){notice=s;until=performance.now()+3800;refresh()}
+function refresh(){discoverExploration();save();refreshMiniMap();$('journal').classList.toggle('collection-new',collection.unseen);$('journal').title=collection.unseen?'Journal · New wardrobe reward!':'Open field journal';updateTrail();let flags=[!!state.source,state.selector,state.reg,state.target,state.interface],t=target();for(let i=0;i<5;i++){let e=$('p'+i);e.classList.toggle('done',flags[i]);e.classList.toggle('active',i===flags.indexOf(false))}$('status').textContent=xp()+' XP';let sm=document.createElement('small');sm.textContent=saveOK?coreCount()+'/14 · '+(Number(state.storeReward)+Number(state.archiveReward))+'/2 wings':'Save unavailable';$('status').append(sm);$('action').disabled=!ready||!!panel||!t;$('action').textContent=t?t.action:'Interact · E';
+ let o=guideTarget,k=dungeonAt(),d=$('dungeon-status'),g=$('guide');
+ let goal=!o?'Explore from the Journal':o.id==='usb'||o.id==='battery'?'Choose USB or batteries':o.label;
+ if(d)d.textContent=roomAt(state)+(k?' · '+dungeonCount(k)+'/4 · Arcade in Journal':'');
+ if(g){g.textContent=queued?'Stop':!o?'Explore':(o.bot?nearBot(o):near(o))?'Use':'Guide';g.disabled=!ready||!!panel}
+ let tip=performance.now()<until?notice:queued?'Walking to '+queued.label:k?dungeonMessage(k):!state.toolkit?'Follow the gold dots or tap Guide.':!state.bridge?'Repair the conduit to unlock both power sources.':!state.source?'Either source will wake the board.':!state.io?'Test the rover’s sensors to open Protection.':!state.botA?'Fix the patrol to reach the console.':!state.selector?'Trace power from the socket to the regulator.':!state.reg?'Check the shared power supply.':!state.botB?'Repair the bot guarding the monitor.':!state.rail?'Restore both lights on the station monitor.':!state.target||!state.interface||!state.quiz||!state.usbquiz?'Check each chip and its nearby terminal.':!state.complete?'Send the station report to Byte.':'Power restored. Find the remaining extras or replay the ending.';
+ let m=$('mission'),line=goal+' · '+tip;if(m.textContent!==line)m.textContent=line;
+}
+function guide(){
+ if(panel||!ready)return;
+ if(queued){route=[];queued=null;refresh();return}
+ let o=coreObjective();if(!o){journal();return}
+ if(o.id==='usb'||o.id==='battery'){openPanel('choice','CHOOSE A POWER SOURCE');let c=$('content');c.append(speaker('Byte','Pick a socket to walk to. Both lead to the same supply.'),...['usb','battery'].map(id=>button(id==='usb'?'Walk to USB':'Walk to battery pack',()=>{closePanel();goTo(byId[id])})));return}
+ goTo(o)
+}
+if($('guide'))$('guide').onclick=guide;if($('map-button'))$('map-button').onclick=()=>{if(!panel&&ready)openExploration()};
+function loop(t){if(ready&&!panel)worldTime+=worldLast?Math.min(80,Math.max(0,t-worldLast)):0;worldLast=t;tickBots();if(anim&&t-anim.at>=115){anim=null;refresh()}if(!anim&&!panel&&ready&&t-last>125){last=t;if(route.length){if(!move(route.shift(),t)){let o=queued;route=[];queued=null;if(o?.bot)goTo(botObj(bots.find(b=>b.id===o.id)));else refresh()}}else if(queued){let o=queued;queued=null;refresh();if(available(o.id)){if(o.bot){let b=bots.find(b=>b.id===o.id),current=botObj(b);if(nearBot(current))interact(o.id);else{let p=toObject(current);if(p){route=p;queued=current}}}else if(near(o))interact(o.id)}}else if(held)move(held,t)}if(until&&t>until){until=0;refresh()}render(t);requestAnimationFrame(loop)}
+function elem(tag,text,cls){let e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e}function button(text,fn){let b=elem('button',text);b.type='button';b.onclick=e=>{
+ let box=b.parentElement,i=box?Array.from(box.children).indexOf(b):-1;
+ fn();
+ if(e?.detail===0&&box?.isConnected&&!b.isConnected)box.children[i]?.focus?.({preventScroll:true})
+};return b}function picture(n,alt){let a=elem('img');a.src=SRC[n];a.alt=alt;return a}
+function openPanel(kind,title,mandatory=false){route=[];queued=null;held=null;panel=kind;$('dialog').scrollTop=0;$('close').textContent='Back to map';$('modalTitle').textContent=title;$('content').replaceChildren();$('feedback').textContent='';$('feedback').className='feedback';$('dialog').hidden=false;$('shade').hidden=false;$('close').hidden=mandatory;$('close').disabled=false;refresh();$('modalTitle').focus()}
+function closePanel(){stopArc();if(busy||panel==='intro'&&!state.intro)return;panel=null;$('dialog').hidden=true;$('shade').hidden=true;refresh();canvas.focus()}
+function feedback(msg,good){$('feedback').textContent=msg;$('feedback').className='feedback '+(good?'good':'bad');$('feedback').scrollIntoView?.({block:'nearest'})}
+function finish(msg){closePanel();ping(msg)}
+function speaker(name,text){let e=elem('div',undefined,'story-line');e.append(elem('strong',name+': '),document.createTextNode(text));return e}
+function intro(){openPanel('intro','INCOMING TRANSMISSION',true);let c=$('content');c.append(elem('div','FIELD STATION 07 · LOST CONTACT','byte'));let a=elem('div',undefined,'story-frame');a.append(picture('story-intro','Unpowered micro:bit V2 and stranded exploration rover on the station workbench'));c.append(a,speaker('Byte','Our rover is stranded. Its controller has gone dark. I’m Byte, your repair bot. Let’s get that micro:bit glowing again!'),speaker('Byte','Find the kit, restore power and check both chips. Look for a heart on the board.'),elem('p','The rooms, robots and locks are imaginary. The power path follows a real micro:bit V2.21.','faint'));let b=button('Enter the micro:bit',()=>{state.intro=true;finish('Follow the gold dots or tap Guide to walk.')});c.append(b);$('modalTitle').focus()}
+function partPanel(title,part,alt,text){let c=$('content'),a=elem('div',undefined,'panel-art');let im=picture(part,alt);im.className='part';a.append(im,elem('div',text,'text'));c.append(a);return c}
+function diagram(){let v=elem('div',undefined,'pathdiagram');for(let [label,live]of [[!state.source?'Source':state.source==='battery'?'Battery':'USB',!!state.source],['Protection',state.selector],['Regulator U3',state.reg],['U2 + U5',state.reg]]){if(v.children.length)v.append(elem('span','→','arrow'));v.append(elem('div',label,'pathnode '+(live?'live':'')))}return v}
+function openSource(id){let usb=id==='usb';openPanel(id,usb?'SOURCE BAY · USB':'SOURCE BAY · BATTERY');let c=partPanel('',usb?'micro-usb-128':'battery-connector-128',usb?'Micro USB socket':'Battery connector',usb?'The USB socket can bring power from a computer or USB supply. It can also carry data. In this chapter we follow the power path.':'The battery socket accepts the proper two-cell battery pack. It supplies energy without needing a computer. It does not carry USB data.');c.append(speaker('Byte','Either source works for this mission. Pick one; the real board brings power through protection components.'),button(usb?'Connect USB supply':'Connect battery pack',()=>{state.source=id;finish('Power connected. +25 XP. Visit the hardware lab to diagnose inputs and outputs.')}))}
+function openSelector(){openPanel('selector','PROTECTION CONSOLE');let c=partPanel('','smd-diode-128','Surface mount diode','A diode acts like a one-way gate for electricity. The two sockets have different paths that meet before the regulator.');c.append(speaker('Byte','Follow the arrows from your socket. The letters and numbers are labels on a drawing. You don’t need to remember them.'));let routeNames=state.source==='usb'?['USB socket J3','Link R13','Diode D51','Combined supply']:['Battery socket J2','Diode D59','Diode D57','Combined supply'],i=0,path=elem('div',undefined,'tracepath'),nodes=[];for(let n=0;n<routeNames.length;n++){if(n)path.append(elem('span','→','trace-arrow'));let b=button(routeNames[n],()=>{if(n!==i){feedback('Follow the path from your supply, one checkpoint at a time.',false);return}b.className='traced';b.disabled=true;i++;if(i===routeNames.length){state.selector=true;refresh();feedback('Trace complete! Energy reaches the combined supply. +25 XP.',true);c.append(button('Continue to regulator',()=>finish('Supply traced. The regulator chamber is accessible.')))}else{feedback('Trace lit: '+routeNames[n]+'. Follow the arrow.',true)}});nodes.push(b);path.append(b)}c.append(path)}
+function openReg(){openPanel('reg','REGULATOR U3');let c=partPanel('','voltage-regulator-udfn-128','Small leadless 3.3 V regulator','The regulator keeps the board voltage from getting too high. It aims for 3.3 V and cannot raise a lower voltage.');c.append(diagram(),elem('p',state.source==='usb'?'USB normally provides about 5 V at its input. The protection path and regulator provide the lower board supply.':'With a battery pack the board can run below 3.3 V. The protection parts also use up a little voltage.','faint'),speaker('Byte','One supply feeds both chips. The station monitor lets us check each one.'),(() => {let v=elem('div',undefined,'railtest');v.append(elem('span',undefined,'led-dot'),elem('b','Rail not checked'));let b=button('Run simulated supply check',()=>{state.reg=true;refresh();let path=c.querySelector('.pathdiagram');if(path)path.replaceWith(diagram());v.className='railtest lit';v.children[1].textContent='Supply available · both processors';b.disabled=true;feedback('Supply restored. The regulated rail feeds both processors. +25 XP.',true);c.append(button('Check the processors',()=>finish('Supply restored. Both processors are powered. Repair the robot and dual-rail monitor before inspecting them.')))});c.append(v);return b})())}
+function openChip(id){let main=id==='target';openPanel(id,main?'MAIN PROCESSOR · U2':'USB INTERFACE · U5');let c=partPanel('',main?'cpu-qfn-128':'interface-qfn-128',main?'Target processor package':'USB interface processor package',main?'The main chip (nRF52833) runs your program. Our rover’s warning light depends on this chip.':'The interface chip (nRF52820) handles USB data and helps load your program onto the main chip.');c.append(speaker('Byte',main?'Check the main chip’s power, then visit the terminal beside it.':'Check its power, then try two cables at the nearby test bench.'),button('Verify power indicator',()=>{state[id]=true;finish((main?'Target U2 verified.':'Interface U5 verified.')+' +25 XP. '+(state.target&&state.interface?'Both chips checked. Complete both diagnostic terminals before the transfer node.':'Try the terminal in this room.'))}))}
+
+// Store indices only. Text, evaluation and feedback always come from the quiz bank.
+function patchPanel(q,body,accept){
+ const n=q.terms.length,ids=q.terms.map((_,i)=>i),old=state.patch?.id===q.id?state.patch:null;
+ let order=old?.order,links=ids.map(()=>-1),selected=-1;
+ if(!Array.isArray(order)||order.length!==n||!ids.every(i=>order.includes(i))){
+  order=ids.slice();
+  for(let i=n-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
+ }
+ for(let i of ids){let j=old?.links?.[i];if(ids.includes(j)&&!links.includes(j))links[i]=j}
+ state.patch={id:q.id,order,links};save();
+ const box=elem('div',undefined,'patch'),top=elem('div',undefined,'patchTop'),count=elem('b'),note=elem('div',undefined,'patchNote'),grid=elem('div',undefined,'sockets'),wires=document.createElement('canvas'),L=[],R=[],colors=['#5ce9de','#ffbd69','#c2a3ff','#fe95b2'];
+ top.append(elem('span','PATCH PANEL'),count);note.setAttribute('role','status');
+ wires.width=144;wires.height=n*240;wires.setAttribute('aria-hidden','true');
+ const test=button('Test connections',()=>{
+  if(links.includes(-1))return;
+  if(links.every((j,i)=>j===q.correctMatches[i])){delete state.patch;selected=-1;paint('All links correct!');test.hidden=true;accept()}
+  else{selected=-1;paint('Tap a word to change its link.');feedback(q.hint,false)}
+ });
+ function clear(){ $('feedback').textContent='' }
+ function choose(i){
+  clear();selected=selected===i?-1:i;paint()
+ }
+ function connect(j){
+  clear();let i=selected,k=links.indexOf(j);
+  if(i<0){if(k<0){paint('Choose a word on the left first.');return}i=k}
+  const drop=k===i,swap=k>=0&&!drop&&links[i]>=0;
+  if(k>=0&&!drop)links[k]=links[i];
+  links[i]=drop?-1:j;selected=-1;save();
+  paint(drop?'Unplugged. Pick a word.':swap?'Links swapped.':'')
+ }
+ for(let i of ids){
+  let j=order[i],a=button(q.terms[i],()=>choose(i)),b=button(q.definitions[j],()=>connect(j));
+  L[i]=a;R[j]=b;a.className='jack term';b.className='jack example';grid.append(a,b)
+ }
+ grid.append(wires);box.append(top,note,grid,test);body.append(box);
+ function paint(message){
+  let done=links.filter(j=>j>=0).length;
+  test.disabled=done<n;count.textContent=done+' / '+n+' linked';
+  note.textContent=message||(selected>=0?q.terms[selected]+' → Tap an example.':done===n?'Tap an example to unplug.':'Tap a word, then its example.');
+  const g=wires.getContext('2d');g.clearRect(0,0,144,n*240);
+  function mark(el,i,on,description){
+   el.style.setProperty?.('--lead',i<0?'#779795':colors[i%colors.length]);
+   el.dataset.link=i<0?'':String(i+1);el.classList.toggle('armed',on);
+   el.setAttribute('aria-label',el.textContent+description)
+  }
+  for(let i of ids){
+   let j=links[i],k=links.indexOf(i);
+   L[i].setAttribute('aria-pressed',String(i===selected));
+   mark(L[i],j<0&&i!==selected?-1:i,i===selected,j<0?', not linked':', linked to '+q.definitions[j]);
+   mark(R[i],k,k>=0&&k===selected,k<0?', open':', linked to '+q.terms[k]+(selected<0?', press to unplug':''));
+   if(j<0)continue;
+   let y=120+240*i,z=120+240*order.indexOf(j);
+   g.beginPath();g.moveTo(0,y);g.bezierCurveTo(78,y,66,z,144,z);
+   for(let [color,w] of [['#05121e',22],[colors[i%colors.length],i===selected?14:10]]){
+    g.strokeStyle=color;g.lineWidth=w;g.stroke()
+   }
+  }
+ }
+ paint()
+}
+function openQuizGroup(group){openPanel(group,group==='io'?'HARDWARE LAB · INPUT & OUTPUT':group==='quiz'?'MAIN PROCESSOR · DIAGNOSTIC':'USB INTERFACE · DIAGNOSTIC');let c=$('content'),ids=GROUPS[group],body=elem('div');let introText=group==='io'?'Try the rover’s motion and light tests on this virtual board.':group==='quiz'?'The rover’s warning log survived. Run it to see what went wrong.':'Try both cables on a separate virtual computer. Watch the light and the drive.';
+ const briefing=speaker('Byte',introText);
+ c.append(briefing,body);
+ function nextPart(){briefing.hidden=true;$('feedback').textContent='';$('dialog').scrollTop=0;$('modalTitle').focus()}
+ function runLog(){
+  let view=elem('div',undefined,'experiment'),screen=elem('div','READY','logScreen');
+  let step=0,lines=[['A    →    3   2   1','A button press starts the countdown.'],['3   2   1    →    ⚠  ⚠','Two warnings! The log shows two alert instructions at the end.'],['3   2   1    →    ⚠','One warning. Your fix worked.']];
+  let note=elem('p','The rover needs one warning when the countdown ends.'),advance=button('Press A to test',()=>{
+    let [frame,caption]=lines[step];screen.textContent=frame;note.textContent=caption;
+    advance.textContent=['Show the warning','Remove duplicate alert and retry','Begin diagnostic checks'][step++];
+    if(step===3)advance.onclick=show
+  });
+  view.append(screen,note,advance);body.append(view)
+ }
+ function show(){nextPart();body.replaceChildren();let i=ids.findIndex(id=>!state.answers.includes(id));if(i<0){state[group]=true;refresh();feedback(({io:'Protection door open. Watch for the rover on patrol.',quiz:'Warning log recovered. The countdown ends with one alert.',usbquiz:'Cable test saved. The station can tell power and data apart.'})[group],true);body.append(elem('div','✓ '+ids.length+' checks passed · +'+(ids.length*10)+' XP','bigreward'),button('Return to world',()=>finish('Diagnostic restored. +'+(ids.length*10)+' XP earned across this terminal.')));return}let q=QMAP[ids[i]];body.append(elem('div','CHECK '+(i+1)+' / '+ids.length,'byte'),elem('p',q.question));
+ function accept(){if(!state.answers.includes(q.id))state.answers.push(q.id);refresh();body.querySelectorAll('button').forEach(b=>b.disabled=true);let next=button(i+1===ids.length?'Finish checks':'Next check',show);body.append(next);next.focus();feedback(q.explanation,true)}
+ if(q.type==='multiple-choice'){let options=elem('div',undefined,'choices');let order=q.options.map((_,j)=>j);let shift=(i+group.length)%order.length;order=order.slice(shift).concat(order.slice(0,shift));for(let j of order){let opt=button(q.options[j],()=>{if(j===q.correct){opt.classList.add('hit');accept()}else{opt.classList.add('miss');feedback(q.hint,false)}});options.append(opt)};body.append(options)}
+ else if(q.type==='drag-drop')patchPanel(q,body,accept)
+ }
+ function experiment(){body.replaceChildren();let lab=elem('div',undefined,'experiment'),msg=elem('p','Use both test controls before the knowledge checks.');let controls=elem('div',undefined,'actions'),seenA=false,seenB=false,go=button('Begin diagnostic checks',()=>{if(!seenA||!seenB)return;state[group==='io'?'testedIO':'testedUSB']=true;save();show()});go.disabled=true;go.textContent='Try both controls · 0/2';msg.setAttribute('role','status');let unlock=()=>{go.disabled=!(seenA&&seenB);go.textContent=go.disabled?'Try the other control · 1/2':'Begin diagnostic checks';controls.children[0].classList.toggle('tried',seenA);controls.children[1].classList.toggle('tried',seenB)};
+ if(group==='io'){let pixels=elem('div',undefined,'led-grid');function pattern(lit){pixels.replaceChildren();for(let a=0;a<25;a++)pixels.append(elem('span',undefined,'pixel'+(lit.includes(a)?' on':'')))}pattern([]);lab.append(pixels,msg);let bright=true;controls.append(button('Shake virtual micro:bit',()=>{seenA=true;pattern([6,8,15,19,21,22,23]);msg.textContent='You shook the board. The motion sensor woke the smile.';unlock()}),button('Change room light',()=>{seenB=true;bright=!bright;lab.className='experiment '+(bright?'bright':'dim');pattern(bright?[2,7,12,17,22]:[1,3,6,8,11,13,16,18]);msg.textContent=bright?'Bright room. The warning has changed.':'Dim room. A warning appeared. Try the light again.';unlock()}))}
+ else{let status=elem('div',undefined,'railtest'),dot=elem('span',undefined,'led-dot'),indicator=elem('b','No cable'),drive=elem('div','MICROBIT drive not found','drive absent');status.append(dot,indicator);lab.append(status,drive,msg);function cable(data){status.className='railtest lit';indicator.textContent='Power indicator lit';drive.className='drive'+(data?'':' absent');drive.textContent=data?'MICROBIT drive available':'MICROBIT drive not found';msg.textContent=data?'The computer can see the MICROBIT drive.':'The light came on. The computer still can’t see a drive.';if(data)seenB=true;else seenA=true;unlock()}controls.append(button('Connect charge-only cable',()=>cable(false)),button('Connect data cable',()=>cable(true)))}
+ body.append(lab,controls,go)}
+ if(group==='io'&&!state.testedIO||group==='usbquiz'&&!state.testedUSB)experiment();else if(group==='quiz'&&!ids.some(id=>state.answers.includes(id)))runLog();else show()}
+function wireHint(def,rot,r){
+ if(!r.seen.size)return 'Turn IN until one arm points out of the left edge.';
+ for(let i of r.seen)for(let [dx,dy,b,op] of bits){
+  if(!(rotate(def.masks[i],rot[i])&b)||i===def.start[0]&&b===def.start[1]||def.ends.some(([j,e])=>i===j&&e===b))continue;
+  let x=i%def.n+dx,y=Math.floor(i/def.n)+dy,j=y*def.n+x;
+  if(x<0||y<0||x>=def.n||y>=def.n||!(rotate(def.masks[j],rot[j])&op))
+   return 'Check the '+({1:'top',2:'right',4:'bottom',8:'left'})[b]+' of row '+(1+Math.floor(i/def.n))+', column '+(1+i%def.n)+'. The gold line ends there.'
+ }
+ return 'Find the branch that should lead to the other output.'
+}
+function openWire(id){let def=ROUTES[id];openPanel(id,def.title.toUpperCase());let c=$('content'),rot=state[id+'Rot'];c.append(speaker('Byte',id.startsWith('store')?'The emergency shutter has lost its signal. Connect IN to LOCK to open the workshop. This is a fictional engineering puzzle.':id.startsWith('archive')?'The archive has two locked doors. Connect IN to A and B without any leaks. This is a fictional logic puzzle.':id==='bridge'?'The station’s auxiliary conduit is broken. Rotate the tiles to connect IN to OUT with no open ends. It is a fictional station repair puzzle, not a micro:bit circuit schematic.':'The dual-rail diagnostic display is broken. Connect IN to both U2 and U5 indicators. These are fictional display conduits, not extra physical PCB traces; the real regulator rail already supplies both chips.'),elem('p','Tap a tile to rotate it clockwise. Start at IN on the left. Lead the gold line out through the right edge at each label. Dark pipes can be left alone.'));let grid=elem('div',undefined,'wiregrid');grid.style.gridTemplateColumns='repeat('+def.n+',44px)';function drawWire(){let result=evaluateRoute(def,rot);grid.replaceChildren();for(let i=0;i<def.masks.length;i++){let m=rotate(def.masks[i],rot[i]),b=button('',()=>{rot[i]=(rot[i]+1)%4;$('feedback').textContent='';drawWire();save()});let end=def.ends.find(a=>a[0]===i),isStart=def.start[0]===i;b.disabled=!m||state[id];b.className='wiretile'+(!m?' blank':'')+(result.seen.has(i)?' live':'')+(result.pass?' good':'')+(end||isStart?' endpoint':'');b.setAttribute('aria-label','Row '+(1+Math.floor(i/def.n))+' column '+(1+i%def.n)+(isStart?' IN':end?' '+end[2]:'')+'; '+['north','east','south','west'].filter((n,j)=>m&(1<<j)).join(', ')+' connections');if(m){for(let [j,k]of ['n','e','s','w'].entries())if(m&(1<<j))b.append(elem('span',undefined,'trace '+k));b.append(elem('span',undefined,'trace core'));if(isStart||end)b.append(elem('small',isStart?'IN':end[2]))}grid.append(b)}}
+ drawWire();c.append(grid,button('Test connections',()=>{let r=evaluateRoute(def,rot);if(state[id])return;if(r.pass){state[id]=true;refresh();drawWire();feedback('Conduit repaired! All required outputs reached, no leaks. +50 XP.',true);c.append(button('Return to world',()=>finish(id==='storeConduit'||id==='archiveConduit'?'Dungeon workshop unlocked. Continue to the puzzle terminal.':id==='bridge'?'Auxiliary conduit working. Choose a source.':'Both supply checks visible. Processor chambers unlocked.')))}else feedback('Outputs reached: '+r.hits.size+'/'+def.ends.length+'. '+wireHint(def,rot,r),false)}),button('Reset tiles',()=>{if(!state[id]){state[id+'Rot']=[...def.scramble];rot=state[id+'Rot'];drawWire();save()}}))}
+function openBot(id){openPanel(id,'ROBOT DIAGNOSTIC');let c=$('content'),o=botObj(bots.find(b=>b.id===id));let a=elem('div',undefined,'panel-art');let portrait=picture(o.sprite,'Faulty maintenance robot');if(typeof local==='undefined'||!local[o.sprite]){portrait.src=rover(o.sprite==='tracked_robot',false,0).toDataURL();portrait.className='bot-face'}a.append(portrait,elem('p','The robot’s status relays are stuck. Tap a relay to switch it and its neighbours. Restore all green lights, then the robot will stop blocking the path.'));c.append(a,speaker('Byte','Use the repair kit to reset the relays. The robot is fictional and repairable, not an actual micro:bit component.'));let v=id==='storeBot'?[0,0,1,1]:id==='archiveBot'?[1,0,0,0]:id==='botA'?[0,1,0]:id==='botB'?[0,0,1]:[1,0,0],initial=v.slice(),row=elem('div',undefined,'relay');function paint(){row.replaceChildren();for(let i=0;i<v.length;i++){let b=button(v[i]?'●':'○',()=>{for(let j=Math.max(0,i-1);j<=Math.min(v.length-1,i+1);j++)v[j]^=1;paint()});b.className=v[i]?'on':'';b.setAttribute('aria-label','Relay '+(i+1)+': '+(v[i]?'green':'red'));row.append(b)}}paint();c.append(row,button('Test robot',()=>{if(v.every(Boolean)){state[id]=true;finish('Robot repaired! +25 XP. Its patrol is disabled.')}else feedback('Fill every circle. An end switch flips two circles. An inside switch flips three.',false)}),button('Reset relays',()=>{v=initial.slice();paint()}))}
+function openScanner(){openPanel('scanner','OPTIONAL · SCANNER VAULT');let c=$('content');c.append(elem('p','Tap to shade or clear a square. A 3 means three together. For 1 1, leave a gap between the two squares. Match rows and columns to earn a scanner.'));let grid=elem('div',undefined,'puzzlegrid');function paint(){grid.replaceChildren();let cl=v=>grid.append(elem('span',v.join(' ')));cl([]);NONOGRAM.colClues.forEach(cl);for(let r=0;r<5;r++){cl(NONOGRAM.rowClues[r]);for(let x=0;x<5;x++){let b=button(state.nonogrid[r][x]?'●':'',()=>{state.nonogrid[r][x]^=1;paint();save()});b.className='cell'+(state.nonogrid[r][x]?' on':'');b.setAttribute('aria-label','Row '+(r+1)+' column '+(x+1));b.setAttribute('aria-pressed',!!state.nonogrid[r][x]);grid.append(b)}}}paint();c.append(grid,button('Test pattern',()=>{if(state.nonogrid.every((a,r)=>a.every((v,x)=>v===NONOGRAM.solutionGrid[r][x]))){state.scanner=true;finish(state.archiveReward?'Scanner collected! +50 XP. Remote repair still reaches three tiles.':'Scanner unlocked! +50 XP. Repair robots from two tiles away.')}else feedback('Check both row and column clues.',false)}),elem('p','Source: 99 Club Studio · Nonogram','faint'))}
+function openVault(){openPanel('vault','OPTIONAL · SPARE LAMP VAULT');let c=$('content');c.append(elem('p','Fill in 1 to 16. Tap a blank, then a number. Place the missing numbers so each consecutive pair touches along an edge (not diagonally).'),elem('p','Reward: a portable lamp, which extends your visibility and reveals the spare component cache. You can skip this vault.'));let grid=elem('div',undefined,'numbergrid'),pal=elem('div',undefined,'numberpalette'),selected=null;function paint(){grid.replaceChildren();pal.replaceChildren();for(let r=0;r<4;r++)for(let col=0;col<4;col++){let given=PUZZLE.displayGrid[r][col]!==0,b=button(state.grid[r][col]||'·',()=>{selected=[r,col];paint()});b.disabled=given;b.className=given?'given':selected&&selected[0]===r&&selected[1]===col?'selected':'';b.setAttribute('aria-label','Row '+(r+1)+' column '+(col+1)+(given?' fixed ':' value ')+(state.grid[r][col]||'blank'));grid.append(b)}let missing=Array.from({length:16},(_,i)=>i+1).filter(v=>!PUZZLE.givens.some(g=>g.v===v));for(let n of [...missing,0]){let b=button(n||'⌫',()=>{if(!selected)return;let [r,col]=selected;if(n)for(let a=0;a<4;a++)for(let j=0;j<4;j++)if(!PUZZLE.displayGrid[a][j]&&state.grid[a][j]===n)state.grid[a][j]=0;$('feedback').textContent='';state.grid[r][col]=n;paint();save()});b.disabled=!selected;pal.append(b)}}paint();c.append(grid,pal,button('Test number path',()=>{if(state.grid.every((row,r)=>row.every((v,col)=>v===PUZZLE.solutionGrid[r][col]))){state.vault=true;finish(state.storeReward?'Lamp collected! +50 XP. Hidden spare revealed. Floodlight stays on.':'Lamp collected! +50 XP. Wider view and hidden spare revealed.')}else feedback('Not quite. Check that consecutive numbers share a side. No points lost.',false)}),elem('p','Source: 99 Club Studio · Number Path','faint'))}
+const chapters=['Power Station','Processor Core','Control Room','Memory Vault','Light & Sound','Sensor Observatory','Maker Workshop','Radio Relay','Rescue Mission'];
+function roadmap(){let r=elem('div',undefined,'roadmap');chapters.forEach((n,i)=>r.append(elem('div',(String(i+1).padStart(2,'0'))+'  '+n,i===0?'current':i===1&&state.complete?'next':'')));return r}
+function excursionList(c){
+ let k=dungeonAt(),ids=k?[k+'Parts',k+'Spare',k+'Return']:['vault','cache','scanner','storeEnter','archiveEnter','botC'];
+ let list=elem('div',undefined,'visits');
+ for(let id of ids){
+  if(!available(id))continue;
+  let o=id==='botC'?botObj(bots[2]):byId[id],wing=id.endsWith('Enter')?id.replace('Enter',''):null;
+  let extra=wing?(['Parts','Spare','Reward'].filter(n=>state[wing+n]).length+'/3 finds'):roomAt(o);
+  let b=button(o.label+' · '+extra,()=>{closePanel();goTo(o)});list.append(b)
+ }
+ if(list.children.length)c.append(elem('div','OPTIONAL ROUTES · TAP TO WALK','byte'),list)
+}
+function journal(){openPanel('journal','FIELD JOURNAL');let c=$('content');c.append(button('Exploration map',openExploration));if(collection.unseen)c.append(elem('div','★ New wardrobe reward!','bigreward'));c.append(button('Wardrobe & companions · '+(collection.suits.length+collection.pets.length-1)+'/'+(SUITS.length+PETS.length-1),wardrobePanel));
+ if(state.complete)c.append(button('Replay ending',()=>completion(true)));
+ else if(!dungeonAt())c.append(button('Guide to main task',()=>{closePanel();guide()}));
+ let current=bays.find(b=>b.k===dungeonAt());
+ if(current)c.append(button('Arcade inventory · '+current.room.label,()=>rack(current,false)));
+ else c.append(elem('p','Mystery arcades · Enter Emergency Stores or Signal Archive. Open the Journal inside to track parts and find the cabinet.','card'));
+ for(let b of bays)if(state.arc.online[b.i]){
+  let n=state.arc.cleared[b.i];c.append(elem('p',titles[b.game]+' · '+(n===3?'★ Retro Champion · +75 XP':n+'/3 cleared · Win all three for +75 XP'),n===3?'bigreward':'card'))
+ }
+ excursionList(c);
+ c.append(elem('p',saveOK?'Progress saves on this device.':'Storage is unavailable. Keep the game open to continue.','faint'));
+ let a=elem('div',undefined,'panel-art');a.append(picture('board-back-top-256','Educational rear view of the V2 micro:bit'),elem('p','Real board view. Locations are approximate in the original model; the power-path connections are verified. Our rooms are a fictional learning representation.'));c.append(a,diagram());if(state.complete)c.append(report());let items=[['Source selected',!!state.source],['Protection inspected',state.selector],['Regulator restored',state.reg],['Target processor checked',state.target],['Interface processor checked',state.interface],['Repair kit',state.toolkit],['Auxiliary conduit',state.bridge],['Hardware lab',state.io],['Dual-rail monitor',state.rail],['Processor diagnostic',state.quiz],['USB diagnostic',state.usbquiz],['Protection rover',state.botA],['Monitor robot',state.botB],['Optional interface bot',state.botC],['Spare fuse',state.storeSpare],['Data crystal',state.archiveSpare],['Portable lamp',state.vault],['Scanner upgrade',state.scanner],['Spare component',state.cache],['Stores supply token',state.storeParts],['Archive supply token',state.archiveParts],['Emergency Stores: floodlight',state.storeReward],['Signal Archive: remote repair module',state.archiveReward],['Power schematic + code-console access',state.complete]];for(let [title,ok]of items)c.append(elem('div',(ok?'✓ ':'□ ')+title,'card'));c.append(elem('p','Optional dungeons: find the amber hatch in the Spare Lamp Vault after connecting power, and the blue hatch in the Scanner Vault after the hardware lab. Each has its own repair sequence and reward. No dungeon is required for completing Chapter 1.','faint'),roadmap())}
+function report(){
+ let a=elem('div',undefined,'card');
+ a.append(elem('div','POWER SCHEMATIC · V2.21','byte'),elem('p',state.source==='usb'?'USB J3 → R13 → D51':'Battery J2 → D59 → D57'),elem('p','Combined supply → regulator U3 → both chips'),elem('p','U2 runs your program. U5 handles USB data. The battery pack supplies power only.'));
+ let lamp=elem('div',undefined,'railtest lit'),active=true;
+ lamp.append(elem('span',undefined,'led-dot'),elem('b','U2 on'),elem('span',undefined,'led-dot'),elem('b','U5 on'));
+ let test=button('Disconnect simulated supply',()=>{
+  active=!active;lamp.className='railtest'+(active?' lit':'');
+  lamp.children[1].textContent='U2 '+(active?'on':'off');lamp.children[3].textContent='U5 '+(active?'on':'off');
+  test.textContent=active?'Disconnect simulated supply':'Reconnect simulated supply'
+ });
+ a.append(lamp,test);
+ return a
+}
+function completion(replay=false){
+ state.complete=true;openPanel('complete','CHAPTER 01 · POWER RESTORED');
+ let c=$('content'),a=elem('div',undefined,'story-frame');
+ a.classList.add('heartFrame');a.append(picture('story-restored','Restored micro:bit showing a red heart beside the exploration rover'));
+ let finds=['vault','cache','scanner','botC','storeReward','archiveReward','storeSpare','archiveSpare','storeParts','archiveParts'].filter(id=>state[id]).length;
+ c.append(a,speaker('Byte','A heart! Both chips have power. I’m sending a call to the rover…'),elem('div','STATION 07   ▰▰▰   ONLINE     /     ROVER   · · ·','signal'),
+  speaker('Byte','Still silent. We’ll need the program inside the Processor Core to get our message through.'),
+  elem('div','Power schematic recovered · Code console access'+(replay?'':' · +50 XP'),'bigreward'),
+  elem('p',xp()+' XP · 14/14 tasks · '+finds+'/10 extras'+(finds===10?' · Station fully explored!':' · Use the Journal to track the rest.')),
+  button('Explore the repaired station',()=>finish('Chapter complete. Your schematic is in the Journal.')),
+  report(),elem('p','Next in the story · Processor Core. Only Chapter 1 is playable.','faint'),roadmap())
+}
+function interact(id){if(!ready||panel)return;id=id||target()?.id;let bot=bots.find(b=>b.id===id),o=bot?botObj(bot):byId[id];if(!o||!(bot?nearBot(o):near(o))||!available(id))return;route=[];queued=null;held=null;if(o.arcade)return rack(o.arcade,true);if(id==='toolkit'){state.toolkit=true;ping('Repair kit collected! +20 XP. Fix the auxiliary conduit and the robots.')}else if(id==='bridge'||id==='rail'||id==='storeConduit'||id==='archiveConduit')openWire(id);else if(id==='usb'||id==='battery')openSource(id);else if(id==='io'||id==='quiz'||id==='usbquiz')openQuizGroup(id);else if(id==='selector')openSelector();else if(id==='reg')openReg();else if(id==='target'||id==='interface')openChip(id);else if(id==='vault')openVault();else if(id==='scanner')openScanner();else if(id==='cache'){state.cache=true;ping('Spare component recovered! +15 XP. Saved to journal.')}else if(id==='storeEnter'||id==='archiveEnter')enterDungeon(id.replace('Enter',''));else if(id==='storeReturn'||id==='archiveReturn')leaveDungeon(id.replace('Return',''));else if(id==='storeLogic'||id==='archiveLogic')openDungeonLogic(id);else if(id==='storeParts'||id==='archiveParts'){state[id]=true;ping('Supply token +15 XP. Arcade power cell recovered.')}else if(id==='storeSpare'||id==='archiveSpare'){state[id]=true;ping((id==='storeSpare'?'Spare fuse':'Data crystal')+' recovered! +25 XP.')}else if(id==='storeReward'||id==='archiveReward')claimDungeon(id.replace('Reward',''));else if(bot)openBot(id);else if(id==='exit')completion()}
+$('action').onclick=()=>interact();$('journal').onclick=journal;$('close').onclick=closePanel;$('reset').onclick=()=>{if(busy||panel)return;openPanel('reset','RESTART CHAPTER?');$('content').append(elem('p','This will erase current Chapter 1 progress, dungeon rewards and arcade stages. Your unlocked wardrobe, companions and installed artwork are kept.'),button('Restart chapter',()=>{closePanel();resetGame()}),button('Keep playing',closePanel))};function resetGame(){let previous=state.arc.seed;state=fresh();if(previous===state.arc.seed)state.arc.seed=previous%2147483646+1;configure();bots=CFG.bots.map(b=>({...b,index:0,last:0}));route=[];queued=null;anim=null;held=null;notice='';until=0;worldTime=0;panel=null;petReset();resize();refresh();intro()}
+const keys={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',w:'up',a:'left',s:'down',d:'right',W:'up',A:'left',S:'down',D:'right'};addEventListener('keydown',e=>{if(e.key.toLowerCase()==='m'&&!panel&&!e.repeat&&!e.ctrlKey&&!e.metaKey){e.preventDefault();openExploration()}else if(e.key.toLowerCase()==='c'&&!panel&&!e.repeat&&!e.ctrlKey&&!e.metaKey){e.preventDefault();wardrobePanel()}else if(e.key.toLowerCase()==='g'&&!panel&&!e.repeat&&!e.ctrlKey&&!e.metaKey){guide()}else if(keys[e.key]&&!panel){e.preventDefault();route=[];queued=null;held=keys[e.key];move(held)}else if((e.key==='e'||e.key==='E')&&!panel){e.preventDefault();interact()}else if(e.key==='Escape'&&panel)closePanel();else if(panel&&e.key==='Tab'){let a=[...$('dialog').querySelectorAll('button:not(:disabled):not([hidden])')],i=a.indexOf(document.activeElement);if(a.length&&e.shiftKey&&i<=0){e.preventDefault();a.at(-1).focus()}else if(a.length&&!e.shiftKey&&(i===a.length-1||i<0)){e.preventDefault();a[0].focus()}}});addEventListener('keyup',e=>{if(keys[e.key]===held)held=null});addEventListener('blur',()=>{held=null;route=[];queued=null});for(let b of document.querySelectorAll('[data-dir]')){let d=b.dataset.dir;b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);route=[];queued=null;held=d;move(d)};b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>held=null;b.onclick=e=>{if(e.detail===0)move(d)}}
+canvas.addEventListener('pointerdown',e=>{if(panel)return;let r=canvas.getBoundingClientRect(),x=Math.floor(((e.clientX-r.left)*vw/r.width+cx)/S),y=Math.floor(((e.clientY-r.top)*vh/r.height+cy)/S);let o=allObjects().find(o=>o.id&&available(o.id)&&x>=o.x&&x<o.x+o.w&&y>=o.y&&y<o.y+o.h);if(o)goTo(o);else{queued=null;route=findRoute(x,y)||[];refresh();if(!route.length&&!walkable(x,y)){
+ let hit=objects.find(a=>a.id&&x>=a.x&&x<a.x+a.w&&y>=a.y&&y<a.y+a.h&&!a.pickup);
+ if(hit||gateByCell.has(key(x,y)))ping(hit&&done(hit.id)?hit.label+' · already checked.':(hit?.label||'Door')+' · locked. Follow the gold trail.')
+}}});
+init().then(()=>{configure();if(!walkable(state.x,state.y)){state=fresh();configure()}ready=true;petReset();refresh();if(!state.intro)intro();else if(!state.complete)ping('Welcome back. Tap Guide to continue.');requestAnimationFrame(loop)}).catch(e=>{$('mission').textContent='Artwork could not load.';console.error(e)});
+
+}
+startAdventure().catch(e=>{document.getElementById('mission').textContent=e.message+' Try reloading while online.';console.error(e)});

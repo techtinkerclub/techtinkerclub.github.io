@@ -100,3 +100,15 @@ assert.equal(releaseVM.diff(gameFile,'<html><h1>Not available</h1></html>'),null
 assert(html.includes('id="minimap"')&&html.includes('id="check-update"')&&html.includes('id="reload-update"'));
 assert(game.includes('drawJoinedCorners(c,CFG.rooms,k)')&&game.includes('discoverExploration();save();refreshMiniMap()'));
 console.log('Exploration: fog stops at locked gates, migration validates keys, corner joins never paint floor, explicit update detects immutable build: PASS');
+
+// Every wall junction is derived from topology: connected edges symmetric, no floor altered,
+// and all three topologies are actually present in the current chapter.
+vm.runInContext('this.wallGraph=wallConnections;this.junction=isWallJunction',mapVM);
+let wallGraph=mapVM.wallGraph(cfg.rooms,(x,y)=>Object.hasOwn(cfg.floors,x+','+y)),degree={};
+for(let [tile,neighbors] of wallGraph){
+ assert(!Object.hasOwn(cfg.floors,tile));degree[neighbors.size]=(degree[neighbors.size]||0)+1;
+ for(let n of neighbors){assert(wallGraph.get(n).has(tile));let [x,y]=tile.split(',').map(Number),[u,v]=n.split(',').map(Number);assert.equal(Math.abs(x-u)+Math.abs(y-v),1)}
+}
+assert(degree[3]>0&&degree[4]>0);assert([...wallGraph].some(([k,n])=>n.size===2&&mapVM.junction(k,n)));
+assert(game.includes('c.getImageData(px,py,S,S)')&&game.includes('profile(cell,n)')&&game.includes('c.putImageData(out,px,py)'));
+console.log('Connected wall network: L corners, T intersections and four-way intersections all present; no floor or gate painted:',degree);
