@@ -149,5 +149,5 @@ assert(game.includes('if(IS_PROCESSOR)return processorGate(g)'));
 assert(game.includes('IS_PROCESSOR?processorMachine(o,live):machine(o,live)'));
 assert(game.includes("stamps.delete('processor:deck:dungeon')"));
 assert(game.includes("c.restore();drawJoinedCorners(c,CFG.rooms,k)"));
-assert(game.includes('siliconPalette')&&game.includes('lithographic')&&game.includes('SRAM field'));
+assert(game.includes('siliconPalette')&&game.includes('lithographic')&&game.includes('Broad 3x3 tile panels'));
 console.log('Independent Processor Core substrate, silicon equipment, bus gates and matching junction contract: PASS');
