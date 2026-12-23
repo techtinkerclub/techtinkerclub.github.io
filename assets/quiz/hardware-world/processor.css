@@ -15,3 +15,22 @@
 .processor-card .exit-grid .arm.e{left:50%;right:0;height:6px;top:calc(50% - 3px)}
 .processor-card .exit-grid .pipe-core{position:absolute;left:50%;top:50%;width:9px;height:9px;transform:translate(-50%,-50%);border-radius:3px;background:currentColor;z-index:1}
 .processor-card .exit-grid .fixed .pipe-core{width:26px;height:26px;font-size:19px;line-height:26px;background:#152832;color:#ffe8aa;border:1px solid #b89255;text-shadow:0 0 6px #dfbb70}
+
+/* Optional vaults: distinct violet terminals, compact XP/readout, 44px controls. */
+#score{font:800 13px ui-monospace,monospace;color:#ffe0a0;white-space:nowrap}
+#vault-progress{font:700 10px ui-monospace,monospace;color:#ddc3ff;white-space:normal}
+.walk-actions{display:grid;gap:4px;align-items:end}.walk-actions .walk{width:100%}#vault-walk{background:#423756;border-color:#b9a0e5;color:#f2e7ff}
+.processor-card .vault-grid{display:grid;grid-template-columns:repeat(var(--n),minmax(44px,54px));gap:3px;width:max-content;max-width:100%;margin:7px auto;padding:4px;border-radius:5px;background:#091d27;border:1px solid #78688e}
+.processor-card .vault-grid.nonogram{grid-template-columns:44px repeat(var(--n),minmax(44px,48px))}
+.processor-card .vault-clue{display:grid;place-items:center;color:#ebd9ff;font:700 11px ui-monospace,monospace;min-height:22px;text-align:center}
+.processor-card #challenge-options .vault-grid .vault-cell{min-width:44px;width:100%;height:44px;min-height:44px;margin:0;padding:0;justify-content:center;text-align:center;background:#183843;border-color:#68838c;color:#c6e4e8;font:700 16px ui-monospace,monospace}
+.processor-card #challenge-options .vault-grid .vault-cell.lit{background:#7f5a37;color:#ffe0a0;border-color:#f1ba75;box-shadow:inset 0 0 12px #ffac4e70}
+.processor-card #challenge-options .vault-grid .vault-cell.given{background:#243b50;color:#caadff;opacity:1}
+.processor-card #challenge-options .vault-grid .vault-cell.selected{outline:2px solid #f2d1ff;background:#595079}
+.processor-card .vault-numbers{display:grid;grid-template-columns:repeat(4,minmax(44px,1fr));gap:4px;margin:6px auto;max-width:360px}
+.processor-card #challenge-options .vault-numbers button{justify-content:center;text-align:center;margin:0;padding:4px;min-width:44px}
+.processor-card .vault-numbers button:last-child{grid-column:span 2}
+@media(max-width:650px){#score{font-size:11px}#vault-progress{font-size:9px}.hud #calm,.hud #guide{margin-left:0}.walk-actions .walk{min-height:44px;padding:4px 7px}.processor-card .vault-grid{grid-template-columns:repeat(var(--n),44px)}.processor-card .vault-grid.nonogram{grid-template-columns:34px repeat(var(--n),44px)}.processor-card .vault-clue{font-size:10px}}
+
+/* Tablets also need the extended HUD to wrap; retain the mission and vault meters. */
+@media(min-width:651px) and (max-width:1100px){.hud{flex-wrap:wrap;gap:7px}.hud .pip,.hud #seed-label{display:none}.hud #calm{margin-left:auto}.hud #guide{margin-left:0}}
