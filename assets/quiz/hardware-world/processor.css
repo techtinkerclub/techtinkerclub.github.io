@@ -31,3 +31,6 @@
 .processor-card #challenge-options .vault-numbers button{justify-content:center;text-align:center;margin:0;padding:4px;min-width:44px}
 .processor-card .vault-numbers button:last-child{grid-column:span 2}
 @media(max-width:650px){#score{font-size:11px}#vault-progress{font-size:9px}.hud #calm,.hud #guide{margin-left:0}.walk-actions .walk{min-height:44px;padding:4px 7px}.processor-card .vault-grid{grid-template-columns:repeat(var(--n),44px)}.processor-card .vault-grid.nonogram{grid-template-columns:34px repeat(var(--n),44px)}.processor-card .vault-clue{font-size:10px}}
+
+/* Tablets also need the extended HUD to wrap; retain the mission and vault meters. */
+@media(min-width:651px) and (max-width:1100px){.hud{flex-wrap:wrap;gap:7px}.hud .pip,.hud #seed-label{display:none}.hud #calm{margin-left:auto}.hud #guide{margin-left:0}}
