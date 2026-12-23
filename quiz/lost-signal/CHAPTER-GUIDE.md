@@ -40,3 +40,10 @@ The previous 320 × 568 layout placed the bottom of the controls at 643 px. The 
 The [micro:bit 2.2x hardware overview](https://tech.microbit.org/hardware/2-2-revision/) and [power supply notes](https://tech.microbit.org/hardware/powersupply/) anchor the component roles. Use the [V2.21 production schematic](https://tech.microbit.org/hardware/schematic/) for individual net and part labels.
 
 [Habgood and Ainsworth](https://doi.org/10.1080/10508406.2010.508029) give a reason to connect learning with play. Here the learner changes cables and sees what happens before the bank check. [EEF guidance on feedback](https://educationendowmentfoundation.org.uk/16-19/developing-independent-learners/feedback) informs the next-action clues. A failed pipe test identifies an edge to inspect. These are design choices to evaluate with children.
+
+## Visual convention for later chapters
+
+- Draw at a single 32 px tile scale with straight bulkheads. Keep the astronaut and patrols about one tile tall. A two-tile bench needs its own 64 px drawing. Align feet and bases with the floor, and place the shadow down and right.
+- Make the room recognisable by a surface and a working object. Use copper pipes and stencil stripes for stores, blue cooling fins and fine traces for the archive. Reserve gold dots for the current route. A closed gate carries a padlock. An open gate exposes a walkable deck between two mint lights.
+- Place light at its source. Keep faces and labels legible through the fog. Cache static details, stop decorative movement with reduced motion and give owner-local sprite keys priority.
+- Compare equal-sized browser captures before release. Check all four facings, a bot beside the player, a locked and unlocked door, both dungeon palettes and a cleared room. Check the workbench heart still aligns with the matrix.
