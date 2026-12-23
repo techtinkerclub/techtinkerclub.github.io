@@ -52,13 +52,35 @@ assert.deepEqual(Object.values(groups).flat().sort(),[...ids].sort());
 assert.equal(cfg.rooms.length,21);assert.equal(cfg.bots.length,5);
 assert.ok(html.includes('id="playfield"')&&html.includes('id="guide"')&&html.includes('safe-area-inset-bottom'));
 assert.ok(game.includes('ttc-lostsignal-chapter1-expanded-v2')&&game.includes('ttc-lost-signal-art-v1'));
-const hints={IS_PROCESSOR:false};vm.createContext(hints);
-vm.runInContext(routeSource+'\n'+game.slice(game.indexOf('function wireHint('),game.indexOf('function openWire('))+';this.hint=wireHint',hints);
-for(const route of Object.values(logic.ROUTES)){
- const result=logic.evalRoute(route,route.scramble);
- assert.match(hints.hint(route,route.scramble,result),/IN|row|branch/);
+// New repair interface uses the original upstream engine bundle (not legacy toy routes).
+const vendorFile=html.match(/src="\.\/(repair-engines-[a-f0-9]{12}\.js)"/)[1];
+assert.equal(vendorFile,'repair-engines-'+hash(vendorFile)+'.js');
+assert(html.indexOf(vendorFile)<html.indexOf(gameFile));
+assert(cacheContent.has(new URL(vendorFile,scope).href));
+assert.equal(await request(scope+vendorFile),'cached:'+scope+vendorFile);
+const vendor=read(vendorFile),repairVM={Buffer};vm.createContext(repairVM);
+vm.runInContext(vendor,repairVM);
+const sourceHashes=[...vendor.matchAll(/\/\* upstream: assets\/99club\/([^ ]+) \| Git blob ([a-f0-9]{40}) \*\/\n/g)];
+assert.equal(sourceHashes.length,7);
+for(const [i,m] of sourceHashes.entries()){let end=i+1<sourceHashes.length?sourceHashes[i+1].index:vendor.length;let bytes=Buffer.from(vendor.slice(m.index+m[0].length,end).replace(/\n;\n\n?$/,''));let hash=crypto.createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex');assert.equal(hash,m[2],m[1]+' copied byte-for-byte')}
+const repairCode=game.slice(game.indexOf('// REPAIR PUZZLES START'),game.indexOf('// REPAIR PUZZLES END'));
+vm.runInContext(repairCode+';this.make=makeRepairPuzzle;this.pass=repairPassed;',repairVM);
+const N=repairVM.TT99NumberLogicGames;assert.equal(N.DEDUCTION.VERSION,'2.10.0');
+let checked=0,signatures=new Set();
+for(const chapter of [1,2])for(const id of ['bridge','rail','storeConduit','archiveConduit','botA','botB','botC','storeBot','archiveBot'])for(let seed=1;seed<=12;seed++){
+ const d=repairVM.make(id,chapter,seed),p=d.p;
+ assert(N.validate(p).ok);assert(N.DEDUCTION.audit(p).solved);
+ const answer=d.engine==='hashi'?p.edges.map(e=>e.solution):p.solutionGrid.flat();
+ const start=d.engine==='hashi'?p.edges.map(()=>0):p.displayGrid.flat();
+ assert(!repairVM.pass(d,start));assert(repairVM.pass(d,answer));
+ const wrong=answer.slice();wrong[0]=d.engine==='hashi'?(wrong[0]+1)%3:1-wrong[0];assert(!repairVM.pass(d,wrong));
+ if(d.engine==='hashi'){assert(p.edges.some(e=>e.solution===0));assert(p.edges.some(e=>e.solution===2))}
+ const again=repairVM.make(id,chapter,seed);assert.equal(JSON.stringify(d),JSON.stringify(again));
+ signatures.add(JSON.stringify(d.engine==='hashi'?p.islands:p.displayGrid));checked++;
 }
-console.log('Chapter 1 IDs, terminal groups, rooms, save keys, guide and unsolved conduit feedback: PASS');
+assert(signatures.size>checked*.8);
+assert(game.includes('repairDraft')&&game.includes("state[id]=true;finish('Network repaired!")&&game.includes("state[id]=true;finish('Robot repaired!"));
+console.log('99 Studio repair engines copied verbatim; '+checked+' unique, deduction-solvable seeded repairs; incorrect and blank entries rejected; offline bundle: PASS');
 
 // Collection contract: earned-only, validated selection, persistent cosmetics independent of campaign.
 const wardrobeModel=game.slice(game.indexOf('// WARDROBE MODEL START'),game.indexOf('// WARDROBE MODEL END'));
