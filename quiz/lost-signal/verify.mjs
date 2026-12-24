@@ -263,5 +263,27 @@ for(const chapter of [1,2]){
   for(let s of specs){assert.deepEqual(restored[s.id].ids,r[s.id].ids);assert.deepEqual(restored[s.id].answered,[r[s.id].ids[0]])}
  }
 }
-assert(game.includes("if(o.field)return openFieldCheck(id)")&&game.includes("s.field=restoreField(v.field,s.arc.seed)")&&game.includes("function xp(){return fieldXP()+"));
+assert(game.includes("if(o.field)return openFieldCheck(id)")&&game.includes("s.field=restoreField(v.field,s.arc.seed)")&&game.includes("fieldXP()+75*"));
 console.log('Optional field checks: canonical-only, disjoint chapter pools, 128 reproducible plans, old-save migration, preserved selections: PASS');
+
+// Original standalone arithmetic engine loads after the old repair bundle.
+// Check exact upstream blob, cache, and that old seeded repairs are unchanged.
+const mathEngineFile=html.match(/src="\.\/(maths-arithmetic-[a-f0-9]{12}\.js)"/)[1];
+assert.equal(mathEngineFile,'maths-arithmetic-'+hash(mathEngineFile)+'.js');
+const arithBytes=fs.readFileSync(path.join(dir,mathEngineFile));assert.equal(crypto.createHash('sha1').update(Buffer.from('blob '+arithBytes.length+'\0')).update(arithBytes).digest('hex'),'d963cec7a1ce38603e65e67c751c2dcb0bb593b0');
+assert(cacheContent.has(new URL(mathEngineFile,scope).href));
+assert(html.indexOf(vendorFile)<html.indexOf(mathEngineFile)&&html.indexOf(mathEngineFile)<html.indexOf(gameFile));
+const oldRepair=JSON.stringify(N.generate('hashi',{engineSettings:{hashi:{difficulty:'easy',islandCount:'7'}}},'unchanged-maths-test'));
+vm.runInContext(read(mathEngineFile),repairVM);assert.equal(JSON.stringify(N.generate('hashi',{engineSettings:{hashi:{difficulty:'easy',islandCount:'7'}}},'unchanged-maths-test')),oldRepair);
+const mathVM={};vm.createContext(mathVM);vm.runInContext(vendor,mathVM);vm.runInContext(read(mathEngineFile),mathVM);
+vm.runInContext(game.slice(game.indexOf('const MATH_STATIONS='),game.indexOf('const MATH_BY_ID='))+game.slice(game.indexOf('const MATH_HISTORY_LIMIT='),game.indexOf('function fieldRecord('))+';this.specs=MATH_STATIONS;',mathVM);
+for (let chapter of [1,2])for(let spec of mathVM.specs){
+ const board=chapter===1?cfg:chapter2;assert(board.objects.some(o=>o.x===spec.x&&o.y===spec.y&&!o.id));
+ for(let seed=1;seed<=32;seed++){
+  let rec={seen:[],won:false};for(let visit=0;visit<4;visit++){
+   let p=mathVM.nextMathPuzzle(spec,chapter,seed,rec);assert(mathVM.mathValid(spec,p,chapter));assert.equal(new Set(rec.seen).size,visit+1);const a=mathVM.mathTargetValues(p);assert(mathVM.mathPassed(p,a));assert(!mathVM.mathPassed(p,a.map(()=>'')));assert(!mathVM.mathPassed(p,a.map(()=>null)));let wrong=[...a];wrong[0]+=1;assert(!mathVM.mathPassed(p,wrong))
+  }
+  const migrated=plain(mathVM.restoreMath({[spec.id]:{won:true,seen:rec.seen}}));assert(migrated[spec.id].won);assert.deepEqual(migrated[spec.id].seen,rec.seen);
+ }
+}
+console.log('Four original Studio maths types in both chapters: 1,024 fresh unique visits, validation, old repair invariance, separate save and offline assets: PASS');
