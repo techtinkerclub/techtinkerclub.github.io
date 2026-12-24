@@ -328,7 +328,7 @@ for(let [config,reach,objects] of [[cfg,closed=>reachable(cfg.start,closed),obj]
 const finalePools=JSON.parse(game.match(/const FINALE_LOGIC_POOLS=(.+?);\nconst FINALE_MATH_SPEC/)[1]);
 for(let pool of finalePools){
  assert.equal(pool.length,12);
- for(let p of pool){unique(p);assert(N.validate(p).ok);let audit=N.DEDUCTION.audit(p);assert(audit.solved&&!audit.indirectEliminations);assert(p.displayGrid.flat().filter(Boolean).length<=6)}
+ for(let p of pool){unique(p);assert(N.validate(p).ok);let audit=N.DEDUCTION.audit(p);assert(audit.solved&&!audit.indirectEliminations);assert(p.displayGrid.flat().filter(Boolean).length>=5&&p.displayGrid.flat().filter(Boolean).length<=6)}
 }
 for(let ch of [1,2]){
  const spec={id:'finalMath',engine:ch===1?'numbertrail':'functionmachine'};
@@ -344,8 +344,8 @@ assert.equal(archiveProfiles.length,12);assert.equal(scannerProfiles.length,12);
 const lsig=p=>JSON.stringify([p.displayGrid,p.hSigns,p.vSigns]);
 assert(archiveProfiles.every(p=>!finalePools[1].some(q=>lsig(q)===lsig(p))));
 for(let p of archiveProfiles){
- unique(p);assert(N.validate(p).ok&&N.DEDUCTION.audit(p).solved);assert(p.displayGrid.flat().filter(Boolean).length<=4);
- let withoutSigns=0;function latin(rows=[]){if(rows.length===4){withoutSigns++;return}let r=rows.length;for(let a of perms)if(a.every((n,c)=>(!p.displayGrid[r][c]||p.displayGrid[r][c]===n)&&!rows.some(row=>row[c]===n)))latin([...rows,a])}latin();assert(withoutSigns>=4)
+ unique(p);assert(N.validate(p).ok&&N.DEDUCTION.audit(p).solved);assert(p.displayGrid.flat().filter(Boolean).length>=5&&p.displayGrid.flat().filter(Boolean).length<=6);
+ let withoutSigns=0;function latin(rows=[]){if(rows.length===4){withoutSigns++;return}let r=rows.length;for(let a of perms)if(a.every((n,c)=>(!p.displayGrid[r][c]||p.displayGrid[r][c]===n)&&!rows.some(row=>row[c]===n)))latin([...rows,a])}latin();assert(withoutSigns>=2)
 }
 for(let p of scannerProfiles){assert(N.validate(p).ok);let a=N.DEDUCTION.audit(p);assert(a.solved&&!a.indirectEliminations&&a.passes>=3);assert([...p.rowClues,...p.colClues].filter(c=>c.length>=2).length>=4)}
 assert(game.includes('function storyDialogue(lines)')&&game.includes("['You'")&&game.includes("['Rover'")&&html.includes('.player-turn .speech-bubble'));
@@ -368,3 +368,22 @@ for(let chapter of [1,2]){
  }
 }
 console.log('Transfer state truth table: both choices, no early exit, legacy completion, one-time bonus and 128 fresh maths visits: PASS');
+
+// Readability and scaffolding: all directions use the same chevron shape,
+// and each hint is inferred from only the visible clues, not the solution.
+const hintVM={};vm.createContext(hintVM);vm.runInContext(game.slice(game.indexOf('const INEQ_DIRECTIONS='),game.indexOf('function gridHint('))+';this.hint=inequalityHint;this.directions=INEQ_DIRECTIONS;',hintVM);
+assert.deepEqual(Object.fromEntries(Object.entries(hintVM.directions).map(([a,b])=>[a,b.direction])),{'<':'left','>':'right','^':'up',v:'down'});
+for(let [d,t] of [['left',45],['right',225],['up',135],['down',315]])assert(html.includes('.ineq-mark.'+d+'{transform:rotate('+t+'deg)}'));
+assert(html.includes('.ineq-mark{width:10px;height:10px;box-sizing:border-box;border-left:2.5px solid #f5cf84;border-bottom:2.5px solid #f5cf84'));
+let hintSteps=0;
+for(let p of [dp.archiveLogic,...archiveProfiles,...finalePools.flat()]){
+ let g=p.displayGrid.map(r=>r.slice()),visible={hSigns:p.hSigns,vSigns:p.vSigns};
+ while(g.flat().includes(0)){
+  let h=hintVM.hint(g,visible);assert(!h.error&&h.cell,'Expected a useful next step');
+  let [r,c]=h.cell;assert.equal(g[r][c],0);assert.equal(h.number,p.solutionGrid[r][c],'Hint must be a forced true deduction');
+  g[r][c]=h.number;hintSteps++;
+ }
+ assert.deepEqual(g,p.solutionGrid);
+ let wrong=p.displayGrid.map(r=>r.slice());wrong[0][0]=wrong[0][1]=1;assert(hintVM.hint(wrong,visible).error)
+}
+console.log('Inequalities: 37 grids, '+hintSteps+' visible-clue hint steps, contradiction feedback and identical chevrons in four directions: PASS');
