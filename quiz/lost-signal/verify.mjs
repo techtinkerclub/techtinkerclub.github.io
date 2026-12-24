@@ -64,7 +64,7 @@ const sourceHashes=[...vendor.matchAll(/\/\* upstream: assets\/99club\/([^ ]+) \
 assert.equal(sourceHashes.length,7);
 for(const [i,m] of sourceHashes.entries()){let end=i+1<sourceHashes.length?sourceHashes[i+1].index:vendor.length;let bytes=Buffer.from(vendor.slice(m.index+m[0].length,end).replace(/\n;\n\n?$/,''));let hash=crypto.createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex');assert.equal(hash,m[2],m[1]+' copied byte-for-byte')}
 const repairCode=game.slice(game.indexOf('// REPAIR PUZZLES START'),game.indexOf('// REPAIR PUZZLES END'));
-vm.runInContext(repairCode+';this.make=makeRepairPuzzle;this.pass=repairPassed;',repairVM);
+vm.runInContext(repairCode+';this.make=makeRepairPuzzle;this.pass=repairPassed;this.issues=repairIssues;this.cable=nextCable;this.bit=nextBit;',repairVM);
 const N=repairVM.TT99NumberLogicGames;assert.equal(N.DEDUCTION.VERSION,'2.10.0');
 let checked=0,signatures=new Set();
 for(const chapter of [1,2])for(const id of ['bridge','rail','storeConduit','archiveConduit','botA','botB','botC','storeBot','archiveBot'])for(let seed=1;seed<=12;seed++){
@@ -79,6 +79,21 @@ for(const chapter of [1,2])for(const id of ['bridge','rail','storeConduit','arch
  signatures.add(JSON.stringify(d.engine==='hashi'?p.islands:p.displayGrid));checked++;
 }
 assert(signatures.size>checked*.8);
+// Rule diagnostics must describe a violated rule, not compare to the hidden solution.
+const mkNet=(islands,edges)=>({engine:'hashi',p:{islands,edges}});
+const crossing=mkNet([{r:0,c:1,clue:1},{r:2,c:1,clue:1},{r:1,c:0,clue:1},{r:1,c:2,clue:1}],[{a:0,b:1},{a:2,b:3}]);
+assert.match(repairVM.issues(crossing,[1,1]),/cross/);
+const separated=mkNet([{r:0,c:0,clue:1},{r:0,c:1,clue:1},{r:2,c:0,clue:1},{r:2,c:1,clue:1}],[{a:0,b:1},{a:2,b:3}]);
+assert.match(repairVM.issues(separated,[1,1]),/separate/);assert.match(repairVM.issues(separated,[0,0]),/still need/);assert.match(repairVM.issues(separated,[2,0]),/too many/);
+let binary={engine:'takuzu',p:{size:4}};
+assert.match(repairVM.issues(binary,[0,0,0,1,...Array(12).fill(null)]),/Three/);
+assert.match(repairVM.issues(binary,[0,0,1,0,...Array(12).fill(null)]),/too many/);
+// identical complete rows with remaining rows/cols not exceeding balance
+assert.match(repairVM.issues(binary,[0,1,0,1,0,1,0,1,...Array(8).fill(null)]),/identical/);
+assert.match(repairVM.issues(binary,Array(16).fill(null)),/blank/);
+assert.deepEqual([0,1,2].map(repairVM.cable),[1,2,0]);assert.deepEqual([null,0,1].map(repairVM.bit),[0,1,null]);
+assert(html.includes('repair-practice-toggle')&&html.includes('min-height:44px'));
+
 assert(game.includes('repairDraft')&&game.includes("state[id]=true;finish('Network repaired!")&&game.includes("state[id]=true;finish('Robot repaired!"));
 console.log('99 Studio repair engines copied verbatim; '+checked+' unique, deduction-solvable seeded repairs; incorrect and blank entries rejected; offline bundle: PASS');
 
