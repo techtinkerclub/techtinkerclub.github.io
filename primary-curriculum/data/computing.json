@@ -1,1 +1,1830 @@
-{"draft":[{"id":"contentdescriptor-identify-patterns-in-algorithms-and-programs-52c36dce","subject":"computing","ks":"1","year":"","group":"Computing Key Stage 1 - Algorithms and programming","text":"identify patterns in algorithms and programs","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-listen-recall-and-follow-simple-instructions-to-complete-bdae21c9","subject":"computing","ks":"1","year":"","group":"Computing Key Stage 1 - Algorithms and programming","text":"listen, recall and follow simple instructions to complete and create simple algorithms relating to everyday tasks, using text and symbols","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl","review":{"type":"Retained / clarified","notes":"The existing KS1 algorithms requirement remains central; the draft separates instructions, representations and implementation.","refs":["contentdescriptor-algorithms-implemented-programs-digital-devices"]}},{"id":"contentdescriptor-understand-that-computer-programs-are-algorithms-written-in-de890f70","subject":"computing","ks":"1","year":"","group":"Computing Key Stage 1 - Algorithms and programming","text":"understand that computer programs are algorithms written in a language a computer can follow","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl","review":{"type":"Retained / clarified","notes":"The existing KS1 algorithms requirement remains central; the draft separates instructions, representations and implementation.","refs":["contentdescriptor-algorithms-implemented-programs-digital-devices"]}},{"id":"contentdescriptor-use-programs-to-control-on-screen-and-physical-outputs-d9f55139","subject":"computing","ks":"1","year":"","group":"Computing Key Stage 1 - Algorithms and programming","text":"use programs to control on-screen and physical outputs","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-be-aware-that-computers-can-be-designed-to-perform-tasks-27e465eb","subject":"computing","ks":"1","year":"","group":"Computing Key Stage 1 - Artificial Intelligence (AI)","text":"be aware that computers can be designed to perform tasks that mimic human behaviour, but they do not think or feel","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl","review":{"type":"New explicit content","notes":"AI is not specified in the current primary computing programme. Existing computing and online-safety learning may support this; do not interpret it as a requirement to use generative AI.","refs":[]}},{"id":"contentdescriptor-identify-common-uses-of-ai-technology-in-everyday-life-5571fc0d","subject":"computing","ks":"1","year":"","group":"Computing Key Stage 1 - Artificial Intelligence (AI)","text":"identify common uses of AI technology in everyday life","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl","review":{"type":"New explicit content","notes":"AI is not specified in the current primary computing programme. Existing computing and online-safety learning may support this; do not interpret it as a requirement to use generative AI.","refs":[]}},{"id":"contentdescriptor-understand-that-ai-technology-uses-patterns-in-data-to-sort-341d17b3","subject":"computing","ks":"1","year":"","group":"Computing Key Stage 1 - Artificial Intelligence (AI)","text":"understand that AI technology uses patterns in data to sort data into categories","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[{"id":"subcontentdescriptor-make-plausible-suggestions-about-the-type-of-data-required-48058181","text":"make plausible suggestions about the type of data required to train a simple image classifier","status":"DraftStatutoryContent"},{"id":"subcontentdescriptor-make-predictions-about-the-reliability-of-a-simple-image-9987dc22","text":"make predictions about the reliability of a simple image classifier based on information about the training data","status":"DraftStatutoryContent"}],"source":"data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl","review":{"type":"New explicit content","notes":"AI is not specified in the current primary computing programme. Existing computing and online-safety learning may support this; do not interpret it as a requirement to use generative AI.","refs":[]}},{"id":"contentdescriptor-understand-that-information-produced-by-ai-technology-may-d0206bb4","subject":"computing","ks":"1","year":"","group":"Computing Key Stage 1 - Artificial Intelligence (AI)","text":"understand that information produced by AI technology may be incorrect or misleading","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl","review":{"type":"New explicit content","notes":"AI is not specified in the current primary computing programme. Existing computing and online-safety learning may support this; do not interpret it as a requirement to use generative AI.","refs":[]}},{"id":"contentdescriptor-explore-different-ways-of-communicating-clearly-using-1e6e5eab","subject":"computing","ks":"1","year":"","group":"Computing Key Stage 1 - Computer systems","text":"explore different ways of communicating clearly using technology","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-identify-the-different-forms-digital-devices-take-for-f5eb5d76","subject":"computing","ks":"1","year":"","group":"Computing Key Stage 1 - Computer systems","text":"identify the different forms digital devices take for different purposes and their main physical components","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-interact-with-digital-technology-using-associated-input-76c3c8fc","subject":"computing","ks":"1","year":"","group":"Computing Key Stage 1 - Computer systems","text":"interact with digital technology using associated input devices, recalling and inputting simple sequences of instructions directly","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-identify-where-simple-digital-artefacts-may-be-incorrect-or-bf9da573","subject":"computing","ks":"1","year":"","group":"Computing Key Stage 1 - Creating and evaluating digital artefacts","text":"identify where simple digital artefacts may be incorrect or misleading","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-use-technology-to-store-and-create-simple-digital-artefacts-250e1bfb","subject":"computing","ks":"1","year":"","group":"Computing Key Stage 1 - Creating and evaluating digital artefacts","text":"use technology to store and create simple digital artefacts","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl","review":{"type":"Retained / clarified","notes":"The current KS1 programme expects using technology for digital content creation, organisation and storage.","refs":["contentdescriptor-technology-create-organise-store-manipulate"]}},{"id":"contentdescriptor-describe-that-the-use-of-digital-technology-can-have-a8e48377","subject":"computing","ks":"1","year":"","group":"Computing Key Stage 1 - Digital literacy","text":"describe that the use of digital technology can have helpful and unhelpful consequences","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-recognise-that-digital-content-is-owned-by-the-person-who-5ca315ba","subject":"computing","ks":"1","year":"","group":"Computing Key Stage 1 - Digital literacy","text":"recognise that digital content is owned by the person who created it and should only be shared with their permission","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-use-familiar-digital-devices-creatively-safely-and-b2f809c3","subject":"computing","ks":"1","year":"","group":"Computing Key Stage 1 - Digital literacy","text":"use familiar digital devices creatively, safely and respectfully for simple purposes","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[{"id":"subcontentdescriptor-follow-instructions-and-use-common-input-devices-including-544cb5ad","text":"follow instructions and use common input devices including keyboards, mice, buttons and touchscreens","status":"DraftStatutoryContent"},{"id":"subcontentdescriptor-recognise-when-and-when-not-to-use-digital-technology-6c77d018","text":"recognise when and when not to use digital technology","status":"DraftStatutoryContent"}],"source":"data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-create-multi-step-programs-by-converting-algorithms-into-184b7c48","subject":"computing","ks":"2","year":"","group":"Computing Key Stage 2 - Algorithms and programming","text":"create multi-step programs by converting algorithms into computer programs, understanding the need for precision in the sequence of steps","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[{"id":"subcontentdescriptor-explore-simple-programs-that-use-inputs-outputs-and-8ccaec7b","text":"explore simple programs that use inputs, outputs and variables","status":"DraftStatutoryContent"},{"id":"subcontentdescriptor-increase-the-efficiency-and-readability-of-programs-by-eebfb43b","text":"increase the efficiency and readability of programs by using count-controlled and condition-controlled loops","status":"DraftStatutoryContent"},{"id":"subcontentdescriptor-use-selection-in-programs-including-checking-conditions-22fc0bef","text":"use selection in programs, including checking conditions","status":"DraftStatutoryContent"}],"source":"data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl","review":{"type":"Retained / clarified","notes":"Existing KS2 programming includes sequencing, selection, repetition, variables and input/output; the draft elaborates program creation.","refs":["contentdescriptor-design-write-debug-programs-accomplish","contentdescriptor-sequence-selection-repetition-programs-variables"]}},{"id":"contentdescriptor-evaluate-test-and-debug-simple-programs-against-their-8c1fff83","subject":"computing","ks":"2","year":"","group":"Computing Key Stage 2 - Algorithms and programming","text":"evaluate, test and debug simple programs against their intended purposes","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl","review":{"type":"Retained / clarified","notes":"Debugging remains central; the draft explicitly tests against intended purpose.","refs":["contentdescriptor-design-write-debug-programs-accomplish"]}},{"id":"contentdescriptor-identify-everyday-multi-step-tasks-decomposing-them-into-444d5203","subject":"computing","ks":"2","year":"","group":"Computing Key Stage 2 - Algorithms and programming","text":"identify everyday multi-step tasks, decomposing them into smaller parts and representing them as algorithms","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl","review":{"type":"Retained / clarified","notes":"Decomposition is already required in KS2; it is separated into a descriptor.","refs":["contentdescriptor-design-write-debug-programs-accomplish"]}},{"id":"contentdescriptor-predict-what-algorithms-and-programs-do-identifying-errors-89742e65","subject":"computing","ks":"2","year":"","group":"Computing Key Stage 2 - Algorithms and programming","text":"predict what algorithms and programs do, identifying errors and suggesting improvements using logical reasoning","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl","review":{"type":"Retained / clarified","notes":"Existing KS2 logical reasoning and detection/correction of errors map closely to the draft.","refs":["contentdescriptor-logical-reasoning-explain-simple-algorithms"]}},{"id":"contentdescriptor-describe-in-simple-terms-how-machine-learning-uses-patterns-bc289f47","subject":"computing","ks":"2","year":"","group":"Computing Key Stage 2 - Artificial Intelligence (AI)","text":"describe in simple terms how machine learning uses patterns in data to make predictions","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl","review":{"type":"New explicit content","notes":"AI is not specified in the current primary computing programme. Existing computing and online-safety learning may support this; do not interpret it as a requirement to use generative AI.","refs":[]}},{"id":"contentdescriptor-evaluate-how-the-selection-and-quality-of-training-data-61b86ff2","subject":"computing","ks":"2","year":"","group":"Computing Key Stage 2 - Artificial Intelligence (AI)","text":"evaluate how the selection and quality of training data affect the predictions made by AI technology","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl","review":{"type":"New explicit content","notes":"AI is not specified in the current primary computing programme. Existing computing and online-safety learning may support this; do not interpret it as a requirement to use generative AI.","refs":[]}},{"id":"contentdescriptor-identify-issues-in-simple-examples-of-training-data-6b844cf3","subject":"computing","ks":"2","year":"","group":"Computing Key Stage 2 - Artificial Intelligence (AI)","text":"identify issues in simple examples of training data, including potential bias or missing data","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl","review":{"type":"New explicit content","notes":"AI is not specified in the current primary computing programme. Existing computing and online-safety learning may support this; do not interpret it as a requirement to use generative AI.","refs":[]}},{"id":"contentdescriptor-identify-issues-that-may-arise-when-ai-technology-is-f11008df","subject":"computing","ks":"2","year":"","group":"Computing Key Stage 2 - Artificial Intelligence (AI)","text":"identify issues that may arise when AI technology is assumed to possess human qualities","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl","review":{"type":"New explicit content","notes":"AI is not specified in the current primary computing programme. Existing computing and online-safety learning may support this; do not interpret it as a requirement to use generative AI.","refs":[]}},{"id":"contentdescriptor-recognise-a-range-of-tasks-that-ai-technology-can-perform-f0972020","subject":"computing","ks":"2","year":"","group":"Computing Key Stage 2 - Artificial Intelligence (AI)","text":"recognise a range of tasks that AI technology can perform in everyday contexts","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl","review":{"type":"New explicit content","notes":"AI is not specified in the current primary computing programme. Existing computing and online-safety learning may support this; do not interpret it as a requirement to use generative AI.","refs":[]}},{"id":"contentdescriptor-understand-how-and-why-ai-technology-might-present-false-709af10a","subject":"computing","ks":"2","year":"","group":"Computing Key Stage 2 - Artificial Intelligence (AI)","text":"understand how and why AI technology might present false information as fact when incorrectly identifying patterns in training data, or when data is missing","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl","review":{"type":"New explicit content","notes":"AI is not specified in the current primary computing programme. Existing computing and online-safety learning may support this; do not interpret it as a requirement to use generative AI.","refs":[]}},{"id":"contentdescriptor-apply-the-input-process-output-model-to-describe-the-005475cf","subject":"computing","ks":"2","year":"","group":"Computing Key Stage 2 - Computer systems","text":"apply the input-process-output model to describe the information flow in everyday digital systems","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-identify-the-purpose-of-the-key-physical-components-of-a-597f5f45","subject":"computing","ks":"2","year":"","group":"Computing Key Stage 2 - Computer systems","text":"identify the purpose of the key physical components of a computer system including input devices and output devices","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-understand-that-computer-systems-are-made-up-of-hardware-c408f08e","subject":"computing","ks":"2","year":"","group":"Computing Key Stage 2 - Computer systems","text":"understand that computer systems are made up of hardware components and software and to distinguish between these","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-understand-that-computers-can-be-connected-in-local-68ae03c4","subject":"computing","ks":"2","year":"","group":"Computing Key Stage 2 - Computer systems","text":"understand that computers can be connected in local networks, that the internet is a global network of interconnected local networks and devices, and some of the capabilities this brings","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl","review":{"type":"Retained / clarified","notes":"Computer networks and internet services already appear in KS2; the draft distinguishes local and global network connections.","refs":["contentdescriptor-computer-networks-internet-provide-multiple"]}},{"id":"contentdescriptor-apply-knowledge-of-how-to-use-features-in-familiar-software-865c9f11","subject":"computing","ks":"2","year":"","group":"Computing Key Stage 2 - Creating and evaluating digital artefacts","text":"apply knowledge of how to use features in familiar software when exploring new software","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-evaluate-digital-artefacts-created-by-themselves-and-others-6540269a","subject":"computing","ks":"2","year":"","group":"Computing Key Stage 2 - Creating and evaluating digital artefacts","text":"evaluate digital artefacts created by themselves and others, applying design thinking to consider audiences","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-how-digital-artefacts-can-be-manipulated-to-mislead-and-the-d623030b","subject":"computing","ks":"2","year":"","group":"Computing Key Stage 2 - Creating and evaluating digital artefacts","text":"how digital artefacts can be manipulated to mislead and the impact and motives behind this","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-use-appropriate-software-and-hardware-individually-and-in-197be5c9","subject":"computing","ks":"2","year":"","group":"Computing Key Stage 2 - Creating and evaluating digital artefacts","text":"use appropriate software and hardware, individually and in combination, to create, edit and save a range of digital artefacts for a defined purpose","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[{"id":"subcontentdescriptor-refine-digital-artefacts-in-terms-of-purpose-and-quality-19f1e8f4","text":"refine digital artefacts in terms of purpose and quality","status":"DraftStatutoryContent"},{"id":"subcontentdescriptor-share-digital-artefacts-they-are-developing-with-others-to-563670fe","text":"share digital artefacts they are developing with others to support collaboration","status":"DraftStatutoryContent"}],"source":"data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-collect-data-and-store-analyse-and-present-it-using-a-6f045fb4","subject":"computing","ks":"2","year":"","group":"Computing Key Stage 2 - Data analysis","text":"collect data and store, analyse and present it using a spreadsheet","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[{"id":"subcontentdescriptor-create-a-simple-spreadsheet-using-basic-arithmetical-b6ed3df4","text":"create a simple spreadsheet using basic arithmetical operations","status":"DraftStatutoryContent"},{"id":"subcontentdescriptor-present-digital-data-in-a-spreadsheet-including-using-42f556b5","text":"present digital data in a spreadsheet including using pictograms, bar charts and simple tables, understanding where each is appropriate","status":"DraftStatutoryContent"},{"id":"subcontentdescriptor-review-data-in-a-spreadsheet-to-draw-simple-conclusions-699fb140","text":"review data in a spreadsheet to draw simple conclusions","status":"DraftStatutoryContent"}],"source":"data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl","review":{"type":"More specific","notes":"The current KS2 programme already includes collecting, analysing and presenting data; the draft specifies spreadsheet use.","refs":["contentdescriptor-select-combine-variety-software-internet"]}},{"id":"contentdescriptor-understand-why-digital-data-needs-to-be-high-quality-and-9f9f95e9","subject":"computing","ks":"2","year":"","group":"Computing Key Stage 2 - Data analysis","text":"understand why digital data needs to be high quality, and how incomplete or low-quality data can affect decisions","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl","review":{"type":"More specific","notes":"The current KS2 programme includes evaluation of digital data and information; the draft sets clearer expectations for quality and checking claims.","refs":["contentdescriptor-select-combine-variety-software-internet"]}},{"id":"contentdescriptor-use-digital-data-to-help-check-claims-and-inform-familiar-e9fcf314","subject":"computing","ks":"2","year":"","group":"Computing Key Stage 2 - Data analysis","text":"use digital data to help check claims and inform familiar decisions","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl","review":{"type":"More specific","notes":"The current KS2 programme includes evaluation of digital data and information; the draft sets clearer expectations for quality and checking claims.","refs":["contentdescriptor-select-combine-variety-software-internet"]}},{"id":"contentdescriptor-make-choices-about-when-and-when-not-to-use-digital-032e3811","subject":"computing","ks":"2","year":"","group":"Computing Key Stage 2 - Digital literacy","text":"make choices about when, and when not, to use digital technology","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-the-value-of-personal-information-and-its-use-by-third-1ac5c7f1","subject":"computing","ks":"2","year":"","group":"Computing Key Stage 2 - Digital literacy","text":"the value of personal information and its use by third parties","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-use-digital-technology-creatively-to-generate-ideas-combine-23d40f13","subject":"computing","ks":"2","year":"","group":"Computing Key Stage 2 - Digital literacy","text":"use digital technology creatively to generate ideas, combine concepts and find information to solve problems","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-use-technology-safely-respectfully-and-responsibly-44f3689b","subject":"computing","ks":"2","year":"","group":"Computing Key Stage 2 - Digital literacy","text":"use technology safely, respectfully and responsibly, recognising how online behaviour can affect others","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[{"id":"subcontentdescriptor-adopt-a-range-of-ways-to-keep-their-devices-and-the-content-d9e0b716","text":"adopt a range of ways to keep their devices and the content on them safe","status":"DraftStatutoryContent"},{"id":"subcontentdescriptor-recognise-that-laws-exist-to-help-protect-digital-devices-9612bdeb","text":"recognise that laws exist to help protect digital devices and content","status":"DraftStatutoryContent"},{"id":"subcontentdescriptor-recognise-the-benefits-and-risks-that-exist-when-using-873387d0","text":"recognise the benefits and risks that exist when using technology","status":"DraftStatutoryContent"}],"source":"data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl","review":{"type":"Retained / clarified","notes":"Current KS2 content explicitly includes responsible use and recognising/reporting inappropriate behaviour.","refs":["contentdescriptor-technology-acceptable-unacceptable-behaviour-identify"]}}],"old":[{"id":"contentdescriptor-algorithms-implemented-programs-digital-devices","subject":"computing","ks":"1","year":"","group":"Computing Key Stage 1 Computing","text":"Understand what algorithms are; how they are implemented as programs on digital devices; and that programs execute by following precise and unambiguous instructions.","source":"data/subjects/computing/computing-knowledge-taxonomy.ttl"},{"id":"contentdescriptor-create-and-debug-simple-programs","subject":"computing","ks":"1","year":"","group":"Computing Key Stage 1 Computing","text":"Create and debug simple programs.","source":"data/subjects/computing/computing-knowledge-taxonomy.ttl"},{"id":"contentdescriptor-logical-reasoning-predict-behaviour-simple","subject":"computing","ks":"1","year":"","group":"Computing Key Stage 1 Computing","text":"Use logical reasoning to predict the behaviour of simple programs.","source":"data/subjects/computing/computing-knowledge-taxonomy.ttl"},{"id":"contentdescriptor-technology-create-organise-store-manipulate","subject":"computing","ks":"1","year":"","group":"Computing Key Stage 1 Computing","text":"Use technology purposefully to create, organise, store, manipulate and retrieve digital content.","source":"data/subjects/computing/computing-knowledge-taxonomy.ttl"},{"id":"contentdescriptor-common-information-technology-school","subject":"computing","ks":"1","year":"","group":"Computing Key Stage 1 Computing","text":"Recognise common uses of information technology beyond school.","source":"data/subjects/computing/computing-knowledge-taxonomy.ttl"},{"id":"contentdescriptor-technology-keeping-personal-information-private","subject":"computing","ks":"1","year":"","group":"Computing Key Stage 1 Computing","text":"Use technology safely and respectfully, keeping personal information private; identify where to go for help and support when they have concerns about content or contact on the internet or other online technologies.","source":"data/subjects/computing/computing-knowledge-taxonomy.ttl"},{"id":"contentdescriptor-design-write-debug-programs-accomplish","subject":"computing","ks":"2","year":"","group":"Computing Key Stage 2 Computing","text":"Design, write and debug programs that accomplish specific goals, including controlling or simulating physical systems; solve problems by decomposing them into smaller parts.","source":"data/subjects/computing/computing-knowledge-taxonomy.ttl"},{"id":"contentdescriptor-sequence-selection-repetition-programs-variables","subject":"computing","ks":"2","year":"","group":"Computing Key Stage 2 Computing","text":"Use sequence, selection, and repetition in programs; work with variables and various forms of input and output.","source":"data/subjects/computing/computing-knowledge-taxonomy.ttl"},{"id":"contentdescriptor-logical-reasoning-explain-simple-algorithms","subject":"computing","ks":"2","year":"","group":"Computing Key Stage 2 Computing","text":"Use logical reasoning to explain how some simple algorithms work and to detect and correct errors in algorithms and programs.","source":"data/subjects/computing/computing-knowledge-taxonomy.ttl"},{"id":"contentdescriptor-computer-networks-internet-provide-multiple","subject":"computing","ks":"2","year":"","group":"Computing Key Stage 2 Computing","text":"Understand computer networks including the internet; how they can provide multiple services, such as the world wide web; and the opportunities they offer for communication and collaboration.","source":"data/subjects/computing/computing-knowledge-taxonomy.ttl"},{"id":"contentdescriptor-search-technologies-appreciate-results-selected","subject":"computing","ks":"2","year":"","group":"Computing Key Stage 2 Computing","text":"Use search technologies effectively, appreciate how results are selected and ranked, and be discerning in evaluating digital content.","source":"data/subjects/computing/computing-knowledge-taxonomy.ttl"},{"id":"contentdescriptor-select-combine-variety-software-internet","subject":"computing","ks":"2","year":"","group":"Computing Key Stage 2 Computing","text":"Select, use and combine a variety of software (including internet services) on a range of digital devices to design and create a range of programs, systems and content that accomplish given goals, including collecting, analysing, evaluating and presenting data and information.","source":"data/subjects/computing/computing-knowledge-taxonomy.ttl"},{"id":"contentdescriptor-technology-acceptable-unacceptable-behaviour-identify","subject":"computing","ks":"2","year":"","group":"Computing Key Stage 2 Computing","text":"Use technology safely, respectfully and responsibly; recognise acceptable/unacceptable behaviour; identify a range of ways to report concerns about content and contact.","source":"data/subjects/computing/computing-knowledge-taxonomy.ttl"}],"practice":[]}
+{
+  "draft": [
+    {
+      "id": "contentdescriptor-identify-patterns-in-algorithms-and-programs-52c36dce",
+      "subject": "computing",
+      "ks": "1",
+      "year": "",
+      "group": "Computing Key Stage 1 - Algorithms and programming",
+      "text": "identify patterns in algorithms and programs",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "More specific",
+        "notes": "Pattern recognition becomes an explicit KS1 outcome; the existing programme requires algorithm understanding and reasoning about program behaviour, but does not separately name patterns. Draft guidance illustrates repeated actions.",
+        "refs": [
+          "contentdescriptor-algorithms-implemented-programs-digital-devices",
+          "contentdescriptor-logical-reasoning-predict-behaviour-simple"
+        ],
+        "readiness": "Ask pupils to spot, describe and extend repeated instructions or animation actions.",
+        "authority": [
+          {
+            "label": "DfE current: KS1 computing",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-computing-programmes-of-study/national-curriculum-in-england-computing-programmes-of-study#key-stage-1"
+          },
+          {
+            "label": "DfE draft: KS1 computing",
+            "url": "https://nationalcurriculum.uk/subjects/computing/by-keystage/ks1"
+          },
+          {
+            "label": "Draft KS1 pattern guidance",
+            "url": "https://nationalcurriculum.uk/subjects/computing/by-keystage/ks1/content-descriptor/identify-patterns-in-algorithms-and-programs-52c36dce"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-listen-recall-and-follow-simple-instructions-to-complete-bdae21c9",
+      "subject": "computing",
+      "ks": "1",
+      "year": "",
+      "group": "Computing Key Stage 1 - Algorithms and programming",
+      "text": "listen, recall and follow simple instructions to complete and create simple algorithms relating to everyday tasks, using text and symbols",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / clarified",
+        "notes": "Everyday instruction sequences and their text/symbol representations make algorithm construction explicit. The existing emphasis on precise, unambiguous instructions is still relevant.",
+        "refs": [
+          "contentdescriptor-algorithms-implemented-programs-digital-devices"
+        ],
+        "readiness": "Plan unplugged routes, recipes or sequences pupils can explain and correct.",
+        "authority": [
+          {
+            "label": "DfE current: KS1 computing",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-computing-programmes-of-study/national-curriculum-in-england-computing-programmes-of-study#key-stage-1"
+          },
+          {
+            "label": "DfE draft: KS1 computing",
+            "url": "https://nationalcurriculum.uk/subjects/computing/by-keystage/ks1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-understand-that-computer-programs-are-algorithms-written-in-de890f70",
+      "subject": "computing",
+      "ks": "1",
+      "year": "",
+      "group": "Computing Key Stage 1 - Algorithms and programming",
+      "text": "understand that computer programs are algorithms written in a language a computer can follow",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / clarified",
+        "notes": "The relationship between algorithms and executable programs remains; draft wording focuses on a language the computer follows.",
+        "refs": [
+          "contentdescriptor-algorithms-implemented-programs-digital-devices"
+        ],
+        "readiness": "Ask pupils to distinguish an everyday instruction plan from a program that runs it.",
+        "authority": [
+          {
+            "label": "DfE current: KS1 computing",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-computing-programmes-of-study/national-curriculum-in-england-computing-programmes-of-study#key-stage-1"
+          },
+          {
+            "label": "DfE draft: KS1 computing",
+            "url": "https://nationalcurriculum.uk/subjects/computing/by-keystage/ks1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-use-programs-to-control-on-screen-and-physical-outputs-d9f55139",
+      "subject": "computing",
+      "ks": "1",
+      "year": "",
+      "group": "Computing Key Stage 1 - Algorithms and programming",
+      "text": "use programs to control on-screen and physical outputs",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Earlier / more specific",
+        "notes": "Using programs to drive both screen and tangible outputs is expressly proposed in KS1; physical-system control is expressly required in current KS2. The KS1 draft descriptor alone does not explicitly require debugging.",
+        "refs": [
+          "contentdescriptor-create-and-debug-simple-programs",
+          "contentdescriptor-design-write-debug-programs-accomplish"
+        ],
+        "readiness": "Provide a simple screen activity and controlled physical output; retain KS1 creation and debugging under current requirements.",
+        "authority": [
+          {
+            "label": "DfE current: KS1 computing",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-computing-programmes-of-study/national-curriculum-in-england-computing-programmes-of-study#key-stage-1"
+          },
+          {
+            "label": "DfE draft: KS1 computing",
+            "url": "https://nationalcurriculum.uk/subjects/computing/by-keystage/ks1"
+          },
+          {
+            "label": "DfE current: KS2 computing",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-computing-programmes-of-study/national-curriculum-in-england-computing-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE draft: KS2 computing",
+            "url": "https://nationalcurriculum.uk/subjects/computing/by-keystage/ks2"
+          },
+          {
+            "label": "Draft KS1 output examples",
+            "url": "https://nationalcurriculum.uk/subjects/computing/by-keystage/ks1/content-descriptor/use-programs-to-control-on-screen-and-physical-outputs-d9f55139"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-be-aware-that-computers-can-be-designed-to-perform-tasks-27e465eb",
+      "subject": "computing",
+      "ks": "1",
+      "year": "",
+      "group": "Computing Key Stage 1 - Artificial Intelligence (AI)",
+      "text": "be aware that computers can be designed to perform tasks that mimic human behaviour, but they do not think or feel",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "New explicit content",
+        "notes": "The current KS1 programme has no named AI outcome about simulated human behaviour or lack of thoughts and feelings.",
+        "refs": [],
+        "readiness": "Compare a rule-driven or classifier demonstration with a human decision; avoid anthropomorphic explanations.",
+        "authority": [
+          {
+            "label": "DfE current: KS1 computing",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-computing-programmes-of-study/national-curriculum-in-england-computing-programmes-of-study#key-stage-1"
+          },
+          {
+            "label": "DfE draft: KS1 computing",
+            "url": "https://nationalcurriculum.uk/subjects/computing/by-keystage/ks1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-identify-common-uses-of-ai-technology-in-everyday-life-5571fc0d",
+      "subject": "computing",
+      "ks": "1",
+      "year": "",
+      "group": "Computing Key Stage 1 - Artificial Intelligence (AI)",
+      "text": "identify common uses of AI technology in everyday life",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "New explicit content",
+        "notes": "Everyday AI examples are a named subset of the existing broad emphasis on uses of IT; AI itself is not explicit in the current programme.",
+        "refs": [
+          "contentdescriptor-common-information-technology-school"
+        ],
+        "readiness": "Gather age-appropriate everyday examples, including technology that is not AI.",
+        "authority": [
+          {
+            "label": "DfE current: KS1 computing",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-computing-programmes-of-study/national-curriculum-in-england-computing-programmes-of-study#key-stage-1"
+          },
+          {
+            "label": "DfE draft: KS1 computing",
+            "url": "https://nationalcurriculum.uk/subjects/computing/by-keystage/ks1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-understand-that-ai-technology-uses-patterns-in-data-to-sort-341d17b3",
+      "subject": "computing",
+      "ks": "1",
+      "year": "",
+      "group": "Computing Key Stage 1 - Artificial Intelligence (AI)",
+      "text": "understand that AI technology uses patterns in data to sort data into categories",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [
+        {
+          "id": "subcontentdescriptor-make-plausible-suggestions-about-the-type-of-data-required-48058181",
+          "text": "make plausible suggestions about the type of data required to train a simple image classifier",
+          "status": "DraftStatutoryContent"
+        },
+        {
+          "id": "subcontentdescriptor-make-predictions-about-the-reliability-of-a-simple-image-9987dc22",
+          "text": "make predictions about the reliability of a simple image classifier based on information about the training data",
+          "status": "DraftStatutoryContent"
+        }
+      ],
+      "source": "data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "New explicit content",
+        "notes": "The draft adds classification using patterns in data and two statutory child outcomes: proposing suitable image-training data and anticipating accuracy from that data. No matching current KS1 requirement.",
+        "refs": [],
+        "readiness": "Use cards or a supervised classifier with varied examples, then ask which new images will be recognised and why; pupil access to generative AI is unnecessary.",
+        "authority": [
+          {
+            "label": "DfE current: KS1 computing",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-computing-programmes-of-study/national-curriculum-in-england-computing-programmes-of-study#key-stage-1"
+          },
+          {
+            "label": "DfE draft: KS1 computing",
+            "url": "https://nationalcurriculum.uk/subjects/computing/by-keystage/ks1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-understand-that-information-produced-by-ai-technology-may-d0206bb4",
+      "subject": "computing",
+      "ks": "1",
+      "year": "",
+      "group": "Computing Key Stage 1 - Artificial Intelligence (AI)",
+      "text": "understand that information produced by AI technology may be incorrect or misleading",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "New explicit content",
+        "notes": "Checking AI output for inaccurate or misleading information is a new named KS1 outcome; the current safety clause is broader and not an AI requirement.",
+        "refs": [],
+        "readiness": "Use teacher-provided examples of correct and inaccurate outputs, checked against an independent source.",
+        "authority": [
+          {
+            "label": "DfE current: KS1 computing",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-computing-programmes-of-study/national-curriculum-in-england-computing-programmes-of-study#key-stage-1"
+          },
+          {
+            "label": "DfE draft: KS1 computing",
+            "url": "https://nationalcurriculum.uk/subjects/computing/by-keystage/ks1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-explore-different-ways-of-communicating-clearly-using-1e6e5eab",
+      "subject": "computing",
+      "ks": "1",
+      "year": "",
+      "group": "Computing Key Stage 1 - Computer systems",
+      "text": "explore different ways of communicating clearly using technology",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "More specific",
+        "notes": "Communicating clearly through technology is a separate KS1 outcome; communication through networks is expressly addressed in current KS2. Current KS1 purposeful use provides a broader basis.",
+        "refs": [
+          "contentdescriptor-technology-create-organise-store-manipulate",
+          "contentdescriptor-common-information-technology-school",
+          "contentdescriptor-computer-networks-internet-provide-multiple"
+        ],
+        "readiness": "Compare a picture, audio message and short typed message for communicating the same idea.",
+        "authority": [
+          {
+            "label": "DfE current: KS1 computing",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-computing-programmes-of-study/national-curriculum-in-england-computing-programmes-of-study#key-stage-1"
+          },
+          {
+            "label": "DfE draft: KS1 computing",
+            "url": "https://nationalcurriculum.uk/subjects/computing/by-keystage/ks1"
+          },
+          {
+            "label": "DfE current: KS2 computing",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-computing-programmes-of-study/national-curriculum-in-england-computing-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE draft: KS2 computing",
+            "url": "https://nationalcurriculum.uk/subjects/computing/by-keystage/ks2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-identify-the-different-forms-digital-devices-take-for-f5eb5d76",
+      "subject": "computing",
+      "ks": "1",
+      "year": "",
+      "group": "Computing Key Stage 1 - Computer systems",
+      "text": "identify the different forms digital devices take for different purposes and their main physical components",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Newly explicit",
+        "notes": "Current KS1 recognises everyday IT use; the draft separately requires recognising device forms, purposes and main physical parts, not just uses. Networking in current KS2 is related but not equivalent.",
+        "refs": [
+          "contentdescriptor-common-information-technology-school",
+          "contentdescriptor-computer-networks-internet-provide-multiple"
+        ],
+        "readiness": "Use familiar devices and photographs to match components to purposes; plan access for pupils without home devices.",
+        "authority": [
+          {
+            "label": "DfE current: KS1 computing",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-computing-programmes-of-study/national-curriculum-in-england-computing-programmes-of-study#key-stage-1"
+          },
+          {
+            "label": "DfE draft: KS1 computing",
+            "url": "https://nationalcurriculum.uk/subjects/computing/by-keystage/ks1"
+          },
+          {
+            "label": "DfE current: KS2 computing",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-computing-programmes-of-study/national-curriculum-in-england-computing-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE draft: KS2 computing",
+            "url": "https://nationalcurriculum.uk/subjects/computing/by-keystage/ks2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-interact-with-digital-technology-using-associated-input-76c3c8fc",
+      "subject": "computing",
+      "ks": "1",
+      "year": "",
+      "group": "Computing Key Stage 1 - Computer systems",
+      "text": "interact with digital technology using associated input devices, recalling and inputting simple sequences of instructions directly",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "More specific",
+        "notes": "Using input devices to enter simple instruction sequences is distinct from knowing that programs follow instructions and using technology purposefully.",
+        "refs": [
+          "contentdescriptor-algorithms-implemented-programs-digital-devices",
+          "contentdescriptor-technology-create-organise-store-manipulate"
+        ],
+        "readiness": "Give pupils practical turn-taking with buttons, touchscreens, mouse and keyboard and an instruction-sequence task.",
+        "authority": [
+          {
+            "label": "DfE current: KS1 computing",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-computing-programmes-of-study/national-curriculum-in-england-computing-programmes-of-study#key-stage-1"
+          },
+          {
+            "label": "DfE draft: KS1 computing",
+            "url": "https://nationalcurriculum.uk/subjects/computing/by-keystage/ks1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-identify-where-simple-digital-artefacts-may-be-incorrect-or-bf9da573",
+      "subject": "computing",
+      "ks": "1",
+      "year": "",
+      "group": "Computing Key Stage 1 - Creating and evaluating digital artefacts",
+      "text": "identify where simple digital artefacts may be incorrect or misleading",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Earlier / extended",
+        "notes": "The draft introduces simple misleading digital artefacts in KS1; critical evaluation of digital content is expressly required at current KS2. It is not limited to online search.",
+        "refs": [
+          "contentdescriptor-search-technologies-appreciate-results-selected"
+        ],
+        "readiness": "Use an age-appropriate changed photograph or mismatched caption and ask what evidence is missing.",
+        "authority": [
+          {
+            "label": "DfE current: KS1 computing",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-computing-programmes-of-study/national-curriculum-in-england-computing-programmes-of-study#key-stage-1"
+          },
+          {
+            "label": "DfE draft: KS1 computing",
+            "url": "https://nationalcurriculum.uk/subjects/computing/by-keystage/ks1"
+          },
+          {
+            "label": "DfE current: KS2 computing",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-computing-programmes-of-study/national-curriculum-in-england-computing-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE draft: KS2 computing",
+            "url": "https://nationalcurriculum.uk/subjects/computing/by-keystage/ks2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-use-technology-to-store-and-create-simple-digital-artefacts-250e1bfb",
+      "subject": "computing",
+      "ks": "1",
+      "year": "",
+      "group": "Computing Key Stage 1 - Creating and evaluating digital artefacts",
+      "text": "use technology to store and create simple digital artefacts",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Partly retained",
+        "notes": "Creating and saving content carry forward. Current KS1 also names organising, manipulating and retrieving it, which are not all named in this draft descriptor.",
+        "refs": [
+          "contentdescriptor-technology-create-organise-store-manipulate"
+        ],
+        "readiness": "Keep creating, editing, naming, organising and reopening files in KS1 teaching; check the final wording before removing anything.",
+        "authority": [
+          {
+            "label": "DfE current: KS1 computing",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-computing-programmes-of-study/national-curriculum-in-england-computing-programmes-of-study#key-stage-1"
+          },
+          {
+            "label": "DfE draft: KS1 computing",
+            "url": "https://nationalcurriculum.uk/subjects/computing/by-keystage/ks1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-describe-that-the-use-of-digital-technology-can-have-a8e48377",
+      "subject": "computing",
+      "ks": "1",
+      "year": "",
+      "group": "Computing Key Stage 1 - Digital literacy",
+      "text": "describe that the use of digital technology can have helpful and unhelpful consequences",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Newly explicit",
+        "notes": "The current programme covers everyday use and safety; the draft separately asks pupils to describe both beneficial and adverse effects.",
+        "refs": [
+          "contentdescriptor-common-information-technology-school",
+          "contentdescriptor-technology-keeping-personal-information-private"
+        ],
+        "readiness": "Discuss familiar examples of helpful technology and when it distracts or creates a problem.",
+        "authority": [
+          {
+            "label": "DfE current: KS1 computing",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-computing-programmes-of-study/national-curriculum-in-england-computing-programmes-of-study#key-stage-1"
+          },
+          {
+            "label": "DfE draft: KS1 computing",
+            "url": "https://nationalcurriculum.uk/subjects/computing/by-keystage/ks1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-recognise-that-digital-content-is-owned-by-the-person-who-5ca315ba",
+      "subject": "computing",
+      "ks": "1",
+      "year": "",
+      "group": "Computing Key Stage 1 - Digital literacy",
+      "text": "recognise that digital content is owned by the person who created it and should only be shared with their permission",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Newly explicit",
+        "notes": "Digital-content ownership and seeking permission to share are expressly proposed at KS1; current safety/respect and responsible use are related but do not explicitly teach ownership.",
+        "refs": [
+          "contentdescriptor-technology-keeping-personal-information-private",
+          "contentdescriptor-technology-acceptable-unacceptable-behaviour-identify"
+        ],
+        "readiness": "Use pupil-created work to practise asking permission, giving credit and not sharing personal content.",
+        "authority": [
+          {
+            "label": "DfE current: KS1 computing",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-computing-programmes-of-study/national-curriculum-in-england-computing-programmes-of-study#key-stage-1"
+          },
+          {
+            "label": "DfE draft: KS1 computing",
+            "url": "https://nationalcurriculum.uk/subjects/computing/by-keystage/ks1"
+          },
+          {
+            "label": "DfE current: KS2 computing",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-computing-programmes-of-study/national-curriculum-in-england-computing-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE draft: KS2 computing",
+            "url": "https://nationalcurriculum.uk/subjects/computing/by-keystage/ks2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-use-familiar-digital-devices-creatively-safely-and-b2f809c3",
+      "subject": "computing",
+      "ks": "1",
+      "year": "",
+      "group": "Computing Key Stage 1 - Digital literacy",
+      "text": "use familiar digital devices creatively, safely and respectfully for simple purposes",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [
+        {
+          "id": "subcontentdescriptor-follow-instructions-and-use-common-input-devices-including-544cb5ad",
+          "text": "follow instructions and use common input devices including keyboards, mice, buttons and touchscreens",
+          "status": "DraftStatutoryContent"
+        },
+        {
+          "id": "subcontentdescriptor-recognise-when-and-when-not-to-use-digital-technology-6c77d018",
+          "text": "recognise when and when not to use digital technology",
+          "status": "DraftStatutoryContent"
+        }
+      ],
+      "source": "data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Extended / partly retained",
+        "notes": "Safe, purposeful and respectful use continues; the two statutory children specify input-device practice and decisions about whether to use technology. Privacy and reporting help remain current KS1 requirements, not separately named here.",
+        "refs": [
+          "contentdescriptor-technology-create-organise-store-manipulate",
+          "contentdescriptor-technology-keeping-personal-information-private"
+        ],
+        "readiness": "Observe pupils using different input methods and choosing digital or non-digital approaches; retain explicit privacy and reporting routines.",
+        "authority": [
+          {
+            "label": "DfE current: KS1 computing",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-computing-programmes-of-study/national-curriculum-in-england-computing-programmes-of-study#key-stage-1"
+          },
+          {
+            "label": "DfE draft: KS1 computing",
+            "url": "https://nationalcurriculum.uk/subjects/computing/by-keystage/ks1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-create-multi-step-programs-by-converting-algorithms-into-184b7c48",
+      "subject": "computing",
+      "ks": "2",
+      "year": "",
+      "group": "Computing Key Stage 2 - Algorithms and programming",
+      "text": "create multi-step programs by converting algorithms into computer programs, understanding the need for precision in the sequence of steps",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [
+        {
+          "id": "subcontentdescriptor-explore-simple-programs-that-use-inputs-outputs-and-8ccaec7b",
+          "text": "explore simple programs that use inputs, outputs and variables",
+          "status": "DraftStatutoryContent"
+        },
+        {
+          "id": "subcontentdescriptor-increase-the-efficiency-and-readability-of-programs-by-eebfb43b",
+          "text": "increase the efficiency and readability of programs by using count-controlled and condition-controlled loops",
+          "status": "DraftStatutoryContent"
+        },
+        {
+          "id": "subcontentdescriptor-use-selection-in-programs-including-checking-conditions-22fc0bef",
+          "text": "use selection in programs, including checking conditions",
+          "status": "DraftStatutoryContent"
+        }
+      ],
+      "source": "data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Extended",
+        "notes": "Multi-step coding and sequence are retained. The three statutory child outcomes make input/output/variables, selection and both fixed-count and condition-led loops explicit; efficient/readable code is a stronger expectation.",
+        "refs": [
+          "contentdescriptor-design-write-debug-programs-accomplish",
+          "contentdescriptor-sequence-selection-repetition-programs-variables"
+        ],
+        "readiness": "Sequence block coding from controlled repeat counts to conditions, selection and variable-based tasks; assess explanations and readable improvements.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 computing",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-computing-programmes-of-study/national-curriculum-in-england-computing-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE draft: KS2 computing",
+            "url": "https://nationalcurriculum.uk/subjects/computing/by-keystage/ks2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-evaluate-test-and-debug-simple-programs-against-their-8c1fff83",
+      "subject": "computing",
+      "ks": "2",
+      "year": "",
+      "group": "Computing Key Stage 2 - Algorithms and programming",
+      "text": "evaluate, test and debug simple programs against their intended purposes",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / clarified",
+        "notes": "Debugging carries forward and is tied more explicitly to evaluating whether the completed program serves its purpose.",
+        "refs": [
+          "contentdescriptor-design-write-debug-programs-accomplish",
+          "contentdescriptor-logical-reasoning-explain-simple-algorithms"
+        ],
+        "readiness": "Ask pupils to test against a stated goal, record a fault and explain the improvement.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 computing",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-computing-programmes-of-study/national-curriculum-in-england-computing-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE draft: KS2 computing",
+            "url": "https://nationalcurriculum.uk/subjects/computing/by-keystage/ks2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-identify-everyday-multi-step-tasks-decomposing-them-into-444d5203",
+      "subject": "computing",
+      "ks": "2",
+      "year": "",
+      "group": "Computing Key Stage 2 - Algorithms and programming",
+      "text": "identify everyday multi-step tasks, decomposing them into smaller parts and representing them as algorithms",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / clarified",
+        "notes": "Decomposition remains, with an explicit everyday multi-step task represented as an algorithm.",
+        "refs": [
+          "contentdescriptor-design-write-debug-programs-accomplish"
+        ],
+        "readiness": "Use an everyday or physical-computing design brief and assess smaller subproblems before coding.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 computing",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-computing-programmes-of-study/national-curriculum-in-england-computing-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE draft: KS2 computing",
+            "url": "https://nationalcurriculum.uk/subjects/computing/by-keystage/ks2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-predict-what-algorithms-and-programs-do-identifying-errors-89742e65",
+      "subject": "computing",
+      "ks": "2",
+      "year": "",
+      "group": "Computing Key Stage 2 - Algorithms and programming",
+      "text": "predict what algorithms and programs do, identifying errors and suggesting improvements using logical reasoning",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / clarified",
+        "notes": "Reasoning about and correcting algorithm/program errors remains; prediction and suggested improvements are named explicitly.",
+        "refs": [
+          "contentdescriptor-logical-reasoning-explain-simple-algorithms"
+        ],
+        "readiness": "Ask pupils to trace a short program, predict behaviour, justify it and propose a fix.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 computing",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-computing-programmes-of-study/national-curriculum-in-england-computing-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE draft: KS2 computing",
+            "url": "https://nationalcurriculum.uk/subjects/computing/by-keystage/ks2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-describe-in-simple-terms-how-machine-learning-uses-patterns-bc289f47",
+      "subject": "computing",
+      "ks": "2",
+      "year": "",
+      "group": "Computing Key Stage 2 - Artificial Intelligence (AI)",
+      "text": "describe in simple terms how machine learning uses patterns in data to make predictions",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "New explicit content",
+        "notes": "Machine learning as prediction from data patterns is not named in current primary computing. It is different from a hand-written instruction sequence.",
+        "refs": [],
+        "readiness": "Compare a programmed rule with a simple teacher-led classification/prediction exercise.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 computing",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-computing-programmes-of-study/national-curriculum-in-england-computing-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE draft: KS2 computing",
+            "url": "https://nationalcurriculum.uk/subjects/computing/by-keystage/ks2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-evaluate-how-the-selection-and-quality-of-training-data-61b86ff2",
+      "subject": "computing",
+      "ks": "2",
+      "year": "",
+      "group": "Computing Key Stage 2 - Artificial Intelligence (AI)",
+      "text": "evaluate how the selection and quality of training data affect the predictions made by AI technology",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "New explicit content",
+        "notes": "The effect of training-data selection and quality on AI predictions is a new primary AI outcome.",
+        "refs": [],
+        "readiness": "Change a small artificial training dataset and compare resulting predictions without using personal pupil data.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 computing",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-computing-programmes-of-study/national-curriculum-in-england-computing-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE draft: KS2 computing",
+            "url": "https://nationalcurriculum.uk/subjects/computing/by-keystage/ks2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-identify-issues-in-simple-examples-of-training-data-6b844cf3",
+      "subject": "computing",
+      "ks": "2",
+      "year": "",
+      "group": "Computing Key Stage 2 - Artificial Intelligence (AI)",
+      "text": "identify issues in simple examples of training data, including potential bias or missing data",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "New explicit content",
+        "notes": "AI training-data imbalance and absent data are newly named, beyond the existing general critical-use requirements.",
+        "refs": [],
+        "readiness": "Use a balanced versus incomplete image-card dataset; ask whose examples or circumstances are absent.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 computing",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-computing-programmes-of-study/national-curriculum-in-england-computing-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE draft: KS2 computing",
+            "url": "https://nationalcurriculum.uk/subjects/computing/by-keystage/ks2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-identify-issues-that-may-arise-when-ai-technology-is-f11008df",
+      "subject": "computing",
+      "ks": "2",
+      "year": "",
+      "group": "Computing Key Stage 2 - Artificial Intelligence (AI)",
+      "text": "identify issues that may arise when AI technology is assumed to possess human qualities",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "New explicit content",
+        "notes": "The draft extends the KS1 non-human distinction to risks of attributing human qualities to technology.",
+        "refs": [],
+        "readiness": "Discuss fictional chatbot responses, mistaken trust and why apparent friendliness is not understanding.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 computing",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-computing-programmes-of-study/national-curriculum-in-england-computing-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE draft: KS2 computing",
+            "url": "https://nationalcurriculum.uk/subjects/computing/by-keystage/ks2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-recognise-a-range-of-tasks-that-ai-technology-can-perform-f0972020",
+      "subject": "computing",
+      "ks": "2",
+      "year": "",
+      "group": "Computing Key Stage 2 - Artificial Intelligence (AI)",
+      "text": "recognise a range of tasks that AI technology can perform in everyday contexts",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "New explicit content",
+        "notes": "Everyday AI capabilities become express KS2 content; everyday general IT use is currently explicit at KS1, not a named AI outcome.",
+        "refs": [
+          "contentdescriptor-common-information-technology-school"
+        ],
+        "readiness": "Identify familiar AI and non-AI tools and distinguish what each actually does.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 computing",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-computing-programmes-of-study/national-curriculum-in-england-computing-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE draft: KS2 computing",
+            "url": "https://nationalcurriculum.uk/subjects/computing/by-keystage/ks2"
+          },
+          {
+            "label": "DfE current: KS1 computing",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-computing-programmes-of-study/national-curriculum-in-england-computing-programmes-of-study#key-stage-1"
+          },
+          {
+            "label": "DfE draft: KS1 computing",
+            "url": "https://nationalcurriculum.uk/subjects/computing/by-keystage/ks1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-understand-how-and-why-ai-technology-might-present-false-709af10a",
+      "subject": "computing",
+      "ks": "2",
+      "year": "",
+      "group": "Computing Key Stage 2 - Artificial Intelligence (AI)",
+      "text": "understand how and why AI technology might present false information as fact when incorrectly identifying patterns in training data, or when data is missing",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "New explicit content",
+        "notes": "False AI output and its relationship to incomplete or misidentified patterns are explicitly introduced; existing critical evaluation of online content is related but not equivalent.",
+        "refs": [
+          "contentdescriptor-search-technologies-appreciate-results-selected"
+        ],
+        "readiness": "Compare an AI claim to an independent reliable source and discuss plausible causes, without implying every error has one cause.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 computing",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-computing-programmes-of-study/national-curriculum-in-england-computing-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE draft: KS2 computing",
+            "url": "https://nationalcurriculum.uk/subjects/computing/by-keystage/ks2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-apply-the-input-process-output-model-to-describe-the-005475cf",
+      "subject": "computing",
+      "ks": "2",
+      "year": "",
+      "group": "Computing Key Stage 2 - Computer systems",
+      "text": "apply the input-process-output model to describe the information flow in everyday digital systems",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Newly explicit",
+        "notes": "The current programming clause uses inputs and outputs; the draft explicitly requires a general input-process-output model for everyday systems.",
+        "refs": [
+          "contentdescriptor-sequence-selection-repetition-programs-variables"
+        ],
+        "readiness": "Draw and explain the information flow in a button-controlled light or simple sensor system.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 computing",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-computing-programmes-of-study/national-curriculum-in-england-computing-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE draft: KS2 computing",
+            "url": "https://nationalcurriculum.uk/subjects/computing/by-keystage/ks2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-identify-the-purpose-of-the-key-physical-components-of-a-597f5f45",
+      "subject": "computing",
+      "ks": "2",
+      "year": "",
+      "group": "Computing Key Stage 2 - Computer systems",
+      "text": "identify the purpose of the key physical components of a computer system including input devices and output devices",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Newly explicit",
+        "notes": "Input/output are already required in programming; the draft separately specifies the purposes of physical components, rather than only using them.",
+        "refs": [
+          "contentdescriptor-sequence-selection-repetition-programs-variables"
+        ],
+        "readiness": "Match components to functions using real devices or diagrams; include different input and output types.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 computing",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-computing-programmes-of-study/national-curriculum-in-england-computing-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE draft: KS2 computing",
+            "url": "https://nationalcurriculum.uk/subjects/computing/by-keystage/ks2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-understand-that-computer-systems-are-made-up-of-hardware-c408f08e",
+      "subject": "computing",
+      "ks": "2",
+      "year": "",
+      "group": "Computing Key Stage 2 - Computer systems",
+      "text": "understand that computer systems are made up of hardware components and software and to distinguish between these",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Newly explicit",
+        "notes": "Current KS2 covers programs, physical systems and networking but does not explicitly require the hardware/software distinction; that distinction appears more explicitly in the current KS3 programme.",
+        "refs": [
+          "contentdescriptor-design-write-debug-programs-accomplish",
+          "contentdescriptor-computer-networks-internet-provide-multiple"
+        ],
+        "readiness": "Use a familiar digital device to identify physical parts, software and their different roles.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 computing",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-computing-programmes-of-study/national-curriculum-in-england-computing-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE draft: KS2 computing",
+            "url": "https://nationalcurriculum.uk/subjects/computing/by-keystage/ks2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-understand-that-computers-can-be-connected-in-local-68ae03c4",
+      "subject": "computing",
+      "ks": "2",
+      "year": "",
+      "group": "Computing Key Stage 2 - Computer systems",
+      "text": "understand that computers can be connected in local networks, that the internet is a global network of interconnected local networks and devices, and some of the capabilities this brings",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / clarified",
+        "notes": "Internet/network knowledge remains, with local versus global structure named. Current web-as-service and communication/collaboration examples are less explicit in the descriptor; non-statutory guidance illustrates services and local sharing.",
+        "refs": [
+          "contentdescriptor-computer-networks-internet-provide-multiple"
+        ],
+        "readiness": "Check pupils can distinguish the internet from web services and explain local sharing; retain current services and collaboration coverage.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 computing",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-computing-programmes-of-study/national-curriculum-in-england-computing-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE draft: KS2 computing",
+            "url": "https://nationalcurriculum.uk/subjects/computing/by-keystage/ks2"
+          },
+          {
+            "label": "Draft network examples",
+            "url": "https://nationalcurriculum.uk/subjects/computing/by-keystage/ks2/content-descriptor/understand-that-computers-can-be-connected-in-local-68ae03c4"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-apply-knowledge-of-how-to-use-features-in-familiar-software-865c9f11",
+      "subject": "computing",
+      "ks": "2",
+      "year": "",
+      "group": "Computing Key Stage 2 - Creating and evaluating digital artefacts",
+      "text": "apply knowledge of how to use features in familiar software when exploring new software",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Newly explicit",
+        "notes": "Selecting and combining software is already required; transfer of familiarity to an unfamiliar application is an express new expectation.",
+        "refs": [
+          "contentdescriptor-select-combine-variety-software-internet"
+        ],
+        "readiness": "Give a short unfamiliar but accessible tool task and ask pupils which familiar features help.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 computing",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-computing-programmes-of-study/national-curriculum-in-england-computing-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE draft: KS2 computing",
+            "url": "https://nationalcurriculum.uk/subjects/computing/by-keystage/ks2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-evaluate-digital-artefacts-created-by-themselves-and-others-6540269a",
+      "subject": "computing",
+      "ks": "2",
+      "year": "",
+      "group": "Computing Key Stage 2 - Creating and evaluating digital artefacts",
+      "text": "evaluate digital artefacts created by themselves and others, applying design thinking to consider audiences",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Extended",
+        "notes": "Existing critical evaluation and creating purposeful content are expanded to evaluating pupils' own and others' artefacts against audience needs using design thinking.",
+        "refs": [
+          "contentdescriptor-search-technologies-appreciate-results-selected",
+          "contentdescriptor-select-combine-variety-software-internet"
+        ],
+        "readiness": "Collect pupil-created examples, peer feedback and revisions with a clear intended audience.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 computing",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-computing-programmes-of-study/national-curriculum-in-england-computing-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE draft: KS2 computing",
+            "url": "https://nationalcurriculum.uk/subjects/computing/by-keystage/ks2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-how-digital-artefacts-can-be-manipulated-to-mislead-and-the-d623030b",
+      "subject": "computing",
+      "ks": "2",
+      "year": "",
+      "group": "Computing Key Stage 2 - Creating and evaluating digital artefacts",
+      "text": "how digital artefacts can be manipulated to mislead and the impact and motives behind this",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "More specific",
+        "notes": "The current programme requires critical appraisal of online/digital content; the draft specifies deliberate manipulation, motives and effects.",
+        "refs": [
+          "contentdescriptor-search-technologies-appreciate-results-selected"
+        ],
+        "readiness": "Compare age-appropriate altered images or misleading charts and ask why someone might manipulate them.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 computing",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-computing-programmes-of-study/national-curriculum-in-england-computing-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE draft: KS2 computing",
+            "url": "https://nationalcurriculum.uk/subjects/computing/by-keystage/ks2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-use-appropriate-software-and-hardware-individually-and-in-197be5c9",
+      "subject": "computing",
+      "ks": "2",
+      "year": "",
+      "group": "Computing Key Stage 2 - Creating and evaluating digital artefacts",
+      "text": "use appropriate software and hardware, individually and in combination, to create, edit and save a range of digital artefacts for a defined purpose",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [
+        {
+          "id": "subcontentdescriptor-refine-digital-artefacts-in-terms-of-purpose-and-quality-19f1e8f4",
+          "text": "refine digital artefacts in terms of purpose and quality",
+          "status": "DraftStatutoryContent"
+        },
+        {
+          "id": "subcontentdescriptor-share-digital-artefacts-they-are-developing-with-others-to-563670fe",
+          "text": "share digital artefacts they are developing with others to support collaboration",
+          "status": "DraftStatutoryContent"
+        }
+      ],
+      "source": "data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Extended",
+        "notes": "Selecting/combining digital tools remains. Two statutory child outcomes explicitly specify refinement for purpose/quality and collaborative sharing of works in progress.",
+        "refs": [
+          "contentdescriptor-select-combine-variety-software-internet",
+          "contentdescriptor-computer-networks-internet-provide-multiple"
+        ],
+        "readiness": "Plan an artefact with drafts, review, edits, saving and safe shared collaboration in a suitable school environment.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 computing",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-computing-programmes-of-study/national-curriculum-in-england-computing-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE draft: KS2 computing",
+            "url": "https://nationalcurriculum.uk/subjects/computing/by-keystage/ks2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-collect-data-and-store-analyse-and-present-it-using-a-6f045fb4",
+      "subject": "computing",
+      "ks": "2",
+      "year": "",
+      "group": "Computing Key Stage 2 - Data analysis",
+      "text": "collect data and store, analyse and present it using a spreadsheet",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [
+        {
+          "id": "subcontentdescriptor-create-a-simple-spreadsheet-using-basic-arithmetical-b6ed3df4",
+          "text": "create a simple spreadsheet using basic arithmetical operations",
+          "status": "DraftStatutoryContent"
+        },
+        {
+          "id": "subcontentdescriptor-present-digital-data-in-a-spreadsheet-including-using-42f556b5",
+          "text": "present digital data in a spreadsheet including using pictograms, bar charts and simple tables, understanding where each is appropriate",
+          "status": "DraftStatutoryContent"
+        },
+        {
+          "id": "subcontentdescriptor-review-data-in-a-spreadsheet-to-draw-simple-conclusions-699fb140",
+          "text": "review data in a spreadsheet to draw simple conclusions",
+          "status": "DraftStatutoryContent"
+        }
+      ],
+      "source": "data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "More specific",
+        "notes": "Data collection, analysis and presentation already feature in current KS2. The draft specifies spreadsheets; its three statutory children cover basic operations, suitable tables/pictograms/bar charts and conclusions.",
+        "refs": [
+          "contentdescriptor-select-combine-variety-software-internet"
+        ],
+        "readiness": "Check spreadsheet access, staff confidence and practical lessons using calculations, chart choices and evidence-based conclusions.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 computing",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-computing-programmes-of-study/national-curriculum-in-england-computing-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE draft: KS2 computing",
+            "url": "https://nationalcurriculum.uk/subjects/computing/by-keystage/ks2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-understand-why-digital-data-needs-to-be-high-quality-and-9f9f95e9",
+      "subject": "computing",
+      "ks": "2",
+      "year": "",
+      "group": "Computing Key Stage 2 - Data analysis",
+      "text": "understand why digital data needs to be high quality, and how incomplete or low-quality data can affect decisions",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Newly explicit",
+        "notes": "Evaluation of data is already required broadly; the draft explicitly links incomplete or low-quality datasets to poor decisions.",
+        "refs": [
+          "contentdescriptor-select-combine-variety-software-internet"
+        ],
+        "readiness": "Use missing, inconsistent or implausible entries in anonymous data and compare conclusions.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 computing",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-computing-programmes-of-study/national-curriculum-in-england-computing-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE draft: KS2 computing",
+            "url": "https://nationalcurriculum.uk/subjects/computing/by-keystage/ks2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-use-digital-data-to-help-check-claims-and-inform-familiar-e9fcf314",
+      "subject": "computing",
+      "ks": "2",
+      "year": "",
+      "group": "Computing Key Stage 2 - Data analysis",
+      "text": "use digital data to help check claims and inform familiar decisions",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "More specific",
+        "notes": "Evaluating information and data is retained; using digital evidence to test claims and guide a familiar decision is named separately.",
+        "refs": [
+          "contentdescriptor-search-technologies-appreciate-results-selected",
+          "contentdescriptor-select-combine-variety-software-internet"
+        ],
+        "readiness": "Ask pupils to investigate a simple claim using suitable digital data and explain what the evidence does and does not show.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 computing",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-computing-programmes-of-study/national-curriculum-in-england-computing-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE draft: KS2 computing",
+            "url": "https://nationalcurriculum.uk/subjects/computing/by-keystage/ks2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-make-choices-about-when-and-when-not-to-use-digital-032e3811",
+      "subject": "computing",
+      "ks": "2",
+      "year": "",
+      "group": "Computing Key Stage 2 - Digital literacy",
+      "text": "make choices about when, and when not, to use digital technology",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Newly explicit",
+        "notes": "Selecting software for tasks already exists, but an explicit choice to avoid digital technology when inappropriate is new.",
+        "refs": [
+          "contentdescriptor-select-combine-variety-software-internet"
+        ],
+        "readiness": "Compare digital and offline approaches to the same task, considering accessibility, suitability and effort.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 computing",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-computing-programmes-of-study/national-curriculum-in-england-computing-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE draft: KS2 computing",
+            "url": "https://nationalcurriculum.uk/subjects/computing/by-keystage/ks2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-the-value-of-personal-information-and-its-use-by-third-1ac5c7f1",
+      "subject": "computing",
+      "ks": "2",
+      "year": "",
+      "group": "Computing Key Stage 2 - Digital literacy",
+      "text": "the value of personal information and its use by third parties",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "More specific",
+        "notes": "Current KS1 expressly protects personal information and KS2 requires responsible use. The draft separately addresses its value and third-party use; it is not a replacement for privacy or reporting routines.",
+        "refs": [
+          "contentdescriptor-technology-keeping-personal-information-private",
+          "contentdescriptor-technology-acceptable-unacceptable-behaviour-identify"
+        ],
+        "readiness": "Use fictional information-sharing scenarios, discussing recipients, purpose, privacy and consent.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 computing",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-computing-programmes-of-study/national-curriculum-in-england-computing-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE draft: KS2 computing",
+            "url": "https://nationalcurriculum.uk/subjects/computing/by-keystage/ks2"
+          },
+          {
+            "label": "DfE current: KS1 computing",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-computing-programmes-of-study/national-curriculum-in-england-computing-programmes-of-study#key-stage-1"
+          },
+          {
+            "label": "DfE draft: KS1 computing",
+            "url": "https://nationalcurriculum.uk/subjects/computing/by-keystage/ks1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-use-digital-technology-creatively-to-generate-ideas-combine-23d40f13",
+      "subject": "computing",
+      "ks": "2",
+      "year": "",
+      "group": "Computing Key Stage 2 - Digital literacy",
+      "text": "use digital technology creatively to generate ideas, combine concepts and find information to solve problems",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Extended",
+        "notes": "Purposeful software use and information finding carry forward; combining ideas creatively is explicitly emphasised. Finding information does not itself specify search ranking.",
+        "refs": [
+          "contentdescriptor-select-combine-variety-software-internet",
+          "contentdescriptor-search-technologies-appreciate-results-selected"
+        ],
+        "readiness": "Plan a genuine design/problem-solving task with research, creative alternatives and reasoned tool selection.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 computing",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-computing-programmes-of-study/national-curriculum-in-england-computing-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE draft: KS2 computing",
+            "url": "https://nationalcurriculum.uk/subjects/computing/by-keystage/ks2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-use-technology-safely-respectfully-and-responsibly-44f3689b",
+      "subject": "computing",
+      "ks": "2",
+      "year": "",
+      "group": "Computing Key Stage 2 - Digital literacy",
+      "text": "use technology safely, respectfully and responsibly, recognising how online behaviour can affect others",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [
+        {
+          "id": "subcontentdescriptor-adopt-a-range-of-ways-to-keep-their-devices-and-the-content-d9e0b716",
+          "text": "adopt a range of ways to keep their devices and the content on them safe",
+          "status": "DraftStatutoryContent"
+        },
+        {
+          "id": "subcontentdescriptor-recognise-that-laws-exist-to-help-protect-digital-devices-9612bdeb",
+          "text": "recognise that laws exist to help protect digital devices and content",
+          "status": "DraftStatutoryContent"
+        },
+        {
+          "id": "subcontentdescriptor-recognise-the-benefits-and-risks-that-exist-when-using-873387d0",
+          "text": "recognise the benefits and risks that exist when using technology",
+          "status": "DraftStatutoryContent"
+        }
+      ],
+      "source": "data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Extended / partly retained",
+        "notes": "Safe/respectful/responsible behaviour continues, now with effects on others. Three statutory child outcomes explicitly address device/content protection, protective laws, risks/benefits. Reporting is illustrated in non-statutory examples; the existing explicit reporting requirement remains in force.",
+        "refs": [
+          "contentdescriptor-technology-acceptable-unacceptable-behaviour-identify"
+        ],
+        "readiness": "Review protective practices, risk scenarios, age-appropriate legal awareness and multiple ways to report concerns; retain current safeguarding teaching.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 computing",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-computing-programmes-of-study/national-curriculum-in-england-computing-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE draft: KS2 computing",
+            "url": "https://nationalcurriculum.uk/subjects/computing/by-keystage/ks2"
+          },
+          {
+            "label": "Draft safety/reporting examples",
+            "url": "https://nationalcurriculum.uk/subjects/computing/by-keystage/ks2/content-descriptor/use-technology-safely-respectfully-and-responsibly-44f3689b"
+          }
+        ]
+      }
+    }
+  ],
+  "old": [
+    {
+      "id": "contentdescriptor-algorithms-implemented-programs-digital-devices",
+      "subject": "computing",
+      "ks": "1",
+      "year": "",
+      "group": "Computing Key Stage 1 Computing",
+      "text": "Understand what algorithms are; how they are implemented as programs on digital devices; and that programs execute by following precise and unambiguous instructions.",
+      "source": "data/subjects/computing/computing-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Reorganised / partly retained",
+        "notes": "Algorithm/program understanding carries forward; making precision explicit is prominent at proposed KS2 (multi-step coding). Draft KS1 instruction practice and pattern recognition are supportive, but the current precise/unambiguous wording is not identically carried over.",
+        "refs": [
+          "contentdescriptor-listen-recall-and-follow-simple-instructions-to-complete-bdae21c9",
+          "contentdescriptor-understand-that-computer-programs-are-algorithms-written-in-de890f70",
+          "contentdescriptor-interact-with-digital-technology-using-associated-input-76c3c8fc",
+          "contentdescriptor-identify-patterns-in-algorithms-and-programs-52c36dce"
+        ],
+        "readiness": "Retain careful, unambiguous instruction activities in KS1.",
+        "authority": [
+          {
+            "label": "DfE current: KS1 computing",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-computing-programmes-of-study/national-curriculum-in-england-computing-programmes-of-study#key-stage-1"
+          },
+          {
+            "label": "DfE draft: KS1 computing",
+            "url": "https://nationalcurriculum.uk/subjects/computing/by-keystage/ks1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-create-and-debug-simple-programs",
+      "subject": "computing",
+      "ks": "1",
+      "year": "",
+      "group": "Computing Key Stage 1 Computing",
+      "text": "Create and debug simple programs.",
+      "source": "data/subjects/computing/computing-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Partly moved / not explicit",
+        "notes": "KS1 algorithm construction and program-controlled outputs support coding. Explicit program testing/debugging is named at proposed KS2; no equivalent explicit KS1 debugging descriptor was found. Do not infer abolition from the draft.",
+        "refs": [
+          "contentdescriptor-listen-recall-and-follow-simple-instructions-to-complete-bdae21c9",
+          "contentdescriptor-use-programs-to-control-on-screen-and-physical-outputs-d9f55139",
+          "contentdescriptor-evaluate-test-and-debug-simple-programs-against-their-8c1fff83"
+        ],
+        "readiness": "Keep KS1 create-and-debug lessons; flag this progression difference for review.",
+        "authority": [
+          {
+            "label": "DfE current: KS1 computing",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-computing-programmes-of-study/national-curriculum-in-england-computing-programmes-of-study#key-stage-1"
+          },
+          {
+            "label": "DfE draft: KS1 computing",
+            "url": "https://nationalcurriculum.uk/subjects/computing/by-keystage/ks1"
+          },
+          {
+            "label": "DfE current: KS2 computing",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-computing-programmes-of-study/national-curriculum-in-england-computing-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE draft: KS2 computing",
+            "url": "https://nationalcurriculum.uk/subjects/computing/by-keystage/ks2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-logical-reasoning-predict-behaviour-simple",
+      "subject": "computing",
+      "ks": "1",
+      "year": "",
+      "group": "Computing Key Stage 1 Computing",
+      "text": "Use logical reasoning to predict the behaviour of simple programs.",
+      "source": "data/subjects/computing/computing-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Partly moved / reorganised",
+        "notes": "Pattern recognition and instruction sequences support reasoning at KS1; explicit prediction and error improvement is named at proposed KS2, rather than separately at KS1.",
+        "refs": [
+          "contentdescriptor-identify-patterns-in-algorithms-and-programs-52c36dce",
+          "contentdescriptor-listen-recall-and-follow-simple-instructions-to-complete-bdae21c9",
+          "contentdescriptor-predict-what-algorithms-and-programs-do-identifying-errors-89742e65"
+        ],
+        "readiness": "Continue KS1 prediction, reasoning and testing while existing duty remains.",
+        "authority": [
+          {
+            "label": "DfE current: KS1 computing",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-computing-programmes-of-study/national-curriculum-in-england-computing-programmes-of-study#key-stage-1"
+          },
+          {
+            "label": "DfE draft: KS1 computing",
+            "url": "https://nationalcurriculum.uk/subjects/computing/by-keystage/ks1"
+          },
+          {
+            "label": "DfE current: KS2 computing",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-computing-programmes-of-study/national-curriculum-in-england-computing-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE draft: KS2 computing",
+            "url": "https://nationalcurriculum.uk/subjects/computing/by-keystage/ks2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-technology-create-organise-store-manipulate",
+      "subject": "computing",
+      "ks": "1",
+      "year": "",
+      "group": "Computing Key Stage 1 Computing",
+      "text": "Use technology purposefully to create, organise, store, manipulate and retrieve digital content.",
+      "source": "data/subjects/computing/computing-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Partly retained",
+        "notes": "Creation and storage are explicit at KS1; organising, manipulating and retrieving content are not individually named there. Editing and saving feature at KS2.",
+        "refs": [
+          "contentdescriptor-explore-different-ways-of-communicating-clearly-using-1e6e5eab",
+          "contentdescriptor-interact-with-digital-technology-using-associated-input-76c3c8fc",
+          "contentdescriptor-use-technology-to-store-and-create-simple-digital-artefacts-250e1bfb",
+          "contentdescriptor-use-familiar-digital-devices-creatively-safely-and-b2f809c3",
+          "contentdescriptor-use-appropriate-software-and-hardware-individually-and-in-197be5c9"
+        ],
+        "readiness": "Keep file-management and edit/retrieve practice in KS1; check progression into KS2.",
+        "authority": [
+          {
+            "label": "DfE current: KS1 computing",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-computing-programmes-of-study/national-curriculum-in-england-computing-programmes-of-study#key-stage-1"
+          },
+          {
+            "label": "DfE draft: KS1 computing",
+            "url": "https://nationalcurriculum.uk/subjects/computing/by-keystage/ks1"
+          },
+          {
+            "label": "DfE current: KS2 computing",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-computing-programmes-of-study/national-curriculum-in-england-computing-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE draft: KS2 computing",
+            "url": "https://nationalcurriculum.uk/subjects/computing/by-keystage/ks2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-common-information-technology-school",
+      "subject": "computing",
+      "ks": "1",
+      "year": "",
+      "group": "Computing Key Stage 1 Computing",
+      "text": "Recognise common uses of information technology beyond school.",
+      "source": "data/subjects/computing/computing-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Reorganised / retained",
+        "notes": "Common technology use is spread across device purposes, everyday consequences, communication and AI use. The draft no longer uses an identical beyond-school clause.",
+        "refs": [
+          "contentdescriptor-identify-common-uses-of-ai-technology-in-everyday-life-5571fc0d",
+          "contentdescriptor-identify-the-different-forms-digital-devices-take-for-f5eb5d76",
+          "contentdescriptor-describe-that-the-use-of-digital-technology-can-have-a8e48377",
+          "contentdescriptor-explore-different-ways-of-communicating-clearly-using-1e6e5eab"
+        ],
+        "readiness": "Use examples from outside school as well as in school; keep broad IT knowledge, not just AI.",
+        "authority": [
+          {
+            "label": "DfE current: KS1 computing",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-computing-programmes-of-study/national-curriculum-in-england-computing-programmes-of-study#key-stage-1"
+          },
+          {
+            "label": "DfE draft: KS1 computing",
+            "url": "https://nationalcurriculum.uk/subjects/computing/by-keystage/ks1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-technology-keeping-personal-information-private",
+      "subject": "computing",
+      "ks": "1",
+      "year": "",
+      "group": "Computing Key Stage 1 Computing",
+      "text": "Use technology safely and respectfully, keeping personal information private; identify where to go for help and support when they have concerns about content or contact on the internet or other online technologies.",
+      "source": "data/subjects/computing/computing-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Partly retained / changed emphasis",
+        "notes": "KS1 safe/respectful use is explicit; privacy and identifying help are not individually named in the proposed KS1 outcomes. KS2 includes value of personal data and safety, but this does not prove replacement for KS1 reporting. Current duty remains.",
+        "refs": [
+          "contentdescriptor-describe-that-the-use-of-digital-technology-can-have-a8e48377",
+          "contentdescriptor-recognise-that-digital-content-is-owned-by-the-person-who-5ca315ba",
+          "contentdescriptor-use-familiar-digital-devices-creatively-safely-and-b2f809c3",
+          "contentdescriptor-the-value-of-personal-information-and-its-use-by-third-1ac5c7f1",
+          "contentdescriptor-use-technology-safely-respectfully-and-responsibly-44f3689b"
+        ],
+        "readiness": "Retain privacy, trusted adults and reporting as explicit KS1 learning and coordinate with RSHE.",
+        "authority": [
+          {
+            "label": "DfE current: KS1 computing",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-computing-programmes-of-study/national-curriculum-in-england-computing-programmes-of-study#key-stage-1"
+          },
+          {
+            "label": "DfE draft: KS1 computing",
+            "url": "https://nationalcurriculum.uk/subjects/computing/by-keystage/ks1"
+          },
+          {
+            "label": "DfE current: KS2 computing",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-computing-programmes-of-study/national-curriculum-in-england-computing-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE draft: KS2 computing",
+            "url": "https://nationalcurriculum.uk/subjects/computing/by-keystage/ks2"
+          },
+          {
+            "label": "DfE statutory relationships and health education",
+            "url": "https://www.gov.uk/government/publications/relationships-education-relationships-and-sex-education-rse-and-health-education"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-design-write-debug-programs-accomplish",
+      "subject": "computing",
+      "ks": "2",
+      "year": "",
+      "group": "Computing Key Stage 2 Computing",
+      "text": "Design, write and debug programs that accomplish specific goals, including controlling or simulating physical systems; solve problems by decomposing them into smaller parts.",
+      "source": "data/subjects/computing/computing-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / reorganised",
+        "notes": "Designing programs for goals, decomposition and debugging are addressed across programming descriptors. Physical control is explicit at proposed KS1; the KS2 programming and input/process/output outcomes support systems work but do not repeat the whole current physical simulation clause.",
+        "refs": [
+          "contentdescriptor-create-multi-step-programs-by-converting-algorithms-into-184b7c48",
+          "contentdescriptor-evaluate-test-and-debug-simple-programs-against-their-8c1fff83",
+          "contentdescriptor-identify-everyday-multi-step-tasks-decomposing-them-into-444d5203",
+          "contentdescriptor-apply-the-input-process-output-model-to-describe-the-005475cf"
+        ],
+        "readiness": "Maintain real or simulated physical control projects and decomposition, with evaluation against a purpose.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 computing",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-computing-programmes-of-study/national-curriculum-in-england-computing-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE draft: KS2 computing",
+            "url": "https://nationalcurriculum.uk/subjects/computing/by-keystage/ks2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-sequence-selection-repetition-programs-variables",
+      "subject": "computing",
+      "ks": "2",
+      "year": "",
+      "group": "Computing Key Stage 2 Computing",
+      "text": "Use sequence, selection, and repetition in programs; work with variables and various forms of input and output.",
+      "source": "data/subjects/computing/computing-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / extended",
+        "notes": "Sequence, selection, repetition, variables and I/O carry forward through the parent and three statutory children; both count-led and condition-led loops are specified.",
+        "refs": [
+          "contentdescriptor-create-multi-step-programs-by-converting-algorithms-into-184b7c48"
+        ],
+        "readiness": "Check each programming construct is taught and practised; include both kinds of repetition.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 computing",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-computing-programmes-of-study/national-curriculum-in-england-computing-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE draft: KS2 computing",
+            "url": "https://nationalcurriculum.uk/subjects/computing/by-keystage/ks2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-logical-reasoning-explain-simple-algorithms",
+      "subject": "computing",
+      "ks": "2",
+      "year": "",
+      "group": "Computing Key Stage 2 Computing",
+      "text": "Use logical reasoning to explain how some simple algorithms work and to detect and correct errors in algorithms and programs.",
+      "source": "data/subjects/computing/computing-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / clarified",
+        "notes": "Predicting, detecting errors, suggesting improvements and testing programs are named; reasoning about how an algorithm works remains an important part of demonstrating competence.",
+        "refs": [
+          "contentdescriptor-evaluate-test-and-debug-simple-programs-against-their-8c1fff83",
+          "contentdescriptor-predict-what-algorithms-and-programs-do-identifying-errors-89742e65"
+        ],
+        "readiness": "Assess prediction with explanation, error correction and repeat testing.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 computing",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-computing-programmes-of-study/national-curriculum-in-england-computing-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE draft: KS2 computing",
+            "url": "https://nationalcurriculum.uk/subjects/computing/by-keystage/ks2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-computer-networks-internet-provide-multiple",
+      "subject": "computing",
+      "ks": "2",
+      "year": "",
+      "group": "Computing Key Stage 2 Computing",
+      "text": "Understand computer networks including the internet; how they can provide multiple services, such as the world wide web; and the opportunities they offer for communication and collaboration.",
+      "source": "data/subjects/computing/computing-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / reorganised",
+        "notes": "Local and global networks are explicit; the draft examples include online services and local file/printer sharing. Collaboration is separately addressed by sharing digital artefacts. The current distinction including web services is less specifically expressed.",
+        "refs": [
+          "contentdescriptor-understand-that-computers-can-be-connected-in-local-68ae03c4",
+          "contentdescriptor-use-appropriate-software-and-hardware-individually-and-in-197be5c9"
+        ],
+        "readiness": "Retain teaching about internet/web differences, services and communication as well as local/global structure.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 computing",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-computing-programmes-of-study/national-curriculum-in-england-computing-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE draft: KS2 computing",
+            "url": "https://nationalcurriculum.uk/subjects/computing/by-keystage/ks2"
+          },
+          {
+            "label": "Draft network examples",
+            "url": "https://nationalcurriculum.uk/subjects/computing/by-keystage/ks2/content-descriptor/understand-that-computers-can-be-connected-in-local-68ae03c4"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-search-technologies-appreciate-results-selected",
+      "subject": "computing",
+      "ks": "2",
+      "year": "",
+      "group": "Computing Key Stage 2 Computing",
+      "text": "Use search technologies effectively, appreciate how results are selected and ranked, and be discerning in evaluating digital content.",
+      "source": "data/subjects/computing/computing-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Partly retained / not explicit",
+        "notes": "Critical evaluation remains stronger in artefact and data strands; finding information is explicit. How search results are chosen and ordered is not a named draft KS2 outcome in the published stage list. This is a difference in explicit wording, not automatic removal of existing duty.",
+        "refs": [
+          "contentdescriptor-evaluate-digital-artefacts-created-by-themselves-and-others-6540269a",
+          "contentdescriptor-how-digital-artefacts-can-be-manipulated-to-mislead-and-the-d623030b",
+          "contentdescriptor-use-digital-data-to-help-check-claims-and-inform-familiar-e9fcf314",
+          "contentdescriptor-use-digital-technology-creatively-to-generate-ideas-combine-23d40f13"
+        ],
+        "readiness": "Keep practical search, result ranking, source checks and evaluation in KS2.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 computing",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-computing-programmes-of-study/national-curriculum-in-england-computing-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE draft: KS2 computing",
+            "url": "https://nationalcurriculum.uk/subjects/computing/by-keystage/ks2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-select-combine-variety-software-internet",
+      "subject": "computing",
+      "ks": "2",
+      "year": "",
+      "group": "Computing Key Stage 2 Computing",
+      "text": "Select, use and combine a variety of software (including internet services) on a range of digital devices to design and create a range of programs, systems and content that accomplish given goals, including collecting, analysing, evaluating and presenting data and information.",
+      "source": "data/subjects/computing/computing-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / extended",
+        "notes": "The broad technology creation/data clause is distributed among creative artefacts, programming and data analysis; spreadsheet operations and presentation are more specific.",
+        "refs": [
+          "contentdescriptor-create-multi-step-programs-by-converting-algorithms-into-184b7c48",
+          "contentdescriptor-apply-knowledge-of-how-to-use-features-in-familiar-software-865c9f11",
+          "contentdescriptor-evaluate-digital-artefacts-created-by-themselves-and-others-6540269a",
+          "contentdescriptor-use-appropriate-software-and-hardware-individually-and-in-197be5c9",
+          "contentdescriptor-collect-data-and-store-analyse-and-present-it-using-a-6f045fb4",
+          "contentdescriptor-understand-why-digital-data-needs-to-be-high-quality-and-9f9f95e9",
+          "contentdescriptor-use-digital-data-to-help-check-claims-and-inform-familiar-e9fcf314",
+          "contentdescriptor-use-digital-technology-creatively-to-generate-ideas-combine-23d40f13"
+        ],
+        "readiness": "Check breadth of devices/apps, programming, systems, collaboration and purposeful data work; do not reduce provision to spreadsheets.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 computing",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-computing-programmes-of-study/national-curriculum-in-england-computing-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE draft: KS2 computing",
+            "url": "https://nationalcurriculum.uk/subjects/computing/by-keystage/ks2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-technology-acceptable-unacceptable-behaviour-identify",
+      "subject": "computing",
+      "ks": "2",
+      "year": "",
+      "group": "Computing Key Stage 2 Computing",
+      "text": "Use technology safely, respectfully and responsibly; recognise acceptable/unacceptable behaviour; identify a range of ways to report concerns about content and contact.",
+      "source": "data/subjects/computing/computing-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / partly guidance",
+        "notes": "Safety, respect, responsibility and effects on others remain explicit; device protection, laws and benefits/risks add specificity. School-policy reporting appears in non-statutory examples, not as a separately named statutory reporting clause.",
+        "refs": [
+          "contentdescriptor-make-choices-about-when-and-when-not-to-use-digital-032e3811",
+          "contentdescriptor-the-value-of-personal-information-and-its-use-by-third-1ac5c7f1",
+          "contentdescriptor-use-technology-safely-respectfully-and-responsibly-44f3689b"
+        ],
+        "readiness": "Maintain multiple reporting routes and acceptable/unacceptable behaviour scenarios in line with current safeguarding requirements.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 computing",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-computing-programmes-of-study/national-curriculum-in-england-computing-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE draft: KS2 computing",
+            "url": "https://nationalcurriculum.uk/subjects/computing/by-keystage/ks2"
+          },
+          {
+            "label": "Draft safety/reporting examples",
+            "url": "https://nationalcurriculum.uk/subjects/computing/by-keystage/ks2/content-descriptor/use-technology-safely-respectfully-and-responsibly-44f3689b"
+          }
+        ]
+      }
+    }
+  ],
+  "practice": [],
+  "audit": {
+    "date": "2026-12-24",
+    "draftRows": 41,
+    "childDescriptors": 15,
+    "currentClauses": 13,
+    "notes": "Computing audit, 24 December 2026: all 41 pinned draft parent descriptors and 15 statutory child descriptors reviewed against the 13 current statutory KS1/KS2 content clauses, in both directions. Readiness prompts are examples for schools to investigate, not findings. A missing explicit descriptor does not abolish the current duty; consult linked official guidance and the final programme."
+  }
+}
