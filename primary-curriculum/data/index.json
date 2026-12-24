@@ -24,10 +24,11 @@
     "name": "Computing",
     "oldURL": "https://www.gov.uk/government/publications/national-curriculum-in-england-computing-programmes-of-study",
     "draftURL": "https://nationalcurriculum.uk/subjects/computing/by-keystage/overview",
-    "summary": "More explicit digital literacy, AI at both primary key stages and data analysis at KS2.",
+    "summary": "Explicit AI literacy at both key stages, hardware and software, and KS2 spreadsheets. Some current KS1 debugging/reporting and KS2 search-ranking outcomes are less explicit in the proposed stage lists.",
     "rows": 41,
-    "reviewed": 22,
-    "oldRows": 13
+    "reviewed": 41,
+    "oldRows": 13,
+    "auditedCurrent": 13
   },
   {
     "id": "design-and-technology",
