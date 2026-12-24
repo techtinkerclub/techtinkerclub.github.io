@@ -287,3 +287,12 @@ for (let chapter of [1,2])for(let spec of mathVM.specs){
  }
 }
 console.log('Four original Studio maths types in both chapters: 1,024 fresh unique visits, validation, old repair invariance, separate save and offline assets: PASS');
+
+// Cable multiplicity must remain readable at CSS-pixel scale, in both axes
+// and in the isolated practice example. 3 px traces with an 8 px clear gap.
+assert(html.includes('.repair-link.h.double::before{top:-7px}.repair-link.h.double::after{top:4px}'));
+assert(html.includes('.repair-link.v.double::before{left:-7px}.repair-link.v.double::after{left:4px}'));
+assert(html.includes('.repair-demo-link.count-2::before{top:0}.repair-demo-link.count-2::after{top:11px}'));
+assert(!html.includes('border-top:6px double #eac681')&&!html.includes('border-left:6px double #eac681'));
+assert(game.includes("(v[i]===2?'Two cables':'One cable')"));
+console.log('Hashi double trace spacing: 8 CSS px separation on both axes and practice panel; original coordinates/logic unchanged: PASS');
