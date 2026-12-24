@@ -226,3 +226,20 @@ for (const q of [...ids,...secondIds].map(id=>all.get(id)).filter(q=>q.type==='d
  assert(patchVM.usablePatchOrder(fallback,q.correctMatches));
 }
 console.log('Matching socket shuffle: 512 draws, fallback, no answer-majority alignment: PASS');
+
+// Mobile arcade controls: dead zone, horizontal-only steering, four-way cardinal
+// mapping, drag/change/release and pointer cancellation. Preserve engine rules.
+const joystickEvents=[];
+const joystickElem=(tag,text,cls)=>({tag,textContent:text,className:cls,children:[],style:{},classList:{add(){},remove(){}},append(...x){this.children.push(...x)},getBoundingClientRect(){return {left:0,top:0,width:120,height:120}},setAttribute(){},setPointerCapture(){}});
+const joyVM={elem:joystickElem};vm.createContext(joyVM);
+vm.runInContext(game.slice(game.indexOf('function thumbDirection('),game.indexOf('function playBay(')),joyVM);
+for(const [x,y,h,expected] of [[0,0,false,[0,0]],[8,2,false,[0,0]],[48,4,false,[1,0]],[-48,40,false,[-1,0]],[6,-45,false,[0,-1]],[6,45,false,[0,1]],[0,45,true,[0,0]],[-48,45,true,[-1,0]]])
+ assert.deepEqual(plain(joyVM.thumbDirection(x,y,60,h)),expected);
+let joy=joyVM.thumbStick(false,(x,y)=>joystickEvents.push([x,y]));
+const event=(x,y,pointerId=1)=>({clientX:x,clientY:y,pointerId,preventDefault(){}});
+joy.root.onpointerdown(event(60,60));joy.root.onpointermove(event(115,62));joy.root.onpointermove(event(61,4));joy.root.onpointercancel(event(61,4));joy.root.onpointermove(event(110,60));
+assert.deepEqual(joystickEvents,[[0,0],[1,0],[0,-1],[0,0]]);
+for(let m=0;m<6;m++){assert(!joyVM.arcadeRepeat(m,1));assert.equal(joyVM.arcadeRepeat(m,6),[0,2,3,5].includes(m))}
+assert(html.includes('id="expeditions"')&&html.includes('id="steer-toggle"')&&html.includes('@media(pointer:coarse)')&&html.includes('.controls.manual .dpad'));
+assert(game.includes("if(!o){openExpeditions();return}")&&game.includes("button('Explore wings & arcades',openExpeditions)"));
+console.log('Arcade thumbstick dead zone, pointer capture/cancel, six mode repeat policies and touch controls: PASS');
