@@ -16,7 +16,7 @@ assert(html.includes('.story-frame img:only-child')&&html.includes('aspect-ratio
 const routeSource=game.slice(game.indexOf('const ROUTES='),game.indexOf('const colors=',game.indexOf('const ROUTES=')));const logic={IS_PROCESSOR:false};vm.createContext(logic);vm.runInContext(routeSource+'this.ROUTES=ROUTES;this.evalRoute=evaluateRoute;',logic);
 for(const d of Object.values(logic.ROUTES)){assert(!logic.evalRoute(d,d.scramble).pass);assert(logic.evalRoute(d,d.masks.map(()=>0)).pass)}
 // Dungeon integrity: independently enumerate 4×4 Latin grids and prove each logical puzzle has one solution.
-const dp=JSON.parse(game.match(/const DUNGEON_PUZZLES=(.+?);\nconst DUNGEONS/)[1]),perms=[];
+const dp=JSON.parse(game.match(/const DUNGEON_PUZZLES=(.+?);\nconst FINALE_LOGIC_POOLS/)[1]),perms=[];
 function perm(a=[],left=[1,2,3,4]){if(!left.length){perms.push(a);return}for(const v of left)perm([...a,v],left.filter(x=>x!==v))}perm();
 function unique(p){let answers=[];function visit(rows){if(rows.length===4){let ok=p.engineId==='futoshiki'?p.hSigns.every((row,r)=>row.every((s,c)=>!s||(s==='<'?rows[r][c]<rows[r][c+1]:rows[r][c]>rows[r][c+1])))&&p.vSigns.every((row,r)=>row.every((s,c)=>!s||(s==='^'?rows[r][c]<rows[r+1][c]:rows[r][c]>rows[r+1][c]))):p.cages.every(c=>c.cells.reduce((sum,[r,x])=>sum+rows[r][x],0)===c.target);if(ok)answers.push(rows);return}let r=rows.length;for(let a of perms)if(a.every((n,c)=>(!p.displayGrid[r][c]||p.displayGrid[r][c]===n)&&!rows.some(row=>row[c]===n)))visit([...rows,a])}visit([]);assert.equal(answers.length,1);assert.deepEqual(answers[0],p.solutionGrid)}
 for(const p of Object.values(dp))unique(p);
@@ -49,7 +49,7 @@ console.log('PWA immutable build assets, old-worker bypass, scoped offline cache
 assert.deepEqual([...ids].sort(),['w1-q1','w1-q10','w1-q2','w1-q5','w1-q6','w1-q7','w1-q9']);
 const groups=vm.runInNewContext('('+game.match(/const GROUPS=(.+?),QMAP=/)[1]+')');
 assert.deepEqual(Object.values(groups).flat().sort(),[...ids].sort());
-assert.equal(cfg.rooms.length,21);assert.equal(cfg.bots.length,5);
+assert.equal(cfg.rooms.length,23);assert.equal(cfg.bots.length,5);
 assert.ok(html.includes('id="playfield"')&&html.includes('id="guide"')&&html.includes('safe-area-inset-bottom'));
 assert.ok(game.includes('ttc-lostsignal-chapter1-expanded-v2')&&game.includes('ttc-lost-signal-art-v1'));
 // New repair interface uses the original upstream engine bundle (not legacy toy routes).
@@ -158,7 +158,7 @@ assert.deepEqual(Object.values(secondGroups).flat(),secondIds);assert.equal(seco
 for(let id of secondIds){assert(all.has(id));assert(!game.includes(all.get(id).question))}
 const processorArtFile=game.match(/fetch\('\.\/(processor-art-[a-f0-9]{12}\.json)'\)/)[1];assert.equal(processorArtFile,'processor-art-'+hash(processorArtFile)+'.json');
 assert(cacheContent.has(new URL(processorArtFile,scope).href));assert.equal(await request(scope+processorArtFile),'cached:'+scope+processorArtFile);const processorBackground=Buffer.from(JSON.parse(read(processorArtFile)).background.split(',')[1],'base64');assert.equal(processorBackground.readUInt32BE(16),32*32);assert.equal(processorBackground.readUInt32BE(20),25*32);
-assert.equal(chapter2.rooms.length,21);assert.equal(chapter2.bots.length,5);assert.equal(chapter2.cols,cfg.cols);assert.equal(chapter2.rows,cfg.rows);
+assert.equal(chapter2.rooms.length,23);assert.equal(chapter2.bots.length,5);assert.equal(chapter2.cols,cfg.cols);assert.equal(chapter2.rows,cfg.rows);
 assert.notDeepEqual(chapter2.rooms.slice(0,9),cfg.rooms.slice(0,9));assert.deepEqual(chapter2.objects.filter(o=>o.x>=32),cfg.objects.filter(o=>o.x>=32));
 const objects2=new Map(chapter2.objects.filter(o=>o.id).map(o=>[o.id,o])),blocked2=new Set();
 for(const o of chapter2.objects)for(let x=o.x;x<o.x+o.w;x++)for(let y=o.y;y<o.y+o.h;y++){let k=x+','+y;assert(Object.hasOwn(chapter2.floors,k));if(o.id!=='cache'&&!o.pickup){assert(!blocked2.has(k),'overlapping objects: '+k);blocked2.add(k)}}
@@ -298,7 +298,7 @@ assert(game.includes("(v[i]===2?'Two cables':'One cable')"));
 console.log('Hashi double trace spacing: 8 CSS px separation on both axes and practice panel; original coordinates/logic unchanged: PASS');
 
 // Stock Control should require sums rather than one missing digit per line.
-const stockPools=JSON.parse(game.match(/const CAGE_VARIANTS=(.+?);\nfunction dungeonPuzzle/)[1]);
+const stockPools=JSON.parse(game.match(/const CAGE_VARIANTS=(.+?);\nconst PROCESSOR_ARCHIVE_POOL/)[1]);
 let stockCount=0;
 for(let ch=0;ch<2;ch++){
  assert.equal(stockPools[ch].length,12);assert.equal(new Set(stockPools[ch].map(p=>p.seed)).size,12);
@@ -315,3 +315,56 @@ for(let ch=0;ch<2;ch++){
  }
 }
 console.log('Stock Control: '+stockCount+' original 99 Studio profiles, totals essential, unique and deduction-solvable without branching: PASS');
+
+// Transfer chambers are physically separate, both gates are indispensable,
+// and the exit is unreachable until a chosen additional signal is verified.
+for(let [config,reach,objects] of [[cfg,closed=>reachable(cfg.start,closed),obj],[chapter2,reach2,objects2]]){
+ assert.equal(config.rows,36);assert(config.rooms.some(r=>r.id==='finale'));
+ const shut=reach(['finalEntryGate','finalDoor']),inside=reach(['finalDoor']),ready=reach([]);
+ assert(nearSet(shut,objects.get('finalEntry'))&&!nearSet(shut,objects.get('finalLogic'))&&!nearSet(shut,objects.get('finalMath'))&&!nearSet(shut,objects.get('exit')));
+ for(let id of ['finalHardware','finalCode','finalLogic','finalMath'])assert(nearSet(inside,objects.get(id)));
+ assert(!nearSet(inside,objects.get('exit'))&&nearSet(ready,objects.get('exit')));
+}
+const finalePools=JSON.parse(game.match(/const FINALE_LOGIC_POOLS=(.+?);\nconst FINALE_MATH_SPEC/)[1]);
+for(let pool of finalePools){
+ assert.equal(pool.length,12);
+ for(let p of pool){unique(p);assert(N.validate(p).ok);let audit=N.DEDUCTION.audit(p);assert(audit.solved&&!audit.indirectEliminations);assert(p.displayGrid.flat().filter(Boolean).length<=6)}
+}
+for(let ch of [1,2]){
+ const spec={id:'finalMath',engine:ch===1?'numbertrail':'functionmachine'};
+ // Same generator and validation path is exercised in the math runtime suite.
+ assert(game.includes("final?2:chapterNo"));assert(game.includes("FINAL"));assert(game.includes('state.complete||finalReady()&&finalCount()>=3'));
+}
+console.log('Transfer chamber: two physical gates, four reachable terminals, 24 unique no-guess logic profiles, prior achievements and legacy completion preserved: PASS');
+
+// Processor Core must not regress to easier optional puzzles.
+const archiveProfiles=JSON.parse(game.match(/const PROCESSOR_ARCHIVE_POOL=(.+?);\nconst PROCESSOR_SCANNER_POOL/)[1]);
+const scannerProfiles=JSON.parse(game.match(/const PROCESSOR_SCANNER_POOL=(.+?);\nfunction scannerPuzzle/)[1]);
+assert.equal(archiveProfiles.length,12);assert.equal(scannerProfiles.length,12);
+const lsig=p=>JSON.stringify([p.displayGrid,p.hSigns,p.vSigns]);
+assert(archiveProfiles.every(p=>!finalePools[1].some(q=>lsig(q)===lsig(p))));
+for(let p of archiveProfiles){
+ unique(p);assert(N.validate(p).ok&&N.DEDUCTION.audit(p).solved);assert(p.displayGrid.flat().filter(Boolean).length<=4);
+ let withoutSigns=0;function latin(rows=[]){if(rows.length===4){withoutSigns++;return}let r=rows.length;for(let a of perms)if(a.every((n,c)=>(!p.displayGrid[r][c]||p.displayGrid[r][c]===n)&&!rows.some(row=>row[c]===n)))latin([...rows,a])}latin();assert(withoutSigns>=4)
+}
+for(let p of scannerProfiles){assert(N.validate(p).ok);let a=N.DEDUCTION.audit(p);assert(a.solved&&!a.indirectEliminations&&a.passes>=3);assert([...p.rowClues,...p.colClues].filter(c=>c.length>=2).length>=4)}
+assert(game.includes('function storyDialogue(lines)')&&game.includes("['You'")&&game.includes("['Rover'")&&html.includes('.player-turn .speech-bubble'));
+console.log('Processor optional difficulty: 12 new distinct inequality puzzles and 12 multirun picture puzzles; original engines, no-guess, distinct from finale; story portrait styling: PASS');
+
+const finalModel=game.slice(game.indexOf('const FINALE_LOGIC_POOLS='),game.indexOf('const DUNGEONS='));
+for(let chapter of [1,2]){
+ const box={IS_PROCESSOR:chapter===2,coreCount:()=>box.count,count:12};vm.createContext(box);vm.runInContext(finalModel+';this.spec=FINALE_MATH_SPEC;',box);
+ for(let complete of [false,true])for(let count of [12,13])for(let logic of [false,true])for(let won of [false,true]){
+  box.count=count;box.state={complete,finale:box.restoreFinale({logic,math:{won}},19)};
+  assert.equal(box.finalReady(),complete||count===13);
+  assert.equal(box.finalDoorOpen(),complete||(count===13&&(logic||won)));
+  assert.equal(box.finalBonus(),logic&&won?25:0);
+ }
+ // Real generator route used by the chapter's maths terminal: distinct visits even after success.
+ for(let seed=1;seed<=16;seed++){let rec={seen:[],won:false};
+  for(let visit=0;visit<4;visit++){
+   let p=mathVM.nextMathPuzzle(box.spec,2,seed,rec);assert(mathVM.mathValid(box.spec,p,2));assert(mathVM.mathPassed(p,mathVM.mathTargetValues(p)));assert(!mathVM.mathPassed(p,mathVM.mathTargetValues(p).map(()=>'')));assert.equal(new Set(rec.seen).size,visit+1)
+  }
+ }
+}
+console.log('Transfer state truth table: both choices, no early exit, legacy completion, one-time bonus and 128 fresh maths visits: PASS');
