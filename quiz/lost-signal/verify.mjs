@@ -243,3 +243,25 @@ for(let m=0;m<6;m++){assert(!joyVM.arcadeRepeat(m,1));assert.equal(joyVM.arcadeR
 assert(html.includes('id="expeditions"')&&html.includes('id="steer-toggle"')&&html.includes('@media(pointer:coarse)')&&html.includes('.controls.manual .dpad'));
 assert(game.includes("if(!o){openExpeditions();return}")&&game.includes("button('Explore wings & arcades',openExpeditions)"));
 console.log('Arcade thumbstick dead zone, pointer capture/cancel, six mode repeat policies and touch controls: PASS');
+
+// Field checks: existing fixture geometry, disjoint topic pools, reproducible
+// two-question draws, and persisted selections (including old-save migration).
+const fieldProfiles=JSON.parse(game.match(/const FIELD_PROFILES=(.+?);/)[1]);
+for(const chapter of [1,2]){
+ const specs=fieldProfiles[chapter],board=chapter===1?cfg:chapter2,main=new Set(chapter===1?ids:secondIds),allField=new Set();
+ assert.equal(specs.length,chapter===1?2:3);
+ for(const s of specs){
+  assert(board.objects.some(o=>o.x===s.x&&o.y===s.y&&!o.id),s.id);
+  assert(s.pool.length>=2);for(const id of s.pool){assert(all.has(id)&&!main.has(id)&&!allField.has(id),id);allField.add(id);assert(['multiple-choice','drag-drop'].includes(all.get(id).type))}
+ }
+ const fieldVM={FIELD_STATIONS:specs,MAIN_QUESTION_IDS:main,QMAP:Object.fromEntries(all)};
+ vm.createContext(fieldVM);vm.runInContext(game.slice(game.indexOf('function fieldPool('),game.indexOf('function fieldRecord(')),fieldVM);
+ for(let seed=1;seed<=64;seed++){
+  const r=plain(fieldVM.restoreField(null,seed));assert.deepEqual(plain(fieldVM.restoreField(null,seed)),r);
+  for(let s of specs){assert.equal(new Set(r[s.id].ids).size,2);assert(r[s.id].ids.every(i=>s.pool.includes(i)));r[s.id].answered=[r[s.id].ids[0],r[s.id].ids[0],'bad-id']}
+  const restored=plain(fieldVM.restoreField(r,seed+1));
+  for(let s of specs){assert.deepEqual(restored[s.id].ids,r[s.id].ids);assert.deepEqual(restored[s.id].answered,[r[s.id].ids[0]])}
+ }
+}
+assert(game.includes("if(o.field)return openFieldCheck(id)")&&game.includes("s.field=restoreField(v.field,s.arc.seed)")&&game.includes("function xp(){return fieldXP()+"));
+console.log('Optional field checks: canonical-only, disjoint chapter pools, 128 reproducible plans, old-save migration, preserved selections: PASS');
