@@ -296,3 +296,22 @@ assert(html.includes('.repair-demo-link.count-2::before{top:0}.repair-demo-link.
 assert(!html.includes('border-top:6px double #eac681')&&!html.includes('border-left:6px double #eac681'));
 assert(game.includes("(v[i]===2?'Two cables':'One cable')"));
 console.log('Hashi double trace spacing: 8 CSS px separation on both axes and practice panel; original coordinates/logic unchanged: PASS');
+
+// Stock Control should require sums rather than one missing digit per line.
+const stockPools=JSON.parse(game.match(/const CAGE_VARIANTS=(.+?);\nfunction dungeonPuzzle/)[1]);
+let stockCount=0;
+for(let ch=0;ch<2;ch++){
+ assert.equal(stockPools[ch].length,12);assert.equal(new Set(stockPools[ch].map(p=>p.seed)).size,12);
+ for(let p of stockPools[ch]){
+  const givens=p.displayGrid.flat().filter(Boolean).length;
+  assert(ch===0?givens>=3&&givens<=4:givens>=1&&givens<=2);
+  assert(p.cages.some(c=>c.cells.length===3));
+  for(let i=0;i<4;i++){assert(p.displayGrid[i].filter(Boolean).length<=2);assert(p.displayGrid.filter(r=>r[i]).length<=2)}
+  let withoutSums=0;
+  function latin(rows=[]){if(rows.length===4){withoutSums++;return}let r=rows.length;for(let a of perms)if(a.every((n,c)=>(!p.displayGrid[r][c]||p.displayGrid[r][c]===n)&&!rows.some(row=>row[c]===n)))latin([...rows,a])}
+  latin();assert(withoutSums>=4);unique(p);assert(N.validate(p).ok);let audit=N.DEDUCTION.audit(p);assert(audit.solved&&audit.indirectEliminations===0&&audit.passes>=3);
+  let upstream=N.generate('arithmeticcages',{yearGroups:[5,6],engineSettings:{arithmeticcages:{difficulty:'standard',gridSize:'4',operations:'add',cageSize:'larger'}}},p.seed);
+  assert.deepEqual(plain(upstream.cages),p.cages);assert.deepEqual(plain(upstream.solutionGrid),p.solutionGrid);stockCount++
+ }
+}
+console.log('Stock Control: '+stockCount+' original 99 Studio profiles, totals essential, unique and deduction-solvable without branching: PASS');
