@@ -188,3 +188,41 @@ assert(game.includes("stamps.delete('processor:deck:dungeon')"));
 assert(game.includes("c.restore();drawJoinedCorners(c,CFG.rooms,k)"));
 assert(game.includes('siliconPalette')&&game.includes('lithographic')&&game.includes('Broad 3x3 tile panels'));
 console.log('Independent Processor Core substrate, silicon equipment, bus gates and matching junction contract: PASS');
+
+// One shared return control per modal. A completed panel may change its action,
+// but another panel must always reset both the label and close handler.
+const modalNodes=Object.fromEntries(['dialog','close','modalTitle','content','feedback','shade'].map(id=>[id,{hidden:false,disabled:false,textContent:'',replaceChildren(){},focus(){}}]));
+const modalEvents=[];
+const modalVM={$:id=>modalNodes[id],alertZone:null,guideShield:false,guideHold:false,route:[],queued:null,held:null,panel:null,busy:false,state:{intro:true},refresh(){},stopArc(){},canvas:{focus(){}},ping:m=>modalEvents.push(m)};
+vm.createContext(modalVM);
+vm.runInContext(game.slice(game.indexOf('function returnAction('),game.indexOf('function speaker(')),modalVM);
+modalVM.openPanel('quiz','EXECUTION DIAGNOSTIC');
+assert.equal(modalNodes.close.textContent,'Return to world');assert.equal(modalNodes.close.hidden,false);
+modalVM.returnAction('Return to world',()=>modalVM.finish('Diagnostic complete'));
+modalNodes.close.onclick();assert.equal(modalVM.panel,null);assert.deepEqual(modalEvents,['Diagnostic complete']);
+modalVM.openPanel('journal','FIELD JOURNAL');modalNodes.close.onclick();
+assert.equal(modalVM.panel,null);assert.deepEqual(modalEvents,['Diagnostic complete'],'stale success callback on next panel');
+modalVM.openPanel('intro','INCOMING TRANSMISSION',true);assert.equal(modalNodes.close.hidden,true);
+modalVM.openPanel('reset','RESTART CHAPTER?');modalVM.returnAction('Keep playing');
+assert.equal(modalNodes.close.hidden,false);assert.equal(modalNodes.close.textContent,'Keep playing');modalNodes.close.onclick();assert.equal(modalVM.panel,null);
+assert(!game.includes("button('Return to world'")&&!game.includes('Back to map'),'duplicate return button must not be added to content');
+assert.equal((game.match(/returnAction\('Return to world',\(\)=>finish\('Diagnostic/g)||[]).length,2);
+console.log('One modal return action, diagnostic success callback, label/handler reset and mandatory panel protection: PASS');
+
+// Matching sockets must never present an answer-majority in straight rows.
+const patchVM={};vm.createContext(patchVM);
+vm.runInContext(game.slice(game.indexOf('function usablePatchOrder('),game.indexOf('function patchPanel(')),patchVM);
+for (const q of [...ids,...secondIds].map(id=>all.get(id)).filter(q=>q.type==='drag-drop')){
+ assert.equal(new Set(q.correctMatches).size,q.terms.length);
+ assert.equal(patchVM.usablePatchOrder(q.correctMatches,q.correctMatches),false);
+ let seed=1317,variants=new Set();
+ for(let n=0;n<256;n++){
+  const order=patchVM.shuffledPatchOrder(q.correctMatches,()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296));
+  assert(patchVM.usablePatchOrder(order,q.correctMatches));assert(order.filter((v,i)=>v===q.correctMatches[i]).length<=1);
+  variants.add(order.join(','));
+ }
+ assert(variants.size>1,'matching layout must remain random');
+ const fallback=patchVM.shuffledPatchOrder(q.correctMatches,()=>0.999999);
+ assert(patchVM.usablePatchOrder(fallback,q.correctMatches));
+}
+console.log('Matching socket shuffle: 512 draws, fallback, no answer-majority alignment: PASS');
