@@ -76,10 +76,11 @@
     "name": "History",
     "oldURL": "https://www.gov.uk/government/publications/national-curriculum-in-england-history-programmes-of-study",
     "draftURL": "https://nationalcurriculum.uk/subjects/history/by-keystage/overview",
-    "summary": "KS2 content reorganised from nine headings into five; local history and disciplinary reasoning made more explicit.",
+    "summary": "KS2 has five substantive headings rather than nine: two early city civilisations, linked migration and settlement, wider empires including Christianity and Islam, and a pre/post-11th-century theme. Disciplinary outcomes more explicit; local history embedded, not a separate KS2 study. The separate non-European contrast choice is less explicit.",
     "rows": 17,
-    "reviewed": 3,
-    "oldRows": 13
+    "reviewed": 17,
+    "oldRows": 13,
+    "auditedCurrent": 13
   },
   {
     "id": "languages",
