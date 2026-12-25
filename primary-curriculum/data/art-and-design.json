@@ -1,1 +1,899 @@
-{"draft":[{"id":"contentdescriptor-discuss-where-and-why-works-of-art-craft-and-design-are-made-98456fb0","subject":"art-and-design","ks":"1","year":"","group":"Art and design Key Stage 1 - Appreciation and analysis","text":"discuss where and why works of art, craft and design are made","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/art-and-design/art-and-design-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-engage-with-the-work-of-a-broad-range-of-artists-38a85381","subject":"art-and-design","ks":"1","year":"","group":"Art and design Key Stage 1 - Appreciation and analysis","text":"engage with the work of a broad range of artists, craftspeople and designers from the past and present, reflecting global and local histories of art, craft and design; and make connections to their own experiences:","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[{"id":"subcontentdescriptor-discussing-what-they-can-see-and-sense-dccd4fb0","text":"discussing what they can see and sense","status":"DraftStatutoryContent"},{"id":"subcontentdescriptor-practically-exploring-how-the-work-might-have-been-made-fc11a946","text":"practically exploring how the work might have been made","status":"DraftStatutoryContent"}],"source":"data/natcurric-2028/subjects/art-and-design/art-and-design-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-record-ideas-and-experiences-by-e83236d5","subject":"art-and-design","ks":"1","year":"","group":"Art and design Key Stage 1 - Developing ideas","text":"record ideas and experiences by:","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[{"id":"subcontentdescriptor-gathering-and-collating-images-and-objects-that-interest-or-f9ca269f","text":"gathering and collating images and objects that interest or inspire them","status":"DraftStatutoryContent"},{"id":"subcontentdescriptor-noticing-detail-describing-features-and-working-from-life-11829b2d","text":"noticing detail, describing features and working from life and other sources","status":"DraftStatutoryContent"},{"id":"subcontentdescriptor-using-drawing-for-different-purposes-06dd53f1","text":"using drawing for different purposes","status":"DraftStatutoryContent"},{"id":"subcontentdescriptor-using-sketchbooks-18c3ae40","text":"using sketchbooks","status":"DraftStatutoryContent"}],"source":"data/natcurric-2028/subjects/art-and-design/art-and-design-knowledge-taxonomy.ttl","review":{"type":"Expanded at KS1","notes":"Sketchbooks are explicitly required at KS2 now; the proposed flexible KS1 requirement extends this practice to younger pupils.","refs":["contentdescriptor-create-sketch-books-record-observations"]}},{"id":"contentdescriptor-explore-a-range-of-techniques-and-processes-including-but-1b4d1160","subject":"art-and-design","ks":"1","year":"","group":"Art and design Key Stage 1 - Making creative work","text":"explore a range of techniques and processes including, but not limited to, those used in drawing, painting and sculpture by:","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[{"id":"subcontentdescriptor-drawing-and-mark-making-e1501d53","text":"drawing and mark-making","status":"DraftStatutoryContent"},{"id":"subcontentdescriptor-manipulating-shaping-constructing-and-joining-materials-e8d1c168","text":"manipulating, shaping, constructing and joining materials","status":"DraftStatutoryContent"},{"id":"subcontentdescriptor-using-a-range-of-tools-5f2961d0","text":"using a range of tools","status":"DraftStatutoryContent"},{"id":"subcontentdescriptor-using-colour-and-colour-mixing-c0220fc7","text":"using colour and colour-mixing","status":"DraftStatutoryContent"}],"source":"data/natcurric-2028/subjects/art-and-design/art-and-design-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-explore-and-handle-a-range-of-2d-and-3d-materials-2d756bbc","subject":"art-and-design","ks":"1","year":"","group":"Art and design Key Stage 1 - Making creative work","text":"explore and handle a range of 2D and 3D materials, responding to how these behave","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/art-and-design/art-and-design-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-make-their-own-creative-work-and-share-their-ideas-c454fb86","subject":"art-and-design","ks":"1","year":"","group":"Art and design Key Stage 1 - Making creative work","text":"make their own creative work and share their ideas, experiences and imagination by:","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[{"id":"subcontentdescriptor-explaining-and-adapting-their-creative-choices-35999e09","text":"explaining and adapting their creative choices","status":"DraftStatutoryContent"},{"id":"subcontentdescriptor-selecting-and-applying-materials-tools-techniques-and-efd0d8fd","text":"selecting and applying materials, tools, techniques and processes","status":"DraftStatutoryContent"},{"id":"subcontentdescriptor-sharing-their-work-with-others-e36917fe","text":"sharing their work with others","status":"DraftStatutoryContent"}],"source":"data/natcurric-2028/subjects/art-and-design/art-and-design-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-consider-purpose-audience-and-context-and-how-these-impact-b1d59741","subject":"art-and-design","ks":"2","year":"","group":"Art and design Key Stage 2 - Appreciation and analysis","text":"consider purpose, audience, and context, and how these impact creative choices","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/art-and-design/art-and-design-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-engage-with-and-analyse-the-work-and-practices-of-a-broad-262e80fd","subject":"art-and-design","ks":"2","year":"","group":"Art and design Key Stage 2 - Appreciation and analysis","text":"engage with, and analyse, the work and practices of a broad range of artists, craftspeople and designers from the past and present, reflecting global and local histories of art, craft and design; making connections to their own experiences by:","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[{"id":"subcontentdescriptor-investigating-how-meaning-ideas-and-intentions-are-e80330cb","text":"investigating how meaning, ideas and intentions are communicated","status":"DraftStatutoryContent"},{"id":"subcontentdescriptor-practically-exploring-the-tools-techniques-materials-and-287a4c1e","text":"practically exploring the tools, techniques, materials and processes used","status":"DraftStatutoryContent"}],"source":"data/natcurric-2028/subjects/art-and-design/art-and-design-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-record-observations-and-review-test-and-refine-ideas-by-0bf9f0f6","subject":"art-and-design","ks":"2","year":"","group":"Art and design Key Stage 2 - Developing ideas","text":"record observations, and review, test and refine ideas by:","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[{"id":"subcontentdescriptor-observing-and-recording-visual-and-other-sensory-dd3b76aa","text":"observing and recording visual and other sensory information from life and other sources","status":"DraftStatutoryContent"},{"id":"subcontentdescriptor-selecting-and-collating-images-and-objects-to-study-further-b97c3e8a","text":"selecting and collating images and objects to study further","status":"DraftStatutoryContent"},{"id":"subcontentdescriptor-using-drawing-and-other-techniques-to-invent-and-investigate-8c214ce3","text":"using drawing and other techniques to invent and investigate","status":"DraftStatutoryContent"},{"id":"subcontentdescriptor-using-sketchbooks-to-collate-and-record-ideas-f9834082","text":"using sketchbooks to collate and record ideas","status":"DraftStatutoryContent"}],"source":"data/natcurric-2028/subjects/art-and-design/art-and-design-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-develop-an-understanding-of-a-range-of-techniques-and-90d8cbd1","subject":"art-and-design","ks":"2","year":"","group":"Art and design Key Stage 2 - Making creative work","text":"develop an understanding of a range of techniques and processes including, but not limited to, those used in drawing, painting and sculpture by:","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[{"id":"subcontentdescriptor-considering-how-they-communicate-visual-or-sensory-1fdf6925","text":"considering how they communicate visual or sensory information","status":"DraftStatutoryContent"},{"id":"subcontentdescriptor-considering-their-potential-to-meet-expressive-and-creative-7d981c8a","text":"considering their potential to meet expressive and creative intent","status":"DraftStatutoryContent"}],"source":"data/natcurric-2028/subjects/art-and-design/art-and-design-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-express-themselves-with-increasing-independence-and-control-d086aad1","subject":"art-and-design","ks":"2","year":"","group":"Art and design Key Stage 2 - Making creative work","text":"express themselves with increasing independence and control in creative work, including by:","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[{"id":"subcontentdescriptor-choosing-materials-and-tools-carefully-and-applying-eb288c40","text":"choosing materials and tools carefully, and applying technique and process purposefully to realise creative intentions","status":"DraftStatutoryContent"},{"id":"subcontentdescriptor-considering-the-visual-and-other-sensory-language-they-are-99dc215a","text":"considering the visual and other sensory language they are using","status":"DraftStatutoryContent"},{"id":"subcontentdescriptor-selecting-from-and-developing-original-and-imaginative-ideas-8c1bc53f","text":"selecting from and developing original and imaginative ideas","status":"DraftStatutoryContent"}],"source":"data/natcurric-2028/subjects/art-and-design/art-and-design-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-manipulate-and-transform-materials-creatively-and-with-e0956106","subject":"art-and-design","ks":"2","year":"","group":"Art and design Key Stage 2 - Making creative work","text":"manipulate and transform materials creatively and with intention, by:","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[{"id":"subcontentdescriptor-manipulating-2d-materials-35a3dfae","text":"manipulating 2D materials","status":"DraftStatutoryContent"},{"id":"subcontentdescriptor-transforming-3d-materials-physically-and-structurally-22653e0c","text":"transforming 3D materials physically and structurally","status":"DraftStatutoryContent"}],"source":"data/natcurric-2028/subjects/art-and-design/art-and-design-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-reflect-and-adapt-throughout-the-making-process-identifying-051936b3","subject":"art-and-design","ks":"2","year":"","group":"Art and design Key Stage 2 - Making creative work","text":"reflect and adapt throughout the making process, identifying successes and what they might do next, and selecting work to share with others","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/art-and-design/art-and-design-knowledge-taxonomy.ttl","review":null}],"old":[{"id":"contentdescriptor-range-materials-design-products","subject":"art-and-design","ks":"1","year":"","group":"Art and design Key Stage 1 Art and design","text":"To use a range of materials creatively to design and make products.","source":"data/subjects/art-and-design/art-and-design-knowledge-taxonomy.ttl"},{"id":"contentdescriptor-drawing-painting-sculpture-share-ideas","subject":"art-and-design","ks":"1","year":"","group":"Art and design Key Stage 1 Art and design","text":"To use drawing, painting and sculpture to develop and share their ideas, experiences and imagination.","source":"data/subjects/art-and-design/art-and-design-knowledge-taxonomy.ttl"},{"id":"contentdescriptor-wide-range-art-design-techniques","subject":"art-and-design","ks":"1","year":"","group":"Art and design Key Stage 1 Art and design","text":"To develop a wide range of art and design techniques in using colour, pattern, texture, line, shape, form and space.","source":"data/subjects/art-and-design/art-and-design-knowledge-taxonomy.ttl"},{"id":"contentdescriptor-range-artists-craft-makers-designers","subject":"art-and-design","ks":"1","year":"","group":"Art and design Key Stage 1 Art and design","text":"About the work of a range of artists, craft makers and designers, describing the differences and similarities between different practices and disciplines, and making links to their own work.","source":"data/subjects/art-and-design/art-and-design-knowledge-taxonomy.ttl"},{"id":"contentdescriptor-create-sketch-books-record-observations","subject":"art-and-design","ks":"2","year":"","group":"Art and design Key Stage 2 Art and design","text":"To create sketch books to record their observations and use them to review and revisit ideas.","source":"data/subjects/art-and-design/art-and-design-knowledge-taxonomy.ttl"},{"id":"contentdescriptor-improve-mastery-art-design-techniques","subject":"art-and-design","ks":"2","year":"","group":"Art and design Key Stage 2 Art and design","text":"To improve their mastery of art and design techniques, including drawing, painting and sculpture with a range of materials [for example, pencil, charcoal, paint, clay].","source":"data/subjects/art-and-design/art-and-design-knowledge-taxonomy.ttl"},{"id":"contentdescriptor-great-artists-architects-designers-history","subject":"art-and-design","ks":"2","year":"","group":"Art and design Key Stage 2 Art and design","text":"About great artists, architects and designers in history.","source":"data/subjects/art-and-design/art-and-design-knowledge-taxonomy.ttl"}],"practice":[]}
+{
+  "draft": [
+    {
+      "id": "contentdescriptor-discuss-where-and-why-works-of-art-craft-and-design-are-made-98456fb0",
+      "subject": "art-and-design",
+      "ks": "1",
+      "year": "",
+      "group": "Art and design Key Stage 1 - Appreciation and analysis",
+      "text": "discuss where and why works of art, craft and design are made",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/art-and-design/art-and-design-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "More explicit",
+        "notes": "The current KS1 study of makers and their practices, together with the subject's cultural and historical aims, supports this outcome. The proposed content explicitly asks pupils to explain the location and reasons for making art; this is not a separate named current KS1 bullet.",
+        "refs": [
+          "contentdescriptor-range-artists-craft-makers-designers"
+        ],
+        "readiness": "Ask pupils to discuss a familiar artwork or designed object: where was it made or used, and what was its purpose?",
+        "authority": [
+          {
+            "label": "DfE current: KS1 and subject aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-art-and-design-programmes-of-study/national-curriculum-in-england-art-and-design-programmes-of-study#key-stage-1"
+          },
+          {
+            "label": "DfE draft: KS1",
+            "url": "https://nationalcurriculum.uk/subjects/art-and-design/by-keystage/ks1"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/art-and-design/by-keystage/overview"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-engage-with-the-work-of-a-broad-range-of-artists-38a85381",
+      "subject": "art-and-design",
+      "ks": "1",
+      "year": "",
+      "group": "Art and design Key Stage 1 - Appreciation and analysis",
+      "text": "engage with the work of a broad range of artists, craftspeople and designers from the past and present, reflecting global and local histories of art, craft and design; and make connections to their own experiences:",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [
+        {
+          "id": "subcontentdescriptor-discussing-what-they-can-see-and-sense-dccd4fb0",
+          "text": "discussing what they can see and sense",
+          "status": "DraftStatutoryContent"
+        },
+        {
+          "id": "subcontentdescriptor-practically-exploring-how-the-work-might-have-been-made-fc11a946",
+          "text": "practically exploring how the work might have been made",
+          "status": "DraftStatutoryContent"
+        }
+      ],
+      "source": "data/natcurric-2028/subjects/art-and-design/art-and-design-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Extended / clarified",
+        "notes": "The range of artists, craft makers and designers and connections to pupils' experience carry forward. The draft specifies past and present, local and international contexts, discussion of sensory observations, and trying relevant ways the work may have been made. Explicit comparison of practice is less direct here than in the current bullet; retain comparisons.",
+        "refs": [
+          "contentdescriptor-range-artists-craft-makers-designers"
+        ],
+        "readiness": "Check selection for breadth over KS1 and plan observation, practical exploration and comparison linked to pupils' own making.",
+        "authority": [
+          {
+            "label": "DfE current: KS1 and subject aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-art-and-design-programmes-of-study/national-curriculum-in-england-art-and-design-programmes-of-study#key-stage-1"
+          },
+          {
+            "label": "DfE draft: KS1",
+            "url": "https://nationalcurriculum.uk/subjects/art-and-design/by-keystage/ks1"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/art-and-design/by-keystage/overview"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-record-ideas-and-experiences-by-e83236d5",
+      "subject": "art-and-design",
+      "ks": "1",
+      "year": "",
+      "group": "Art and design Key Stage 1 - Developing ideas",
+      "text": "record ideas and experiences by:",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [
+        {
+          "id": "subcontentdescriptor-gathering-and-collating-images-and-objects-that-interest-or-f9ca269f",
+          "text": "gathering and collating images and objects that interest or inspire them",
+          "status": "DraftStatutoryContent"
+        },
+        {
+          "id": "subcontentdescriptor-noticing-detail-describing-features-and-working-from-life-11829b2d",
+          "text": "noticing detail, describing features and working from life and other sources",
+          "status": "DraftStatutoryContent"
+        },
+        {
+          "id": "subcontentdescriptor-using-drawing-for-different-purposes-06dd53f1",
+          "text": "using drawing for different purposes",
+          "status": "DraftStatutoryContent"
+        },
+        {
+          "id": "subcontentdescriptor-using-sketchbooks-18c3ae40",
+          "text": "using sketchbooks",
+          "status": "DraftStatutoryContent"
+        }
+      ],
+      "source": "data/natcurric-2028/subjects/art-and-design/art-and-design-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Extended at KS1",
+        "notes": "Current KS1 drawing and sharing ideas provide a foundation; recording experience is a current whole-subject aim, while sketchbooks are named at KS2. The draft makes collecting sources, observing detail from life, varying drawing purposes and using sketchbooks explicit earlier. Guidance permits a simple collation format rather than requiring a particular book.",
+        "refs": [
+          "contentdescriptor-drawing-painting-sculpture-share-ideas",
+          "contentdescriptor-create-sketch-books-record-observations"
+        ],
+        "readiness": "Plan age-appropriate ways to collect images and objects, observe from life, draw for different purposes and keep a developing record. Check format and accessibility; elaborate portfolios are not required.",
+        "authority": [
+          {
+            "label": "DfE current: KS1 and subject aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-art-and-design-programmes-of-study/national-curriculum-in-england-art-and-design-programmes-of-study#key-stage-1"
+          },
+          {
+            "label": "DfE draft: KS1",
+            "url": "https://nationalcurriculum.uk/subjects/art-and-design/by-keystage/ks1"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/art-and-design/by-keystage/overview"
+          },
+          {
+            "label": "Draft sketchbook guidance",
+            "url": "https://nationalcurriculum.uk/subjects/art-and-design/by-keystage/ks1/sub-content-descriptor/using-sketchbooks-18c3ae40"
+          },
+          {
+            "label": "DfE consultation, art and design",
+            "url": "https://consult.education.gov.uk/curriculum-strategy/education-for-all-a-national-curriculum/supporting_documents/consultation-document-education-for-all-a-national-curriculum-with-ambition-for-every-child_accessiblepdf#page=47"
+          },
+          {
+            "label": "DfE current: KS2 sketchbooks",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-art-and-design-programmes-of-study/national-curriculum-in-england-art-and-design-programmes-of-study#key-stage-2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-explore-a-range-of-techniques-and-processes-including-but-1b4d1160",
+      "subject": "art-and-design",
+      "ks": "1",
+      "year": "",
+      "group": "Art and design Key Stage 1 - Making creative work",
+      "text": "explore a range of techniques and processes including, but not limited to, those used in drawing, painting and sculpture by:",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [
+        {
+          "id": "subcontentdescriptor-drawing-and-mark-making-e1501d53",
+          "text": "drawing and mark-making",
+          "status": "DraftStatutoryContent"
+        },
+        {
+          "id": "subcontentdescriptor-manipulating-shaping-constructing-and-joining-materials-e8d1c168",
+          "text": "manipulating, shaping, constructing and joining materials",
+          "status": "DraftStatutoryContent"
+        },
+        {
+          "id": "subcontentdescriptor-using-a-range-of-tools-5f2961d0",
+          "text": "using a range of tools",
+          "status": "DraftStatutoryContent"
+        },
+        {
+          "id": "subcontentdescriptor-using-colour-and-colour-mixing-c0220fc7",
+          "text": "using colour and colour-mixing",
+          "status": "DraftStatutoryContent"
+        }
+      ],
+      "source": "data/natcurric-2028/subjects/art-and-design/art-and-design-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / more explicit",
+        "notes": "The current KS1 drawing, painting and sculpture minimum and creative material/technique range remain. The proposed child outcomes break technique into mark-making, construction and joining, tool use and colour mixing. The existing formal-element list is no longer reproduced as one statutory bullet; parts appear in broader outcomes and examples. Do not infer that the elements are no longer worth teaching.",
+        "refs": [
+          "contentdescriptor-range-materials-design-products",
+          "contentdescriptor-drawing-painting-sculpture-share-ideas",
+          "contentdescriptor-wide-range-art-design-techniques"
+        ],
+        "readiness": "Check progressive coverage of drawing, painting and sculpture, including varied tools, joining/shaping and colour mixing. Retain the current formal elements and adapt tools where necessary.",
+        "authority": [
+          {
+            "label": "DfE current: KS1 and subject aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-art-and-design-programmes-of-study/national-curriculum-in-england-art-and-design-programmes-of-study#key-stage-1"
+          },
+          {
+            "label": "DfE draft: KS1",
+            "url": "https://nationalcurriculum.uk/subjects/art-and-design/by-keystage/ks1"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/art-and-design/by-keystage/overview"
+          },
+          {
+            "label": "Draft mark-making examples (non-statutory)",
+            "url": "https://nationalcurriculum.uk/subjects/art-and-design/by-keystage/ks1/sub-content-descriptor/drawing-and-mark-making-e1501d53"
+          },
+          {
+            "label": "DfE consultation, art and design",
+            "url": "https://consult.education.gov.uk/curriculum-strategy/education-for-all-a-national-curriculum/supporting_documents/consultation-document-education-for-all-a-national-curriculum-with-ambition-for-every-child_accessiblepdf#page=47"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-explore-and-handle-a-range-of-2d-and-3d-materials-2d756bbc",
+      "subject": "art-and-design",
+      "ks": "1",
+      "year": "",
+      "group": "Art and design Key Stage 1 - Making creative work",
+      "text": "explore and handle a range of 2D and 3D materials, responding to how these behave",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/art-and-design/art-and-design-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "More explicit",
+        "notes": "Current creative use of materials and development of shape, form and space are related. The proposed expectation explicitly separates investigating two- and three-dimensional material behaviour from final-product making.",
+        "refs": [
+          "contentdescriptor-range-materials-design-products",
+          "contentdescriptor-wide-range-art-design-techniques"
+        ],
+        "readiness": "Plan exploratory material handling before making; provide suitable flat and three-dimensional media and ask pupils what changes when they manipulate them.",
+        "authority": [
+          {
+            "label": "DfE current: KS1 and subject aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-art-and-design-programmes-of-study/national-curriculum-in-england-art-and-design-programmes-of-study#key-stage-1"
+          },
+          {
+            "label": "DfE draft: KS1",
+            "url": "https://nationalcurriculum.uk/subjects/art-and-design/by-keystage/ks1"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/art-and-design/by-keystage/overview"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-make-their-own-creative-work-and-share-their-ideas-c454fb86",
+      "subject": "art-and-design",
+      "ks": "1",
+      "year": "",
+      "group": "Art and design Key Stage 1 - Making creative work",
+      "text": "make their own creative work and share their ideas, experiences and imagination by:",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [
+        {
+          "id": "subcontentdescriptor-explaining-and-adapting-their-creative-choices-35999e09",
+          "text": "explaining and adapting their creative choices",
+          "status": "DraftStatutoryContent"
+        },
+        {
+          "id": "subcontentdescriptor-selecting-and-applying-materials-tools-techniques-and-efd0d8fd",
+          "text": "selecting and applying materials, tools, techniques and processes",
+          "status": "DraftStatutoryContent"
+        },
+        {
+          "id": "subcontentdescriptor-sharing-their-work-with-others-e36917fe",
+          "text": "sharing their work with others",
+          "status": "DraftStatutoryContent"
+        }
+      ],
+      "source": "data/natcurric-2028/subjects/art-and-design/art-and-design-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Extended / clarified",
+        "notes": "Current creative product making and communicating ideas through art carry forward. The draft expressly requires choice and application of tools, materials and processes, explaining and revising decisions, and sharing outcomes. This makes creative decision-making and reflection more visible, rather than requiring a separate finished product each time.",
+        "refs": [
+          "contentdescriptor-range-materials-design-products",
+          "contentdescriptor-drawing-painting-sculpture-share-ideas",
+          "contentdescriptor-wide-range-art-design-techniques"
+        ],
+        "readiness": "Include independent choices, short opportunities to explain or change a decision, and sharing work with peers; check whether feedback supports adaptation rather than copying a model.",
+        "authority": [
+          {
+            "label": "DfE current: KS1 and subject aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-art-and-design-programmes-of-study/national-curriculum-in-england-art-and-design-programmes-of-study#key-stage-1"
+          },
+          {
+            "label": "DfE draft: KS1",
+            "url": "https://nationalcurriculum.uk/subjects/art-and-design/by-keystage/ks1"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/art-and-design/by-keystage/overview"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-consider-purpose-audience-and-context-and-how-these-impact-b1d59741",
+      "subject": "art-and-design",
+      "ks": "2",
+      "year": "",
+      "group": "Art and design Key Stage 2 - Appreciation and analysis",
+      "text": "consider purpose, audience, and context, and how these impact creative choices",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/art-and-design/art-and-design-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "More explicit at KS2",
+        "notes": "Related current aims include analysis and understanding historical and cultural context, and current KS2 develops creative control and knowledge of historical practitioners. The proposed stage outcome specifically asks pupils to relate audience, purpose and context to creative decisions; representation is a non-statutory example, not a separate prescribed topic.",
+        "refs": [
+          "contentdescriptor-great-artists-architects-designers-history"
+        ],
+        "readiness": "Build brief discussion of why work was made, for whom and under what circumstances into practical projects.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 and subject aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-art-and-design-programmes-of-study/national-curriculum-in-england-art-and-design-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE draft: KS2",
+            "url": "https://nationalcurriculum.uk/subjects/art-and-design/by-keystage/ks2"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/art-and-design/by-keystage/overview"
+          },
+          {
+            "label": "Draft purpose and audience examples",
+            "url": "https://nationalcurriculum.uk/subjects/art-and-design/by-keystage/ks2/content-descriptor/consider-purpose-audience-and-context-and-how-these-impact-b1d59741"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-engage-with-and-analyse-the-work-and-practices-of-a-broad-262e80fd",
+      "subject": "art-and-design",
+      "ks": "2",
+      "year": "",
+      "group": "Art and design Key Stage 2 - Appreciation and analysis",
+      "text": "engage with, and analyse, the work and practices of a broad range of artists, craftspeople and designers from the past and present, reflecting global and local histories of art, craft and design; making connections to their own experiences by:",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [
+        {
+          "id": "subcontentdescriptor-investigating-how-meaning-ideas-and-intentions-are-e80330cb",
+          "text": "investigating how meaning, ideas and intentions are communicated",
+          "status": "DraftStatutoryContent"
+        },
+        {
+          "id": "subcontentdescriptor-practically-exploring-the-tools-techniques-materials-and-287a4c1e",
+          "text": "practically exploring the tools, techniques, materials and processes used",
+          "status": "DraftStatutoryContent"
+        }
+      ],
+      "source": "data/natcurric-2028/subjects/art-and-design/art-and-design-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Extended / changed emphasis",
+        "notes": "Current KS2 knowledge of significant historical artists, architects and designers carries forward through broader contextual analysis. The draft adds past and present, global and local contexts, investigating communicated meaning and practically exploring tools and methods. Architects are not explicitly named as a distinct KS2 statutory group in this proposed wording; that is not proof architecture is excluded.",
+        "refs": [
+          "contentdescriptor-great-artists-architects-designers-history"
+        ],
+        "readiness": "Review historical and contemporary practitioner breadth, including architecture under the current requirement. Connect examples to pupil practical work and discussion of meaning.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 and subject aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-art-and-design-programmes-of-study/national-curriculum-in-england-art-and-design-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE draft: KS2",
+            "url": "https://nationalcurriculum.uk/subjects/art-and-design/by-keystage/ks2"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/art-and-design/by-keystage/overview"
+          },
+          {
+            "label": "Draft practitioner breadth guidance",
+            "url": "https://nationalcurriculum.uk/subjects/art-and-design/by-keystage/ks2/content-descriptor/engage-with-and-analyse-the-work-and-practices-of-a-broad-262e80fd"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-record-observations-and-review-test-and-refine-ideas-by-0bf9f0f6",
+      "subject": "art-and-design",
+      "ks": "2",
+      "year": "",
+      "group": "Art and design Key Stage 2 - Developing ideas",
+      "text": "record observations, and review, test and refine ideas by:",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [
+        {
+          "id": "subcontentdescriptor-observing-and-recording-visual-and-other-sensory-dd3b76aa",
+          "text": "observing and recording visual and other sensory information from life and other sources",
+          "status": "DraftStatutoryContent"
+        },
+        {
+          "id": "subcontentdescriptor-selecting-and-collating-images-and-objects-to-study-further-b97c3e8a",
+          "text": "selecting and collating images and objects to study further",
+          "status": "DraftStatutoryContent"
+        },
+        {
+          "id": "subcontentdescriptor-using-drawing-and-other-techniques-to-invent-and-investigate-8c214ce3",
+          "text": "using drawing and other techniques to invent and investigate",
+          "status": "DraftStatutoryContent"
+        },
+        {
+          "id": "subcontentdescriptor-using-sketchbooks-to-collate-and-record-ideas-f9834082",
+          "text": "using sketchbooks to collate and record ideas",
+          "status": "DraftStatutoryContent"
+        }
+      ],
+      "source": "data/natcurric-2028/subjects/art-and-design/art-and-design-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / extended",
+        "notes": "Current KS2 recording observations, reviewing ideas and sketchbooks remain. The draft specifies selecting and collecting sources, visual and other sensory recording, drawing and other investigative techniques and using sketchbooks to organise ideas; emphasis shifts toward testing and refining during development.",
+        "refs": [
+          "contentdescriptor-create-sketch-books-record-observations"
+        ],
+        "readiness": "Ensure sketchbooks demonstrate observation, selection, experiments and revisions rather than just finished pieces. Allow appropriate ways to record sensory information.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 and subject aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-art-and-design-programmes-of-study/national-curriculum-in-england-art-and-design-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE draft: KS2",
+            "url": "https://nationalcurriculum.uk/subjects/art-and-design/by-keystage/ks2"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/art-and-design/by-keystage/overview"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-develop-an-understanding-of-a-range-of-techniques-and-90d8cbd1",
+      "subject": "art-and-design",
+      "ks": "2",
+      "year": "",
+      "group": "Art and design Key Stage 2 - Making creative work",
+      "text": "develop an understanding of a range of techniques and processes including, but not limited to, those used in drawing, painting and sculpture by:",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [
+        {
+          "id": "subcontentdescriptor-considering-how-they-communicate-visual-or-sensory-1fdf6925",
+          "text": "considering how they communicate visual or sensory information",
+          "status": "DraftStatutoryContent"
+        },
+        {
+          "id": "subcontentdescriptor-considering-their-potential-to-meet-expressive-and-creative-7d981c8a",
+          "text": "considering their potential to meet expressive and creative intent",
+          "status": "DraftStatutoryContent"
+        }
+      ],
+      "source": "data/natcurric-2028/subjects/art-and-design/art-and-design-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / clarified",
+        "notes": "Current KS2 mastery of drawing, painting and sculpture using varied materials and the introductory requirement for experimentation and control are retained in a broader process-based form. New explicit child clauses connect technique with communicating sensory or visual information and creative intention. The current listed pencil, charcoal, paint and clay are examples, not mandatory named media.",
+        "refs": [
+          "contentdescriptor-improve-mastery-art-design-techniques"
+        ],
+        "readiness": "Map practical technique progression in all three core disciplines and ask pupils to choose techniques according to the intended expressive effect, not merely reproduce a demonstration.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 and subject aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-art-and-design-programmes-of-study/national-curriculum-in-england-art-and-design-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE draft: KS2",
+            "url": "https://nationalcurriculum.uk/subjects/art-and-design/by-keystage/ks2"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/art-and-design/by-keystage/overview"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-express-themselves-with-increasing-independence-and-control-d086aad1",
+      "subject": "art-and-design",
+      "ks": "2",
+      "year": "",
+      "group": "Art and design Key Stage 2 - Making creative work",
+      "text": "express themselves with increasing independence and control in creative work, including by:",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [
+        {
+          "id": "subcontentdescriptor-choosing-materials-and-tools-carefully-and-applying-eb288c40",
+          "text": "choosing materials and tools carefully, and applying technique and process purposefully to realise creative intentions",
+          "status": "DraftStatutoryContent"
+        },
+        {
+          "id": "subcontentdescriptor-considering-the-visual-and-other-sensory-language-they-are-99dc215a",
+          "text": "considering the visual and other sensory language they are using",
+          "status": "DraftStatutoryContent"
+        },
+        {
+          "id": "subcontentdescriptor-selecting-from-and-developing-original-and-imaginative-ideas-8c1bc53f",
+          "text": "selecting from and developing original and imaginative ideas",
+          "status": "DraftStatutoryContent"
+        }
+      ],
+      "source": "data/natcurric-2028/subjects/art-and-design/art-and-design-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Extended / clarified",
+        "notes": "The current KS2 introduction emphasises creativity, experimentation and growing control. The new subclauses make independence, purposeful material/tool selection, visual and sensory expression and original idea development explicit. This draws together skills previously spread across the stage content and aims.",
+        "refs": [
+          "contentdescriptor-create-sketch-books-record-observations",
+          "contentdescriptor-improve-mastery-art-design-techniques"
+        ],
+        "readiness": "Build scaffolded opportunities to choose materials/tools, explain visual or sensory decisions and develop more than one own idea; review the progression toward independent making.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 and subject aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-art-and-design-programmes-of-study/national-curriculum-in-england-art-and-design-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE draft: KS2",
+            "url": "https://nationalcurriculum.uk/subjects/art-and-design/by-keystage/ks2"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/art-and-design/by-keystage/overview"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-manipulate-and-transform-materials-creatively-and-with-e0956106",
+      "subject": "art-and-design",
+      "ks": "2",
+      "year": "",
+      "group": "Art and design Key Stage 2 - Making creative work",
+      "text": "manipulate and transform materials creatively and with intention, by:",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [
+        {
+          "id": "subcontentdescriptor-manipulating-2d-materials-35a3dfae",
+          "text": "manipulating 2D materials",
+          "status": "DraftStatutoryContent"
+        },
+        {
+          "id": "subcontentdescriptor-transforming-3d-materials-physically-and-structurally-22653e0c",
+          "text": "transforming 3D materials physically and structurally",
+          "status": "DraftStatutoryContent"
+        }
+      ],
+      "source": "data/natcurric-2028/subjects/art-and-design/art-and-design-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "More explicit",
+        "notes": "The current requirement for technical mastery and range of materials supports this. The draft specifically distinguishes manipulation of flat media from physical and structural changes to three-dimensional media, with creative intent. The distinction is a clearer expectation, not a required list of specific projects.",
+        "refs": [
+          "contentdescriptor-improve-mastery-art-design-techniques"
+        ],
+        "readiness": "Provide varied opportunities to transform 2D and 3D materials purposefully; check resourcing, accessibility and practical skill progression.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 and subject aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-art-and-design-programmes-of-study/national-curriculum-in-england-art-and-design-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE draft: KS2",
+            "url": "https://nationalcurriculum.uk/subjects/art-and-design/by-keystage/ks2"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/art-and-design/by-keystage/overview"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-reflect-and-adapt-throughout-the-making-process-identifying-051936b3",
+      "subject": "art-and-design",
+      "ks": "2",
+      "year": "",
+      "group": "Art and design Key Stage 2 - Making creative work",
+      "text": "reflect and adapt throughout the making process, identifying successes and what they might do next, and selecting work to share with others",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/art-and-design/art-and-design-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Extended / clarified",
+        "notes": "Current sketchbook review, experimentation and whole-subject evaluation aims support it. The draft explicitly brings reflection, adaptation, identifying success/next steps and selecting work to share into the ongoing making process rather than limiting evaluation to the final outcome.",
+        "refs": [
+          "contentdescriptor-create-sketch-books-record-observations",
+          "contentdescriptor-improve-mastery-art-design-techniques"
+        ],
+        "readiness": "Plan brief review and refinement opportunities throughout projects; ask pupils to articulate a next step and choose work to share. Avoid excessive written evaluation.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 and subject aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-art-and-design-programmes-of-study/national-curriculum-in-england-art-and-design-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE draft: KS2",
+            "url": "https://nationalcurriculum.uk/subjects/art-and-design/by-keystage/ks2"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/art-and-design/by-keystage/overview"
+          }
+        ]
+      }
+    }
+  ],
+  "old": [
+    {
+      "id": "contentdescriptor-range-materials-design-products",
+      "subject": "art-and-design",
+      "ks": "1",
+      "year": "",
+      "group": "Art and design Key Stage 1 Art and design",
+      "text": "To use a range of materials creatively to design and make products.",
+      "source": "data/subjects/art-and-design/art-and-design-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / developed",
+        "notes": "The current creative use of varied materials to design and make products is covered across material exploration, technique and own creative work. Draft language is broader than a product outcome, so avoid treating every art project as product design.",
+        "refs": [
+          "contentdescriptor-explore-a-range-of-techniques-and-processes-including-but-1b4d1160",
+          "contentdescriptor-explore-and-handle-a-range-of-2d-and-3d-materials-2d756bbc",
+          "contentdescriptor-make-their-own-creative-work-and-share-their-ideas-c454fb86"
+        ],
+        "readiness": "Check both exploratory work and purposeful making.",
+        "authority": [
+          {
+            "label": "DfE current: KS1 and subject aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-art-and-design-programmes-of-study/national-curriculum-in-england-art-and-design-programmes-of-study#key-stage-1"
+          },
+          {
+            "label": "DfE draft: KS1",
+            "url": "https://nationalcurriculum.uk/subjects/art-and-design/by-keystage/ks1"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/art-and-design/by-keystage/overview"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-drawing-painting-sculpture-share-ideas",
+      "subject": "art-and-design",
+      "ks": "1",
+      "year": "",
+      "group": "Art and design Key Stage 1 Art and design",
+      "text": "To use drawing, painting and sculpture to develop and share their ideas, experiences and imagination.",
+      "source": "data/subjects/art-and-design/art-and-design-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / developed",
+        "notes": "Draft drawing, painting and sculpture remain core; recording and creative making are split across developing ideas and making. The draft also explicitly asks for pupil choice, adaptation and sharing.",
+        "refs": [
+          "contentdescriptor-record-ideas-and-experiences-by-e83236d5",
+          "contentdescriptor-explore-a-range-of-techniques-and-processes-including-but-1b4d1160",
+          "contentdescriptor-make-their-own-creative-work-and-share-their-ideas-c454fb86"
+        ],
+        "readiness": "Retain all three core disciplines across KS1 with opportunities to communicate ideas.",
+        "authority": [
+          {
+            "label": "DfE current: KS1 and subject aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-art-and-design-programmes-of-study/national-curriculum-in-england-art-and-design-programmes-of-study#key-stage-1"
+          },
+          {
+            "label": "DfE draft: KS1",
+            "url": "https://nationalcurriculum.uk/subjects/art-and-design/by-keystage/ks1"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/art-and-design/by-keystage/overview"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-wide-range-art-design-techniques",
+      "subject": "art-and-design",
+      "ks": "1",
+      "year": "",
+      "group": "Art and design Key Stage 1 Art and design",
+      "text": "To develop a wide range of art and design techniques in using colour, pattern, texture, line, shape, form and space.",
+      "source": "data/subjects/art-and-design/art-and-design-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Reorganised / less explicit in part",
+        "notes": "The current prescribed list of colour, pattern, texture, line, shape, form and space is not repeated as a single draft statutory list. Colour mixing, mark-making, tools and shaping are explicit; some terms such as line, shape and pattern occur in non-statutory examples. Broad technique and material learning remains. This is not a basis for removing any of the current elements.",
+        "refs": [
+          "contentdescriptor-explore-a-range-of-techniques-and-processes-including-but-1b4d1160",
+          "contentdescriptor-explore-and-handle-a-range-of-2d-and-3d-materials-2d756bbc",
+          "contentdescriptor-make-their-own-creative-work-and-share-their-ideas-c454fb86"
+        ],
+        "readiness": "Audit progressive coverage of each currently named element as well as draft processes and material behaviour.",
+        "authority": [
+          {
+            "label": "DfE current: KS1 and subject aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-art-and-design-programmes-of-study/national-curriculum-in-england-art-and-design-programmes-of-study#key-stage-1"
+          },
+          {
+            "label": "DfE draft: KS1",
+            "url": "https://nationalcurriculum.uk/subjects/art-and-design/by-keystage/ks1"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/art-and-design/by-keystage/overview"
+          },
+          {
+            "label": "Draft mark-making examples (non-statutory)",
+            "url": "https://nationalcurriculum.uk/subjects/art-and-design/by-keystage/ks1/sub-content-descriptor/drawing-and-mark-making-e1501d53"
+          },
+          {
+            "label": "DfE consultation, art and design",
+            "url": "https://consult.education.gov.uk/curriculum-strategy/education-for-all-a-national-curriculum/supporting_documents/consultation-document-education-for-all-a-national-curriculum-with-ambition-for-every-child_accessiblepdf#page=47"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-range-artists-craft-makers-designers",
+      "subject": "art-and-design",
+      "ks": "1",
+      "year": "",
+      "group": "Art and design Key Stage 1 Art and design",
+      "text": "About the work of a range of artists, craft makers and designers, describing the differences and similarities between different practices and disciplines, and making links to their own work.",
+      "source": "data/subjects/art-and-design/art-and-design-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Reorganised / extended",
+        "notes": "The draft retains an artist/maker/designer range, broadens historical and cultural contexts and connects practical study with pupils' experiences. Current explicit comparison of different practices/disciplines and links to own work is not replicated verbatim; the draft strand rationale and consultation emphasise contextualisation and comparison. Retain purposeful comparison.",
+        "refs": [
+          "contentdescriptor-discuss-where-and-why-works-of-art-craft-and-design-are-made-98456fb0",
+          "contentdescriptor-engage-with-the-work-of-a-broad-range-of-artists-38a85381"
+        ],
+        "readiness": "Check pupil exposure to varied work, practical exploration and discussion of similarities and differences.",
+        "authority": [
+          {
+            "label": "DfE current: KS1 and subject aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-art-and-design-programmes-of-study/national-curriculum-in-england-art-and-design-programmes-of-study#key-stage-1"
+          },
+          {
+            "label": "DfE draft: KS1",
+            "url": "https://nationalcurriculum.uk/subjects/art-and-design/by-keystage/ks1"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/art-and-design/by-keystage/overview"
+          },
+          {
+            "label": "DfE consultation, art and design",
+            "url": "https://consult.education.gov.uk/curriculum-strategy/education-for-all-a-national-curriculum/supporting_documents/consultation-document-education-for-all-a-national-curriculum-with-ambition-for-every-child_accessiblepdf#page=47"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-create-sketch-books-record-observations",
+      "subject": "art-and-design",
+      "ks": "2",
+      "year": "",
+      "group": "Art and design Key Stage 2 Art and design",
+      "text": "To create sketch books to record their observations and use them to review and revisit ideas.",
+      "source": "data/subjects/art-and-design/art-and-design-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / extended",
+        "notes": "The explicit KS2 sketchbook requirement and revisiting ideas remain, with draft additions on gathering inspiration, visual and sensory recording, investigation and ongoing reflection. A flexible KS1 requirement is introduced separately, creating clearer progression.",
+        "refs": [
+          "contentdescriptor-record-ideas-and-experiences-by-e83236d5",
+          "contentdescriptor-record-observations-and-review-test-and-refine-ideas-by-0bf9f0f6",
+          "contentdescriptor-express-themselves-with-increasing-independence-and-control-d086aad1",
+          "contentdescriptor-reflect-and-adapt-throughout-the-making-process-identifying-051936b3"
+        ],
+        "readiness": "Check that KS2 books or records show observation and refinement over time, not simply display work.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 and subject aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-art-and-design-programmes-of-study/national-curriculum-in-england-art-and-design-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE draft: KS2",
+            "url": "https://nationalcurriculum.uk/subjects/art-and-design/by-keystage/ks2"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/art-and-design/by-keystage/overview"
+          },
+          {
+            "label": "Draft sketchbook guidance",
+            "url": "https://nationalcurriculum.uk/subjects/art-and-design/by-keystage/ks1/sub-content-descriptor/using-sketchbooks-18c3ae40"
+          },
+          {
+            "label": "DfE consultation, art and design",
+            "url": "https://consult.education.gov.uk/curriculum-strategy/education-for-all-a-national-curriculum/supporting_documents/consultation-document-education-for-all-a-national-curriculum-with-ambition-for-every-child_accessiblepdf#page=47"
+          },
+          {
+            "label": "DfE draft: KS1 sketchbook guidance",
+            "url": "https://nationalcurriculum.uk/subjects/art-and-design/by-keystage/ks1/sub-content-descriptor/using-sketchbooks-18c3ae40"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-improve-mastery-art-design-techniques",
+      "subject": "art-and-design",
+      "ks": "2",
+      "year": "",
+      "group": "Art and design Key Stage 2 Art and design",
+      "text": "To improve their mastery of art and design techniques, including drawing, painting and sculpture with a range of materials [for example, pencil, charcoal, paint, clay].",
+      "source": "data/subjects/art-and-design/art-and-design-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / extended",
+        "notes": "Drawing, painting and sculpture remain within the proposed core; varied materials, growing control and experimentation are expressed through purpose, independence, manipulation and adaptation. Current bracketed media are illustrative, not an exclusive statutory list.",
+        "refs": [
+          "contentdescriptor-develop-an-understanding-of-a-range-of-techniques-and-90d8cbd1",
+          "contentdescriptor-express-themselves-with-increasing-independence-and-control-d086aad1",
+          "contentdescriptor-manipulate-and-transform-materials-creatively-and-with-e0956106",
+          "contentdescriptor-reflect-and-adapt-throughout-the-making-process-identifying-051936b3"
+        ],
+        "readiness": "Map techniques and media to creative intent and progression; continue drawing, painting and sculpture.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 and subject aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-art-and-design-programmes-of-study/national-curriculum-in-england-art-and-design-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE draft: KS2",
+            "url": "https://nationalcurriculum.uk/subjects/art-and-design/by-keystage/ks2"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/art-and-design/by-keystage/overview"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-great-artists-architects-designers-history",
+      "subject": "art-and-design",
+      "ks": "2",
+      "year": "",
+      "group": "Art and design Key Stage 2 Art and design",
+      "text": "About great artists, architects and designers in history.",
+      "source": "data/subjects/art-and-design/art-and-design-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Reorganised / less explicit in part",
+        "notes": "The current historical practitioner requirement is broadened to makers and designers of past and present, in local and global contexts, with explicit analysis and practical exploration. Architecture is not separately named in the draft KS2 content bullet; do not assume it is prohibited or dispensable under current law.",
+        "refs": [
+          "contentdescriptor-consider-purpose-audience-and-context-and-how-these-impact-b1d59741",
+          "contentdescriptor-engage-with-and-analyse-the-work-and-practices-of-a-broad-262e80fd"
+        ],
+        "readiness": "Retain historical artists, architects and designers in current plans, while checking breadth and connections between examples and pupil creative choices.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 and subject aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-art-and-design-programmes-of-study/national-curriculum-in-england-art-and-design-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE draft: KS2",
+            "url": "https://nationalcurriculum.uk/subjects/art-and-design/by-keystage/ks2"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/art-and-design/by-keystage/overview"
+          },
+          {
+            "label": "Draft practitioner breadth guidance",
+            "url": "https://nationalcurriculum.uk/subjects/art-and-design/by-keystage/ks2/content-descriptor/engage-with-and-analyse-the-work-and-practices-of-a-broad-262e80fd"
+          }
+        ]
+      }
+    }
+  ],
+  "practice": [],
+  "audit": {
+    "reviewedOn": "2026-12-25",
+    "draftRelease": "natcurric-2028/v0.1.0",
+    "draftRows": 13,
+    "childRows": 26,
+    "currentRows": 7,
+    "uniqueCurrentRequirements": 7,
+    "currentSource": "https://www.gov.uk/government/publications/national-curriculum-in-england-art-and-design-programmes-of-study/national-curriculum-in-england-art-and-design-programmes-of-study",
+    "draftSources": [
+      "https://nationalcurriculum.uk/subjects/art-and-design/by-keystage/overview",
+      "https://nationalcurriculum.uk/subjects/art-and-design/by-keystage/ks1",
+      "https://nationalcurriculum.uk/subjects/art-and-design/by-keystage/ks2",
+      "https://consult.education.gov.uk/curriculum-strategy/education-for-all-a-national-curriculum/supporting_documents/consultation-document-education-for-all-a-national-curriculum-with-ambition-for-every-child_accessiblepdf#page=47"
+    ],
+    "notes": "All 13 proposed KS1/KS2 content descriptors and 26 statutory child descriptors compared with all seven current stage content bullets in both directions. The current purpose, aims, attainment statement and KS2 introductory expectation are considered within the notes, not counted as additional extract rows. No prescribed primary year-by-year allocation. The proposed sketchbook format is flexible at KS1; example media and illustrative guidance are not additional compulsory requirements. Drawing, painting and sculpture remain minimum core disciplines. Current formal-element list and explicit KS2 architects are less directly named in the proposed statutory wording; retain current requirements until change is enacted. Readiness prompts do not assess any particular school."
+  }
+}

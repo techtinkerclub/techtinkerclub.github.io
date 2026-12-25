@@ -4,10 +4,11 @@
     "name": "Art and design",
     "oldURL": "https://www.gov.uk/government/publications/national-curriculum-in-england-art-and-design-programmes-of-study",
     "draftURL": "https://nationalcurriculum.uk/subjects/art-and-design/by-keystage/overview",
-    "summary": "Flexible KS1 sketchbook expectation and clearer progression in technical and creative skills.",
+    "summary": "Two strands: creative practice, and appreciation and analysis. Flexible KS1 sketchbooks; clearer observation, technical and expressive progression. Current formal-element list and explicit KS2 architects are less directly named in proposed statutory wording.",
     "rows": 13,
-    "reviewed": 1,
-    "oldRows": 7
+    "reviewed": 13,
+    "oldRows": 7,
+    "auditedCurrent": 7
   },
   {
     "id": "citizenship",
