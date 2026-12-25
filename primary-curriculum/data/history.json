@@ -1,1 +1,1337 @@
-{"draft":[{"id":"contentdescriptor-a-selection-of-events-or-changes-in-periods-beyond-living-ef126b2e","subject":"history","ks":"1","year":"","group":"History Key Stage 1 - Key stage 1 substantive knowledge","text":"a selection of events or changes in periods beyond living memory that have had national or global impact","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/history/history-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-aspects-of-change-within-living-memory-890953f5","subject":"history","ks":"1","year":"","group":"History Key Stage 1 - Key stage 1 substantive knowledge","text":"aspects of change within living memory","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/history/history-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-aspects-of-local-history-through-stories-of-local-40cd168f","subject":"history","ks":"1","year":"","group":"History Key Stage 1 - Key stage 1 substantive knowledge","text":"aspects of local history through stories of local individuals or groups who shaped their community; the impact of national events on local life; change in ways of living and working","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/history/history-knowledge-taxonomy.ttl","review":{"type":"Retained / clarified","notes":"Local history is already required in KS1; the draft elaborates how local people, events and change relate to national history.","refs":["contentdescriptor-significant-historical-events-people-places"]}},{"id":"contentdescriptor-individuals-from-contrasting-past-periods-and-settings-f675c78f","subject":"history","ks":"1","year":"","group":"History Key Stage 1 - Key stage 1 substantive knowledge","text":"individuals from contrasting past periods and settings, whose lives reveal different areas of human action, such as:","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[{"id":"subcontentdescriptor-reformers-and-campaigners-7db7eaf8","text":"reformers and campaigners","status":"DraftStatutoryContent"},{"id":"subcontentdescriptor-religious-leaders-c9058020","text":"religious leaders","status":"DraftStatutoryContent"},{"id":"subcontentdescriptor-rulers-d4397c35","text":"rulers","status":"DraftStatutoryContent"},{"id":"subcontentdescriptor-scientists-and-inventors-0d7bc515","text":"scientists and inventors","status":"DraftStatutoryContent"},{"id":"subcontentdescriptor-travellers-and-explorers-4c3a0c8c","text":"travellers and explorers","status":"DraftStatutoryContent"}],"source":"data/natcurric-2028/subjects/history/history-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-ask-and-answer-questions-about-the-past-and-about-sources-12f5bad9","subject":"history","ks":"1","year":"","group":"History Key Stage 1 - Disciplinary knowledge in history","text":"ask and answer questions about the past and about sources","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/history/history-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-different-types-of-sources-including-artefacts-and-d4d5d270","subject":"history","ks":"1","year":"","group":"History Key Stage 1 - Disciplinary knowledge in history","text":"different types of sources, including artefacts and buildings, and what they illuminate in the periods studied","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/history/history-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-select-and-organise-information-to-produce-accounts-of-the-76879f62","subject":"history","ks":"1","year":"","group":"History Key Stage 1 - Disciplinary knowledge in history","text":"select and organise information to produce accounts of the past","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/history/history-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-use-language-for-talking-about-the-passing-of-time-time-6d846803","subject":"history","ks":"1","year":"","group":"History Key Stage 1 - Disciplinary knowledge in history","text":"use language for talking about the passing of time, time sequencing and comparison of time periods, including","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[{"id":"subcontentdescriptor-examples-of-names-given-to-periods-of-time-being-studied-5051caa4","text":"examples of names given to periods of time being studied","status":"DraftStatutoryContent"},{"id":"subcontentdescriptor-long-ago-past-present-before-after-later-earlier-during-2bf9a63e","text":"long ago, past, present, before, after, later, earlier, during","status":"DraftStatutoryContent"},{"id":"subcontentdescriptor-months-and-years-b8bf1002","text":"months and years","status":"DraftStatutoryContent"}],"source":"data/natcurric-2028/subjects/history/history-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-an-historical-topic-or-theme-in-british-history-spanning-ad43524f","subject":"history","ks":"2","year":"","group":"History Key Stage 2 - An historical topic or theme in British history spanning pre- and post-11th century","text":"an historical topic or theme in British history spanning pre- and post-11th century. Pupils should consolidate and extend their knowledge into the period after the 11th century by studying a topic or theme in British history, including local history where appropriate.","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/history/history-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-britains-invaders-and-settlers-from-the-iron-age-to-the-1041ae64","subject":"history","ks":"2","year":"","group":"History Key Stage 2 - Britain’s invaders and settlers from the Iron Age to the 11th century","text":"Britain’s invaders and settlers from the Iron Age to the 11th century. This should result in a coherent understanding of the different peoples that invaded and settled Britain from the Iron Age to the 11th century, and how they were shaped by cultural interaction and conflict, culminating in the formation of England. Teachers should incorporate local history where appropriate.","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[{"id":"subcontentdescriptor-britain-during-the-iron-age-b5b47076","text":"Britain during the Iron Age","status":"DraftNonStatutoryContent"},{"id":"subcontentdescriptor-connections-with-the-wider-world-including-the-coming-of-efeba9f3","text":"connections with the wider world, including the coming of Christianity","status":"DraftNonStatutoryContent"},{"id":"subcontentdescriptor-invasion-and-settlement-by-germanic-tribes-and-the-c5689fde","text":"invasion and settlement by Germanic tribes and the development of Anglo-Saxon kingdoms and culture","status":"DraftNonStatutoryContent"},{"id":"subcontentdescriptor-roman-britain-invasion-and-conquest-and-the-impact-on-18d4f6f1","text":"Roman Britain: invasion and conquest and the impact on landscape, technology, culture, belief and language","status":"DraftNonStatutoryContent"},{"id":"subcontentdescriptor-saxon-resistance-to-vikings-alfred-the-great-aethelflaed-38fab165","text":"Saxon resistance to Vikings, Alfred the Great, Aethelflaed, Athelstan and the formation of England","status":"DraftNonStatutoryContent"},{"id":"subcontentdescriptor-viking-raids-invasion-trade-and-settlement-including-norse-a6ad8933","text":"Viking raids, invasion, trade and settlement, including Norse culture","status":"DraftNonStatutoryContent"}],"source":"data/natcurric-2028/subjects/history/history-knowledge-taxonomy.ttl","review":{"type":"Reorganised","notes":"The existing curriculum has separate Roman, Anglo-Saxon/Scots and Viking headings; the draft integrates these in a chronological strand.","refs":["contentdescriptor-roman-empire-impact-britain","contentdescriptor-britain-settlement-anglo-saxons-scots","contentdescriptor-viking-anglo-saxon-struggle-kingdom"]}},{"id":"contentdescriptor-iron-age-empires-of-the-mediterranean-north-africa-and-the-bab82d7f","subject":"history","ks":"2","year":"","group":"History Key Stage 2 - Iron Age empires of the Mediterranean, North Africa and the Middle East","text":"Iron Age empires of the Mediterranean, North Africa and the Middle East. Through studies of ancient Greece and Rome, and the rise of Christianity and Islam, pupils should come to understand how the region was transformed.","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[{"id":"subcontentdescriptor-cultural-and-military-encounters-between-ancient-greece-and-ce9fb354","text":"cultural and military encounters between ancient Greece and wider worlds","status":"DraftNonStatutoryContent"},{"id":"subcontentdescriptor-early-islamic-civilisations-cfe01e21","text":"early Islamic civilisations","status":"DraftNonStatutoryContent"},{"id":"subcontentdescriptor-how-people-lived-worked-and-worshipped-in-the-roman-world-ae39a46a","text":"how people lived, worked and worshipped in the Roman world, including the rise of Christianity","status":"DraftNonStatutoryContent"},{"id":"subcontentdescriptor-society-culture-art-and-government-in-the-greek-city-states-4ca1de2d","text":"society, culture, art and government in the Greek city states","status":"DraftNonStatutoryContent"},{"id":"subcontentdescriptor-the-collapse-of-the-western-roman-empire-constantinople-and-34ec8635","text":"the collapse of the western Roman Empire, Constantinople and the early Byzantine Empire","status":"DraftNonStatutoryContent"},{"id":"subcontentdescriptor-the-expansion-and-government-of-ancient-rome-2df18bc3","text":"the expansion and government of ancient Rome","status":"DraftNonStatutoryContent"}],"source":"data/natcurric-2028/subjects/history/history-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-organise-their-substantive-knowledge-to-answer-a-particular-bceb855b","subject":"history","ks":"2","year":"","group":"History Key Stage 2 - Disciplinary knowledge in history","text":"organise their substantive knowledge to answer a particular enquiry question, including questions framed around","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[{"id":"subcontentdescriptor-cause-consequence-change-and-continuity-similarity-and-52b6a8c6","text":"cause; consequence; change and continuity; similarity and difference","status":"DraftStatutoryContent"},{"id":"subcontentdescriptor-evidential-issues-6b4a9c5e","text":"evidential issues","status":"DraftStatutoryContent"}],"source":"data/natcurric-2028/subjects/history/history-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-sources-and-their-uses-including-95776456","subject":"history","ks":"2","year":"","group":"History Key Stage 2 - Disciplinary knowledge in history","text":"sources and their uses, including","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[{"id":"subcontentdescriptor-different-types-of-source-from-the-periods-studied-2e0e67ed","text":"different types of source from the periods studied, including texts, artefacts, images, buildings and the landscape","status":"DraftStatutoryContent"},{"id":"subcontentdescriptor-how-to-ask-and-answer-their-own-questions-using-sources-b57f5cdc","text":"how to ask and answer their own questions using sources","status":"DraftStatutoryContent"},{"id":"subcontentdescriptor-the-correct-use-of-the-words-source-and-evidence-b20c158e","text":"the correct use of the words ‘source’ and ‘evidence’","status":"DraftStatutoryContent"}],"source":"data/natcurric-2028/subjects/history/history-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-the-work-of-historians-and-archaeologists-including-8bc45f8d","subject":"history","ks":"2","year":"","group":"History Key Stage 2 - Disciplinary knowledge in history","text":"the work of historians and archaeologists, including","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[{"id":"subcontentdescriptor-how-historians-and-archaeologists-ask-questions-of-sources-63fddf34","text":"how historians and archaeologists ask questions of sources to establish evidence for an enquiry","status":"DraftStatutoryContent"},{"id":"subcontentdescriptor-investigations-and-discoveries-which-historians-and-f1c71fd4","text":"investigations and discoveries which historians and archaeologists have made","status":"DraftStatutoryContent"},{"id":"subcontentdescriptor-that-claims-about-the-past-should-be-questioned-and-tested-21d946c8","text":"that claims about the past should be questioned and tested by others, using evidence","status":"DraftStatutoryContent"},{"id":"subcontentdescriptor-that-historians-and-archaeologists-build-arguments-and-e93a2743","text":"that historians and archaeologists build arguments and interpretations about the past","status":"DraftStatutoryContent"},{"id":"subcontentdescriptor-that-historical-claims-are-expressed-with-different-degrees-b4a5d5b6","text":"that historical claims are expressed with different degrees of certainty","status":"DraftStatutoryContent"}],"source":"data/natcurric-2028/subjects/history/history-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-use-time-conventions-including-d30a1631","subject":"history","ks":"2","year":"","group":"History Key Stage 2 - Disciplinary knowledge in history","text":"use time conventions, including","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[{"id":"subcontentdescriptor-bc-and-ad-bce-and-ce-3e17ed9d","text":"BC and AD; BCE and CE","status":"DraftStatutoryContent"},{"id":"subcontentdescriptor-decade-century-millennium-5261e48c","text":"decade, century, millennium","status":"DraftStatutoryContent"}],"source":"data/natcurric-2028/subjects/history/history-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-the-dawn-of-civilisation-the-emergence-of-the-first-cities-3c99ab03","subject":"history","ks":"2","year":"","group":"History Key Stage 2 - The dawn of civilisation: the emergence of the first cities","text":"the dawn of civilisation: the emergence of the first cities. Through a study of two civilisations, such as Egypt, Mesopotamia, the Indus Valley civilisation, the Shang or Norte Chico, pupils should come to understand the emergence and key features of the earliest cities – their economies, belief systems, political structures and material culture.","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[{"id":"subcontentdescriptor-culture-art-ritual-and-symbolism-including-ancient-writing-4260469c","text":"culture, art, ritual and symbolism, including ancient writing systems","status":"DraftNonStatutoryContent"},{"id":"subcontentdescriptor-how-people-lived-and-worked-a7a87584","text":"how people lived and worked","status":"DraftNonStatutoryContent"},{"id":"subcontentdescriptor-travel-trade-and-warfare-4520a213","text":"travel, trade and warfare","status":"DraftNonStatutoryContent"},{"id":"subcontentdescriptor-where-why-and-how-the-first-large-settlements-grew-became-70dfa683","text":"where, why and how the first large settlements grew, became organised and were governed","status":"DraftNonStatutoryContent"}],"source":"data/natcurric-2028/subjects/history/history-knowledge-taxonomy.ttl","review":{"type":"Changed scope","notes":"Current KS2 expects an overview of early civilisations and a depth study of one named civilisation; draft says two civilisations.","refs":["contentdescriptor-achievements-earliest-civilizations-overview-first"]}},{"id":"contentdescriptor-the-first-humans-and-early-migrations-during-the-stone-and-1ddeb630","subject":"history","ks":"2","year":"","group":"History Key Stage 2 - The first humans and early migrations during the Stone and Bronze Ages in Britain","text":"the first humans and early migrations during the Stone and Bronze Ages in Britain. This should result in a coherent understanding of the origins, development and movements of early humans, their material culture and their relationship with the environment, incorporating local examples where appropriate.","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[{"id":"subcontentdescriptor-how-archaeologists-have-found-out-about-neolithic-ways-of-7ae91dbf","text":"how archaeologists have found out about Neolithic ways of life in Britain and Ireland","status":"DraftNonStatutoryContent"},{"id":"subcontentdescriptor-how-bronze-age-migrations-and-technologies-transformed-2352ff6e","text":"how Bronze Age migrations and technologies transformed belief systems and ways of life in Britain and Ireland","status":"DraftNonStatutoryContent"},{"id":"subcontentdescriptor-stories-about-archaeological-discoveries-of-the-first-46175569","text":"stories about archaeological discoveries of the first humans found in Africa and the first migrations, including the arrival of humans in Britain","status":"DraftNonStatutoryContent"}],"source":"data/natcurric-2028/subjects/history/history-knowledge-taxonomy.ttl","review":null}],"old":[{"id":"contentdescriptor-changes-living-memory-appropriate-used","subject":"history","ks":"1","year":"","group":"History Key Stage 1 History","text":"Changes within living memory. Where appropriate, these should be used to reveal aspects of change in national life.","source":"data/subjects/history/history-knowledge-taxonomy.ttl"},{"id":"contentdescriptor-events-living-memory-significant-example","subject":"history","ks":"1","year":"","group":"History Key Stage 1 History","text":"Events beyond living memory that are significant nationally or globally [for example, the Great Fire of London, the first aeroplane flight or events commemorated through festivals or anniversaries].","source":"data/subjects/history/history-knowledge-taxonomy.ttl"},{"id":"contentdescriptor-lives-significant-individuals-past-contributed","subject":"history","ks":"1","year":"","group":"History Key Stage 1 History","text":"The lives of significant individuals in the past who have contributed to national and international achievements. Some should be used to compare aspects of life in different periods [for example, Elizabeth I and Queen Victoria, Christopher Columbus and Neil Armstrong, William Caxton and Tim Berners-Lee, Pieter Bruegel the Elder and LS Lowry, Rosa Parks and Emily Davison, Mary Seacole and/or Florence Nightingale and Edith Cavell].","source":"data/subjects/history/history-knowledge-taxonomy.ttl"},{"id":"contentdescriptor-significant-historical-events-people-places","subject":"history","ks":"1","year":"","group":"History Key Stage 1 History","text":"Significant historical events, people and places in their own locality.","source":"data/subjects/history/history-knowledge-taxonomy.ttl"},{"id":"contentdescriptor-changes-britain-stone-age-iron","subject":"history","ks":"2","year":"","group":"History Key Stage 2 History","text":"Changes in Britain from the Stone Age to the Iron Age.","source":"data/subjects/history/history-knowledge-taxonomy.ttl"},{"id":"contentdescriptor-roman-empire-impact-britain","subject":"history","ks":"2","year":"","group":"History Key Stage 2 History","text":"The Roman Empire and its impact on Britain.","source":"data/subjects/history/history-knowledge-taxonomy.ttl"},{"id":"contentdescriptor-britain-settlement-anglo-saxons-scots","subject":"history","ks":"2","year":"","group":"History Key Stage 2 History","text":"Britain’s settlement by Anglo-Saxons and Scots.","source":"data/subjects/history/history-knowledge-taxonomy.ttl"},{"id":"contentdescriptor-viking-anglo-saxon-struggle-kingdom","subject":"history","ks":"2","year":"","group":"History Key Stage 2 History","text":"The Viking and Anglo-Saxon struggle for the Kingdom of England to the time of Edward the Confessor.","source":"data/subjects/history/history-knowledge-taxonomy.ttl"},{"id":"contentdescriptor-a-local-history-study","subject":"history","ks":"2","year":"","group":"History Key Stage 2 History","text":"A local history study.","source":"data/subjects/history/history-knowledge-taxonomy.ttl"},{"id":"contentdescriptor-aspect-theme-british-beyond-1066","subject":"history","ks":"2","year":"","group":"History Key Stage 2 History","text":"A study of an aspect or theme in British history that extends pupils’ chronological knowledge beyond 1066.","source":"data/subjects/history/history-knowledge-taxonomy.ttl"},{"id":"contentdescriptor-achievements-earliest-civilizations-overview-first","subject":"history","ks":"2","year":"","group":"History Key Stage 2 History","text":"The achievements of the earliest civilizations – an overview of where and when the first civilizations appeared and a depth study of one of the following: Ancient Sumer; The Indus Valley; Ancient Egypt; The Shang Dynasty of Ancient China.","source":"data/subjects/history/history-knowledge-taxonomy.ttl"},{"id":"contentdescriptor-ancient-greece-study-greek-life","subject":"history","ks":"2","year":"","group":"History Key Stage 2 History","text":"Ancient Greece – a study of Greek life and achievements and their influence on the western world.","source":"data/subjects/history/history-knowledge-taxonomy.ttl"},{"id":"contentdescriptor-non-european-society-provides-contrasts","subject":"history","ks":"2","year":"","group":"History Key Stage 2 History","text":"A non-European society that provides contrasts with British history – one study chosen from: early Islamic civilization, including a study of Baghdad c. AD 900; Mayan civilization c. AD 900; Benin (West Africa) c. AD 900-1300.","source":"data/subjects/history/history-knowledge-taxonomy.ttl"}],"practice":[]}
+{
+  "draft": [
+    {
+      "id": "contentdescriptor-a-selection-of-events-or-changes-in-periods-beyond-living-ef126b2e",
+      "subject": "history",
+      "ks": "1",
+      "year": "",
+      "group": "History Key Stage 1 - Key stage 1 substantive knowledge",
+      "text": "a selection of events or changes in periods beyond living memory that have had national or global impact",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/history/history-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / clarified",
+        "notes": "The current requirement covers nationally or globally significant events before living memory. The proposed heading explicitly includes longer changes as well as events; the national/global impact test remains. The familiar current examples are optional, not a prescribed list.",
+        "refs": [
+          "contentdescriptor-events-living-memory-significant-example"
+        ],
+        "readiness": "Review whether the chosen stories include both a significant event and a longer development, with a simple explanation of its impact.",
+        "authority": [
+          {
+            "label": "DfE current: KS1 and introductory expectations",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-history-programmes-of-study/national-curriculum-in-england-history-programmes-of-study#key-stage-1"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-history-programmes-of-study/national-curriculum-in-england-history-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS1",
+            "url": "https://nationalcurriculum.uk/subjects/history/by-keystage/ks1"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/history/by-keystage/overview"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-aspects-of-change-within-living-memory-890953f5",
+      "subject": "history",
+      "ks": "1",
+      "year": "",
+      "group": "History Key Stage 1 - Key stage 1 substantive knowledge",
+      "text": "aspects of change within living memory",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/history/history-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / clarified",
+        "notes": "Change within living memory remains central. Current wording explicitly connects it to changes in national life where appropriate; the proposal builds from children's familiar lives, then broadens local, national and global frames. National effects are also addressed in the local history descriptor, rather than repeated in this heading.",
+        "refs": [
+          "contentdescriptor-changes-living-memory-appropriate-used"
+        ],
+        "readiness": "Use interviews, photographs or everyday objects from two points within living memory and ask pupils what changed and why.",
+        "authority": [
+          {
+            "label": "DfE current: KS1 and introductory expectations",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-history-programmes-of-study/national-curriculum-in-england-history-programmes-of-study#key-stage-1"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-history-programmes-of-study/national-curriculum-in-england-history-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS1",
+            "url": "https://nationalcurriculum.uk/subjects/history/by-keystage/ks1"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/history/by-keystage/overview"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-aspects-of-local-history-through-stories-of-local-40cd168f",
+      "subject": "history",
+      "ks": "1",
+      "year": "",
+      "group": "History Key Stage 1 - Key stage 1 substantive knowledge",
+      "text": "aspects of local history through stories of local individuals or groups who shaped their community; the impact of national events on local life; change in ways of living and working",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/history/history-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / developed",
+        "notes": "Currently KS1 includes significant people, places and events in the locality. The draft specifies community stories, local effects of national events and changes to living and working. Sites and buildings can still illuminate these stories, but a place is not separately named in this substantive bullet.",
+        "refs": [
+          "contentdescriptor-significant-historical-events-people-places"
+        ],
+        "readiness": "Map local people, places and changes to the national story; check pupils can explain a connection using a local source.",
+        "authority": [
+          {
+            "label": "DfE current: KS1 and introductory expectations",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-history-programmes-of-study/national-curriculum-in-england-history-programmes-of-study#key-stage-1"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-history-programmes-of-study/national-curriculum-in-england-history-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS1",
+            "url": "https://nationalcurriculum.uk/subjects/history/by-keystage/ks1"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/history/by-keystage/overview"
+          },
+          {
+            "label": "Draft local history examples (non-statutory)",
+            "url": "https://nationalcurriculum.uk/subjects/history/by-keystage/ks1/content-descriptor/aspects-of-local-history-through-stories-of-local-40cd168f"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-individuals-from-contrasting-past-periods-and-settings-f675c78f",
+      "subject": "history",
+      "ks": "1",
+      "year": "",
+      "group": "History Key Stage 1 - Key stage 1 substantive knowledge",
+      "text": "individuals from contrasting past periods and settings, whose lives reveal different areas of human action, such as:",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [
+        {
+          "id": "subcontentdescriptor-reformers-and-campaigners-7db7eaf8",
+          "text": "reformers and campaigners",
+          "status": "DraftStatutoryContent"
+        },
+        {
+          "id": "subcontentdescriptor-religious-leaders-c9058020",
+          "text": "religious leaders",
+          "status": "DraftStatutoryContent"
+        },
+        {
+          "id": "subcontentdescriptor-rulers-d4397c35",
+          "text": "rulers",
+          "status": "DraftStatutoryContent"
+        },
+        {
+          "id": "subcontentdescriptor-scientists-and-inventors-0d7bc515",
+          "text": "scientists and inventors",
+          "status": "DraftStatutoryContent"
+        },
+        {
+          "id": "subcontentdescriptor-travellers-and-explorers-4c3a0c8c",
+          "text": "travellers and explorers",
+          "status": "DraftStatutoryContent"
+        }
+      ],
+      "source": "data/natcurric-2028/subjects/history/history-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Changed emphasis",
+        "notes": "The present heading centres on significant individuals and achievement, with comparison across periods. The draft still asks for contrasting times and settings but broadens attention to human activity: campaigners, religious leaders, rulers, inventors and explorers. The taxonomy marks these five child categories as draft statutory; the introductory 'such as' indicates examples of breadth, not a prescribed list of named people or five separate units. Select varied stories rather than treating every example as obligatory.",
+        "refs": [
+          "contentdescriptor-lives-significant-individuals-past-contributed"
+        ],
+        "readiness": "Audit the chosen biographies across periods and places: can pupils compare ways of life and encounter diverse forms of human action?",
+        "authority": [
+          {
+            "label": "DfE current: KS1 and introductory expectations",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-history-programmes-of-study/national-curriculum-in-england-history-programmes-of-study#key-stage-1"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-history-programmes-of-study/national-curriculum-in-england-history-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS1",
+            "url": "https://nationalcurriculum.uk/subjects/history/by-keystage/ks1"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/history/by-keystage/overview"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-ask-and-answer-questions-about-the-past-and-about-sources-12f5bad9",
+      "subject": "history",
+      "ks": "1",
+      "year": "",
+      "group": "History Key Stage 1 - Disciplinary knowledge in history",
+      "text": "ask and answer questions about the past and about sources",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/history/history-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / clarified",
+        "notes": "Current KS1 introductory expectations already require pupils to ask and answer questions and select stories and sources. This is now a distinct proposed disciplinary outcome, including questions specifically about sources. No separate matching bullet exists in the older machine-readable content extract; the official KS1 introduction is the counterpart.",
+        "refs": [],
+        "readiness": "In a source-based lesson, invite one question about the past and one about the picture, object or account used.",
+        "authority": [
+          {
+            "label": "DfE current: KS1 and introductory expectations",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-history-programmes-of-study/national-curriculum-in-england-history-programmes-of-study#key-stage-1"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-history-programmes-of-study/national-curriculum-in-england-history-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS1",
+            "url": "https://nationalcurriculum.uk/subjects/history/by-keystage/ks1"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/history/by-keystage/overview"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-different-types-of-sources-including-artefacts-and-d4d5d270",
+      "subject": "history",
+      "ks": "1",
+      "year": "",
+      "group": "History Key Stage 1 - Disciplinary knowledge in history",
+      "text": "different types of sources, including artefacts and buildings, and what they illuminate in the periods studied",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/history/history-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "More explicit",
+        "notes": "The current KS1 introduction asks pupils to understand ways of finding out about the past and select parts of stories and other sources. The draft specifies artefacts and buildings as source types and what they can reveal. This is an elaboration of existing enquiry, not evidence that source work was previously absent. The older extract contains no separate disciplinary row. The current introduction also explicitly asks pupils to identify different representations of the past; the draft stage rationale develops this through stories and varied sources, but does not separately name that KS1 outcome.",
+        "refs": [],
+        "readiness": "Include an accessible object or local building alongside a story or photograph; ask what can and cannot be learned from each.",
+        "authority": [
+          {
+            "label": "DfE current: KS1 and introductory expectations",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-history-programmes-of-study/national-curriculum-in-england-history-programmes-of-study#key-stage-1"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-history-programmes-of-study/national-curriculum-in-england-history-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS1",
+            "url": "https://nationalcurriculum.uk/subjects/history/by-keystage/ks1"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/history/by-keystage/overview"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-select-and-organise-information-to-produce-accounts-of-the-76879f62",
+      "subject": "history",
+      "ks": "1",
+      "year": "",
+      "group": "History Key Stage 1 - Disciplinary knowledge in history",
+      "text": "select and organise information to produce accounts of the past",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/history/history-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "More explicit",
+        "notes": "Selecting parts of sources to demonstrate knowledge appears in the current KS1 introduction; the subject aims include structured historical accounts. The draft explicitly expects pupils to select and organise information into an account, rather than merely answer isolated recall questions. No standalone equivalent appears in the older content-bullet extract.",
+        "refs": [],
+        "readiness": "Look for an oral retelling, picture sequence or short account whose details pupils selected from more than one source.",
+        "authority": [
+          {
+            "label": "DfE current: KS1 and introductory expectations",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-history-programmes-of-study/national-curriculum-in-england-history-programmes-of-study#key-stage-1"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-history-programmes-of-study/national-curriculum-in-england-history-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS1",
+            "url": "https://nationalcurriculum.uk/subjects/history/by-keystage/ks1"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/history/by-keystage/overview"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-use-language-for-talking-about-the-passing-of-time-time-6d846803",
+      "subject": "history",
+      "ks": "1",
+      "year": "",
+      "group": "History Key Stage 1 - Disciplinary knowledge in history",
+      "text": "use language for talking about the passing of time, time sequencing and comparison of time periods, including",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [
+        {
+          "id": "subcontentdescriptor-examples-of-names-given-to-periods-of-time-being-studied-5051caa4",
+          "text": "examples of names given to periods of time being studied",
+          "status": "DraftStatutoryContent"
+        },
+        {
+          "id": "subcontentdescriptor-long-ago-past-present-before-after-later-earlier-during-2bf9a63e",
+          "text": "long ago, past, present, before, after, later, earlier, during",
+          "status": "DraftStatutoryContent"
+        },
+        {
+          "id": "subcontentdescriptor-months-and-years-b8bf1002",
+          "text": "months and years",
+          "status": "DraftStatutoryContent"
+        }
+      ],
+      "source": "data/natcurric-2028/subjects/history/history-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "More explicit",
+        "notes": "Current KS1 introductory wording requires chronology, words for passing time and comparisons. The proposal names common relative-time vocabulary, studied-period labels, months and years in three draft statutory child records. These are more specific expectations, not entirely new chronological learning; they are not a requirement for formal calendar calculations. The older extract does not contain the current introductory clause.",
+        "refs": [],
+        "readiness": "Check whether pupils order stories and explain earlier/later using familiar time words, period names and a simple timeline.",
+        "authority": [
+          {
+            "label": "DfE current: KS1 and introductory expectations",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-history-programmes-of-study/national-curriculum-in-england-history-programmes-of-study#key-stage-1"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-history-programmes-of-study/national-curriculum-in-england-history-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS1",
+            "url": "https://nationalcurriculum.uk/subjects/history/by-keystage/ks1"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/history/by-keystage/overview"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-an-historical-topic-or-theme-in-british-history-spanning-ad43524f",
+      "subject": "history",
+      "ks": "2",
+      "year": "",
+      "group": "History Key Stage 2 - An historical topic or theme in British history spanning pre- and post-11th century",
+      "text": "an historical topic or theme in British history spanning pre- and post-11th century. Pupils should consolidate and extend their knowledge into the period after the 11th century by studying a topic or theme in British history, including local history where appropriate.",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/history/history-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Changed scope",
+        "notes": "The current requirement is a British topic or theme extending chronology beyond 1066. The draft calls for a theme spanning the period before and after the 11th century, consolidating earlier learning and extending beyond it. It also includes local history where appropriate; current KS2 local history is a separate statutory study. The precise wording is not simply a replacement of the date 1066 with 1100.",
+        "refs": [
+          "contentdescriptor-a-local-history-study",
+          "contentdescriptor-aspect-theme-british-beyond-1066"
+        ],
+        "readiness": "Review an existing post-1066 study: could the same theme connect a meaningful earlier example to later British history, while retaining local coverage?",
+        "authority": [
+          {
+            "label": "DfE current: KS2 and introductory expectations",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-history-programmes-of-study/national-curriculum-in-england-history-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-history-programmes-of-study/national-curriculum-in-england-history-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS2",
+            "url": "https://nationalcurriculum.uk/subjects/history/by-keystage/ks2"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/history/by-keystage/overview"
+          },
+          {
+            "label": "Draft thematic examples (non-statutory)",
+            "url": "https://nationalcurriculum.uk/subjects/history/by-keystage/ks2/content-descriptor/an-historical-topic-or-theme-in-british-history-spanning-ad43524f"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-britains-invaders-and-settlers-from-the-iron-age-to-the-1041ae64",
+      "subject": "history",
+      "ks": "2",
+      "year": "",
+      "group": "History Key Stage 2 - Britain’s invaders and settlers from the Iron Age to the 11th century",
+      "text": "Britain’s invaders and settlers from the Iron Age to the 11th century. This should result in a coherent understanding of the different peoples that invaded and settled Britain from the Iron Age to the 11th century, and how they were shaped by cultural interaction and conflict, culminating in the formation of England. Teachers should incorporate local history where appropriate.",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [
+        {
+          "id": "subcontentdescriptor-britain-during-the-iron-age-b5b47076",
+          "text": "Britain during the Iron Age",
+          "status": "DraftNonStatutoryContent"
+        },
+        {
+          "id": "subcontentdescriptor-connections-with-the-wider-world-including-the-coming-of-efeba9f3",
+          "text": "connections with the wider world, including the coming of Christianity",
+          "status": "DraftNonStatutoryContent"
+        },
+        {
+          "id": "subcontentdescriptor-invasion-and-settlement-by-germanic-tribes-and-the-c5689fde",
+          "text": "invasion and settlement by Germanic tribes and the development of Anglo-Saxon kingdoms and culture",
+          "status": "DraftNonStatutoryContent"
+        },
+        {
+          "id": "subcontentdescriptor-roman-britain-invasion-and-conquest-and-the-impact-on-18d4f6f1",
+          "text": "Roman Britain: invasion and conquest and the impact on landscape, technology, culture, belief and language",
+          "status": "DraftNonStatutoryContent"
+        },
+        {
+          "id": "subcontentdescriptor-saxon-resistance-to-vikings-alfred-the-great-aethelflaed-38fab165",
+          "text": "Saxon resistance to Vikings, Alfred the Great, Aethelflaed, Athelstan and the formation of England",
+          "status": "DraftNonStatutoryContent"
+        },
+        {
+          "id": "subcontentdescriptor-viking-raids-invasion-trade-and-settlement-including-norse-a6ad8933",
+          "text": "Viking raids, invasion, trade and settlement, including Norse culture",
+          "status": "DraftNonStatutoryContent"
+        }
+      ],
+      "source": "data/natcurric-2028/subjects/history/history-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Reorganised",
+        "notes": "The draft combines the Iron Age part of the current prehistory heading and three separate Roman, Anglo-Saxon/Scots and Viking headings into a coherent strand ending in England's formation. Its six non-statutory child examples illustrate Iron Age Britain; Roman conquest and effects; Germanic settlement and Anglo-Saxon culture; connections and Christianity; Viking raids, trading and settlement; and Saxon resistance and formation of England. Scots and Edward the Confessor are no longer separately named in statutory wording. Local examples are encouraged where appropriate. Individual guidance topics are not additional statutory bullets.",
+        "refs": [
+          "contentdescriptor-changes-britain-stone-age-iron",
+          "contentdescriptor-roman-empire-impact-britain",
+          "contentdescriptor-britain-settlement-anglo-saxons-scots",
+          "contentdescriptor-viking-anglo-saxon-struggle-kingdom",
+          "contentdescriptor-a-local-history-study"
+        ],
+        "readiness": "Use a chronological overview and a few deeper enquiries to link settlement, culture, conflict and local evidence; identify where current separate units might overlap.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 and introductory expectations",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-history-programmes-of-study/national-curriculum-in-england-history-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-history-programmes-of-study/national-curriculum-in-england-history-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS2",
+            "url": "https://nationalcurriculum.uk/subjects/history/by-keystage/ks2"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/history/by-keystage/overview"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-iron-age-empires-of-the-mediterranean-north-africa-and-the-bab82d7f",
+      "subject": "history",
+      "ks": "2",
+      "year": "",
+      "group": "History Key Stage 2 - Iron Age empires of the Mediterranean, North Africa and the Middle East",
+      "text": "Iron Age empires of the Mediterranean, North Africa and the Middle East. Through studies of ancient Greece and Rome, and the rise of Christianity and Islam, pupils should come to understand how the region was transformed.",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [
+        {
+          "id": "subcontentdescriptor-cultural-and-military-encounters-between-ancient-greece-and-ce9fb354",
+          "text": "cultural and military encounters between ancient Greece and wider worlds",
+          "status": "DraftNonStatutoryContent"
+        },
+        {
+          "id": "subcontentdescriptor-early-islamic-civilisations-cfe01e21",
+          "text": "early Islamic civilisations",
+          "status": "DraftNonStatutoryContent"
+        },
+        {
+          "id": "subcontentdescriptor-how-people-lived-worked-and-worshipped-in-the-roman-world-ae39a46a",
+          "text": "how people lived, worked and worshipped in the Roman world, including the rise of Christianity",
+          "status": "DraftNonStatutoryContent"
+        },
+        {
+          "id": "subcontentdescriptor-society-culture-art-and-government-in-the-greek-city-states-4ca1de2d",
+          "text": "society, culture, art and government in the Greek city states",
+          "status": "DraftNonStatutoryContent"
+        },
+        {
+          "id": "subcontentdescriptor-the-collapse-of-the-western-roman-empire-constantinople-and-34ec8635",
+          "text": "the collapse of the western Roman Empire, Constantinople and the early Byzantine Empire",
+          "status": "DraftNonStatutoryContent"
+        },
+        {
+          "id": "subcontentdescriptor-the-expansion-and-government-of-ancient-rome-2df18bc3",
+          "text": "the expansion and government of ancient Rome",
+          "status": "DraftNonStatutoryContent"
+        }
+      ],
+      "source": "data/natcurric-2028/subjects/history/history-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Changed scope",
+        "notes": "Current KS2 requires Greece, Roman impact on Britain and a choice of one contrasting non-European society. The draft requires studies of ancient Greece and Rome together with the rise of both Christianity and Islam in a wider connected regional account. Its six guidance children illustrate the Greek city states and encounters; Roman expansion, life and Christianity; collapse and Byzantium; early Islamic civilisations. Greek influence on the western world is less separately specified. This is not a requirement to teach all six optional topics as discrete units.",
+        "refs": [
+          "contentdescriptor-roman-empire-impact-britain",
+          "contentdescriptor-ancient-greece-study-greek-life",
+          "contentdescriptor-non-european-society-provides-contrasts"
+        ],
+        "readiness": "Plan a timeline linking Mediterranean, North African and Middle Eastern developments to Britain. Check resource coverage of the rise of Christianity and Islam and retain current contrasts until requirements change.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 and introductory expectations",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-history-programmes-of-study/national-curriculum-in-england-history-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-history-programmes-of-study/national-curriculum-in-england-history-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS2",
+            "url": "https://nationalcurriculum.uk/subjects/history/by-keystage/ks2"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/history/by-keystage/overview"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-organise-their-substantive-knowledge-to-answer-a-particular-bceb855b",
+      "subject": "history",
+      "ks": "2",
+      "year": "",
+      "group": "History Key Stage 2 - Disciplinary knowledge in history",
+      "text": "organise their substantive knowledge to answer a particular enquiry question, including questions framed around",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [
+        {
+          "id": "subcontentdescriptor-cause-consequence-change-and-continuity-similarity-and-52b6a8c6",
+          "text": "cause; consequence; change and continuity; similarity and difference",
+          "status": "DraftStatutoryContent"
+        },
+        {
+          "id": "subcontentdescriptor-evidential-issues-6b4a9c5e",
+          "text": "evidential issues",
+          "status": "DraftStatutoryContent"
+        }
+      ],
+      "source": "data/natcurric-2028/subjects/history/history-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / developed",
+        "notes": "Current KS2 introductory expectations already require valid questions, relevant information and informed responses; the aims include historical concepts and structured accounts. The draft explicitly organises substantive learning around causal, consequential, change/continuity, similarity/difference and evidential enquiries (two statutory child records). Significance remains in the draft aims, though absent as a standalone KS2 question category. The older extract contains no discrete enquiry row.",
+        "refs": [],
+        "readiness": "Review a sequence of enquiries: does each answer its historical question with relevant knowledge and distinguish causal, comparative and evidential reasoning?",
+        "authority": [
+          {
+            "label": "DfE current: KS2 and introductory expectations",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-history-programmes-of-study/national-curriculum-in-england-history-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-history-programmes-of-study/national-curriculum-in-england-history-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS2",
+            "url": "https://nationalcurriculum.uk/subjects/history/by-keystage/ks2"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/history/by-keystage/overview"
+          },
+          {
+            "label": "Draft historical question examples",
+            "url": "https://nationalcurriculum.uk/subjects/history/by-keystage/ks2/sub-content-descriptor/cause-consequence-change-and-continuity-similarity-and-52b6a8c6"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-sources-and-their-uses-including-95776456",
+      "subject": "history",
+      "ks": "2",
+      "year": "",
+      "group": "History Key Stage 2 - Disciplinary knowledge in history",
+      "text": "sources and their uses, including",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [
+        {
+          "id": "subcontentdescriptor-different-types-of-source-from-the-periods-studied-2e0e67ed",
+          "text": "different types of source from the periods studied, including texts, artefacts, images, buildings and the landscape",
+          "status": "DraftStatutoryContent"
+        },
+        {
+          "id": "subcontentdescriptor-how-to-ask-and-answer-their-own-questions-using-sources-b57f5cdc",
+          "text": "how to ask and answer their own questions using sources",
+          "status": "DraftStatutoryContent"
+        },
+        {
+          "id": "subcontentdescriptor-the-correct-use-of-the-words-source-and-evidence-b20c158e",
+          "text": "the correct use of the words ‘source’ and ‘evidence’",
+          "status": "DraftStatutoryContent"
+        }
+      ],
+      "source": "data/natcurric-2028/subjects/history/history-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "More explicit",
+        "notes": "Current KS2 introduction requires understanding how knowledge is constructed from varied sources, and the aims emphasise rigorous evidence. The draft expressly distinguishes sources from evidence, specifies texts, objects, images, buildings and landscape, and asks pupils to develop their own source-based questions. It does not require every source type in every lesson. The older extract has no separate source-use row.",
+        "refs": [],
+        "readiness": "Check a pupil can explain how a particular source supports an answer, rather than treating every source as automatic proof; include a range of source types across units.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 and introductory expectations",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-history-programmes-of-study/national-curriculum-in-england-history-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-history-programmes-of-study/national-curriculum-in-england-history-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS2",
+            "url": "https://nationalcurriculum.uk/subjects/history/by-keystage/ks2"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/history/by-keystage/overview"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-the-work-of-historians-and-archaeologists-including-8bc45f8d",
+      "subject": "history",
+      "ks": "2",
+      "year": "",
+      "group": "History Key Stage 2 - Disciplinary knowledge in history",
+      "text": "the work of historians and archaeologists, including",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [
+        {
+          "id": "subcontentdescriptor-how-historians-and-archaeologists-ask-questions-of-sources-63fddf34",
+          "text": "how historians and archaeologists ask questions of sources to establish evidence for an enquiry",
+          "status": "DraftStatutoryContent"
+        },
+        {
+          "id": "subcontentdescriptor-investigations-and-discoveries-which-historians-and-f1c71fd4",
+          "text": "investigations and discoveries which historians and archaeologists have made",
+          "status": "DraftStatutoryContent"
+        },
+        {
+          "id": "subcontentdescriptor-that-claims-about-the-past-should-be-questioned-and-tested-21d946c8",
+          "text": "that claims about the past should be questioned and tested by others, using evidence",
+          "status": "DraftStatutoryContent"
+        },
+        {
+          "id": "subcontentdescriptor-that-historians-and-archaeologists-build-arguments-and-e93a2743",
+          "text": "that historians and archaeologists build arguments and interpretations about the past",
+          "status": "DraftStatutoryContent"
+        },
+        {
+          "id": "subcontentdescriptor-that-historical-claims-are-expressed-with-different-degrees-b4a5d5b6",
+          "text": "that historical claims are expressed with different degrees of certainty",
+          "status": "DraftStatutoryContent"
+        }
+      ],
+      "source": "data/natcurric-2028/subjects/history/history-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "More explicit",
+        "notes": "The existing aims require rigorous evidence use and understanding contrasting arguments and interpretations. The proposal makes the actual work of historians and archaeologists a KS2 outcome, with five statutory children covering discoveries, questioning sources, argument and interpretation, degrees of certainty, and testing claims. This is an explicit progression of existing enquiry, not a requirement to teach a separate professional-history course. The older extract contains no equivalent discrete bullet.",
+        "refs": [],
+        "readiness": "Use a named historical or archaeological discovery in context. Ask pupils what evidence supports a claim, what is uncertain and how an alternative interpretation might be tested.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 and introductory expectations",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-history-programmes-of-study/national-curriculum-in-england-history-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-history-programmes-of-study/national-curriculum-in-england-history-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS2",
+            "url": "https://nationalcurriculum.uk/subjects/history/by-keystage/ks2"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/history/by-keystage/overview"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-use-time-conventions-including-d30a1631",
+      "subject": "history",
+      "ks": "2",
+      "year": "",
+      "group": "History Key Stage 2 - Disciplinary knowledge in history",
+      "text": "use time conventions, including",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [
+        {
+          "id": "subcontentdescriptor-bc-and-ad-bce-and-ce-3e17ed9d",
+          "text": "BC and AD; BCE and CE",
+          "status": "DraftStatutoryContent"
+        },
+        {
+          "id": "subcontentdescriptor-decade-century-millennium-5261e48c",
+          "text": "decade, century, millennium",
+          "status": "DraftStatutoryContent"
+        }
+      ],
+      "source": "data/natcurric-2028/subjects/history/history-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "More explicit",
+        "notes": "Current KS2 expects chronologically secure understanding and appropriate historical terminology. The draft specifies decade, century, millennium and both BC/AD and BCE/CE conventions in two statutory child records. It names conventions that were previously implicit within the chronological and vocabulary expectations. The older extract lacks a standalone chronology row.",
+        "refs": [],
+        "readiness": "Check timeline examples across the sequence: can pupils place events in centuries and explain how BC/AD and BCE/CE correspond?",
+        "authority": [
+          {
+            "label": "DfE current: KS2 and introductory expectations",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-history-programmes-of-study/national-curriculum-in-england-history-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-history-programmes-of-study/national-curriculum-in-england-history-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS2",
+            "url": "https://nationalcurriculum.uk/subjects/history/by-keystage/ks2"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/history/by-keystage/overview"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-the-dawn-of-civilisation-the-emergence-of-the-first-cities-3c99ab03",
+      "subject": "history",
+      "ks": "2",
+      "year": "",
+      "group": "History Key Stage 2 - The dawn of civilisation: the emergence of the first cities",
+      "text": "the dawn of civilisation: the emergence of the first cities. Through a study of two civilisations, such as Egypt, Mesopotamia, the Indus Valley civilisation, the Shang or Norte Chico, pupils should come to understand the emergence and key features of the earliest cities – their economies, belief systems, political structures and material culture.",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [
+        {
+          "id": "subcontentdescriptor-culture-art-ritual-and-symbolism-including-ancient-writing-4260469c",
+          "text": "culture, art, ritual and symbolism, including ancient writing systems",
+          "status": "DraftNonStatutoryContent"
+        },
+        {
+          "id": "subcontentdescriptor-how-people-lived-and-worked-a7a87584",
+          "text": "how people lived and worked",
+          "status": "DraftNonStatutoryContent"
+        },
+        {
+          "id": "subcontentdescriptor-travel-trade-and-warfare-4520a213",
+          "text": "travel, trade and warfare",
+          "status": "DraftNonStatutoryContent"
+        },
+        {
+          "id": "subcontentdescriptor-where-why-and-how-the-first-large-settlements-grew-became-70dfa683",
+          "text": "where, why and how the first large settlements grew, became organised and were governed",
+          "status": "DraftNonStatutoryContent"
+        }
+      ],
+      "source": "data/natcurric-2028/subjects/history/history-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Changed scope",
+        "notes": "Current KS2 requires an overview of early civilisations and one depth study selected from four named choices. The proposal explicitly requires study of two civilisations to understand the emergence and features of early cities, choosing from illustrative examples including Norte Chico. It specifies economies, beliefs, political organisation and material culture; four non-statutory children illustrate settlement/governance, daily life, writing and ritual, and trade or conflict. The proposal does not prescribe equal depth or all examples.",
+        "refs": [
+          "contentdescriptor-achievements-earliest-civilizations-overview-first"
+        ],
+        "readiness": "Identify a second coherent civilisation case study and the comparison questions that make both illuminate early urban life, rather than simply adding another isolated fact list.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 and introductory expectations",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-history-programmes-of-study/national-curriculum-in-england-history-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-history-programmes-of-study/national-curriculum-in-england-history-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS2",
+            "url": "https://nationalcurriculum.uk/subjects/history/by-keystage/ks2"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/history/by-keystage/overview"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-the-first-humans-and-early-migrations-during-the-stone-and-1ddeb630",
+      "subject": "history",
+      "ks": "2",
+      "year": "",
+      "group": "History Key Stage 2 - The first humans and early migrations during the Stone and Bronze Ages in Britain",
+      "text": "the first humans and early migrations during the Stone and Bronze Ages in Britain. This should result in a coherent understanding of the origins, development and movements of early humans, their material culture and their relationship with the environment, incorporating local examples where appropriate.",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [
+        {
+          "id": "subcontentdescriptor-how-archaeologists-have-found-out-about-neolithic-ways-of-7ae91dbf",
+          "text": "how archaeologists have found out about Neolithic ways of life in Britain and Ireland",
+          "status": "DraftNonStatutoryContent"
+        },
+        {
+          "id": "subcontentdescriptor-how-bronze-age-migrations-and-technologies-transformed-2352ff6e",
+          "text": "how Bronze Age migrations and technologies transformed belief systems and ways of life in Britain and Ireland",
+          "status": "DraftNonStatutoryContent"
+        },
+        {
+          "id": "subcontentdescriptor-stories-about-archaeological-discoveries-of-the-first-46175569",
+          "text": "stories about archaeological discoveries of the first humans found in Africa and the first migrations, including the arrival of humans in Britain",
+          "status": "DraftNonStatutoryContent"
+        }
+      ],
+      "source": "data/natcurric-2028/subjects/history/history-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Changed scope",
+        "notes": "The present Stone-to-Iron-Age requirement is split: early humans, migration and Stone/Bronze Age life form this strand; the Iron Age sits in the invaders-and-settlers strand. The proposed focus expands to early human origins, movement and environmental relationships. Three non-statutory guidance children illustrate discoveries in Africa and migration to Britain, Neolithic life in Britain and Ireland, and Bronze Age migrations and technologies. Local examples are encouraged where appropriate.",
+        "refs": [
+          "contentdescriptor-changes-britain-stone-age-iron",
+          "contentdescriptor-a-local-history-study"
+        ],
+        "readiness": "Check existing prehistory progression for human origins and movement, changes in material culture and the environment; connect the Iron Age transition to the next British strand.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 and introductory expectations",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-history-programmes-of-study/national-curriculum-in-england-history-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-history-programmes-of-study/national-curriculum-in-england-history-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS2",
+            "url": "https://nationalcurriculum.uk/subjects/history/by-keystage/ks2"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/history/by-keystage/overview"
+          }
+        ]
+      }
+    }
+  ],
+  "old": [
+    {
+      "id": "contentdescriptor-changes-living-memory-appropriate-used",
+      "subject": "history",
+      "ks": "1",
+      "year": "",
+      "group": "History Key Stage 1 History",
+      "text": "Changes within living memory. Where appropriate, these should be used to reveal aspects of change in national life.",
+      "source": "data/subjects/history/history-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / clarified",
+        "notes": "The proposal retains living-memory change; the current connection to national life is reinforced by the neighbouring local history descriptor and the wider stage rationale. Treat both current and proposed local/national connections as meaningful, not a new standalone unit.",
+        "refs": [
+          "contentdescriptor-aspects-of-change-within-living-memory-890953f5"
+        ],
+        "readiness": "Check that examples include change with local or national significance.",
+        "authority": [
+          {
+            "label": "DfE current: KS1 and introductory expectations",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-history-programmes-of-study/national-curriculum-in-england-history-programmes-of-study#key-stage-1"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-history-programmes-of-study/national-curriculum-in-england-history-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS1",
+            "url": "https://nationalcurriculum.uk/subjects/history/by-keystage/ks1"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/history/by-keystage/overview"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-events-living-memory-significant-example",
+      "subject": "history",
+      "ks": "1",
+      "year": "",
+      "group": "History Key Stage 1 History",
+      "text": "Events beyond living memory that are significant nationally or globally [for example, the Great Fire of London, the first aeroplane flight or events commemorated through festivals or anniversaries].",
+      "source": "data/subjects/history/history-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / clarified",
+        "notes": "The national/global criterion remains, with wording widened to include changes and events over longer periods. The specific current examples are not mandatory in either programme.",
+        "refs": [
+          "contentdescriptor-a-selection-of-events-or-changes-in-periods-beyond-living-ef126b2e"
+        ],
+        "readiness": "Review the impact and timing of each selected case.",
+        "authority": [
+          {
+            "label": "DfE current: KS1 and introductory expectations",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-history-programmes-of-study/national-curriculum-in-england-history-programmes-of-study#key-stage-1"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-history-programmes-of-study/national-curriculum-in-england-history-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS1",
+            "url": "https://nationalcurriculum.uk/subjects/history/by-keystage/ks1"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/history/by-keystage/overview"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-lives-significant-individuals-past-contributed",
+      "subject": "history",
+      "ks": "1",
+      "year": "",
+      "group": "History Key Stage 1 History",
+      "text": "The lives of significant individuals in the past who have contributed to national and international achievements. Some should be used to compare aspects of life in different periods [for example, Elizabeth I and Queen Victoria, Christopher Columbus and Neil Armstrong, William Caxton and Tim Berners-Lee, Pieter Bruegel the Elder and LS Lowry, Rosa Parks and Emily Davison, Mary Seacole and/or Florence Nightingale and Edith Cavell].",
+      "source": "data/subjects/history/history-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Changed emphasis",
+        "notes": "The new heading continues comparison across contrasting people, periods and settings and broadens the emphasis beyond exceptional achievements to different human activities. The five child categories are introduced as examples; named individuals remain teacher choices.",
+        "refs": [
+          "contentdescriptor-individuals-from-contrasting-past-periods-and-settings-f675c78f"
+        ],
+        "readiness": "Check the existing individuals offer contrasting settings and ways of life.",
+        "authority": [
+          {
+            "label": "DfE current: KS1 and introductory expectations",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-history-programmes-of-study/national-curriculum-in-england-history-programmes-of-study#key-stage-1"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-history-programmes-of-study/national-curriculum-in-england-history-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS1",
+            "url": "https://nationalcurriculum.uk/subjects/history/by-keystage/ks1"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/history/by-keystage/overview"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-significant-historical-events-people-places",
+      "subject": "history",
+      "ks": "1",
+      "year": "",
+      "group": "History Key Stage 1 History",
+      "text": "Significant historical events, people and places in their own locality.",
+      "source": "data/subjects/history/history-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / developed",
+        "notes": "Local history remains explicit at KS1, with more detail on community stories, national events' local effects and living/working changes. Significant local places and buildings remain useful sources, although places are not separately named in the proposed substantive heading.",
+        "refs": [
+          "contentdescriptor-aspects-of-local-history-through-stories-of-local-40cd168f"
+        ],
+        "readiness": "Check there is a coherent local story using evidence from the locality.",
+        "authority": [
+          {
+            "label": "DfE current: KS1 and introductory expectations",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-history-programmes-of-study/national-curriculum-in-england-history-programmes-of-study#key-stage-1"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-history-programmes-of-study/national-curriculum-in-england-history-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS1",
+            "url": "https://nationalcurriculum.uk/subjects/history/by-keystage/ks1"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/history/by-keystage/overview"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-changes-britain-stone-age-iron",
+      "subject": "history",
+      "ks": "2",
+      "year": "",
+      "group": "History Key Stage 2 History",
+      "text": "Changes in Britain from the Stone Age to the Iron Age.",
+      "source": "data/subjects/history/history-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Reorganised",
+        "notes": "The Stone and Bronze Ages are now linked to human origins, migration and environmental relationships. Iron Age Britain moves into the later invaders-and-settlers strand as guidance within the wider statutory period. Do not omit Iron Age understanding while current coverage remains required.",
+        "refs": [
+          "contentdescriptor-britains-invaders-and-settlers-from-the-iron-age-to-the-1041ae64",
+          "contentdescriptor-the-first-humans-and-early-migrations-during-the-stone-and-1ddeb630"
+        ],
+        "readiness": "Check that the new chronological sequence joins early prehistory to Iron Age Britain.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 and introductory expectations",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-history-programmes-of-study/national-curriculum-in-england-history-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-history-programmes-of-study/national-curriculum-in-england-history-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS2",
+            "url": "https://nationalcurriculum.uk/subjects/history/by-keystage/ks2"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/history/by-keystage/overview"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-roman-empire-impact-britain",
+      "subject": "history",
+      "ks": "2",
+      "year": "",
+      "group": "History Key Stage 2 History",
+      "text": "The Roman Empire and its impact on Britain.",
+      "source": "data/subjects/history/history-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Reorganised",
+        "notes": "Roman impact on Britain is integrated in the invaders-and-settlers strand, with Roman Britain an explicit non-statutory example. The separate Mediterranean empires strand requires ancient Rome in its own regional context. Neither turns every guidance topic into a separate compulsory unit.",
+        "refs": [
+          "contentdescriptor-britains-invaders-and-settlers-from-the-iron-age-to-the-1041ae64",
+          "contentdescriptor-iron-age-empires-of-the-mediterranean-north-africa-and-the-bab82d7f"
+        ],
+        "readiness": "Connect domestic and imperial histories using shared timelines and sources.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 and introductory expectations",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-history-programmes-of-study/national-curriculum-in-england-history-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-history-programmes-of-study/national-curriculum-in-england-history-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS2",
+            "url": "https://nationalcurriculum.uk/subjects/history/by-keystage/ks2"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/history/by-keystage/overview"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-britain-settlement-anglo-saxons-scots",
+      "subject": "history",
+      "ks": "2",
+      "year": "",
+      "group": "History Key Stage 2 History",
+      "text": "Britain’s settlement by Anglo-Saxons and Scots.",
+      "source": "data/subjects/history/history-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Reorganised / less explicit",
+        "notes": "The combined invaders-and-settlers strand includes Anglo-Saxon kingdoms, invasion and settlement in guidance. The current separate statutory reference to Scots is not independently named in the draft heading; the stage rationale still mentions Britain and Ireland and successive settlers. Do not infer exclusion or drop present coverage.",
+        "refs": [
+          "contentdescriptor-britains-invaders-and-settlers-from-the-iron-age-to-the-1041ae64"
+        ],
+        "readiness": "Check that the scheme retains a historically accurate British and Irish settlement context.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 and introductory expectations",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-history-programmes-of-study/national-curriculum-in-england-history-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-history-programmes-of-study/national-curriculum-in-england-history-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS2",
+            "url": "https://nationalcurriculum.uk/subjects/history/by-keystage/ks2"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/history/by-keystage/overview"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-viking-anglo-saxon-struggle-kingdom",
+      "subject": "history",
+      "ks": "2",
+      "year": "",
+      "group": "History Key Stage 2 History",
+      "text": "The Viking and Anglo-Saxon struggle for the Kingdom of England to the time of Edward the Confessor.",
+      "source": "data/subjects/history/history-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Reorganised / less explicit",
+        "notes": "Viking and Anglo-Saxon cultural interaction, conflict and England's formation fall within the new broad strand. Named figures and Norse settlement are guidance; the current endpoint specifically naming Edward the Confessor is no longer expressed as a separate statutory requirement.",
+        "refs": [
+          "contentdescriptor-britains-invaders-and-settlers-from-the-iron-age-to-the-1041ae64"
+        ],
+        "readiness": "Check the previous chronological endpoint and connect it to the later theme.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 and introductory expectations",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-history-programmes-of-study/national-curriculum-in-england-history-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-history-programmes-of-study/national-curriculum-in-england-history-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS2",
+            "url": "https://nationalcurriculum.uk/subjects/history/by-keystage/ks2"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/history/by-keystage/overview"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-a-local-history-study",
+      "subject": "history",
+      "ks": "2",
+      "year": "",
+      "group": "History Key Stage 2 History",
+      "text": "A local history study.",
+      "source": "data/subjects/history/history-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Reorganised / less explicit",
+        "notes": "Current KS2 requires a distinct local history study. The proposal embeds local history where appropriate in prehistory, invaders/settlers and the spanning theme, alongside a strong overall local emphasis. It no longer names a standalone compulsory local study. Keep the existing local study while present requirements apply.",
+        "refs": [
+          "contentdescriptor-an-historical-topic-or-theme-in-british-history-spanning-ad43524f",
+          "contentdescriptor-britains-invaders-and-settlers-from-the-iron-age-to-the-1041ae64",
+          "contentdescriptor-the-first-humans-and-early-migrations-during-the-stone-and-1ddeb630"
+        ],
+        "readiness": "Map local sources and enquiries across the sequence; avoid losing a coherent local investigation.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 and introductory expectations",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-history-programmes-of-study/national-curriculum-in-england-history-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-history-programmes-of-study/national-curriculum-in-england-history-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS2",
+            "url": "https://nationalcurriculum.uk/subjects/history/by-keystage/ks2"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/history/by-keystage/overview"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-aspect-theme-british-beyond-1066",
+      "subject": "history",
+      "ks": "2",
+      "year": "",
+      "group": "History Key Stage 2 History",
+      "text": "A study of an aspect or theme in British history that extends pupils’ chronological knowledge beyond 1066.",
+      "source": "data/subjects/history/history-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Changed scope",
+        "notes": "The proposed thematic study explicitly spans pre- and post-11th-century Britain, extending and consolidating earlier learning. Existing post-1066 themes may need an earlier counterpart; this is not merely a new date boundary.",
+        "refs": [
+          "contentdescriptor-an-historical-topic-or-theme-in-british-history-spanning-ad43524f"
+        ],
+        "readiness": "Extend an existing theme backwards through well-chosen comparisons.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 and introductory expectations",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-history-programmes-of-study/national-curriculum-in-england-history-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-history-programmes-of-study/national-curriculum-in-england-history-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS2",
+            "url": "https://nationalcurriculum.uk/subjects/history/by-keystage/ks2"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/history/by-keystage/overview"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-achievements-earliest-civilizations-overview-first",
+      "subject": "history",
+      "ks": "2",
+      "year": "",
+      "group": "History Key Stage 2 History",
+      "text": "The achievements of the earliest civilizations – an overview of where and when the first civilizations appeared and a depth study of one of the following: Ancient Sumer; The Indus Valley; Ancient Egypt; The Shang Dynasty of Ancient China.",
+      "source": "data/subjects/history/history-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Changed scope",
+        "notes": "The proposal expects two early-city civilisations instead of the current overview plus one specified depth study. Illustrative choices expand and early city features are more explicit; equal depth and every named example are not prescribed.",
+        "refs": [
+          "contentdescriptor-the-dawn-of-civilisation-the-emergence-of-the-first-cities-3c99ab03"
+        ],
+        "readiness": "Check what a second civilisation would add to the study of urban life.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 and introductory expectations",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-history-programmes-of-study/national-curriculum-in-england-history-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-history-programmes-of-study/national-curriculum-in-england-history-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS2",
+            "url": "https://nationalcurriculum.uk/subjects/history/by-keystage/ks2"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/history/by-keystage/overview"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-ancient-greece-study-greek-life",
+      "subject": "history",
+      "ks": "2",
+      "year": "",
+      "group": "History Key Stage 2 History",
+      "text": "Ancient Greece – a study of Greek life and achievements and their influence on the western world.",
+      "source": "data/subjects/history/history-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Reorganised / changed emphasis",
+        "notes": "Greece remains explicitly required within the wider regional strand that connects Rome and the rise of Christianity and Islam. The current emphasis on western-world influence is not separately named, though wider cultural encounters and connections remain important.",
+        "refs": [
+          "contentdescriptor-iron-age-empires-of-the-mediterranean-north-africa-and-the-bab82d7f"
+        ],
+        "readiness": "Consider how Greek society and achievements connect to the Roman and wider world without losing historical depth.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 and introductory expectations",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-history-programmes-of-study/national-curriculum-in-england-history-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-history-programmes-of-study/national-curriculum-in-england-history-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS2",
+            "url": "https://nationalcurriculum.uk/subjects/history/by-keystage/ks2"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/history/by-keystage/overview"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-non-european-society-provides-contrasts",
+      "subject": "history",
+      "ks": "2",
+      "year": "",
+      "group": "History Key Stage 2 History",
+      "text": "A non-European society that provides contrasts with British history – one study chosen from: early Islamic civilization, including a study of Baghdad c. AD 900; Mayan civilization c. AD 900; Benin (West Africa) c. AD 900-1300.",
+      "source": "data/subjects/history/history-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Changed scope / less explicit",
+        "notes": "The current mandatory choice between early Islamic Baghdad, Maya or Benin provides a non-European contrast with Britain. The proposed regional strand requires the rise of Islam and includes early Islamic civilisations as guidance, but no longer names Maya or Benin or the separate required choice/contrast. The first-cities strand offers different comparative opportunities, not an equivalent replacement for all three. Existing statutory coverage remains in force.",
+        "refs": [
+          "contentdescriptor-iron-age-empires-of-the-mediterranean-north-africa-and-the-bab82d7f"
+        ],
+        "readiness": "Review the chosen current non-European study and draft world-history breadth; do not automatically discard Maya or Benin materials.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 and introductory expectations",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-history-programmes-of-study/national-curriculum-in-england-history-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-history-programmes-of-study/national-curriculum-in-england-history-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS2",
+            "url": "https://nationalcurriculum.uk/subjects/history/by-keystage/ks2"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/history/by-keystage/overview"
+          }
+        ]
+      }
+    }
+  ],
+  "practice": [],
+  "audit": {
+    "reviewedOn": "2026-12-25",
+    "draftRelease": "natcurric-2028/v0.1.0",
+    "draftRows": 17,
+    "childRows": 39,
+    "currentRows": 13,
+    "uniqueCurrentRequirements": 13,
+    "currentSource": "https://www.gov.uk/government/publications/national-curriculum-in-england-history-programmes-of-study/national-curriculum-in-england-history-programmes-of-study",
+    "draftSources": [
+      "https://nationalcurriculum.uk/subjects/history/by-keystage/overview",
+      "https://nationalcurriculum.uk/subjects/history/by-keystage/ks1",
+      "https://nationalcurriculum.uk/subjects/history/by-keystage/ks2",
+      "https://consult.education.gov.uk/curriculum-strategy/education-for-all-a-national-curriculum/supporting_documents/consultation-document-education-for-all-a-national-curriculum-with-ambition-for-every-child_accessiblepdf#page=103"
+    ],
+    "notes": "All 17 proposed content descriptors and their 39 child records (20 marked draft statutory, 19 non-statutory) compared with the 13 current stage content bullets in both directions. Current purpose, aims and statutory KS1/KS2 introductory expectations on chronological and disciplinary knowledge are checked in the relevant draft disciplinary notes, not counted as extract bullets or falsely cross-linked to substantive topics. Five proposed KS2 substantive headings replace nine current headings. The two-civilisation study, broader early-human/migration strand, regional empires including Christianity and Islam, and theme spanning the 11th century change scope. Local history is strongly embedded but the standalone local study and mandatory non-European contrast choice are no longer separately named; this is not a current legal removal. Named examples and non-statutory guidance do not prescribe individual units or equal depth. KS1 'such as' categories are marked statutory in the data but should not be interpreted as a fixed list of named individuals. No primary year allocation is specified. Readiness prompts do not assess a particular school."
+  }
+}
