@@ -1,0 +1,81 @@
+const {chromium}=require('playwright');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
+const http=require('node:http');
+const root=path.resolve(__dirname,'../..');
+const out=path.join(root,'wayfinding-browser-screenshots');
+fs.mkdirSync(out,{recursive:true});
+const types={'.html':'text/html','.js':'application/javascript','.json':'application/json','.png':'image/png','.svg':'image/svg+xml','.webmanifest':'application/manifest+json'};
+const server=http.createServer((req,res)=>{
+ const rel=decodeURIComponent(new URL(req.url,'http://localhost').pathname).replace(/^\/+/, '');
+ let file=path.resolve(root,rel);
+ if(!file.startsWith(root+path.sep)){res.writeHead(403).end();return}
+ try{if(fs.statSync(file).isDirectory())file=path.join(file,'index.html');
+ res.writeHead(200,{'Content-Type':types[path.extname(file)]||'application/octet-stream','Cache-Control':'no-store'});fs.createReadStream(file).pipe(res);
+ }catch{res.writeHead(404).end()}
+});
+(async()=>{
+ await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+ const url='http://127.0.0.1:'+server.address().port+'/quiz/lost-signal/';
+ const browser=await chromium.launch({headless:true});
+ try{
+ for(const chapter of [1,2])for(const [width,height] of [[320,568],[390,844],[768,1024],[1366,768],[844,390]]){
+  const context=await browser.newContext({viewport:{width,height},hasTouch:width<850,reducedMotion:'reduce'});
+  const page=await context.newPage(),errors=[];
+  page.on('pageerror',e=>errors.push(e.message));
+  await page.goto(url+'?chapter='+chapter);
+  const dialog=page.locator('#dialog'),map=page.locator('#map-button');
+  const enter=page.getByRole('button',{name:chapter===1?'Enter the micro:bit':'Enter Processor Core',exact:true});
+  await enter.click({timeout:30000});
+  await dialog.waitFor({state:'hidden'});
+  const saveKey=chapter===1?'ttc-lostsignal-chapter1-expanded-v2':'ttc-lostsignal-chapter2-v1';
+  const progress=()=>page.evaluate(k=>{const s=JSON.parse(localStorage.getItem(k));return {x:s.x,y:s.y,intro:s.intro,toolkit:s.toolkit,source:s.source,seed:s.arc.seed}},saveKey);
+  const before=await progress();
+  await map.click();
+  await page.getByRole('heading',{name:'EXPLORATION MAP'}).waitFor();
+  const checklist=page.locator('.map-landmarks');
+  const current=page.locator('.map-current');
+  assert.match(await current.innerText(),/^You are in /);
+  assert.equal(await page.getByRole('button',{name:'Emergency Stores',exact:true}).isDisabled(),true);
+  assert.equal(await page.getByRole('button',{name:'Signal Archive',exact:true}).isDisabled(),true);
+  assert.equal(await checklist.locator('summary').count(),1);
+  await checklist.locator('summary').click();
+  assert.equal(await checklist.locator('li').filter({hasText:'YOU ARE HERE'}).count(),1);
+  assert((await checklist.locator('li').count()) < 5,'fresh start must not expose the whole map');
+  const d=await dialog.evaluate(e=>({w:e.clientWidth,scroll:e.scrollWidth,rect:e.getBoundingClientRect().toJSON()}));
+  assert(d.scroll<=d.w+2,JSON.stringify(d));
+  assert(d.rect.left>=0&&d.rect.right<=width+1&&d.rect.top>=0&&d.rect.bottom<=height+1,JSON.stringify(d));
+  await dialog.evaluate(e=>e.scrollTop=0);
+  await page.screenshot({path:path.join(out,chapter+'-'+width+'x'+height+'-map.png')});
+  const hide=page.getByRole('button',{name:'Hide gold trail',exact:true});
+  assert.equal(await hide.getAttribute('aria-pressed'),'true');
+  const buttonHeight=(await hide.boundingBox()).height;
+  assert(buttonHeight>=44);
+  await hide.click();
+  const show=page.getByRole('button',{name:'Show gold trail',exact:true});
+  assert.equal(await show.getAttribute('aria-pressed'),'false');
+  assert.equal(await page.evaluate(()=>localStorage.getItem('ttc-lostsignal-gold-trail-v1')),'0');
+  assert.equal(await show.evaluate(e=>document.activeElement===e),true,'repaint keeps keyboard focus');
+  assert.deepEqual(await progress(),before);
+  await show.scrollIntoViewIfNeeded();
+  await page.screenshot({path:path.join(out,chapter+'-'+width+'x'+height+'-controls.png')});
+  await page.getByRole('button',{name:'Return to world',exact:true}).click();
+  await dialog.waitFor({state:'hidden'});
+  assert.deepEqual(await progress(),before);
+  await page.reload();
+  await page.locator('#guide').waitFor();
+  await page.getByRole('button',{name:/Open exploration map · \d+ discovered tiles/}).waitFor();
+  await map.click();
+  assert.equal(await page.getByRole('button',{name:'Show gold trail',exact:true}).getAttribute('aria-pressed'),'false');
+  await page.getByRole('button',{name:'Show gold trail',exact:true}).click();
+  assert.equal(await page.evaluate(()=>localStorage.getItem('ttc-lostsignal-gold-trail-v1')),'1');
+  await page.getByRole('button',{name:'Return to world',exact:true}).click();
+  await dialog.waitFor({state:'hidden'});
+  assert.deepEqual(await progress(),before);
+  assert.deepEqual(errors,[]);
+  console.log('PASS chapter',chapter,width+'x'+height,'dialog',d.rect.width+'x'+d.rect.height,'no horizontal overflow, fog, focus, trail persists and no progress loss');
+  await context.close();
+ }
+ }finally{await browser.close();server.close()}
+})().catch(e=>{console.error(e);server.close();process.exitCode=1});
