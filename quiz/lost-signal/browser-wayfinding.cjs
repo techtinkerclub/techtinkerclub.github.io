@@ -122,5 +122,46 @@ const server=http.createServer((req,res)=>{
   console.log('PASS chapter',chapter,width+'x'+height,'optional experiment, immediate feedback, 44px controls, replay and save invariance');
   await context.close();
  }
+ // Chapter 3: actual mission entry, persisted rule, live readouts, narrow controls and isolation.
+ for(const [width,height,source] of [[320,568,'usb'],[390,844,'battery'],[768,1024,'usb'],[1366,768,'battery'],[844,390,'usb']]){
+  const context=await browser.newContext({viewport:{width,height},hasTouch:width<850,reducedMotion:'reduce'});
+  const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
+  await page.goto(url+'?chapter=3');const dlg=page.locator('#dialog'),btn=name=>page.getByRole('button',{name,exact:true});
+  await btn('Enter the Control Room').click({timeout:30000});await dlg.waitFor({state:'hidden'});
+  const key='ttc-lostsignal-chapter3-v1';
+  assert.match(await page.title(),/Chapter 03/);assert.match(await page.locator('.title').innerText(),/CONTROL ROOM/);
+  assert.match(await page.locator('#scene').getAttribute('aria-label'),/Control Room/);
+  await page.screenshot({path:path.join(out,'3-'+width+'x'+height+'-arrival.png')});
+  await page.evaluate(({key,source})=>{const s=JSON.parse(localStorage.getItem(key));Object.assign(s,{x:23,y:4,source,intro:true,toolkit:true,bridge:true,io:true,testedIO:true,selector:true,botA:true,reg:false});localStorage.setItem(key,JSON.stringify(s));localStorage.setItem('ttc-lostsignal-chapter1-expanded-v2','{"complete":true}');localStorage.setItem('ttc-lostsignal-chapter2-v1','{"complete":true}')},{key,source});
+  await page.reload();await btn('Build condition').click({timeout:30000});
+  await page.getByRole('heading',{name:'DECISION FOUNDRY · BUILD THE RULE'}).waitFor();
+  await btn('At most (≤)').click();await page.getByRole('button',{name:'Warning icon',exact:true}).nth(0).click();await page.getByRole('button',{name:'OK icon',exact:true}).nth(1).click();await btn('Run boundary tests').click();assert(await btn('Save working rule').isDisabled());
+  // Use an equivalent inverted condition on the battery route, ensuring the actual chosen rule is kept.
+  if(source==='usb')await btn('Less than (<)').click();else{
+   await btn('At most (≤)').click();await page.getByRole('button',{name:'OK icon',exact:true}).nth(0).click();await page.getByRole('button',{name:'Warning icon',exact:true}).nth(1).click();
+  }
+  await btn('Run boundary tests').click();assert(await btn('Save working rule').isEnabled());
+  const rect=await dlg.evaluate(e=>({w:e.clientWidth,scroll:e.scrollWidth,r:e.getBoundingClientRect().toJSON()}));assert(rect.scroll<=rect.w+2&&rect.r.left>=0&&rect.r.right<=width+1&&rect.r.top>=0&&rect.r.bottom<=height+1,JSON.stringify(rect));
+  for(const b of await page.locator('.experiment-board button').all())assert((await b.boundingBox()).height>=44);
+  await dlg.evaluate(e=>e.scrollTop=0);await page.screenshot({path:path.join(out,'3-'+width+'x'+height+'-decision.png')});
+  await btn('Save working rule').click();await dlg.waitFor({state:'hidden'});
+  const rule=await page.evaluate(k=>JSON.parse(localStorage.getItem(k)).controlRule,key);
+  assert.deepEqual(rule,source==='usb'?{op:'<',then:'warning',otherwise:'OK'}:{op:'≤',then:'OK',otherwise:'warning'});
+  await page.evaluate(k=>{let s=JSON.parse(localStorage.getItem(k));Object.assign(s,{x:29,y:4,botB:true});localStorage.setItem(k,JSON.stringify(s))},key);
+  await page.reload();await btn('Try control program').click({timeout:30000});await page.getByRole('heading',{name:'DECISION SIMULATOR'}).waitFor();
+  let threshold=source==='usb'?100:30,unit=source==='usb'?'':' °C';
+  await btn('Reading '+(threshold-1)+unit).click();assert.equal(await page.locator('.control-leds').getAttribute('aria-label'),source==='usb'?'Warning cross':'OK check mark');
+  await btn('Reading '+threshold+unit).click();assert.equal(await page.locator('.control-leds').getAttribute('aria-label'),'OK check mark');
+  await btn('Reading '+(threshold+1)+unit).click();assert.equal(await page.locator('.control-leds').getAttribute('aria-label'),source==='usb'?'OK check mark':'Warning cross');
+  await btn('MakeCode JavaScript').click();assert.match(await page.locator('.code-text').innerText(),source==='usb'?/input.lightLevel\(\)/:/input.temperature\(\)/);
+  if(source==='battery')assert.match(await page.locator('.code-text').innerText(),/reading <= 30/);
+  await dlg.evaluate(e=>e.scrollTop=0);await page.screenshot({path:path.join(out,'3-'+width+'x'+height+'-simulator.png')});
+  await btn('Return to world').click();await dlg.waitFor({state:'hidden'});
+  assert.deepEqual(await page.evaluate(k=>JSON.parse(localStorage.getItem(k)).controlRule,key),rule);
+  assert.deepEqual(await page.evaluate(()=>[localStorage.getItem('ttc-lostsignal-chapter1-expanded-v2'),localStorage.getItem('ttc-lostsignal-chapter2-v1')]),['{"complete":true}','{"complete":true}']);
+  await btn('Journal').click();await btn('Chapters').click();assert(await page.getByRole('button',{name:/03\s+Control Room · current/}).isDisabled());assert(await page.getByRole('button',{name:/01\s+Power Station/}).isEnabled());assert(await page.getByRole('button',{name:/02\s+Processor Core/}).isEnabled());assert.deepEqual(errors,[]);
+  console.log('PASS chapter3',width+'x'+height,source,'actual entry, rule boundary/alternative branch, rendered LED output, code, touch targets, save isolation, chapter navigation');
+  await context.close();
+ }
  }finally{await browser.close();server.close()}
 })().catch(e=>{console.error(e);server.close();process.exitCode=1});
