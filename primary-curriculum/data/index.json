@@ -108,10 +108,11 @@
     "name": "Music",
     "oldURL": "https://www.gov.uk/government/publications/national-curriculum-in-england-music-programmes-of-study",
     "draftURL": "https://nationalcurriculum.uk/subjects/music/by-keystage/overview",
-    "summary": "Clearer progression and earlier connections between sound and symbol; stronger composition.",
+    "summary": "Three integrated strands; explicit KS1 sound-symbol work, KS2 treble-clef notation, musical technique, composition, rehearsal and digital creation/editing. History integrated into context; current live/recorded listening and KS1 tuned/untuned wording are less explicit.",
     "rows": 44,
-    "reviewed": 2,
-    "oldRows": 10
+    "reviewed": 44,
+    "oldRows": 10,
+    "auditedCurrent": 10
   },
   {
     "id": "physical-education",
