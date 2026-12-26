@@ -1,1 +1,2308 @@
-{"draft":[{"id":"contentdescriptor-copy-simple-rhythms-accurately-in-time-with-a-steady-pulse-d4496015","subject":"music","ks":"1","year":"","group":"Music Key Stage 1 - Controlling sound","text":"copy simple rhythms accurately, in time with a steady pulse","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-develop-their-singing-voice-by-09908b12","subject":"music","ks":"1","year":"","group":"Music Key Stage 1 - Controlling sound","text":"develop their singing voice by:","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[{"id":"subcontentdescriptor-singing-short-pentatonic-songs-focusing-on-pitching-their-6d956559","text":"singing short pentatonic songs, focusing on pitching their voice accurately","status":"DraftStatutoryContent"},{"id":"subcontentdescriptor-singing-simple-songs-and-rounds-from-memory-exploring-the-ef2f827b","text":"singing simple songs and rounds from memory, exploring the changing character of the voice to express the meaning of the words and lyrics","status":"DraftStatutoryContent"}],"source":"data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-explore-their-speaking-chanting-and-singing-voices-and-6cf75201","subject":"music","ks":"1","year":"","group":"Music Key Stage 1 - Controlling sound","text":"explore their speaking, chanting and singing voices, and become aware of which voice they are using","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-maintain-a-steady-pulse-when-singing-familiar-songs-and-9ad639cf","subject":"music","ks":"1","year":"","group":"Music Key Stage 1 - Controlling sound","text":"maintain a steady pulse when singing familiar songs and when listening to music","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-use-appropriate-techniques-for-playing-classroom-percussion-8ae4b1a3","subject":"music","ks":"1","year":"","group":"Music Key Stage 1 - Controlling sound","text":"use appropriate techniques for playing classroom percussion instruments","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-create-short-episodes-of-music-inspired-by-visual-images-03fe11c7","subject":"music","ks":"1","year":"","group":"Music Key Stage 1 - Improvising, composing and arranging","text":"create short episodes of music inspired by visual images, events or stories, through exploring, selecting and organising vocal and instrumental sounds","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-improvise-and-memorise-short-pitch-patterns-using-89b94c2c","subject":"music","ks":"1","year":"","group":"Music Key Stage 1 - Improvising, composing and arranging","text":"improvise and memorise short pitch patterns using combinations of notes from the pentatonic scale, and join the patterns together to create longer melodic phrases","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-improvise-and-memorise-short-rhythmic-patterns-and-join-the-555c96f2","subject":"music","ks":"1","year":"","group":"Music Key Stage 1 - Improvising, composing and arranging","text":"improvise and memorise short rhythmic patterns, and join the patterns together to make longer rhythmic phrases","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-use-digital-technologies-for-recording-and-playing-back-98ea283d","subject":"music","ks":"1","year":"","group":"Music Key Stage 1 - Improvising, composing and arranging","text":"use digital technologies for recording and playing back their musical ideas, commenting on the musical effect of what they have created","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-use-repetition-and-contrast-effectively-when-improvising-b2f1a708","subject":"music","ks":"1","year":"","group":"Music Key Stage 1 - Improvising, composing and arranging","text":"use repetition and contrast effectively when improvising and combining patterns","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-listen-attentively-to-short-extracts-of-music-recognise-how-0cac835b","subject":"music","ks":"1","year":"","group":"Music Key Stage 1 - Listening and discovering","text":"listen attentively to short extracts of music, recognise how musical elements are used, and respond with musical vocabulary to the sounds that they hear, focusing on:","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[{"id":"subcontentdescriptor-dynamics-loud-quiet-9e57f139","text":"dynamics (loud/quiet)","status":"DraftStatutoryContent"},{"id":"subcontentdescriptor-pitch-high-low-25030c87","text":"pitch (high/low)","status":"DraftStatutoryContent"},{"id":"subcontentdescriptor-rhythm-long-short-6061e478","text":"rhythm (long/short)","status":"DraftStatutoryContent"},{"id":"subcontentdescriptor-tempo-fast-slow-95579ece","text":"tempo (fast/slow)","status":"DraftStatutoryContent"}],"source":"data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-recognise-by-sound-and-by-sight-a-range-of-musical-249e9a13","subject":"music","ks":"1","year":"","group":"Music Key Stage 1 - Listening and discovering","text":"recognise, by sound and by sight, a range of musical instruments played in the classroom and by others in the school and the local community","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-recognise-how-musical-elements-can-be-combined-and-changed-682942bb","subject":"music","ks":"1","year":"","group":"Music Key Stage 1 - Listening and discovering","text":"recognise how musical elements can be combined and changed in specific ways to convey feelings and create different moods","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-respond-to-contrasting-styles-of-music-using-expressive-64134bb6","subject":"music","ks":"1","year":"","group":"Music Key Stage 1 - Listening and discovering","text":"respond to contrasting styles of music using expressive movement to capture and convey the character of the music","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-recognise-the-connection-between-sound-and-symbol-by-d490c979","subject":"music","ks":"1","year":"","group":"Music Key Stage 1 - Notation systems","text":"recognise the connection between sound and symbol by:","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[{"id":"subcontentdescriptor-interpreting-notated-rhythm-patterns-that-include-crotchets-9e7c939b","text":"interpreting notated rhythm patterns that include crotchets, quavers and crotchet rests, and converting these into sound","status":"DraftStatutoryContent"},{"id":"subcontentdescriptor-responding-with-sound-to-simple-graphic-scores-and-drawing-a7e069b3","text":"responding with sound to simple graphic scores, and drawing their own symbols to represent sounds that they hear","status":"DraftStatutoryContent"},{"id":"subcontentdescriptor-singing-and-playing-notated-pitch-patterns-that-include-e6d0ccf6","text":"singing and playing notated pitch patterns that include combinations of notes from the pentatonic scale","status":"DraftStatutoryContent"}],"source":"data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-maintain-good-posture-when-singing-and-playing-c2c03861","subject":"music","ks":"1","year":"","group":"Music Key Stage 1 - Practising, rehearsing and performing","text":"maintain good posture when singing and playing","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-prepare-short-songs-for-performance-refine-and-improve-c3620ded","subject":"music","ks":"1","year":"","group":"Music Key Stage 1 - Practising, rehearsing and performing","text":"prepare short songs for performance, refine and improve their work, and convey the meaning of the music to an audience","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-respond-to-simple-aural-and-visual-musical-directions-c88581d8","subject":"music","ks":"1","year":"","group":"Music Key Stage 1 - Practising, rehearsing and performing","text":"respond to simple aural and visual musical directions","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-understand-how-music-can-be-improved-through-practising-and-e7e7a358","subject":"music","ks":"1","year":"","group":"Music Key Stage 1 - Practising, rehearsing and performing","text":"understand how music can be improved through practising and rehearsing","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-recognise-that-music-has-different-purposes-and-can-be-39459844","subject":"music","ks":"1","year":"","group":"Music Key Stage 1 - Purpose, place and people","text":"recognise that music has different purposes and can be connected with specific activities, occasions and celebrations","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-develop-their-singing-voice-by-e0644d14","subject":"music","ks":"2","year":"","group":"Music Key Stage 2 - Controlling sound","text":"develop their singing voice by:","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[{"id":"subcontentdescriptor-learning-how-to-hold-their-own-line-when-singing-part-songs-9bcd5f5a","text":"learning how to hold their own line when singing part songs","status":"DraftStatutoryContent"},{"id":"subcontentdescriptor-pitching-their-voice-accurately-over-the-range-of-an-octave-84594918","text":"pitching their voice accurately over the range of an octave","status":"DraftStatutoryContent"},{"id":"subcontentdescriptor-singing-a-range-of-unison-songs-rounds-two-part-and-partner-2e4dc889","text":"singing a range of unison songs, rounds, two-part and partner songs, responding to the character of the words and lyrics, and with an awareness of phrasing and sense of ensemble","status":"DraftStatutoryContent"},{"id":"subcontentdescriptor-sustaining-a-melodic-line-breathing-at-the-end-of-phrases-44aaeb97","text":"sustaining a melodic line, breathing at the end of phrases, and using clear articulation","status":"DraftStatutoryContent"}],"source":"data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-use-instrument-appropriate-techniques-for-playing-tuned-and-68be7a54","subject":"music","ks":"2","year":"","group":"Music Key Stage 2 - Controlling sound","text":"use instrument-appropriate techniques for playing tuned and untuned instruments, and develop musical accuracy and fluency by:","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[{"id":"subcontentdescriptor-controlling-pulse-rhythm-and-pitch-simultaneously-when-0d3f87db","text":"controlling pulse, rhythm and pitch simultaneously when playing melodies","status":"DraftStatutoryContent"},{"id":"subcontentdescriptor-controlling-the-expressive-elements-of-dynamics-tempo-and-d142dd80","text":"controlling the expressive elements of dynamics, tempo and timbre","status":"DraftStatutoryContent"},{"id":"subcontentdescriptor-playing-by-ear-and-from-appropriate-notations-24bd1e5a","text":"playing by ear and from appropriate notations","status":"DraftStatutoryContent"},{"id":"subcontentdescriptor-playing-individually-and-as-part-of-an-ensemble-keeping-in-418cb2e6","text":"playing individually and as part of an ensemble, keeping in time with others","status":"DraftStatutoryContent"}],"source":"data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-improvise-and-compose-melodies-that-feature-repetition-2aad8a56","subject":"music","ks":"2","year":"","group":"Music Key Stage 2 - Improvising, composing and arranging","text":"improvise and compose melodies that feature repetition, contrast and a sense of balance, developing understanding of phrasing and structure","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl","review":{"type":"More specific","notes":"The current KS2 curriculum includes improvising and composing; the draft adds specific melodic structures and phrasing.","refs":["contentdescriptor-improvise-compose-music-range-purposes"]}},{"id":"contentdescriptor-improvise-rhythmic-and-melodic-phrases-in-response-to-a-4d98a574","subject":"music","ks":"2","year":"","group":"Music Key Stage 2 - Improvising, composing and arranging","text":"improvise rhythmic and melodic phrases in response to a musical stimulus or visual image","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-improvise-short-repeating-rhythmic-patterns-ostinati-to-use-527f8f9e","subject":"music","ks":"2","year":"","group":"Music Key Stage 2 - Improvising, composing and arranging","text":"improvise short, repeating rhythmic patterns (ostinati) to use with familiar songs, developing understanding of tempo, rhythm and texture","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-use-digital-technologies-for-generating-and-playing-back-b06606ae","subject":"music","ks":"2","year":"","group":"Music Key Stage 2 - Improvising, composing and arranging","text":"use digital technologies for generating and playing back musical ideas, modifying and refining those ideas in response to what they hear","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-work-collaboratively-with-others-in-sound-improvising-fa22d970","subject":"music","ks":"2","year":"","group":"Music Key Stage 2 - Improvising, composing and arranging","text":"work collaboratively with others in sound, improvising, composing, arranging and refining short multi-layered pieces in response to a musical, visual or written stimulus","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-compare-and-contrast-examples-of-music-from-different-0807e2d6","subject":"music","ks":"2","year":"","group":"Music Key Stage 2 - Listening and discovering","text":"compare and contrast examples of music from different styles, genres and traditions, and develop an understanding of their musical characteristics","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-deepen-their-familiarity-with-an-increasing-range-of-13e221d0","subject":"music","ks":"2","year":"","group":"Music Key Stage 2 - Listening and discovering","text":"deepen their familiarity with an increasing range of acoustic (orchestral and non-orchestral), electric and digital instruments, discover how timbre can be changed using specific instrumental techniques, and understand how and why instruments can be grouped into families","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-listen-attentively-using-musical-vocabulary-when-recalling-2da25c98","subject":"music","ks":"2","year":"","group":"Music Key Stage 2 - Listening and discovering","text":"listen attentively, using musical vocabulary when recalling detail, and recognise how musical elements are used in different styles, genres and traditions, through focusing on:","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[{"id":"subcontentdescriptor-dynamics-timbre-and-texture-531903c3","text":"dynamics, timbre and texture","status":"DraftStatutoryContent"},{"id":"subcontentdescriptor-pitch-and-melody-8f28ff18","text":"pitch and melody","status":"DraftStatutoryContent"},{"id":"subcontentdescriptor-pulse-metre-tempo-and-rhythm-f5c223e2","text":"pulse, metre, tempo and rhythm","status":"DraftStatutoryContent"},{"id":"subcontentdescriptor-simple-structures-67b741e3","text":"simple structures","status":"DraftStatutoryContent"}],"source":"data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-recognise-and-describe-rhythmic-and-melodic-devices-and-9b666f7d","subject":"music","ks":"2","year":"","group":"Music Key Stage 2 - Listening and discovering","text":"recognise and describe rhythmic and melodic devices, and understand how they are used in specific pieces of music","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-respond-in-a-variety-of-ways-to-the-moods-emotions-and-1e950a0c","subject":"music","ks":"2","year":"","group":"Music Key Stage 2 - Listening and discovering","text":"respond in a variety of ways to the moods, emotions and imagery evoked by specific pieces of music","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-connect-sound-with-symbol-by-using-visual-forms-of-pitch-7302a0aa","subject":"music","ks":"2","year":"","group":"Music Key Stage 2 - Notation systems","text":"connect sound with symbol by using visual forms of pitch and rhythm, including single stave scores, when listening, singing and playing","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl","review":{"type":"More specific","notes":"Staff and other notation are already expected in KS2; the draft specifies connecting pitch and rhythm with symbols.","refs":["contentdescriptor-staff-other-musical-notations"]}},{"id":"contentdescriptor-recognise-metre-by-ear-and-understand-that-it-can-be-60496ea6","subject":"music","ks":"2","year":"","group":"Music Key Stage 2 - Notation systems","text":"recognise metre by ear, and understand that it can be represented using time-signatures","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-sing-and-play-melodies-using-treble-clef-staff-notation-64f61813","subject":"music","ks":"2","year":"","group":"Music Key Stage 2 - Notation systems","text":"sing and play melodies using treble clef staff notation, recognising note and rest values for minims, crotchets, quavers and semiquavers","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-understand-that-music-is-communicated-in-a-variety-of-ways-20a88785","subject":"music","ks":"2","year":"","group":"Music Key Stage 2 - Notation systems","text":"understand that music is communicated in a variety of ways, including by ear, and that a range of notation systems have developed over time across different styles, genres and traditions to help musicians store and share musical ideas","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-use-digital-technologies-to-record-and-amend-musical-ideas-20534e3c","subject":"music","ks":"2","year":"","group":"Music Key Stage 2 - Notation systems","text":"use digital technologies to record and amend musical ideas","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-follow-musical-direction-when-working-in-an-ensemble-fa64d363","subject":"music","ks":"2","year":"","group":"Music Key Stage 2 - Practising, rehearsing and performing","text":"follow musical direction when working in an ensemble","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-make-improvements-to-the-way-they-sing-and-play-music-a2a206df","subject":"music","ks":"2","year":"","group":"Music Key Stage 2 - Practising, rehearsing and performing","text":"make improvements to the way they sing and play music, through practising their own part and rehearsing with others","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-prepare-songs-and-instrumental-music-for-performance-2c24ee56","subject":"music","ks":"2","year":"","group":"Music Key Stage 2 - Practising, rehearsing and performing","text":"prepare songs and instrumental music for performance, maintain good posture and focus, and develop presentation skills that lead to effective communication with an audience","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-take-both-lead-and-supporting-roles-in-small-and-large-ce4f449b","subject":"music","ks":"2","year":"","group":"Music Key Stage 2 - Practising, rehearsing and performing","text":"take both lead and supporting roles in small and large ensembles","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-explore-how-musicians-past-and-present-have-made-an-impact-bd75ad69","subject":"music","ks":"2","year":"","group":"Music Key Stage 2 - Purpose, place and people","text":"explore how musicians, past and present, have made an impact on our world through their artistic contribution","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-explore-the-cultural-context-of-the-music-that-they-42816f8a","subject":"music","ks":"2","year":"","group":"Music Key Stage 2 - Purpose, place and people","text":"explore the cultural context of the music that they encounter, and recognise how it can be influenced by its social, historical and economic setting","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-recognise-that-music-can-be-created-and-performed-both-45e0b1f6","subject":"music","ks":"2","year":"","group":"Music Key Stage 2 - Purpose, place and people","text":"recognise that music can be created and performed both acoustically and digitally, and explore examples of musicians using these means within their local community and the wider musical world","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl","review":null}],"old":[{"id":"contentdescriptor-voices-singing-songs-speaking-chants","subject":"music","ks":"1","year":"","group":"Music Key Stage 1 Music","text":"Use their voices expressively and creatively by singing songs and speaking chants and rhymes.","source":"data/subjects/music/music-knowledge-taxonomy.ttl"},{"id":"contentdescriptor-play-tuned-untuned-instruments","subject":"music","ks":"1","year":"","group":"Music Key Stage 1 Music","text":"Play tuned and untuned instruments musically.","source":"data/subjects/music/music-knowledge-taxonomy.ttl"},{"id":"contentdescriptor-listen-concentration-range-high-quality","subject":"music","ks":"1","year":"","group":"Music Key Stage 1 Music","text":"Listen with concentration and understanding to a range of high-quality live and recorded music.","source":"data/subjects/music/music-knowledge-taxonomy.ttl"},{"id":"contentdescriptor-experiment-create-select-combine-sounds","subject":"music","ks":"1","year":"","group":"Music Key Stage 1 Music","text":"Experiment with, create, select and combine sounds using the inter-related dimensions of music.","source":"data/subjects/music/music-knowledge-taxonomy.ttl"},{"id":"contentdescriptor-play-perform-solo-ensemble-contexts","subject":"music","ks":"2","year":"","group":"Music Key Stage 2 Music","text":"Play and perform in solo and ensemble contexts, using their voices and playing musical instruments with increasing accuracy, fluency, control and expression.","source":"data/subjects/music/music-knowledge-taxonomy.ttl"},{"id":"contentdescriptor-improvise-compose-music-range-purposes","subject":"music","ks":"2","year":"","group":"Music Key Stage 2 Music","text":"Improvise and compose music for a range of purposes using the inter-related dimensions of music.","source":"data/subjects/music/music-knowledge-taxonomy.ttl"},{"id":"contentdescriptor-listen-attention-detail-recall-sounds","subject":"music","ks":"2","year":"","group":"Music Key Stage 2 Music","text":"Listen with attention to detail and recall sounds with increasing aural memory.","source":"data/subjects/music/music-knowledge-taxonomy.ttl"},{"id":"contentdescriptor-staff-other-musical-notations","subject":"music","ks":"2","year":"","group":"Music Key Stage 2 Music","text":"Use and understand staff and other musical notations.","source":"data/subjects/music/music-knowledge-taxonomy.ttl"},{"id":"contentdescriptor-appreciate-wide-range-high-quality","subject":"music","ks":"2","year":"","group":"Music Key Stage 2 Music","text":"Appreciate and understand a wide range of high-quality live and recorded music drawn from different traditions and from great composers and musicians.","source":"data/subjects/music/music-knowledge-taxonomy.ttl"},{"id":"contentdescriptor-history-music","subject":"music","ks":"2","year":"","group":"Music Key Stage 2 Music","text":"Develop an understanding of the history of music.","source":"data/subjects/music/music-knowledge-taxonomy.ttl"}],"practice":[]}
+{
+  "draft": [
+    {
+      "id": "contentdescriptor-copy-simple-rhythms-accurately-in-time-with-a-steady-pulse-d4496015",
+      "subject": "music",
+      "ks": "1",
+      "year": "",
+      "group": "Music Key Stage 1 - Controlling sound",
+      "text": "copy simple rhythms accurately, in time with a steady pulse",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "More specific",
+        "notes": "Current instrumental playing and combining sounds are refined into an observable pulse-and-rhythm skill; copying rhythms against a beat is expressly named.",
+        "refs": [
+          "contentdescriptor-play-tuned-untuned-instruments",
+          "contentdescriptor-experiment-create-select-combine-sounds"
+        ],
+        "readiness": "Echo and play rhythms against a shared pulse; check the beat stays steady.",
+        "authority": [
+          {
+            "label": "DfE current: KS1",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-music-programmes-of-study/national-curriculum-in-england-music-programmes-of-study#key-stage-1"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-music-programmes-of-study/national-curriculum-in-england-music-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS1",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/ks1"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/overview"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-develop-their-singing-voice-by-09908b12",
+      "subject": "music",
+      "ks": "1",
+      "year": "",
+      "group": "Music Key Stage 1 - Controlling sound",
+      "text": "develop their singing voice by:",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [
+        {
+          "id": "subcontentdescriptor-singing-short-pentatonic-songs-focusing-on-pitching-their-6d956559",
+          "text": "singing short pentatonic songs, focusing on pitching their voice accurately",
+          "status": "DraftStatutoryContent"
+        },
+        {
+          "id": "subcontentdescriptor-singing-simple-songs-and-rounds-from-memory-exploring-the-ef2f827b",
+          "text": "singing simple songs and rounds from memory, exploring the changing character of the voice to express the meaning of the words and lyrics",
+          "status": "DraftStatutoryContent"
+        }
+      ],
+      "source": "data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "More specific",
+        "notes": "Both statutory children specify current expressive singing: pitch accuracy in a five-note scale, and remembered songs/rounds with expressive vocal character. No particular repertoire is prescribed.",
+        "refs": [
+          "contentdescriptor-voices-singing-songs-speaking-chants"
+        ],
+        "readiness": "Sequence short pentatonic singing and simple rounds; listen for pitch and expression.",
+        "authority": [
+          {
+            "label": "DfE current: KS1",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-music-programmes-of-study/national-curriculum-in-england-music-programmes-of-study#key-stage-1"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-music-programmes-of-study/national-curriculum-in-england-music-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS1",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/ks1"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/overview"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-explore-their-speaking-chanting-and-singing-voices-and-6cf75201",
+      "subject": "music",
+      "ks": "1",
+      "year": "",
+      "group": "Music Key Stage 1 - Controlling sound",
+      "text": "explore their speaking, chanting and singing voices, and become aware of which voice they are using",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / clarified",
+        "notes": "Singing and speaking chants/rhymes remain, with explicit recognition of speaking, chanting and singing voices.",
+        "refs": [
+          "contentdescriptor-voices-singing-songs-speaking-chants"
+        ],
+        "readiness": "Alternate speaking, chanting and singing; ask pupils to identify the voice.",
+        "authority": [
+          {
+            "label": "DfE current: KS1",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-music-programmes-of-study/national-curriculum-in-england-music-programmes-of-study#key-stage-1"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-music-programmes-of-study/national-curriculum-in-england-music-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS1",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/ks1"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/overview"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-maintain-a-steady-pulse-when-singing-familiar-songs-and-9ad639cf",
+      "subject": "music",
+      "ks": "1",
+      "year": "",
+      "group": "Music Key Stage 1 - Controlling sound",
+      "text": "maintain a steady pulse when singing familiar songs and when listening to music",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "More specific",
+        "notes": "Maintaining pulse during singing and listening is named, rather than implicit in musical performance and attentive listening.",
+        "refs": [
+          "contentdescriptor-voices-singing-songs-speaking-chants",
+          "contentdescriptor-listen-concentration-range-high-quality"
+        ],
+        "readiness": "Use steady-beat activities with songs and listening; distinguish pulse from rhythm.",
+        "authority": [
+          {
+            "label": "DfE current: KS1",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-music-programmes-of-study/national-curriculum-in-england-music-programmes-of-study#key-stage-1"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-music-programmes-of-study/national-curriculum-in-england-music-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS1",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/ks1"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/overview"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-use-appropriate-techniques-for-playing-classroom-percussion-8ae4b1a3",
+      "subject": "music",
+      "ks": "1",
+      "year": "",
+      "group": "Music Key Stage 1 - Controlling sound",
+      "text": "use appropriate techniques for playing classroom percussion instruments",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Modified scope",
+        "notes": "Current KS1 expressly names tuned and untuned instruments. Draft specifies suitable classroom percussion techniques; non-statutory examples cover pitched bars and unpitched instruments. The current explicit pairing is not repeated in this bullet. Pitched notation work elsewhere in the KS1 draft also entails playing pitched patterns; this is not evidence that tuned work disappears.",
+        "refs": [
+          "contentdescriptor-play-tuned-untuned-instruments"
+        ],
+        "readiness": "Keep both tuned and untuned instruments; model beaters, striking and resonance.",
+        "authority": [
+          {
+            "label": "DfE current: KS1",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-music-programmes-of-study/national-curriculum-in-england-music-programmes-of-study#key-stage-1"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-music-programmes-of-study/national-curriculum-in-england-music-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS1",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/ks1"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/overview"
+          },
+          {
+            "label": "Draft KS1 percussion examples",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/ks1/content-descriptor/use-appropriate-techniques-for-playing-classroom-percussion-8ae4b1a3"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-create-short-episodes-of-music-inspired-by-visual-images-03fe11c7",
+      "subject": "music",
+      "ks": "1",
+      "year": "",
+      "group": "Music Key Stage 1 - Improvising, composing and arranging",
+      "text": "create short episodes of music inspired by visual images, events or stories, through exploring, selecting and organising vocal and instrumental sounds",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / expanded",
+        "notes": "Sound exploration and selection remain; the proposal explicitly shapes short vocal/instrumental compositions around visual images, events or stories.",
+        "refs": [
+          "contentdescriptor-experiment-create-select-combine-sounds"
+        ],
+        "readiness": "Use a story or picture to create and organise a short sound sequence.",
+        "authority": [
+          {
+            "label": "DfE current: KS1",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-music-programmes-of-study/national-curriculum-in-england-music-programmes-of-study#key-stage-1"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-music-programmes-of-study/national-curriculum-in-england-music-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS1",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/ks1"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/overview"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-improvise-and-memorise-short-pitch-patterns-using-89b94c2c",
+      "subject": "music",
+      "ks": "1",
+      "year": "",
+      "group": "Music Key Stage 1 - Improvising, composing and arranging",
+      "text": "improvise and memorise short pitch patterns using combinations of notes from the pentatonic scale, and join the patterns together to create longer melodic phrases",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "More specific",
+        "notes": "Current experimentation becomes purposeful melodic invention and memorisation in a pentatonic scale, linking patterns into phrases.",
+        "refs": [
+          "contentdescriptor-experiment-create-select-combine-sounds"
+        ],
+        "readiness": "Invent and recall short five-note patterns with voice or pitched percussion, then connect them.",
+        "authority": [
+          {
+            "label": "DfE current: KS1",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-music-programmes-of-study/national-curriculum-in-england-music-programmes-of-study#key-stage-1"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-music-programmes-of-study/national-curriculum-in-england-music-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS1",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/ks1"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/overview"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-improvise-and-memorise-short-rhythmic-patterns-and-join-the-555c96f2",
+      "subject": "music",
+      "ks": "1",
+      "year": "",
+      "group": "Music Key Stage 1 - Improvising, composing and arranging",
+      "text": "improvise and memorise short rhythmic patterns, and join the patterns together to make longer rhythmic phrases",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "More specific",
+        "notes": "Rhythmic improvisation, recall and connecting patterns into phrases become explicit under creative sound work.",
+        "refs": [
+          "contentdescriptor-experiment-create-select-combine-sounds"
+        ],
+        "readiness": "Pairs invent two short patterns and join them reliably.",
+        "authority": [
+          {
+            "label": "DfE current: KS1",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-music-programmes-of-study/national-curriculum-in-england-music-programmes-of-study#key-stage-1"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-music-programmes-of-study/national-curriculum-in-england-music-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS1",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/ks1"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/overview"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-use-digital-technologies-for-recording-and-playing-back-98ea283d",
+      "subject": "music",
+      "ks": "1",
+      "year": "",
+      "group": "Music Key Stage 1 - Improvising, composing and arranging",
+      "text": "use digital technologies for recording and playing back their musical ideas, commenting on the musical effect of what they have created",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "New explicit requirement",
+        "notes": "Appropriate technology use already appears in current subject aims; this specifies KS1 recording, replaying and commenting on pupils' creations, not a named product.",
+        "refs": [
+          "contentdescriptor-experiment-create-select-combine-sounds"
+        ],
+        "readiness": "Provide simple accessible recording/playback and invite a description of a musical choice.",
+        "authority": [
+          {
+            "label": "DfE current: KS1",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-music-programmes-of-study/national-curriculum-in-england-music-programmes-of-study#key-stage-1"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-music-programmes-of-study/national-curriculum-in-england-music-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS1",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/ks1"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/overview"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-use-repetition-and-contrast-effectively-when-improvising-b2f1a708",
+      "subject": "music",
+      "ks": "1",
+      "year": "",
+      "group": "Music Key Stage 1 - Improvising, composing and arranging",
+      "text": "use repetition and contrast effectively when improvising and combining patterns",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "More specific",
+        "notes": "The draft names deliberate repetition and contrast as practical compositional devices within the current sound-combination requirement.",
+        "refs": [
+          "contentdescriptor-experiment-create-select-combine-sounds"
+        ],
+        "readiness": "Create a repeated pattern and contrasting section; listen to their effect.",
+        "authority": [
+          {
+            "label": "DfE current: KS1",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-music-programmes-of-study/national-curriculum-in-england-music-programmes-of-study#key-stage-1"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-music-programmes-of-study/national-curriculum-in-england-music-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS1",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/ks1"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/overview"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-listen-attentively-to-short-extracts-of-music-recognise-how-0cac835b",
+      "subject": "music",
+      "ks": "1",
+      "year": "",
+      "group": "Music Key Stage 1 - Listening and discovering",
+      "text": "listen attentively to short extracts of music, recognise how musical elements are used, and respond with musical vocabulary to the sounds that they hear, focusing on:",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [
+        {
+          "id": "subcontentdescriptor-dynamics-loud-quiet-9e57f139",
+          "text": "dynamics (loud/quiet)",
+          "status": "DraftStatutoryContent"
+        },
+        {
+          "id": "subcontentdescriptor-pitch-high-low-25030c87",
+          "text": "pitch (high/low)",
+          "status": "DraftStatutoryContent"
+        },
+        {
+          "id": "subcontentdescriptor-rhythm-long-short-6061e478",
+          "text": "rhythm (long/short)",
+          "status": "DraftStatutoryContent"
+        },
+        {
+          "id": "subcontentdescriptor-tempo-fast-slow-95579ece",
+          "text": "tempo (fast/slow)",
+          "status": "DraftStatutoryContent"
+        }
+      ],
+      "source": "data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / expanded",
+        "notes": "All four statutory child emphases refine existing listening and musical dimensions: rhythmic duration, tempo, pitch and dynamics. The wider list in current subject aims remains relevant.",
+        "refs": [
+          "contentdescriptor-listen-concentration-range-high-quality",
+          "contentdescriptor-experiment-create-select-combine-sounds"
+        ],
+        "readiness": "Use contrasting listening examples; model musical vocabulary and link it to heard sounds.",
+        "authority": [
+          {
+            "label": "DfE current: KS1",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-music-programmes-of-study/national-curriculum-in-england-music-programmes-of-study#key-stage-1"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-music-programmes-of-study/national-curriculum-in-england-music-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS1",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/ks1"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/overview"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-recognise-by-sound-and-by-sight-a-range-of-musical-249e9a13",
+      "subject": "music",
+      "ks": "1",
+      "year": "",
+      "group": "Music Key Stage 1 - Listening and discovering",
+      "text": "recognise, by sound and by sight, a range of musical instruments played in the classroom and by others in the school and the local community",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "More specific",
+        "notes": "Recognition of instruments by sight and sound, including those encountered locally, is made explicit. Current listening and playing provide a broad basis.",
+        "refs": [
+          "contentdescriptor-listen-concentration-range-high-quality",
+          "contentdescriptor-play-tuned-untuned-instruments"
+        ],
+        "readiness": "Use instrument demonstrations and accessible visual/aural identification activities.",
+        "authority": [
+          {
+            "label": "DfE current: KS1",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-music-programmes-of-study/national-curriculum-in-england-music-programmes-of-study#key-stage-1"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-music-programmes-of-study/national-curriculum-in-england-music-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS1",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/ks1"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/overview"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-recognise-how-musical-elements-can-be-combined-and-changed-682942bb",
+      "subject": "music",
+      "ks": "1",
+      "year": "",
+      "group": "Music Key Stage 1 - Listening and discovering",
+      "text": "recognise how musical elements can be combined and changed in specific ways to convey feelings and create different moods",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "More specific",
+        "notes": "The proposal explicitly connects changing or combining musical elements with expressive effects on mood, building on current sound creation and understanding in listening.",
+        "refs": [
+          "contentdescriptor-listen-concentration-range-high-quality",
+          "contentdescriptor-experiment-create-select-combine-sounds"
+        ],
+        "readiness": "Change one element in a sound pattern and compare the mood created.",
+        "authority": [
+          {
+            "label": "DfE current: KS1",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-music-programmes-of-study/national-curriculum-in-england-music-programmes-of-study#key-stage-1"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-music-programmes-of-study/national-curriculum-in-england-music-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS1",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/ks1"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/overview"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-respond-to-contrasting-styles-of-music-using-expressive-64134bb6",
+      "subject": "music",
+      "ks": "1",
+      "year": "",
+      "group": "Music Key Stage 1 - Listening and discovering",
+      "text": "respond to contrasting styles of music using expressive movement to capture and convey the character of the music",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "New explicit requirement",
+        "notes": "Responding to contrasting music through expressive movement is named; current attentive listening is related, but movement is not separately specified.",
+        "refs": [
+          "contentdescriptor-listen-concentration-range-high-quality"
+        ],
+        "readiness": "Offer inclusive movement, gestures or seated responses to contrasting pieces.",
+        "authority": [
+          {
+            "label": "DfE current: KS1",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-music-programmes-of-study/national-curriculum-in-england-music-programmes-of-study#key-stage-1"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-music-programmes-of-study/national-curriculum-in-england-music-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS1",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/ks1"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/overview"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-recognise-the-connection-between-sound-and-symbol-by-d490c979",
+      "subject": "music",
+      "ks": "1",
+      "year": "",
+      "group": "Music Key Stage 1 - Notation systems",
+      "text": "recognise the connection between sound and symbol by:",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [
+        {
+          "id": "subcontentdescriptor-interpreting-notated-rhythm-patterns-that-include-crotchets-9e7c939b",
+          "text": "interpreting notated rhythm patterns that include crotchets, quavers and crotchet rests, and converting these into sound",
+          "status": "DraftStatutoryContent"
+        },
+        {
+          "id": "subcontentdescriptor-responding-with-sound-to-simple-graphic-scores-and-drawing-a7e069b3",
+          "text": "responding with sound to simple graphic scores, and drawing their own symbols to represent sounds that they hear",
+          "status": "DraftStatutoryContent"
+        },
+        {
+          "id": "subcontentdescriptor-singing-and-playing-notated-pitch-patterns-that-include-e6d0ccf6",
+          "text": "singing and playing notated pitch patterns that include combinations of notes from the pentatonic scale",
+          "status": "DraftStatutoryContent"
+        }
+      ],
+      "source": "data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Earlier explicit content",
+        "notes": "Three statutory children name graphic representations in both directions, rhythm notation using crotchets, quavers and crotchet rests, and notated pentatonic pitch patterns. Current KS1 creative sound work is related; staff and other notation is explicitly current at KS2. Draft guidance suggests teaching rhythm and pitch separately first, not a mandatory format. Notated pitch playing also supports the current tuned-instrument entitlement.",
+        "refs": [
+          "contentdescriptor-staff-other-musical-notations",
+          "contentdescriptor-experiment-create-select-combine-sounds",
+          "contentdescriptor-play-tuned-untuned-instruments"
+        ],
+        "readiness": "Introduce sound before symbol, with graphic scores and notation cards; build towards KS2 staff notation.",
+        "authority": [
+          {
+            "label": "DfE current: KS1",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-music-programmes-of-study/national-curriculum-in-england-music-programmes-of-study#key-stage-1"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-music-programmes-of-study/national-curriculum-in-england-music-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS1",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/ks1"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/overview"
+          },
+          {
+            "label": "Draft KS1 rhythm notation guidance",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/ks1/sub-content-descriptor/interpreting-notated-rhythm-patterns-that-include-crotchets-9e7c939b"
+          },
+          {
+            "label": "DfE current: KS2 notation",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-music-programmes-of-study/national-curriculum-in-england-music-programmes-of-study#key-stage-2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-maintain-good-posture-when-singing-and-playing-c2c03861",
+      "subject": "music",
+      "ks": "1",
+      "year": "",
+      "group": "Music Key Stage 1 - Practising, rehearsing and performing",
+      "text": "maintain good posture when singing and playing",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "New explicit requirement",
+        "notes": "Appropriate playing and expressive singing are current requirements, but posture is a separately named proposed technique.",
+        "refs": [
+          "contentdescriptor-voices-singing-songs-speaking-chants",
+          "contentdescriptor-play-tuned-untuned-instruments"
+        ],
+        "readiness": "Model comfortable, accessible singing and playing posture; adjust equipment to pupils.",
+        "authority": [
+          {
+            "label": "DfE current: KS1",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-music-programmes-of-study/national-curriculum-in-england-music-programmes-of-study#key-stage-1"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-music-programmes-of-study/national-curriculum-in-england-music-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS1",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/ks1"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/overview"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-prepare-short-songs-for-performance-refine-and-improve-c3620ded",
+      "subject": "music",
+      "ks": "1",
+      "year": "",
+      "group": "Music Key Stage 1 - Practising, rehearsing and performing",
+      "text": "prepare short songs for performance, refine and improve their work, and convey the meaning of the music to an audience",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "More specific",
+        "notes": "Expressive singing develops into preparing, refining and communicating short songs to an audience; no formal concert specified.",
+        "refs": [
+          "contentdescriptor-voices-singing-songs-speaking-chants"
+        ],
+        "readiness": "Set an achievable performance goal, refine a song and share it with a suitable audience.",
+        "authority": [
+          {
+            "label": "DfE current: KS1",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-music-programmes-of-study/national-curriculum-in-england-music-programmes-of-study#key-stage-1"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-music-programmes-of-study/national-curriculum-in-england-music-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS1",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/ks1"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/overview"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-respond-to-simple-aural-and-visual-musical-directions-c88581d8",
+      "subject": "music",
+      "ks": "1",
+      "year": "",
+      "group": "Music Key Stage 1 - Practising, rehearsing and performing",
+      "text": "respond to simple aural and visual musical directions",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "More specific",
+        "notes": "Aural and visual musical directions become explicit as part of existing vocal/instrumental performance.",
+        "refs": [
+          "contentdescriptor-voices-singing-songs-speaking-chants",
+          "contentdescriptor-play-tuned-untuned-instruments"
+        ],
+        "readiness": "Use audible and visual cues for entry, stopping, tempo and dynamics.",
+        "authority": [
+          {
+            "label": "DfE current: KS1",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-music-programmes-of-study/national-curriculum-in-england-music-programmes-of-study#key-stage-1"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-music-programmes-of-study/national-curriculum-in-england-music-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS1",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/ks1"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/overview"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-understand-how-music-can-be-improved-through-practising-and-e7e7a358",
+      "subject": "music",
+      "ks": "1",
+      "year": "",
+      "group": "Music Key Stage 1 - Practising, rehearsing and performing",
+      "text": "understand how music can be improved through practising and rehearsing",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "New explicit requirement",
+        "notes": "Practice and rehearsal as a process of improvement are newly explicit at KS1; musical performance itself is already required.",
+        "refs": [
+          "contentdescriptor-voices-singing-songs-speaking-chants",
+          "contentdescriptor-play-tuned-untuned-instruments"
+        ],
+        "readiness": "Revisit a short activity and compare first and later attempts.",
+        "authority": [
+          {
+            "label": "DfE current: KS1",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-music-programmes-of-study/national-curriculum-in-england-music-programmes-of-study#key-stage-1"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-music-programmes-of-study/national-curriculum-in-england-music-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS1",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/ks1"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/overview"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-recognise-that-music-has-different-purposes-and-can-be-39459844",
+      "subject": "music",
+      "ks": "1",
+      "year": "",
+      "group": "Music Key Stage 1 - Purpose, place and people",
+      "text": "recognise that music has different purposes and can be connected with specific activities, occasions and celebrations",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "New explicit requirement",
+        "notes": "The draft specifies the social purpose of music in KS1. Current cross-phase aims cover music across historical periods and traditions; no current KS1 bullet specifically requires this contextual outcome. Guidance examples are not mandatory celebrations.",
+        "refs": [],
+        "readiness": "Discuss music used in everyday activities and inclusive celebrations.",
+        "authority": [
+          {
+            "label": "DfE current: KS1",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-music-programmes-of-study/national-curriculum-in-england-music-programmes-of-study#key-stage-1"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-music-programmes-of-study/national-curriculum-in-england-music-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS1",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/ks1"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/overview"
+          },
+          {
+            "label": "Draft KS1 purpose guidance",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/ks1/content-descriptor/recognise-that-music-has-different-purposes-and-can-be-39459844"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-develop-their-singing-voice-by-e0644d14",
+      "subject": "music",
+      "ks": "2",
+      "year": "",
+      "group": "Music Key Stage 2 - Controlling sound",
+      "text": "develop their singing voice by:",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [
+        {
+          "id": "subcontentdescriptor-learning-how-to-hold-their-own-line-when-singing-part-songs-9bcd5f5a",
+          "text": "learning how to hold their own line when singing part songs",
+          "status": "DraftStatutoryContent"
+        },
+        {
+          "id": "subcontentdescriptor-pitching-their-voice-accurately-over-the-range-of-an-octave-84594918",
+          "text": "pitching their voice accurately over the range of an octave",
+          "status": "DraftStatutoryContent"
+        },
+        {
+          "id": "subcontentdescriptor-singing-a-range-of-unison-songs-rounds-two-part-and-partner-2e4dc889",
+          "text": "singing a range of unison songs, rounds, two-part and partner songs, responding to the character of the words and lyrics, and with an awareness of phrasing and sense of ensemble",
+          "status": "DraftStatutoryContent"
+        },
+        {
+          "id": "subcontentdescriptor-sustaining-a-melodic-line-breathing-at-the-end-of-phrases-44aaeb97",
+          "text": "sustaining a melodic line, breathing at the end of phrases, and using clear articulation",
+          "status": "DraftStatutoryContent"
+        }
+      ],
+      "source": "data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "More specific",
+        "notes": "The four statutory child outcomes specify holding a part, pitch across an octave, varied unison/round/part repertoire with ensemble phrasing, and breathing, articulation and sustaining melody. These refine vocal accuracy and expression.",
+        "refs": [
+          "contentdescriptor-play-perform-solo-ensemble-contexts"
+        ],
+        "readiness": "Sequence comfortable pitch extension, part singing, breathing and phrasing.",
+        "authority": [
+          {
+            "label": "DfE current: KS2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-music-programmes-of-study/national-curriculum-in-england-music-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-music-programmes-of-study/national-curriculum-in-england-music-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS2",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/ks2"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/overview"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-use-instrument-appropriate-techniques-for-playing-tuned-and-68be7a54",
+      "subject": "music",
+      "ks": "2",
+      "year": "",
+      "group": "Music Key Stage 2 - Controlling sound",
+      "text": "use instrument-appropriate techniques for playing tuned and untuned instruments, and develop musical accuracy and fluency by:",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [
+        {
+          "id": "subcontentdescriptor-controlling-pulse-rhythm-and-pitch-simultaneously-when-0d3f87db",
+          "text": "controlling pulse, rhythm and pitch simultaneously when playing melodies",
+          "status": "DraftStatutoryContent"
+        },
+        {
+          "id": "subcontentdescriptor-controlling-the-expressive-elements-of-dynamics-tempo-and-d142dd80",
+          "text": "controlling the expressive elements of dynamics, tempo and timbre",
+          "status": "DraftStatutoryContent"
+        },
+        {
+          "id": "subcontentdescriptor-playing-by-ear-and-from-appropriate-notations-24bd1e5a",
+          "text": "playing by ear and from appropriate notations",
+          "status": "DraftStatutoryContent"
+        },
+        {
+          "id": "subcontentdescriptor-playing-individually-and-as-part-of-an-ensemble-keeping-in-418cb2e6",
+          "text": "playing individually and as part of an ensemble, keeping in time with others",
+          "status": "DraftStatutoryContent"
+        }
+      ],
+      "source": "data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / expanded",
+        "notes": "All four statutory children specify simultaneous pulse/rhythm/pitch, expression through dynamics/tempo/timbre, aural and notated playing, and individual/ensemble timing. The broad current performance and notation duties remain.",
+        "refs": [
+          "contentdescriptor-play-perform-solo-ensemble-contexts",
+          "contentdescriptor-staff-other-musical-notations"
+        ],
+        "readiness": "Provide tuned/untuned playing, aural and notated tasks, and progressive technical feedback.",
+        "authority": [
+          {
+            "label": "DfE current: KS2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-music-programmes-of-study/national-curriculum-in-england-music-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-music-programmes-of-study/national-curriculum-in-england-music-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS2",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/ks2"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/overview"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-improvise-and-compose-melodies-that-feature-repetition-2aad8a56",
+      "subject": "music",
+      "ks": "2",
+      "year": "",
+      "group": "Music Key Stage 2 - Improvising, composing and arranging",
+      "text": "improvise and compose melodies that feature repetition, contrast and a sense of balance, developing understanding of phrasing and structure",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "More specific",
+        "notes": "Current improvising and composing becomes more precise through melody, repetition, contrast, balance, phrasing and structure.",
+        "refs": [
+          "contentdescriptor-improvise-compose-music-range-purposes"
+        ],
+        "readiness": "Shape a short original melody, perform and refine its phrases.",
+        "authority": [
+          {
+            "label": "DfE current: KS2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-music-programmes-of-study/national-curriculum-in-england-music-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-music-programmes-of-study/national-curriculum-in-england-music-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS2",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/ks2"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/overview"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-improvise-rhythmic-and-melodic-phrases-in-response-to-a-4d98a574",
+      "subject": "music",
+      "ks": "2",
+      "year": "",
+      "group": "Music Key Stage 2 - Improvising, composing and arranging",
+      "text": "improvise rhythmic and melodic phrases in response to a musical stimulus or visual image",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "More specific",
+        "notes": "Current composing for purposes is clarified through rhythmic and melodic improvisation in response to musical or visual stimuli.",
+        "refs": [
+          "contentdescriptor-improvise-compose-music-range-purposes"
+        ],
+        "readiness": "Use contrasting stimuli and compare improvised phrases.",
+        "authority": [
+          {
+            "label": "DfE current: KS2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-music-programmes-of-study/national-curriculum-in-england-music-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-music-programmes-of-study/national-curriculum-in-england-music-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS2",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/ks2"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/overview"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-improvise-short-repeating-rhythmic-patterns-ostinati-to-use-527f8f9e",
+      "subject": "music",
+      "ks": "2",
+      "year": "",
+      "group": "Music Key Stage 2 - Improvising, composing and arranging",
+      "text": "improvise short, repeating rhythmic patterns (ostinati) to use with familiar songs, developing understanding of tempo, rhythm and texture",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "More specific",
+        "notes": "Short repeating rhythmic accompaniments (ostinati) are a named technique linking composition, ensemble timing and texture.",
+        "refs": [
+          "contentdescriptor-improvise-compose-music-range-purposes",
+          "contentdescriptor-play-perform-solo-ensemble-contexts"
+        ],
+        "readiness": "Create an ostinato under a familiar song; maintain independence and timing.",
+        "authority": [
+          {
+            "label": "DfE current: KS2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-music-programmes-of-study/national-curriculum-in-england-music-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-music-programmes-of-study/national-curriculum-in-england-music-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS2",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/ks2"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/overview"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-use-digital-technologies-for-generating-and-playing-back-b06606ae",
+      "subject": "music",
+      "ks": "2",
+      "year": "",
+      "group": "Music Key Stage 2 - Improvising, composing and arranging",
+      "text": "use digital technologies for generating and playing back musical ideas, modifying and refining those ideas in response to what they hear",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "New explicit requirement",
+        "notes": "Current aims mention appropriate technology; draft KS2 content explicitly requires digital idea generation, replay and refinement. No named product or full workstation required.",
+        "refs": [
+          "contentdescriptor-improvise-compose-music-range-purposes"
+        ],
+        "readiness": "Create and edit a short digital sound idea with equitable equipment access.",
+        "authority": [
+          {
+            "label": "DfE current: KS2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-music-programmes-of-study/national-curriculum-in-england-music-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-music-programmes-of-study/national-curriculum-in-england-music-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS2",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/ks2"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/overview"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-work-collaboratively-with-others-in-sound-improvising-fa22d970",
+      "subject": "music",
+      "ks": "2",
+      "year": "",
+      "group": "Music Key Stage 2 - Improvising, composing and arranging",
+      "text": "work collaboratively with others in sound, improvising, composing, arranging and refining short multi-layered pieces in response to a musical, visual or written stimulus",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / expanded",
+        "notes": "Existing composition and ensemble work are specified as collaborative arranging/refining of short layered compositions from varied stimuli.",
+        "refs": [
+          "contentdescriptor-improvise-compose-music-range-purposes",
+          "contentdescriptor-play-perform-solo-ensemble-contexts"
+        ],
+        "readiness": "Compose in groups with distinct layers and a listening/refinement step.",
+        "authority": [
+          {
+            "label": "DfE current: KS2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-music-programmes-of-study/national-curriculum-in-england-music-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-music-programmes-of-study/national-curriculum-in-england-music-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS2",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/ks2"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/overview"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-compare-and-contrast-examples-of-music-from-different-0807e2d6",
+      "subject": "music",
+      "ks": "2",
+      "year": "",
+      "group": "Music Key Stage 2 - Listening and discovering",
+      "text": "compare and contrast examples of music from different styles, genres and traditions, and develop an understanding of their musical characteristics",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / clarified",
+        "notes": "Breadth of musical appreciation remains with explicit analytical comparison of styles, genres and traditions. Draft guidance suggests focused encounters with two or three contrasting pieces per year; not a statutory quota or maximum.",
+        "refs": [
+          "contentdescriptor-appreciate-wide-range-high-quality"
+        ],
+        "readiness": "Choose varied music and compare actual musical features as well as context.",
+        "authority": [
+          {
+            "label": "DfE current: KS2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-music-programmes-of-study/national-curriculum-in-england-music-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-music-programmes-of-study/national-curriculum-in-england-music-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS2",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/ks2"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/overview"
+          },
+          {
+            "label": "Draft KS2 comparison guidance",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/ks2/content-descriptor/compare-and-contrast-examples-of-music-from-different-0807e2d6"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-deepen-their-familiarity-with-an-increasing-range-of-13e221d0",
+      "subject": "music",
+      "ks": "2",
+      "year": "",
+      "group": "Music Key Stage 2 - Listening and discovering",
+      "text": "deepen their familiarity with an increasing range of acoustic (orchestral and non-orchestral), electric and digital instruments, discover how timbre can be changed using specific instrumental techniques, and understand how and why instruments can be grouped into families",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "More specific",
+        "notes": "Instrument families, acoustic/electric/digital categories and changing timbre through techniques are explicit; current performance and appreciation provide broad foundations.",
+        "refs": [
+          "contentdescriptor-appreciate-wide-range-high-quality",
+          "contentdescriptor-play-perform-solo-ensemble-contexts"
+        ],
+        "readiness": "Use audio and visual examples across types; demonstrate how technique changes timbre.",
+        "authority": [
+          {
+            "label": "DfE current: KS2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-music-programmes-of-study/national-curriculum-in-england-music-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-music-programmes-of-study/national-curriculum-in-england-music-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS2",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/ks2"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/overview"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-listen-attentively-using-musical-vocabulary-when-recalling-2da25c98",
+      "subject": "music",
+      "ks": "2",
+      "year": "",
+      "group": "Music Key Stage 2 - Listening and discovering",
+      "text": "listen attentively, using musical vocabulary when recalling detail, and recognise how musical elements are used in different styles, genres and traditions, through focusing on:",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [
+        {
+          "id": "subcontentdescriptor-dynamics-timbre-and-texture-531903c3",
+          "text": "dynamics, timbre and texture",
+          "status": "DraftStatutoryContent"
+        },
+        {
+          "id": "subcontentdescriptor-pitch-and-melody-8f28ff18",
+          "text": "pitch and melody",
+          "status": "DraftStatutoryContent"
+        },
+        {
+          "id": "subcontentdescriptor-pulse-metre-tempo-and-rhythm-f5c223e2",
+          "text": "pulse, metre, tempo and rhythm",
+          "status": "DraftStatutoryContent"
+        },
+        {
+          "id": "subcontentdescriptor-simple-structures-67b741e3",
+          "text": "simple structures",
+          "status": "DraftStatutoryContent"
+        }
+      ],
+      "source": "data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / expanded",
+        "notes": "The four statutory child themes specify detailed aural recall and vocabulary for metre/pulse/rhythm/tempo, pitch/melody, dynamics/timbre/texture and structures across traditions.",
+        "refs": [
+          "contentdescriptor-listen-attention-detail-recall-sounds",
+          "contentdescriptor-appreciate-wide-range-high-quality"
+        ],
+        "readiness": "Build focused listening and recall into practical lessons with subject vocabulary.",
+        "authority": [
+          {
+            "label": "DfE current: KS2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-music-programmes-of-study/national-curriculum-in-england-music-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-music-programmes-of-study/national-curriculum-in-england-music-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS2",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/ks2"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/overview"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-recognise-and-describe-rhythmic-and-melodic-devices-and-9b666f7d",
+      "subject": "music",
+      "ks": "2",
+      "year": "",
+      "group": "Music Key Stage 2 - Listening and discovering",
+      "text": "recognise and describe rhythmic and melodic devices, and understand how they are used in specific pieces of music",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "More specific",
+        "notes": "Recognising rhythmic and melodic devices in particular works adds analytical detail to existing aural recall and music appreciation.",
+        "refs": [
+          "contentdescriptor-listen-attention-detail-recall-sounds",
+          "contentdescriptor-appreciate-wide-range-high-quality"
+        ],
+        "readiness": "Identify short patterns pupils can recognise, imitate and describe in context.",
+        "authority": [
+          {
+            "label": "DfE current: KS2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-music-programmes-of-study/national-curriculum-in-england-music-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-music-programmes-of-study/national-curriculum-in-england-music-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS2",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/ks2"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/overview"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-respond-in-a-variety-of-ways-to-the-moods-emotions-and-1e950a0c",
+      "subject": "music",
+      "ks": "2",
+      "year": "",
+      "group": "Music Key Stage 2 - Listening and discovering",
+      "text": "respond in a variety of ways to the moods, emotions and imagery evoked by specific pieces of music",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "More specific",
+        "notes": "Responding to mood, emotion and imagery is explicitly named as part of listening; response formats remain flexible.",
+        "refs": [
+          "contentdescriptor-appreciate-wide-range-high-quality",
+          "contentdescriptor-listen-attention-detail-recall-sounds"
+        ],
+        "readiness": "Offer musical, verbal, visual or movement responses grounded in what was heard.",
+        "authority": [
+          {
+            "label": "DfE current: KS2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-music-programmes-of-study/national-curriculum-in-england-music-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-music-programmes-of-study/national-curriculum-in-england-music-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS2",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/ks2"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/overview"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-connect-sound-with-symbol-by-using-visual-forms-of-pitch-7302a0aa",
+      "subject": "music",
+      "ks": "2",
+      "year": "",
+      "group": "Music Key Stage 2 - Notation systems",
+      "text": "connect sound with symbol by using visual forms of pitch and rhythm, including single stave scores, when listening, singing and playing",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / clarified",
+        "notes": "Existing staff and other notation is made more specific through connecting sound and symbol including single-stave scores while listening, singing and playing.",
+        "refs": [
+          "contentdescriptor-staff-other-musical-notations",
+          "contentdescriptor-play-perform-solo-ensemble-contexts"
+        ],
+        "readiness": "Join earlier pitch/rhythm skills in simple single-stave reading and performance.",
+        "authority": [
+          {
+            "label": "DfE current: KS2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-music-programmes-of-study/national-curriculum-in-england-music-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-music-programmes-of-study/national-curriculum-in-england-music-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS2",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/ks2"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/overview"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-recognise-metre-by-ear-and-understand-that-it-can-be-60496ea6",
+      "subject": "music",
+      "ks": "2",
+      "year": "",
+      "group": "Music Key Stage 2 - Notation systems",
+      "text": "recognise metre by ear, and understand that it can be represented using time-signatures",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "More specific",
+        "notes": "Recognising metre by ear and relating it to time signatures explicitly links current aural skill and staff notation.",
+        "refs": [
+          "contentdescriptor-staff-other-musical-notations",
+          "contentdescriptor-listen-attention-detail-recall-sounds"
+        ],
+        "readiness": "Explore beat groupings by listening/movement, then link to time signatures.",
+        "authority": [
+          {
+            "label": "DfE current: KS2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-music-programmes-of-study/national-curriculum-in-england-music-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-music-programmes-of-study/national-curriculum-in-england-music-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS2",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/ks2"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/overview"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-sing-and-play-melodies-using-treble-clef-staff-notation-64f61813",
+      "subject": "music",
+      "ks": "2",
+      "year": "",
+      "group": "Music Key Stage 2 - Notation systems",
+      "text": "sing and play melodies using treble clef staff notation, recognising note and rest values for minims, crotchets, quavers and semiquavers",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "More specific",
+        "notes": "Treble clef and four named note/rest values are explicit. Current staff notation is broad. Draft guidance combines separate KS1 rhythm/pitch approaches into single-stave melodies by KS2; there is no requirement here for bass clef.",
+        "refs": [
+          "contentdescriptor-staff-other-musical-notations",
+          "contentdescriptor-play-perform-solo-ensemble-contexts"
+        ],
+        "readiness": "Sequence treble-clef melodies and the named note/rest durations; assess actual singing/playing.",
+        "authority": [
+          {
+            "label": "DfE current: KS2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-music-programmes-of-study/national-curriculum-in-england-music-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-music-programmes-of-study/national-curriculum-in-england-music-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS2",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/ks2"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/overview"
+          },
+          {
+            "label": "Draft KS2 notation guidance",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/ks2/content-descriptor/sing-and-play-melodies-using-treble-clef-staff-notation-64f61813"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-understand-that-music-is-communicated-in-a-variety-of-ways-20a88785",
+      "subject": "music",
+      "ks": "2",
+      "year": "",
+      "group": "Music Key Stage 2 - Notation systems",
+      "text": "understand that music is communicated in a variety of ways, including by ear, and that a range of notation systems have developed over time across different styles, genres and traditions to help musicians store and share musical ideas",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / expanded",
+        "notes": "Other notation remains, with explicit aural transmission and historically developed systems across musical traditions. It connects notation, music appreciation and historical understanding.",
+        "refs": [
+          "contentdescriptor-staff-other-musical-notations",
+          "contentdescriptor-appreciate-wide-range-high-quality",
+          "contentdescriptor-history-music"
+        ],
+        "readiness": "Compare ways of communicating music by ear and through staff or other culturally appropriate notation.",
+        "authority": [
+          {
+            "label": "DfE current: KS2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-music-programmes-of-study/national-curriculum-in-england-music-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-music-programmes-of-study/national-curriculum-in-england-music-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS2",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/ks2"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/overview"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-use-digital-technologies-to-record-and-amend-musical-ideas-20534e3c",
+      "subject": "music",
+      "ks": "2",
+      "year": "",
+      "group": "Music Key Stage 2 - Notation systems",
+      "text": "use digital technologies to record and amend musical ideas",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "New explicit requirement",
+        "notes": "Current technology is in subject aims; this KS2 bullet explicitly combines digital recording and amendment with composition and notation. No named software required.",
+        "refs": [
+          "contentdescriptor-staff-other-musical-notations",
+          "contentdescriptor-improvise-compose-music-range-purposes"
+        ],
+        "readiness": "Provide opportunities for accessible simple recording/editing alongside acoustic composition.",
+        "authority": [
+          {
+            "label": "DfE current: KS2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-music-programmes-of-study/national-curriculum-in-england-music-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-music-programmes-of-study/national-curriculum-in-england-music-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS2",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/ks2"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/overview"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-follow-musical-direction-when-working-in-an-ensemble-fa64d363",
+      "subject": "music",
+      "ks": "2",
+      "year": "",
+      "group": "Music Key Stage 2 - Practising, rehearsing and performing",
+      "text": "follow musical direction when working in an ensemble",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "More specific",
+        "notes": "Following musical directions in ensembles becomes explicit in the performance requirement.",
+        "refs": [
+          "contentdescriptor-play-perform-solo-ensemble-contexts"
+        ],
+        "readiness": "Practise entries, stops and expressive cues within ensemble work.",
+        "authority": [
+          {
+            "label": "DfE current: KS2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-music-programmes-of-study/national-curriculum-in-england-music-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-music-programmes-of-study/national-curriculum-in-england-music-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS2",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/ks2"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/overview"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-make-improvements-to-the-way-they-sing-and-play-music-a2a206df",
+      "subject": "music",
+      "ks": "2",
+      "year": "",
+      "group": "Music Key Stage 2 - Practising, rehearsing and performing",
+      "text": "make improvements to the way they sing and play music, through practising their own part and rehearsing with others",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "More specific",
+        "notes": "The draft expressly links practising and rehearsing with improving singing and playing; current performance specifies increasing accuracy, control and expression.",
+        "refs": [
+          "contentdescriptor-play-perform-solo-ensemble-contexts"
+        ],
+        "readiness": "Set individual goals, then revisit them in group rehearsal.",
+        "authority": [
+          {
+            "label": "DfE current: KS2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-music-programmes-of-study/national-curriculum-in-england-music-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-music-programmes-of-study/national-curriculum-in-england-music-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS2",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/ks2"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/overview"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-prepare-songs-and-instrumental-music-for-performance-2c24ee56",
+      "subject": "music",
+      "ks": "2",
+      "year": "",
+      "group": "Music Key Stage 2 - Practising, rehearsing and performing",
+      "text": "prepare songs and instrumental music for performance, maintain good posture and focus, and develop presentation skills that lead to effective communication with an audience",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "More specific",
+        "notes": "Performance preparation, good posture, focus and communicating to an audience are explicitly specified within existing performance.",
+        "refs": [
+          "contentdescriptor-play-perform-solo-ensemble-contexts"
+        ],
+        "readiness": "Use accessible solo/group performance opportunities and feedback on communication.",
+        "authority": [
+          {
+            "label": "DfE current: KS2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-music-programmes-of-study/national-curriculum-in-england-music-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-music-programmes-of-study/national-curriculum-in-england-music-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS2",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/ks2"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/overview"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-take-both-lead-and-supporting-roles-in-small-and-large-ce4f449b",
+      "subject": "music",
+      "ks": "2",
+      "year": "",
+      "group": "Music Key Stage 2 - Practising, rehearsing and performing",
+      "text": "take both lead and supporting roles in small and large ensembles",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "More specific",
+        "notes": "Lead and supportive ensemble roles in small and large groups become explicit; ensemble participation remains.",
+        "refs": [
+          "contentdescriptor-play-perform-solo-ensemble-contexts"
+        ],
+        "readiness": "Rotate leadership/accompaniment roles equitably.",
+        "authority": [
+          {
+            "label": "DfE current: KS2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-music-programmes-of-study/national-curriculum-in-england-music-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-music-programmes-of-study/national-curriculum-in-england-music-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS2",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/ks2"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/overview"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-explore-how-musicians-past-and-present-have-made-an-impact-bd75ad69",
+      "subject": "music",
+      "ks": "2",
+      "year": "",
+      "group": "Music Key Stage 2 - Purpose, place and people",
+      "text": "explore how musicians, past and present, have made an impact on our world through their artistic contribution",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / reframed",
+        "notes": "Musicians past and present are explored through their contribution. Current KS2 specifically mentions great composers and musicians; the draft does not repeat that selection label. Guidance suggests two or three musicians per year, not a statutory quota.",
+        "refs": [
+          "contentdescriptor-appreciate-wide-range-high-quality",
+          "contentdescriptor-history-music"
+        ],
+        "readiness": "Plan encounters with composers and musicians across periods, places, styles and traditions.",
+        "authority": [
+          {
+            "label": "DfE current: KS2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-music-programmes-of-study/national-curriculum-in-england-music-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-music-programmes-of-study/national-curriculum-in-england-music-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS2",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/ks2"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/overview"
+          },
+          {
+            "label": "Draft KS2 musicians guidance",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/ks2/content-descriptor/explore-how-musicians-past-and-present-have-made-an-impact-bd75ad69"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-explore-the-cultural-context-of-the-music-that-they-42816f8a",
+      "subject": "music",
+      "ks": "2",
+      "year": "",
+      "group": "Music Key Stage 2 - Purpose, place and people",
+      "text": "explore the cultural context of the music that they encounter, and recognise how it can be influenced by its social, historical and economic setting",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / expanded",
+        "notes": "Historical learning is integrated with cultural, social and economic contexts of music. The current separate history bullet is not repeated as a standalone requirement in the draft.",
+        "refs": [
+          "contentdescriptor-appreciate-wide-range-high-quality",
+          "contentdescriptor-history-music"
+        ],
+        "readiness": "Connect listening and making with who made music, when, where and in what circumstances.",
+        "authority": [
+          {
+            "label": "DfE current: KS2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-music-programmes-of-study/national-curriculum-in-england-music-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-music-programmes-of-study/national-curriculum-in-england-music-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS2",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/ks2"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/overview"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-recognise-that-music-can-be-created-and-performed-both-45e0b1f6",
+      "subject": "music",
+      "ks": "2",
+      "year": "",
+      "group": "Music Key Stage 2 - Purpose, place and people",
+      "text": "recognise that music can be created and performed both acoustically and digitally, and explore examples of musicians using these means within their local community and the wider musical world",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "New explicit requirement",
+        "notes": "The draft explicitly recognises both acoustic and digital creation/performance and encounters with local and wider musicians. Existing performance, traditions and technology aims are related.",
+        "refs": [
+          "contentdescriptor-appreciate-wide-range-high-quality",
+          "contentdescriptor-history-music",
+          "contentdescriptor-play-perform-solo-ensemble-contexts"
+        ],
+        "readiness": "Explore varied acoustic/digital examples and local music-making without assuming specialist provision.",
+        "authority": [
+          {
+            "label": "DfE current: KS2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-music-programmes-of-study/national-curriculum-in-england-music-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-music-programmes-of-study/national-curriculum-in-england-music-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS2",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/ks2"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/overview"
+          }
+        ]
+      }
+    }
+  ],
+  "old": [
+    {
+      "id": "contentdescriptor-voices-singing-songs-speaking-chants",
+      "subject": "music",
+      "ks": "1",
+      "year": "",
+      "group": "Music Key Stage 1 Music",
+      "text": "Use their voices expressively and creatively by singing songs and speaking chants and rhymes.",
+      "source": "data/subjects/music/music-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / expanded",
+        "notes": "Singing, chants and rhymes continue; draft specifies pitch, pentatonic songs, remembered rounds, voice types, pulse and performance preparation.",
+        "refs": [
+          "contentdescriptor-develop-their-singing-voice-by-09908b12",
+          "contentdescriptor-explore-their-speaking-chanting-and-singing-voices-and-6cf75201",
+          "contentdescriptor-maintain-a-steady-pulse-when-singing-familiar-songs-and-9ad639cf",
+          "contentdescriptor-maintain-good-posture-when-singing-and-playing-c2c03861",
+          "contentdescriptor-prepare-short-songs-for-performance-refine-and-improve-c3620ded",
+          "contentdescriptor-respond-to-simple-aural-and-visual-musical-directions-c88581d8",
+          "contentdescriptor-understand-how-music-can-be-improved-through-practising-and-e7e7a358"
+        ],
+        "readiness": "Retain expressive vocal work and build short memorable performances.",
+        "authority": [
+          {
+            "label": "DfE current: KS1",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-music-programmes-of-study/national-curriculum-in-england-music-programmes-of-study#key-stage-1"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-music-programmes-of-study/national-curriculum-in-england-music-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS1",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/ks1"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/overview"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-play-tuned-untuned-instruments",
+      "subject": "music",
+      "ks": "1",
+      "year": "",
+      "group": "Music Key Stage 1 Music",
+      "text": "Play tuned and untuned instruments musically.",
+      "source": "data/subjects/music/music-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Modified scope",
+        "notes": "Instrument playing remains through percussion techniques and rhythm/performance. The current tuned-and-untuned pairing is not repeated at KS1; the draft non-statutory examples cover both pitched bars and unpitched percussion and KS2 names both. Current KS1 entitlement remains. The draft's separate pitched-pattern requirement also retains pitched playing in KS1.",
+        "refs": [
+          "contentdescriptor-copy-simple-rhythms-accurately-in-time-with-a-steady-pulse-d4496015",
+          "contentdescriptor-use-appropriate-techniques-for-playing-classroom-percussion-8ae4b1a3",
+          "contentdescriptor-recognise-by-sound-and-by-sight-a-range-of-musical-249e9a13",
+          "contentdescriptor-maintain-good-posture-when-singing-and-playing-c2c03861",
+          "contentdescriptor-respond-to-simple-aural-and-visual-musical-directions-c88581d8",
+          "contentdescriptor-understand-how-music-can-be-improved-through-practising-and-e7e7a358",
+          "contentdescriptor-recognise-the-connection-between-sound-and-symbol-by-d490c979"
+        ],
+        "readiness": "Ensure every pupil can play tuned and untuned instruments musically.",
+        "authority": [
+          {
+            "label": "DfE current: KS1",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-music-programmes-of-study/national-curriculum-in-england-music-programmes-of-study#key-stage-1"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-music-programmes-of-study/national-curriculum-in-england-music-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS1",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/ks1"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/overview"
+          },
+          {
+            "label": "Draft KS1 percussion examples",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/ks1/content-descriptor/use-appropriate-techniques-for-playing-classroom-percussion-8ae4b1a3"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-listen-concentration-range-high-quality",
+      "subject": "music",
+      "ks": "1",
+      "year": "",
+      "group": "Music Key Stage 1 Music",
+      "text": "Listen with concentration and understanding to a range of high-quality live and recorded music.",
+      "source": "data/subjects/music/music-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / modified scope",
+        "notes": "Attentive listening remains with named musical elements, instrument recognition and expressive responses. The current explicit entitlement to high-quality live AND recorded listening is not repeated in the same terms in draft KS1 stage bullets; broad engagement and live performance are emphasised in draft rationale.",
+        "refs": [
+          "contentdescriptor-maintain-a-steady-pulse-when-singing-familiar-songs-and-9ad639cf",
+          "contentdescriptor-listen-attentively-to-short-extracts-of-music-recognise-how-0cac835b",
+          "contentdescriptor-recognise-by-sound-and-by-sight-a-range-of-musical-249e9a13",
+          "contentdescriptor-recognise-how-musical-elements-can-be-combined-and-changed-682942bb",
+          "contentdescriptor-respond-to-contrasting-styles-of-music-using-expressive-64134bb6"
+        ],
+        "readiness": "Retain live and recorded listening opportunities under current requirements.",
+        "authority": [
+          {
+            "label": "DfE current: KS1",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-music-programmes-of-study/national-curriculum-in-england-music-programmes-of-study#key-stage-1"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-music-programmes-of-study/national-curriculum-in-england-music-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS1",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/ks1"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/overview"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-experiment-create-select-combine-sounds",
+      "subject": "music",
+      "ks": "1",
+      "year": "",
+      "group": "Music Key Stage 1 Music",
+      "text": "Experiment with, create, select and combine sounds using the inter-related dimensions of music.",
+      "source": "data/subjects/music/music-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / expanded",
+        "notes": "Creative sound work is developed into rhythmic/pentatonic phrases, repetition/contrast, composition from stimuli, digital record-and-review and introductory notation. Current aims enumerate wider dimensions; absence from a KS1 list does not mean removal from the subject.",
+        "refs": [
+          "contentdescriptor-copy-simple-rhythms-accurately-in-time-with-a-steady-pulse-d4496015",
+          "contentdescriptor-create-short-episodes-of-music-inspired-by-visual-images-03fe11c7",
+          "contentdescriptor-improvise-and-memorise-short-pitch-patterns-using-89b94c2c",
+          "contentdescriptor-improvise-and-memorise-short-rhythmic-patterns-and-join-the-555c96f2",
+          "contentdescriptor-use-digital-technologies-for-recording-and-playing-back-98ea283d",
+          "contentdescriptor-use-repetition-and-contrast-effectively-when-improvising-b2f1a708",
+          "contentdescriptor-listen-attentively-to-short-extracts-of-music-recognise-how-0cac835b",
+          "contentdescriptor-recognise-how-musical-elements-can-be-combined-and-changed-682942bb",
+          "contentdescriptor-recognise-the-connection-between-sound-and-symbol-by-d490c979"
+        ],
+        "readiness": "Integrate creating, listening and playing, using musical dimensions in practice.",
+        "authority": [
+          {
+            "label": "DfE current: KS1",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-music-programmes-of-study/national-curriculum-in-england-music-programmes-of-study#key-stage-1"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-music-programmes-of-study/national-curriculum-in-england-music-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS1",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/ks1"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/overview"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-play-perform-solo-ensemble-contexts",
+      "subject": "music",
+      "ks": "2",
+      "year": "",
+      "group": "Music Key Stage 2 Music",
+      "text": "Play and perform in solo and ensemble contexts, using their voices and playing musical instruments with increasing accuracy, fluency, control and expression.",
+      "source": "data/subjects/music/music-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / expanded",
+        "notes": "Solo and ensemble performance remains, specified through octave pitch, part singing, phrasing, tuned/untuned techniques, expression, aural/notated playing, rehearsal, direction and lead/support roles.",
+        "refs": [
+          "contentdescriptor-develop-their-singing-voice-by-e0644d14",
+          "contentdescriptor-use-instrument-appropriate-techniques-for-playing-tuned-and-68be7a54",
+          "contentdescriptor-improvise-short-repeating-rhythmic-patterns-ostinati-to-use-527f8f9e",
+          "contentdescriptor-work-collaboratively-with-others-in-sound-improvising-fa22d970",
+          "contentdescriptor-deepen-their-familiarity-with-an-increasing-range-of-13e221d0",
+          "contentdescriptor-connect-sound-with-symbol-by-using-visual-forms-of-pitch-7302a0aa",
+          "contentdescriptor-sing-and-play-melodies-using-treble-clef-staff-notation-64f61813",
+          "contentdescriptor-follow-musical-direction-when-working-in-an-ensemble-fa64d363",
+          "contentdescriptor-make-improvements-to-the-way-they-sing-and-play-music-a2a206df",
+          "contentdescriptor-prepare-songs-and-instrumental-music-for-performance-2c24ee56",
+          "contentdescriptor-take-both-lead-and-supporting-roles-in-small-and-large-ce4f449b",
+          "contentdescriptor-recognise-that-music-can-be-created-and-performed-both-45e0b1f6"
+        ],
+        "readiness": "Map progressive accessible opportunities to sing and play individually and together.",
+        "authority": [
+          {
+            "label": "DfE current: KS2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-music-programmes-of-study/national-curriculum-in-england-music-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-music-programmes-of-study/national-curriculum-in-england-music-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS2",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/ks2"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/overview"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-improvise-compose-music-range-purposes",
+      "subject": "music",
+      "ks": "2",
+      "year": "",
+      "group": "Music Key Stage 2 Music",
+      "text": "Improvise and compose music for a range of purposes using the inter-related dimensions of music.",
+      "source": "data/subjects/music/music-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / expanded",
+        "notes": "Improvisation and composing remain through concrete phrases, ostinati, layered compositions, arrangement, collaborative refinement and digital generation/editing.",
+        "refs": [
+          "contentdescriptor-improvise-and-compose-melodies-that-feature-repetition-2aad8a56",
+          "contentdescriptor-improvise-rhythmic-and-melodic-phrases-in-response-to-a-4d98a574",
+          "contentdescriptor-improvise-short-repeating-rhythmic-patterns-ostinati-to-use-527f8f9e",
+          "contentdescriptor-use-digital-technologies-for-generating-and-playing-back-b06606ae",
+          "contentdescriptor-work-collaboratively-with-others-in-sound-improvising-fa22d970",
+          "contentdescriptor-use-digital-technologies-to-record-and-amend-musical-ideas-20534e3c"
+        ],
+        "readiness": "Retain diverse purposes and opportunities for pupil-directed musical refinement.",
+        "authority": [
+          {
+            "label": "DfE current: KS2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-music-programmes-of-study/national-curriculum-in-england-music-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-music-programmes-of-study/national-curriculum-in-england-music-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS2",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/ks2"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/overview"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-listen-attention-detail-recall-sounds",
+      "subject": "music",
+      "ks": "2",
+      "year": "",
+      "group": "Music Key Stage 2 Music",
+      "text": "Listen with attention to detail and recall sounds with increasing aural memory.",
+      "source": "data/subjects/music/music-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / expanded",
+        "notes": "Aural memory and detail remain through musical vocabulary, recognising devices, hearing metre and responding to music.",
+        "refs": [
+          "contentdescriptor-listen-attentively-using-musical-vocabulary-when-recalling-2da25c98",
+          "contentdescriptor-recognise-and-describe-rhythmic-and-melodic-devices-and-9b666f7d",
+          "contentdescriptor-respond-in-a-variety-of-ways-to-the-moods-emotions-and-1e950a0c",
+          "contentdescriptor-recognise-metre-by-ear-and-understand-that-it-can-be-60496ea6"
+        ],
+        "readiness": "Embed aural recall and description in practical musical experiences.",
+        "authority": [
+          {
+            "label": "DfE current: KS2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-music-programmes-of-study/national-curriculum-in-england-music-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-music-programmes-of-study/national-curriculum-in-england-music-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS2",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/ks2"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/overview"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-staff-other-musical-notations",
+      "subject": "music",
+      "ks": "2",
+      "year": "",
+      "group": "Music Key Stage 2 Music",
+      "text": "Use and understand staff and other musical notations.",
+      "source": "data/subjects/music/music-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / earlier explicit content",
+        "notes": "Staff and other notation remain at KS2 with more precise single-stave treble-clef, named values/rests, metre/time signatures, aural transmission and varied notation. Draft KS1 now explicitly introduces sound-symbol learning; its suggested approaches are guidance.",
+        "refs": [
+          "contentdescriptor-recognise-the-connection-between-sound-and-symbol-by-d490c979",
+          "contentdescriptor-use-instrument-appropriate-techniques-for-playing-tuned-and-68be7a54",
+          "contentdescriptor-connect-sound-with-symbol-by-using-visual-forms-of-pitch-7302a0aa",
+          "contentdescriptor-recognise-metre-by-ear-and-understand-that-it-can-be-60496ea6",
+          "contentdescriptor-sing-and-play-melodies-using-treble-clef-staff-notation-64f61813",
+          "contentdescriptor-understand-that-music-is-communicated-in-a-variety-of-ways-20a88785",
+          "contentdescriptor-use-digital-technologies-to-record-and-amend-musical-ideas-20534e3c"
+        ],
+        "readiness": "Plan sound-symbol progression beginning at KS1 and assess reading, singing and playing at KS2.",
+        "authority": [
+          {
+            "label": "DfE current: KS2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-music-programmes-of-study/national-curriculum-in-england-music-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-music-programmes-of-study/national-curriculum-in-england-music-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS2",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/ks2"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/overview"
+          },
+          {
+            "label": "Draft KS1 rhythm notation guidance",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/ks1/sub-content-descriptor/interpreting-notated-rhythm-patterns-that-include-crotchets-9e7c939b"
+          },
+          {
+            "label": "Draft KS2 notation guidance",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/ks2/content-descriptor/sing-and-play-melodies-using-treble-clef-staff-notation-64f61813"
+          },
+          {
+            "label": "DfE draft: KS1 sound and symbol",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/ks1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-appreciate-wide-range-high-quality",
+      "subject": "music",
+      "ks": "2",
+      "year": "",
+      "group": "Music Key Stage 2 Music",
+      "text": "Appreciate and understand a wide range of high-quality live and recorded music drawn from different traditions and from great composers and musicians.",
+      "source": "data/subjects/music/music-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / modified scope",
+        "notes": "Varied traditions remain, with explicit comparison, instrument recognition and contextual study. The current high-quality live and recorded listening and reference to great composers/musicians are not repeated in exactly the same terms in draft stage bullets; the rationale and consultation emphasise broad encounters with past/present music and musicians.",
+        "refs": [
+          "contentdescriptor-compare-and-contrast-examples-of-music-from-different-0807e2d6",
+          "contentdescriptor-deepen-their-familiarity-with-an-increasing-range-of-13e221d0",
+          "contentdescriptor-listen-attentively-using-musical-vocabulary-when-recalling-2da25c98",
+          "contentdescriptor-recognise-and-describe-rhythmic-and-melodic-devices-and-9b666f7d",
+          "contentdescriptor-respond-in-a-variety-of-ways-to-the-moods-emotions-and-1e950a0c",
+          "contentdescriptor-understand-that-music-is-communicated-in-a-variety-of-ways-20a88785",
+          "contentdescriptor-explore-how-musicians-past-and-present-have-made-an-impact-bd75ad69",
+          "contentdescriptor-explore-the-cultural-context-of-the-music-that-they-42816f8a",
+          "contentdescriptor-recognise-that-music-can-be-created-and-performed-both-45e0b1f6"
+        ],
+        "readiness": "Retain broad high-quality live and recorded listening, including composers/musicians across traditions.",
+        "authority": [
+          {
+            "label": "DfE current: KS2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-music-programmes-of-study/national-curriculum-in-england-music-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-music-programmes-of-study/national-curriculum-in-england-music-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS2",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/ks2"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/overview"
+          },
+          {
+            "label": "Draft KS2 comparison guidance",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/ks2/content-descriptor/compare-and-contrast-examples-of-music-from-different-0807e2d6"
+          },
+          {
+            "label": "Draft KS2 musicians guidance",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/ks2/content-descriptor/explore-how-musicians-past-and-present-have-made-an-impact-bd75ad69"
+          },
+          {
+            "label": "DfE consultation: Music rationale, pp122–123",
+            "url": "https://assets.publishing.service.gov.uk/media/6b0aa0c31467fac8f01bd88e/Consultation_document_-_Education_for_all_-_a_national_curriculum_with_ambition_for_every_child_accessible.pdf#page=122"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-history-music",
+      "subject": "music",
+      "ks": "2",
+      "year": "",
+      "group": "Music Key Stage 2 Music",
+      "text": "Develop an understanding of the history of music.",
+      "source": "data/subjects/music/music-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / reframed",
+        "notes": "Musical history continues through historical contexts, changes in notation and musicians' contribution. The separate current history bullet is not repeated; draft context is integrated in listening and making.",
+        "refs": [
+          "contentdescriptor-understand-that-music-is-communicated-in-a-variety-of-ways-20a88785",
+          "contentdescriptor-explore-how-musicians-past-and-present-have-made-an-impact-bd75ad69",
+          "contentdescriptor-explore-the-cultural-context-of-the-music-that-they-42816f8a",
+          "contentdescriptor-recognise-that-music-can-be-created-and-performed-both-45e0b1f6"
+        ],
+        "readiness": "Keep planned historical knowledge and comparisons across time, not merely isolated facts.",
+        "authority": [
+          {
+            "label": "DfE current: KS2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-music-programmes-of-study/national-curriculum-in-england-music-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-music-programmes-of-study/national-curriculum-in-england-music-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS2",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/ks2"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/overview"
+          },
+          {
+            "label": "Draft KS2 comparison guidance",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/ks2/content-descriptor/compare-and-contrast-examples-of-music-from-different-0807e2d6"
+          },
+          {
+            "label": "Draft KS2 musicians guidance",
+            "url": "https://nationalcurriculum.uk/subjects/music/by-keystage/ks2/content-descriptor/explore-how-musicians-past-and-present-have-made-an-impact-bd75ad69"
+          },
+          {
+            "label": "DfE consultation: Music rationale, pp122–123",
+            "url": "https://assets.publishing.service.gov.uk/media/6b0aa0c31467fac8f01bd88e/Consultation_document_-_Education_for_all_-_a_national_curriculum_with_ambition_for_every_child_accessible.pdf#page=122"
+          }
+        ]
+      }
+    }
+  ],
+  "practice": [],
+  "audit": {
+    "reviewedOn": "2026-12-26",
+    "draftRelease": "natcurric-2028/v0.1.0",
+    "draftRows": 44,
+    "childRows": 21,
+    "currentRows": 10,
+    "uniqueCurrentRequirements": 10,
+    "currentSource": "https://www.gov.uk/government/publications/national-curriculum-in-england-music-programmes-of-study/national-curriculum-in-england-music-programmes-of-study",
+    "draftSources": [
+      "https://nationalcurriculum.uk/subjects/music/by-keystage/overview",
+      "https://nationalcurriculum.uk/subjects/music/by-keystage/ks1",
+      "https://nationalcurriculum.uk/subjects/music/by-keystage/ks2"
+    ],
+    "notes": "All 44 proposed KS1/KS2 descriptors, including their 21 statutory child outcomes, and ten current stage content bullets reviewed bidirectionally. Current subject aims and draft overview also inform comparisons. The proposal specifies earlier sound-symbol work, detailed notation, vocal/instrumental technique, ensemble participation, rehearsal, contextual understanding and digital creation/editing. The current explicit tuned-and-untuned wording at KS1 is reframed around classroom percussion technique; high-quality live and recorded listening and the KS2 reference to great composers/musicians are not repeated in exactly the same terms. History is integrated into musical context rather than a separate KS2 bullet. Keep current requirements while proposals are under consultation. No school readiness, mandatory repertoire, software, annual quota or teaching method inferred."
+  }
+}
