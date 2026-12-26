@@ -89,6 +89,37 @@ const server=http.createServer((req,res)=>{
   await page.screenshot({path:path.join(out,chapter+'-'+width+'x'+height+'-room-label.png')});
   assert.deepEqual(errors,[]);
   console.log('PASS chapter',chapter,width+'x'+height,'dialog',d.rect.width+'x'+d.rect.height,'no horizontal overflow, fog, focus, trail persists and no progress loss');
+  // Explore a real existing fixture in a synthetic post-regulator save.
+  await page.getByRole('button',{name:'Return to world',exact:true}).click();
+  await page.evaluate(({saveKey,chapter})=>{const s=JSON.parse(localStorage.getItem(saveKey));Object.assign(s,{x:chapter===1?21:29,y:chapter===1?13:10,intro:true,toolkit:true,bridge:true,source:'usb',io:true,testedIO:true,selector:true,reg:true,botA:true,botB:true,code:['zero','one','show']});localStorage.setItem(saveKey,JSON.stringify(s))},{saveKey,chapter});
+  await page.reload();
+  const action=page.getByRole('button',{name:chapter===1?'Test power paths':'Step through code',exact:true});
+  await action.click({timeout:30000});
+  await page.getByRole('heading',{name:chapter===1?'SUPPLY SWITCHBOARD':'STEP DEBUGGER',exact:true}).waitFor();
+  const baseline=await page.evaluate(k=>JSON.parse(localStorage.getItem(k)),saveKey);
+  const btn=name=>page.getByRole('button',{name,exact:true});
+  if(chapter===1){
+   assert.equal(await page.locator('.experiment-node.energized').count(),0);
+   await btn('Connect battery').click();assert.equal(await page.locator('.experiment-node.energized').count(),4);
+   await btn('Connect USB').click();assert.equal(await page.locator('.experiment-node.energized').count(),6);
+   await btn('Disconnect battery').click();assert.equal(await page.locator('.experiment-node.energized').count(),5);
+  }else{
+   await btn('Press B').click();assert.match(await page.locator('.experiment-status').innerText(),/No B event/);
+   await btn('Press A').click();await btn('Step instruction').click();
+   assert.deepEqual(await page.locator('.experiment-value').allTextContents(),['RAM count: 1','Display: blank']);
+   await btn('Step instruction').click();assert.deepEqual(await page.locator('.experiment-value').allTextContents(),['RAM count: 1','Display: 1']);
+  }
+  const lab=await dialog.evaluate(e=>({w:e.clientWidth,scroll:e.scrollWidth,rect:e.getBoundingClientRect().toJSON()}));
+  assert(lab.scroll<=lab.w+2&&lab.rect.left>=0&&lab.rect.right<=width+1&&lab.rect.top>=0&&lab.rect.bottom<=height+1,JSON.stringify(lab));
+  for(const b of await page.locator('.experiment-board button').all())assert((await b.boundingBox()).height>=44);
+  await dialog.evaluate(e=>e.scrollTop=0);
+  await page.screenshot({path:path.join(out,chapter+'-'+width+'x'+height+'-experiment.png')});
+  await btn('Return to world').click();await dialog.waitFor({state:'hidden'});
+  assert.deepEqual(await page.evaluate(k=>JSON.parse(localStorage.getItem(k)),saveKey),baseline);
+  await action.click();assert.equal(await page.locator('.experiment-node.energized').count(),0);
+  if(chapter===2)assert.deepEqual(await page.locator('.experiment-value').allTextContents(),['RAM count: 0','Display: blank']);
+  await btn('Return to world').click();assert.deepEqual(errors,[]);
+  console.log('PASS chapter',chapter,width+'x'+height,'optional experiment, immediate feedback, 44px controls, replay and save invariance');
   await context.close();
  }
  }finally{await browser.close();server.close()}
