@@ -387,3 +387,49 @@ for(let p of [dp.archiveLogic,...archiveProfiles,...finalePools.flat()]){
  let wrong=p.displayGrid.map(r=>r.slice());wrong[0][0]=wrong[0][1]=1;assert(hintVM.hint(wrong,visible).error)
 }
 console.log('Inequalities: 37 grids, '+hintSteps+' visible-clue hint steps, contradiction feedback and identical chevrons in four directions: PASS');
+
+// Map abbreviations belong to the chapter's actual room names, not reused power-room IDs.
+// A label may be omitted if the known floor cannot fit it; the accessible list remains.
+const mapLabelsSource=game.slice(game.indexOf('// MAP LABEL MODEL START'),game.indexOf('// MAP LABEL MODEL END'));
+const labelsVM={};vm.createContext(labelsVM);
+vm.runInContext(mapLabelsSource+';this.name=mapRoomName;this.plan=mapLabelPlan;this.intersects=labelIntersects;',labelsVM);
+assert.equal(labelsVM.name(cfg.rooms.find(r=>r.id==='source'),false),'SOURCE');
+assert.equal(labelsVM.name(chapter2.rooms.find(r=>r.id==='source'),true),'WORKBENCH');
+assert.equal(labelsVM.name(chapter2.rooms.find(r=>r.id==='diodes'),true),'USB/SWD');
+assert.equal(labelsVM.name(chapter2.rooms.find(r=>r.id==='reg'),true),'FLASH');
+assert.equal(labelsVM.name(chapter2.rooms.find(r=>r.id==='target'),true),'CORTEX-M4');
+assert.equal(labelsVM.name(chapter2.rooms.find(r=>r.id==='interface'),true),'RAM');
+assert.equal(labelsVM.name({...chapter2.rooms.find(r=>r.id==='storeWorkshop'),label:'RETRO WORKSHOP'},true),'RETRO');
+assert.equal(labelsVM.name({...chapter2.rooms.find(r=>r.id==='archiveWorkshop'),label:'PIXEL LOUNGE'},true),'PIXEL');
+const mapDistricts=[{x:0,y:0,w:32,h:36,canvasH:320},{x:32,y:0,w:28,h:14,canvasH:178},{x:32,y:14,w:28,h:14,canvasH:178}];
+let labelChecks=0;
+for(const [model,processor] of [[cfg,false],[chapter2,true]]){
+ for(const district of mapDistricts){
+  const tile=Math.floor(Math.min((320-8)/district.w,(district.canvasH-8)/district.h)),ox=Math.floor((320-district.w*tile)/2),oy=Math.floor((district.canvasH-district.h*tile)/2);
+  const rooms=model.rooms.filter(r=>r.r[0]>=district.x&&r.r[0]<district.x+district.w&&r.r[1]>=district.y&&r.r[1]<district.y+district.h);
+  const pxy=(x,y)=>({x:ox+(x-district.x+.5)*tile,y:oy+(y-district.y+.5)*tile});
+  const portals=model.objects.filter(o=>o.portal&&o.x>=district.x&&o.x<district.x+district.w&&o.y>=district.y&&o.y<district.y+district.h).map(o=>({x:ox+(o.x-district.x)*tile,y:oy+(o.y-district.y)*tile,w:tile,h:tile}));
+  // Real room bounds plus every potential player position within each room.
+  const baseKnown=rooms.map(room=>({room,fullyKnown:true,current:false}));
+  const isFloor=(x,y)=>Object.hasOwn(model.floors,x+','+y);
+  for(const room of rooms){const [a,b,c,d]=room.r;for(let x=a;x<=c;x++)for(let y=b;y<=d;y++){
+   const player=pxy(x,y),known=baseKnown.map(k=>({...k,current:k.room===room}));
+   const out=labelsVM.plan(known,district,tile,ox,oy,s=>s.length*6.63,player,portals,isFloor,processor);
+   const occupied=[...portals,{x:player.x-7,y:player.y-7,w:14,h:14}];
+   for(const label of out){
+    const source=rooms.find(r=>r.id===label.id),[l,t,r,f]=source.r,{box}=label;
+    assert(box.x>=ox+(l-district.x)*tile+1-1e-8&&box.x+box.w<=ox+(r+1-district.x)*tile-1+1e-8);
+    assert(box.y>=oy+(t-district.y)*tile+1-1e-8&&box.y+box.h<=oy+(f+1-district.y)*tile-1+1e-8);
+    assert(!occupied.some(z=>labelsVM.intersects(z,box)));occupied.push(box);
+    assert.notEqual(label.text,'');if(processor&&label.id==='source')assert.equal(label.text,'WORKBENCH');
+   }
+   assert(out.length>=rooms.length-2,'too many labels omitted in fully discovered map');
+   // A never-discovered room cannot produce a map label.
+   assert(!labelsVM.plan([{room,fullyKnown:false,current:true}],district,tile,ox,oy,s=>s.length*6.63,player,portals,isFloor,processor).length);
+   assert(!labelsVM.plan([{room,fullyKnown:true,current:true}],district,tile,ox,oy,s=>s.length*6.63,player,portals,()=>false,processor).length);
+   labelChecks++;
+  }}
+ }
+}
+assert(game.includes("'portal','Passage'")&&html.includes('.map-legend .portal'));
+console.log('Map labels: '+labelChecks+' real room/player configurations, no marker/portal/label overlap, no fog reveal and correct chapter terminology: PASS');
