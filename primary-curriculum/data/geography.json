@@ -136,7 +136,7 @@
       "source": "data/natcurric-2028/subjects/geography/geography-knowledge-taxonomy.ttl",
       "review": {
         "type": "Retained / expanded",
-        "notes": "World mapping, simple directions, landmarks and route description are retained; digital mapping and drawing and using maps to find routes are more explicit. Aerial imagery and basic keys remain useful skills in the draft discipline framing, although the KS1 bullet no longer specifically enumerates plan views, constructing keys or four named compass points.",
+        "notes": "World mapping, simple directions, landmarks and route description are retained; digital mapping and drawing and using maps to find routes are more explicit. Aerial imagery and basic keys remain useful skills in the draft discipline framing, although the KS1 bullet no longer specifically enumerates plan views, constructing keys or four named compass points. The additional non-statutory examples explicitly retain locational/directional language and aerial or plan views.",
         "refs": [
           "contentdescriptor-world-maps-atlases-globes-identify",
           "contentdescriptor-simple-compass-directions-north-south",
@@ -163,6 +163,10 @@
           {
             "label": "DfE draft: overview and aims",
             "url": "https://nationalcurriculum.uk/subjects/geography/by-keystage/overview"
+          },
+          {
+            "label": "Draft KS1 mapping examples",
+            "url": "https://nationalcurriculum.uk/subjects/geography/by-keystage/ks1/content-descriptor/identify-the-location-of-places-using-maps-atlases-globes-27174976"
           }
         ]
       }
@@ -485,7 +489,7 @@
       "source": "data/natcurric-2028/subjects/geography/geography-knowledge-taxonomy.ttl",
       "review": {
         "type": "Modified scope",
-        "notes": "The current two-small-area comparison requires a contrasting non-European country. The draft requires the local area and a similarly sized area outside the UK; a European comparison is now eligible and the word contrasting no longer specifies the choice. The relative scale is newly explicit.",
+        "notes": "The current two-small-area comparison requires a contrasting non-European country. The draft requires the local area and a similarly sized area outside the UK; a European comparison is now eligible and the word contrasting no longer specifies the choice. The relative scale is newly explicit. Its non-statutory example suggests a different climate or landscape.",
         "refs": [
           "contentdescriptor-geographical-similarities-differences-studying-human"
         ],
@@ -510,6 +514,10 @@
           {
             "label": "DfE draft: overview and aims",
             "url": "https://nationalcurriculum.uk/subjects/geography/by-keystage/overview"
+          },
+          {
+            "label": "Draft KS1 comparison example",
+            "url": "https://nationalcurriculum.uk/subjects/geography/by-keystage/ks1/content-descriptor/places-locations-and-similarities-and-differences-through-85431034"
           }
         ]
       }
@@ -649,7 +657,7 @@
       "source": "data/natcurric-2028/subjects/geography/geography-knowledge-taxonomy.ttl",
       "review": {
         "type": "Retained / expanded",
-        "notes": "Digital and Ordnance Survey maps, compass points, grid references, symbols and keys are retained; scale, distance and route planning/following are explicit additions or clarifications. The current eight compass directions and four-/six-figure references are not enumerated in the draft bullet, nor does it repeat every recording method in this strand.",
+        "notes": "Digital and Ordnance Survey maps, compass points, grid references, symbols and keys are retained; scale, distance and route planning/following are explicit additions or clarifications. The current eight compass directions and four-/six-figure references are not enumerated in the draft bullet, nor does it repeat every recording method in this strand. Examples suggest thematic maps for physical and human features, not a mandatory list.",
         "refs": [
           "contentdescriptor-maps-atlases-globes-digital-computer",
           "contentdescriptor-eight-points-compass-four-six",
@@ -676,6 +684,10 @@
           {
             "label": "DfE draft: overview and aims",
             "url": "https://nationalcurriculum.uk/subjects/geography/by-keystage/overview"
+          },
+          {
+            "label": "Draft KS2 map examples",
+            "url": "https://nationalcurriculum.uk/subjects/geography/by-keystage/ks2/content-descriptor/use-different-types-of-maps-at-different-scales-and-in-524eb4e7"
           }
         ]
       }
@@ -862,7 +874,7 @@
       "source": "data/natcurric-2028/subjects/geography/geography-knowledge-taxonomy.ttl",
       "review": {
         "type": "Modified scope",
-        "notes": "Natural-resource geography remains, but the draft requires at least one study chosen from food or water rather than the current named energy, food, minerals and water range. Distribution and use both need coverage; energy and minerals are no longer explicitly named here.",
+        "notes": "Natural-resource geography remains, but the draft requires at least one study chosen from food or water rather than the current named energy, food, minerals and water range. Distribution and use both need coverage; energy and minerals are no longer explicitly named here. The additional example addresses sustainable use and consequences of unsustainable use.",
         "refs": [
           "contentdescriptor-describe-key-aspects-human-geography"
         ],
@@ -887,6 +899,10 @@
           {
             "label": "DfE draft: overview and aims",
             "url": "https://nationalcurriculum.uk/subjects/geography/by-keystage/overview"
+          },
+          {
+            "label": "Draft resource-use example",
+            "url": "https://nationalcurriculum.uk/subjects/geography/by-keystage/ks2/content-descriptor/the-distribution-and-use-of-at-least-one-natural-resource-ad9070ac"
           }
         ]
       }
@@ -958,7 +974,7 @@
       "source": "data/natcurric-2028/subjects/geography/geography-knowledge-taxonomy.ttl",
       "review": {
         "type": "Modified / expanded",
-        "notes": "Existing climate zones are made more specific through named climate types and a comparison with the UK temperate climate. The current biomes and vegetation belts are not separately listed in this proposed bullet; hotter/colder world areas connect to the current KS1 weather requirement without duplicating it.",
+        "notes": "Existing climate zones are made more specific through named climate types and a comparison with the UK temperate climate. The current biomes and vegetation belts are not separately listed in this proposed bullet; hotter/colder world areas connect to the current KS1 weather requirement without duplicating it. Non-statutory examples illustrate seasonal differences with latitude and biodiversity; they do not reinstate a distinct biome requirement.",
         "refs": [
           "contentdescriptor-describe-key-aspects-physical-geography",
           "contentdescriptor-identify-seasonal-daily-weather-patterns"
@@ -984,6 +1000,10 @@
           {
             "label": "DfE draft: overview and aims",
             "url": "https://nationalcurriculum.uk/subjects/geography/by-keystage/overview"
+          },
+          {
+            "label": "Draft climate examples",
+            "url": "https://nationalcurriculum.uk/subjects/geography/by-keystage/ks2/content-descriptor/the-distribution-and-key-features-of-polar-temperate-arid-205ce5a5"
           }
         ]
       }
@@ -1357,6 +1377,10 @@
           {
             "label": "DfE draft: overview and aims",
             "url": "https://nationalcurriculum.uk/subjects/geography/by-keystage/overview"
+          },
+          {
+            "label": "Draft KS1 comparison example",
+            "url": "https://nationalcurriculum.uk/subjects/geography/by-keystage/ks1/content-descriptor/places-locations-and-similarities-and-differences-through-85431034"
           }
         ]
       }
@@ -1399,6 +1423,10 @@
           {
             "label": "DfE draft: overview and aims",
             "url": "https://nationalcurriculum.uk/subjects/geography/by-keystage/overview"
+          },
+          {
+            "label": "Draft climate examples",
+            "url": "https://nationalcurriculum.uk/subjects/geography/by-keystage/ks2/content-descriptor/the-distribution-and-key-features-of-polar-temperate-arid-205ce5a5"
           }
         ]
       }
@@ -1516,6 +1544,10 @@
           {
             "label": "DfE draft: overview and aims",
             "url": "https://nationalcurriculum.uk/subjects/geography/by-keystage/overview"
+          },
+          {
+            "label": "Draft KS1 mapping examples",
+            "url": "https://nationalcurriculum.uk/subjects/geography/by-keystage/ks1/content-descriptor/identify-the-location-of-places-using-maps-atlases-globes-27174976"
           }
         ]
       }
@@ -1555,6 +1587,10 @@
           {
             "label": "DfE draft: overview and aims",
             "url": "https://nationalcurriculum.uk/subjects/geography/by-keystage/overview"
+          },
+          {
+            "label": "Draft KS1 mapping examples",
+            "url": "https://nationalcurriculum.uk/subjects/geography/by-keystage/ks1/content-descriptor/identify-the-location-of-places-using-maps-atlases-globes-27174976"
           }
         ]
       }
@@ -1595,6 +1631,10 @@
           {
             "label": "DfE draft: overview and aims",
             "url": "https://nationalcurriculum.uk/subjects/geography/by-keystage/overview"
+          },
+          {
+            "label": "Draft KS1 mapping examples",
+            "url": "https://nationalcurriculum.uk/subjects/geography/by-keystage/ks1/content-descriptor/identify-the-location-of-places-using-maps-atlases-globes-27174976"
           }
         ]
       }
@@ -1837,6 +1877,10 @@
           {
             "label": "DfE draft: overview and aims",
             "url": "https://nationalcurriculum.uk/subjects/geography/by-keystage/overview"
+          },
+          {
+            "label": "Draft climate examples",
+            "url": "https://nationalcurriculum.uk/subjects/geography/by-keystage/ks2/content-descriptor/the-distribution-and-key-features-of-polar-temperate-arid-205ce5a5"
           }
         ]
       }
@@ -1879,6 +1923,10 @@
           {
             "label": "DfE draft: overview and aims",
             "url": "https://nationalcurriculum.uk/subjects/geography/by-keystage/overview"
+          },
+          {
+            "label": "Draft resource-use example",
+            "url": "https://nationalcurriculum.uk/subjects/geography/by-keystage/ks2/content-descriptor/the-distribution-and-use-of-at-least-one-natural-resource-ad9070ac"
           }
         ]
       }
@@ -1957,6 +2005,10 @@
           {
             "label": "DfE draft: overview and aims",
             "url": "https://nationalcurriculum.uk/subjects/geography/by-keystage/overview"
+          },
+          {
+            "label": "Draft KS2 map examples",
+            "url": "https://nationalcurriculum.uk/subjects/geography/by-keystage/ks2/content-descriptor/use-different-types-of-maps-at-different-scales-and-in-524eb4e7"
           }
         ]
       }
