@@ -1,1 +1,2492 @@
-{"draft":[{"id":"contentdescriptor-communicate-their-designs-through-talking-drawing-making-805abf9c","subject":"design-and-technology","ks":"1","year":"","group":"Design and technology Key Stage 1 - Approaches to design decisions, problem framing and impact","text":"communicate their designs through talking, drawing, making, and simple physical and digital techniques appropriate to the design context","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-draw-inspiration-from-familiar-objects-situations-and-cdf8df68","subject":"design-and-technology","ks":"1","year":"","group":"Design and technology Key Stage 1 - Approaches to design decisions, problem framing and impact","text":"draw inspiration from familiar objects, situations and settings in the natural and made world around them, to generate possibilities for what they could make","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-identify-and-make-simple-improvements-in-response-to-f4bd50eb","subject":"design-and-technology","ks":"1","year":"","group":"Design and technology Key Stage 1 - Approaches to design decisions, problem framing and impact","text":"identify and make simple improvements in response to feedback and use and reuse materials and components responsibly to reduce waste","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-identify-design-problems-and-opportunities-in-products-969a2b15","subject":"design-and-technology","ks":"1","year":"","group":"Design and technology Key Stage 1 - Approaches to design decisions, problem framing and impact","text":"identify design problems and opportunities in products, everyday needs and situations","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-identify-what-a-design-should-be-like-and-do-its-purpose-7a86e4a5","subject":"design-and-technology","ks":"1","year":"","group":"Design and technology Key Stage 1 - Approaches to design decisions, problem framing and impact","text":"identify what a design should be like and do, its purpose and who it is for","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-suggest-simple-adaptations-that-make-designs-fair-and-c5cd8ef2","subject":"design-and-technology","ks":"1","year":"","group":"Design and technology Key Stage 1 - Approaches to design decisions, problem framing and impact","text":"suggest simple adaptations that make designs fair and suitable for different people","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-use-the-purpose-of-a-design-and-who-it-is-for-to-guide-9570d4d7","subject":"design-and-technology","ks":"1","year":"","group":"Design and technology Key Stage 1 - Approaches to design decisions, problem framing and impact","text":"Use the purpose of a design and who it is for to guide early ideas and decisions","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-discuss-the-strengths-and-weaknesses-of-existing-products-48f21462","subject":"design-and-technology","ks":"1","year":"","group":"Design and technology Key Stage 1 - Evaluative and critiquing processes","text":"discuss the strengths and weaknesses of existing products and the designs of others, listening to others’ views and sharing their own opinions","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-discuss-the-strengths-and-weaknesses-of-their-own-ideas-and-57737722","subject":"design-and-technology","ks":"1","year":"","group":"Design and technology Key Stage 1 - Evaluative and critiquing processes","text":"discuss the strengths and weaknesses of their own ideas and prototypes, making simple changes to improve their designs","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-evaluate-their-work-against-criteria-and-suggest-what-they-bd1b5208","subject":"design-and-technology","ks":"1","year":"","group":"Design and technology Key Stage 1 - Evaluative and critiquing processes","text":"evaluate their work against criteria and suggest what they like or would change","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-recognise-when-something-has-been-made-successfully-c095a7d2","subject":"design-and-technology","ks":"1","year":"","group":"Design and technology Key Stage 1 - Making and manufacturing processes","text":"recognise when something has been made successfully","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-select-and-use-tools-and-materials-safely-to-make-c9706c1a","subject":"design-and-technology","ks":"1","year":"","group":"Design and technology Key Stage 1 - Making and manufacturing processes","text":"select and use tools and materials safely to make prototypes, following simple making sequences","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-shape-materials-by-cutting-joining-applying-and-finishing-4b353a44","subject":"design-and-technology","ks":"1","year":"","group":"Design and technology Key Stage 1 - Making and manufacturing processes","text":"shape materials by cutting, joining, applying and finishing","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-strengthen-and-stabilise-their-designs-7d3e002b","subject":"design-and-technology","ks":"1","year":"","group":"Design and technology Key Stage 1 - Making and manufacturing processes","text":"strengthen and stabilise their designs","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-how-shapes-and-their-arrangements-help-a-structure-stand-5fa39244","subject":"design-and-technology","ks":"1","year":"","group":"Design and technology Key Stage 1 - Material, structures and systems","text":"how shapes and their arrangements help a structure stand, stay stable and carry its own weight","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-the-origins-of-materials-understanding-that-resources-are-fc10758e","subject":"design-and-technology","ks":"1","year":"","group":"Design and technology Key Stage 1 - Material, structures and systems","text":"the origins of materials, understanding that resources are finite and their use can positively or negatively affect both the natural and made world","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-the-physical-properties-of-materials-and-the-way-materials-b7da2b8c","subject":"design-and-technology","ks":"1","year":"","group":"Design and technology Key Stage 1 - Material, structures and systems","text":"the physical properties of materials and the way materials feel and behave when they are used","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-ways-materials-can-be-combined-or-changed-to-alter-how-34564e6e","subject":"design-and-technology","ks":"1","year":"","group":"Design and technology Key Stage 1 - Material, structures and systems","text":"ways materials can be combined or changed to alter how something looks or feels","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-collect-and-organise-relevant-information-from-familiar-and-cf0d531f","subject":"design-and-technology","ks":"2","year":"","group":"Design and technology Key Stage 2 - Approaches to design decisions, problem framing and impact","text":"collect and organise relevant information from familiar and unfamiliar sources about users and their needs, functions and constraints, to inform emerging design criteria","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-explore-how-design-decisions-can-have-a-positive-and-bb48b18a","subject":"design-and-technology","ks":"2","year":"","group":"Design and technology Key Stage 2 - Approaches to design decisions, problem framing and impact","text":"explore how design decisions can have a positive and negative impact on the environment","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-identify-criteria-describing-what-a-design-should-be-like-bc9faffd","subject":"design-and-technology","ks":"2","year":"","group":"Design and technology Key Stage 2 - Approaches to design decisions, problem framing and impact","text":"identify criteria describing what a design should be like and do, its purpose and who it is for","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-investigate-interpret-and-frame-design-problems-and-67b6596d","subject":"design-and-technology","ks":"2","year":"","group":"Design and technology Key Stage 2 - Approaches to design decisions, problem framing and impact","text":"investigate, interpret and frame design problems and opportunities considering users’ needs, preferences, contexts and purposes, and how design choices may include or exclude different users","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-refine-their-ideas-by-making-changes-in-response-to-simple-6038cd2c","subject":"design-and-technology","ks":"2","year":"","group":"Design and technology Key Stage 2 - Approaches to design decisions, problem framing and impact","text":"refine their ideas by making changes in response to simple feedback, criteria or contextual requirements, recognising that ideas can be improved to better meet intended purposes","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-suggest-adaptations-to-refine-their-early-ideas-a0a25008","subject":"design-and-technology","ks":"2","year":"","group":"Design and technology Key Stage 2 - Approaches to design decisions, problem framing and impact","text":"suggest adaptations to refine their early ideas","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-use-ideation-strategies-to-explore-and-extend-possibilities-415bcb00","subject":"design-and-technology","ks":"2","year":"","group":"Design and technology Key Stage 2 - Approaches to design decisions, problem framing and impact","text":"use ideation strategies to explore and extend possibilities by drawing on a widening range of sources beyond their everyday experience, beginning to recognise how ideas can be shaped in response to criteria or context","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-explain-how-well-existing-products-and-others-designs-work-6386c670","subject":"design-and-technology","ks":"2","year":"","group":"Design and technology Key Stage 2 - Evaluative and critiquing processes","text":"explain how well existing products and others’ designs work, or not, in relation to their intended purpose","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-explain-how-well-their-own-ideas-and-prototypes-work-in-0e3ed9c3","subject":"design-and-technology","ks":"2","year":"","group":"Design and technology Key Stage 2 - Evaluative and critiquing processes","text":"explain how well their own ideas and prototypes work in relation to their intended purpose, reflecting on design choices","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-use-feedback-testing-and-design-criteria-to-modify-ideas-e7b5ab41","subject":"design-and-technology","ks":"2","year":"","group":"Design and technology Key Stage 2 - Evaluative and critiquing processes","text":"use feedback, testing and design criteria to modify ideas and prototypes, and explain how changes improve their suitability for intended users, purposes and contexts","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-use-insights-about-different-users-in-making-fair-and-deff5166","subject":"design-and-technology","ks":"2","year":"","group":"Design and technology Key Stage 2 - Evaluative and critiquing processes","text":"use insights about different users in making fair and inclusive judgements about proposed design ideas, explaining how design choices may include or exclude different users or have unintended consequences","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-apply-finishing-techniques-to-improve-appearance-and-6ed4e522","subject":"design-and-technology","ks":"2","year":"","group":"Design and technology Key Stage 2 - Making and manufacturing processes","text":"apply finishing techniques to improve appearance and performance","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-apply-making-processes-for-functional-sustainable-and-d3ff3a1d","subject":"design-and-technology","ks":"2","year":"","group":"Design and technology Key Stage 2 - Making and manufacturing processes","text":"apply making processes for functional, sustainable and aesthetic outcomes, using templates, jigs and guides to improve consistency","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-select-and-use-appropriate-tools-and-equipment-for-working-c8d46fac","subject":"design-and-technology","ks":"2","year":"","group":"Design and technology Key Stage 2 - Making and manufacturing processes","text":"select and use appropriate tools and equipment for working and shaping materials with accuracy","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-select-shape-and-finish-materials-for-the-desired-b198e80e","subject":"design-and-technology","ks":"2","year":"","group":"Design and technology Key Stage 2 - Making and manufacturing processes","text":"select, shape and finish materials for the desired performance outcomes","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-how-inputs-processes-and-outputs-work-together-so-that-6e3c9739","subject":"design-and-technology","ks":"2","year":"","group":"Design and technology Key Stage 2 - Material, structures and systems","text":"how inputs, processes and outputs work together so that control systems carry out intended functions","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-how-material-combinations-and-modifications-influence-9ba1a429","subject":"design-and-technology","ks":"2","year":"","group":"Design and technology Key Stage 2 - Material, structures and systems","text":"how material combinations and modifications influence appearance and performance","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-how-materials-impact-the-natural-and-made-world-including-384306c8","subject":"design-and-technology","ks":"2","year":"","group":"Design and technology Key Stage 2 - Material, structures and systems","text":"how materials impact the natural and made world, including how they are used, reused, recycled or disposed of","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-how-structural-forms-and-arrangements-affect-stability-e1384c45","subject":"design-and-technology","ks":"2","year":"","group":"Design and technology Key Stage 2 - Material, structures and systems","text":"how structural forms and arrangements affect stability, strength and the way a structure resists forces","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-how-the-properties-and-behaviour-of-materials-affect-how-ad3c1a1f","subject":"design-and-technology","ks":"2","year":"","group":"Design and technology Key Stage 2 - Material, structures and systems","text":"how the properties and behaviour of materials affect how products function","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl","review":null}],"old":[{"id":"contentdescriptor-design-purposeful-functional-appealing-products","subject":"design-and-technology","ks":"1","year":"","group":"Design and technology Key Stage 1 Design","text":"Design purposeful, functional, appealing products for themselves and other users based on design criteria.","source":"data/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl"},{"id":"contentdescriptor-generate-model-communicate-ideas-talking","subject":"design-and-technology","ks":"1","year":"","group":"Design and technology Key Stage 1 Design","text":"Generate, develop, model and communicate their ideas through talking, drawing, templates, mock-ups and, where appropriate, information and communication technology.","source":"data/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl"},{"id":"contentdescriptor-select-range-tools-equipment-perform","subject":"design-and-technology","ks":"1","year":"","group":"Design and technology Key Stage 1 Make","text":"Select from and use a range of tools and equipment to perform practical tasks [for example, cutting, shaping, joining and finishing].","source":"data/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl"},{"id":"contentdescriptor-select-wide-range-materials-components","subject":"design-and-technology","ks":"1","year":"","group":"Design and technology Key Stage 1 Make","text":"Select from and use a wide range of materials and components, including construction materials, textiles and ingredients, according to their characteristics.","source":"data/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl"},{"id":"contentdescriptor-evaluate-range-existing-products","subject":"design-and-technology","ks":"1","year":"","group":"Design and technology Key Stage 1 Evaluate","text":"Explore and evaluate a range of existing products.","source":"data/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl"},{"id":"contentdescriptor-evaluate-ideas-products-design-criteria","subject":"design-and-technology","ks":"1","year":"","group":"Design and technology Key Stage 1 Evaluate","text":"Evaluate their ideas and products against design criteria.","source":"data/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl"},{"id":"contentdescriptor-build-structures-made-stronger-stiffer","subject":"design-and-technology","ks":"1","year":"","group":"Design and technology Key Stage 1 Technical knowledge","text":"Build structures, exploring how they can be made stronger, stiffer and more stable.","source":"data/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl"},{"id":"contentdescriptor-mechanisms-example-levers-sliders-wheels","subject":"design-and-technology","ks":"1","year":"","group":"Design and technology Key Stage 1 Technical knowledge","text":"Explore and use mechanisms [for example, levers, sliders, wheels and axles], in their products.","source":"data/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl"},{"id":"contentdescriptor-research-design-criteria-inform-design","subject":"design-and-technology","ks":"2","year":"","group":"Design and technology Key Stage 2 Design","text":"Use research and develop design criteria to inform the design of innovative, functional, appealing products that are fit for purpose, aimed at particular individuals or groups.","source":"data/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl"},{"id":"contentdescriptor-generate-model-communicate-ideas-discussion","subject":"design-and-technology","ks":"2","year":"","group":"Design and technology Key Stage 2 Design","text":"Generate, develop, model and communicate their ideas through discussion, annotated sketches, cross-sectional and exploded diagrams, prototypes, pattern pieces and computer-aided design.","source":"data/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl"},{"id":"contentdescriptor-select-wider-range-tools-equipment","subject":"design-and-technology","ks":"2","year":"","group":"Design and technology Key Stage 2 Make","text":"Select from and use a wider range of tools and equipment to perform practical tasks [for example, cutting, shaping, joining and finishing], accurately.","source":"data/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl"},{"id":"contentdescriptor-select-wider-range-materials-components","subject":"design-and-technology","ks":"2","year":"","group":"Design and technology Key Stage 2 Make","text":"Select from and use a wider range of materials and components, including construction materials, textiles and ingredients, according to their functional properties and aesthetic qualities.","source":"data/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl"},{"id":"contentdescriptor-investigate-analyse-range-existing-products","subject":"design-and-technology","ks":"2","year":"","group":"Design and technology Key Stage 2 Evaluate","text":"Investigate and analyse a range of existing products.","source":"data/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl"},{"id":"contentdescriptor-evaluate-ideas-products-own-design","subject":"design-and-technology","ks":"2","year":"","group":"Design and technology Key Stage 2 Evaluate","text":"Evaluate their ideas and products against their own design criteria and consider the views of others to improve their work.","source":"data/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl"},{"id":"contentdescriptor-key-events-individuals-design-technology","subject":"design-and-technology","ks":"2","year":"","group":"Design and technology Key Stage 2 Evaluate","text":"Understand how key events and individuals in design and technology have helped shape the world.","source":"data/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl"},{"id":"contentdescriptor-apply-strengthen-stiffen-reinforce-complex","subject":"design-and-technology","ks":"2","year":"","group":"Design and technology Key Stage 2 Technical knowledge","text":"Apply their understanding of how to strengthen, stiffen and reinforce more complex structures.","source":"data/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl"},{"id":"contentdescriptor-mechanical-systems-products-example-gears","subject":"design-and-technology","ks":"2","year":"","group":"Design and technology Key Stage 2 Technical knowledge","text":"Understand and use mechanical systems in their products [for example, gears, pulleys, cams, levers and linkages].","source":"data/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl"},{"id":"contentdescriptor-electrical-systems-products-example-series","subject":"design-and-technology","ks":"2","year":"","group":"Design and technology Key Stage 2 Technical knowledge","text":"Understand and use electrical systems in their products [for example, series circuits incorporating switches, bulbs, buzzers and motors].","source":"data/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl"},{"id":"contentdescriptor-apply-computing-program-monitor-control","subject":"design-and-technology","ks":"2","year":"","group":"Design and technology Key Stage 2 Technical knowledge","text":"Apply their understanding of computing to program, monitor and control their products.","source":"data/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl"}],"practice":[]}
+{
+  "draft": [
+    {
+      "id": "contentdescriptor-communicate-their-designs-through-talking-drawing-making-805abf9c",
+      "subject": "design-and-technology",
+      "ks": "1",
+      "year": "",
+      "group": "Design and technology Key Stage 1 - Approaches to design decisions, problem framing and impact",
+      "text": "communicate their designs through talking, drawing, making, and simple physical and digital techniques appropriate to the design context",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / clarified",
+        "notes": "Communication remains integral; physical and digital methods are selected for the design context. Templates and mock-ups are not individually named here; guidance gives optional digital drawing, simple CAD and prototype recording.",
+        "refs": [
+          "contentdescriptor-generate-model-communicate-ideas-talking"
+        ],
+        "readiness": "Keep oral, drawing and model evidence; offer a suitable simple digital tool.",
+        "authority": [
+          {
+            "label": "DfE current: KS1",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#key-stage-1"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS1",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/ks1"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/overview"
+          },
+          {
+            "label": "DfE consultation: subject summary",
+            "url": "https://assets.publishing.service.gov.uk/media/6b0aa0c31467fac8f01bd88e/Consultation_document_-_Education_for_all_-_a_national_curriculum_with_ambition_for_every_child_accessible.pdf#page=70"
+          },
+          {
+            "label": "Draft non-statutory guidance: Approaches to design decisions, problem framing and impact",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/ks1/content-descriptor/communicate-their-designs-through-talking-drawing-making-805abf9c"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-draw-inspiration-from-familiar-objects-situations-and-cdf8df68",
+      "subject": "design-and-technology",
+      "ks": "1",
+      "year": "",
+      "group": "Design and technology Key Stage 1 - Approaches to design decisions, problem framing and impact",
+      "text": "draw inspiration from familiar objects, situations and settings in the natural and made world around them, to generate possibilities for what they could make",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / expanded",
+        "notes": "Idea generation and product exploration are developed into deliberate inspiration from familiar natural and made contexts.",
+        "refs": [
+          "contentdescriptor-generate-model-communicate-ideas-talking",
+          "contentdescriptor-evaluate-range-existing-products"
+        ],
+        "readiness": "Prompt children to identify where an idea originated before making.",
+        "authority": [
+          {
+            "label": "DfE current: KS1",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#key-stage-1"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS1",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/ks1"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/overview"
+          },
+          {
+            "label": "DfE consultation: subject summary",
+            "url": "https://assets.publishing.service.gov.uk/media/6b0aa0c31467fac8f01bd88e/Consultation_document_-_Education_for_all_-_a_national_curriculum_with_ambition_for_every_child_accessible.pdf#page=70"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-identify-and-make-simple-improvements-in-response-to-f4bd50eb",
+      "subject": "design-and-technology",
+      "ks": "1",
+      "year": "",
+      "group": "Design and technology Key Stage 1 - Approaches to design decisions, problem framing and impact",
+      "text": "identify and make simple improvements in response to feedback and use and reuse materials and components responsibly to reduce waste",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / expanded",
+        "notes": "Evaluation becomes an explicit improvement action using feedback; responsible material reuse and reducing waste are more explicit.",
+        "refs": [
+          "contentdescriptor-select-wide-range-materials-components",
+          "contentdescriptor-evaluate-ideas-products-design-criteria"
+        ],
+        "readiness": "Retain a first and revised model; provide a reuse/offcut station.",
+        "authority": [
+          {
+            "label": "DfE current: KS1",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#key-stage-1"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS1",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/ks1"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/overview"
+          },
+          {
+            "label": "DfE consultation: subject summary",
+            "url": "https://assets.publishing.service.gov.uk/media/6b0aa0c31467fac8f01bd88e/Consultation_document_-_Education_for_all_-_a_national_curriculum_with_ambition_for_every_child_accessible.pdf#page=70"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-identify-design-problems-and-opportunities-in-products-969a2b15",
+      "subject": "design-and-technology",
+      "ks": "1",
+      "year": "",
+      "group": "Design and technology Key Stage 1 - Approaches to design decisions, problem framing and impact",
+      "text": "identify design problems and opportunities in products, everyday needs and situations",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "More specific",
+        "notes": "Current purposeful product design is unpacked to include noticing everyday problems and opportunities before identifying a product.",
+        "refs": [
+          "contentdescriptor-design-purposeful-functional-appealing-products",
+          "contentdescriptor-evaluate-range-existing-products"
+        ],
+        "readiness": "Start with a familiar need and let children describe the problem.",
+        "authority": [
+          {
+            "label": "DfE current: KS1",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#key-stage-1"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS1",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/ks1"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/overview"
+          },
+          {
+            "label": "DfE consultation: subject summary",
+            "url": "https://assets.publishing.service.gov.uk/media/6b0aa0c31467fac8f01bd88e/Consultation_document_-_Education_for_all_-_a_national_curriculum_with_ambition_for_every_child_accessible.pdf#page=70"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-identify-what-a-design-should-be-like-and-do-its-purpose-7a86e4a5",
+      "subject": "design-and-technology",
+      "ks": "1",
+      "year": "",
+      "group": "Design and technology Key Stage 1 - Approaches to design decisions, problem framing and impact",
+      "text": "identify what a design should be like and do, its purpose and who it is for",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / clarified",
+        "notes": "Purpose, intended user and desired function express the existing design-criteria requirement in accessible language.",
+        "refs": [
+          "contentdescriptor-design-purposeful-functional-appealing-products"
+        ],
+        "readiness": "Make a short child-generated checklist of purpose, user and function.",
+        "authority": [
+          {
+            "label": "DfE current: KS1",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#key-stage-1"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS1",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/ks1"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/overview"
+          },
+          {
+            "label": "DfE consultation: subject summary",
+            "url": "https://assets.publishing.service.gov.uk/media/6b0aa0c31467fac8f01bd88e/Consultation_document_-_Education_for_all_-_a_national_curriculum_with_ambition_for_every_child_accessible.pdf#page=70"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-suggest-simple-adaptations-that-make-designs-fair-and-c5cd8ef2",
+      "subject": "design-and-technology",
+      "ks": "1",
+      "year": "",
+      "group": "Design and technology Key Stage 1 - Approaches to design decisions, problem framing and impact",
+      "text": "suggest simple adaptations that make designs fair and suitable for different people",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "New explicit requirement",
+        "notes": "Designing for users is established; simple adaptations for fair access are newly explicit within the KS1 content.",
+        "refs": [
+          "contentdescriptor-design-purposeful-functional-appealing-products"
+        ],
+        "readiness": "Compare two grips or handles for different users without assuming a single solution.",
+        "authority": [
+          {
+            "label": "DfE current: KS1",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#key-stage-1"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS1",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/ks1"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/overview"
+          },
+          {
+            "label": "DfE consultation: subject summary",
+            "url": "https://assets.publishing.service.gov.uk/media/6b0aa0c31467fac8f01bd88e/Consultation_document_-_Education_for_all_-_a_national_curriculum_with_ambition_for_every_child_accessible.pdf#page=70"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-use-the-purpose-of-a-design-and-who-it-is-for-to-guide-9570d4d7",
+      "subject": "design-and-technology",
+      "ks": "1",
+      "year": "",
+      "group": "Design and technology Key Stage 1 - Approaches to design decisions, problem framing and impact",
+      "text": "Use the purpose of a design and who it is for to guide early ideas and decisions",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "More specific",
+        "notes": "The criteria and user now explicitly guide initial ideas rather than merely describing the finished product.",
+        "refs": [
+          "contentdescriptor-design-purposeful-functional-appealing-products",
+          "contentdescriptor-generate-model-communicate-ideas-talking"
+        ],
+        "readiness": "Ask children to explain a first design choice against its intended user.",
+        "authority": [
+          {
+            "label": "DfE current: KS1",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#key-stage-1"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS1",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/ks1"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/overview"
+          },
+          {
+            "label": "DfE consultation: subject summary",
+            "url": "https://assets.publishing.service.gov.uk/media/6b0aa0c31467fac8f01bd88e/Consultation_document_-_Education_for_all_-_a_national_curriculum_with_ambition_for_every_child_accessible.pdf#page=70"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-discuss-the-strengths-and-weaknesses-of-existing-products-48f21462",
+      "subject": "design-and-technology",
+      "ks": "1",
+      "year": "",
+      "group": "Design and technology Key Stage 1 - Evaluative and critiquing processes",
+      "text": "discuss the strengths and weaknesses of existing products and the designs of others, listening to others’ views and sharing their own opinions",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / expanded",
+        "notes": "Existing product evaluation is expanded to discussion of strengths and weaknesses, peer designs and listening to other opinions.",
+        "refs": [
+          "contentdescriptor-evaluate-range-existing-products",
+          "contentdescriptor-evaluate-ideas-products-design-criteria"
+        ],
+        "readiness": "Use paired product comparisons with a reasoned peer response.",
+        "authority": [
+          {
+            "label": "DfE current: KS1",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#key-stage-1"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS1",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/ks1"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/overview"
+          },
+          {
+            "label": "DfE consultation: subject summary",
+            "url": "https://assets.publishing.service.gov.uk/media/6b0aa0c31467fac8f01bd88e/Consultation_document_-_Education_for_all_-_a_national_curriculum_with_ambition_for_every_child_accessible.pdf#page=70"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-discuss-the-strengths-and-weaknesses-of-their-own-ideas-and-57737722",
+      "subject": "design-and-technology",
+      "ks": "1",
+      "year": "",
+      "group": "Design and technology Key Stage 1 - Evaluative and critiquing processes",
+      "text": "discuss the strengths and weaknesses of their own ideas and prototypes, making simple changes to improve their designs",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / expanded",
+        "notes": "Current evaluation is more explicitly formative: pupils review early ideas and prototypes and alter them.",
+        "refs": [
+          "contentdescriptor-generate-model-communicate-ideas-talking",
+          "contentdescriptor-evaluate-ideas-products-design-criteria"
+        ],
+        "readiness": "Allow time to amend a model following feedback.",
+        "authority": [
+          {
+            "label": "DfE current: KS1",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#key-stage-1"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS1",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/ks1"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/overview"
+          },
+          {
+            "label": "DfE consultation: subject summary",
+            "url": "https://assets.publishing.service.gov.uk/media/6b0aa0c31467fac8f01bd88e/Consultation_document_-_Education_for_all_-_a_national_curriculum_with_ambition_for_every_child_accessible.pdf#page=70"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-evaluate-their-work-against-criteria-and-suggest-what-they-bd1b5208",
+      "subject": "design-and-technology",
+      "ks": "1",
+      "year": "",
+      "group": "Design and technology Key Stage 1 - Evaluative and critiquing processes",
+      "text": "evaluate their work against criteria and suggest what they like or would change",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / expanded",
+        "notes": "Existing evaluation against criteria remains; simple preferences and possible changes are additionally articulated.",
+        "refs": [
+          "contentdescriptor-evaluate-ideas-products-design-criteria"
+        ],
+        "readiness": "Have pupils compare a result against its checklist and name one change.",
+        "authority": [
+          {
+            "label": "DfE current: KS1",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#key-stage-1"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS1",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/ks1"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/overview"
+          },
+          {
+            "label": "DfE consultation: subject summary",
+            "url": "https://assets.publishing.service.gov.uk/media/6b0aa0c31467fac8f01bd88e/Consultation_document_-_Education_for_all_-_a_national_curriculum_with_ambition_for_every_child_accessible.pdf#page=70"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-recognise-when-something-has-been-made-successfully-c095a7d2",
+      "subject": "design-and-technology",
+      "ks": "1",
+      "year": "",
+      "group": "Design and technology Key Stage 1 - Making and manufacturing processes",
+      "text": "recognise when something has been made successfully",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "More specific",
+        "notes": "A successful practical outcome becomes an explicit judgement about making rather than only evaluation of a design.",
+        "refs": [
+          "contentdescriptor-select-range-tools-equipment-perform",
+          "contentdescriptor-evaluate-ideas-products-design-criteria"
+        ],
+        "readiness": "Show examples of secure joints and suitable finishes; let pupils identify success.",
+        "authority": [
+          {
+            "label": "DfE current: KS1",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#key-stage-1"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS1",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/ks1"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/overview"
+          },
+          {
+            "label": "DfE consultation: subject summary",
+            "url": "https://assets.publishing.service.gov.uk/media/6b0aa0c31467fac8f01bd88e/Consultation_document_-_Education_for_all_-_a_national_curriculum_with_ambition_for_every_child_accessible.pdf#page=70"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-select-and-use-tools-and-materials-safely-to-make-c9706c1a",
+      "subject": "design-and-technology",
+      "ks": "1",
+      "year": "",
+      "group": "Design and technology Key Stage 1 - Making and manufacturing processes",
+      "text": "select and use tools and materials safely to make prototypes, following simple making sequences",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / expanded",
+        "notes": "Tool and material selection is retained and explicitly tied to safety, prototyping and a simple sequence.",
+        "refs": [
+          "contentdescriptor-generate-model-communicate-ideas-talking",
+          "contentdescriptor-select-range-tools-equipment-perform",
+          "contentdescriptor-select-wide-range-materials-components"
+        ],
+        "readiness": "Check tool access, safe routines and opportunities to make in steps.",
+        "authority": [
+          {
+            "label": "DfE current: KS1",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#key-stage-1"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS1",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/ks1"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/overview"
+          },
+          {
+            "label": "DfE consultation: subject summary",
+            "url": "https://assets.publishing.service.gov.uk/media/6b0aa0c31467fac8f01bd88e/Consultation_document_-_Education_for_all_-_a_national_curriculum_with_ambition_for_every_child_accessible.pdf#page=70"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-shape-materials-by-cutting-joining-applying-and-finishing-4b353a44",
+      "subject": "design-and-technology",
+      "ks": "1",
+      "year": "",
+      "group": "Design and technology Key Stage 1 - Making and manufacturing processes",
+      "text": "shape materials by cutting, joining, applying and finishing",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / clarified",
+        "notes": "Cutting, joining and finishing are named practical outcomes rather than only examples. Applying includes adding material; other techniques may still be needed.",
+        "refs": [
+          "contentdescriptor-select-range-tools-equipment-perform"
+        ],
+        "readiness": "Map practical projects against the named making processes.",
+        "authority": [
+          {
+            "label": "DfE current: KS1",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#key-stage-1"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS1",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/ks1"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/overview"
+          },
+          {
+            "label": "DfE consultation: subject summary",
+            "url": "https://assets.publishing.service.gov.uk/media/6b0aa0c31467fac8f01bd88e/Consultation_document_-_Education_for_all_-_a_national_curriculum_with_ambition_for_every_child_accessible.pdf#page=70"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-strengthen-and-stabilise-their-designs-7d3e002b",
+      "subject": "design-and-technology",
+      "ks": "1",
+      "year": "",
+      "group": "Design and technology Key Stage 1 - Making and manufacturing processes",
+      "text": "strengthen and stabilise their designs",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / reframed",
+        "notes": "Building stronger and more stable structures remains through applied making; stiffness is less specifically named at KS1.",
+        "refs": [
+          "contentdescriptor-build-structures-made-stronger-stiffer"
+        ],
+        "readiness": "Keep the existing strength, stiffness and stability investigation.",
+        "authority": [
+          {
+            "label": "DfE current: KS1",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#key-stage-1"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS1",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/ks1"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/overview"
+          },
+          {
+            "label": "DfE consultation: subject summary",
+            "url": "https://assets.publishing.service.gov.uk/media/6b0aa0c31467fac8f01bd88e/Consultation_document_-_Education_for_all_-_a_national_curriculum_with_ambition_for_every_child_accessible.pdf#page=70"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-how-shapes-and-their-arrangements-help-a-structure-stand-5fa39244",
+      "subject": "design-and-technology",
+      "ks": "1",
+      "year": "",
+      "group": "Design and technology Key Stage 1 - Material, structures and systems",
+      "text": "how shapes and their arrangements help a structure stand, stay stable and carry its own weight",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "More specific",
+        "notes": "Structural knowledge is made explicit through shape, arrangement and supporting self-weight; guidance illustrates broad bases and secure joining.",
+        "refs": [
+          "contentdescriptor-build-structures-made-stronger-stiffer"
+        ],
+        "readiness": "Compare standing designs and test each structure's own weight.",
+        "authority": [
+          {
+            "label": "DfE current: KS1",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#key-stage-1"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS1",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/ks1"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/overview"
+          },
+          {
+            "label": "DfE consultation: subject summary",
+            "url": "https://assets.publishing.service.gov.uk/media/6b0aa0c31467fac8f01bd88e/Consultation_document_-_Education_for_all_-_a_national_curriculum_with_ambition_for_every_child_accessible.pdf#page=70"
+          },
+          {
+            "label": "Draft non-statutory guidance: Material, structures and systems",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/ks1/content-descriptor/how-shapes-and-their-arrangements-help-a-structure-stand-5fa39244"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-the-origins-of-materials-understanding-that-resources-are-fc10758e",
+      "subject": "design-and-technology",
+      "ks": "1",
+      "year": "",
+      "group": "Design and technology Key Stage 1 - Material, structures and systems",
+      "text": "the origins of materials, understanding that resources are finite and their use can positively or negatively affect both the natural and made world",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "New explicit requirement",
+        "notes": "Existing material-selection knowledge is broadened with origin, finite resources and effects on environments.",
+        "refs": [
+          "contentdescriptor-select-wide-range-materials-components"
+        ],
+        "readiness": "Trace one material to its origin and compare reuse options.",
+        "authority": [
+          {
+            "label": "DfE current: KS1",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#key-stage-1"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS1",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/ks1"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/overview"
+          },
+          {
+            "label": "DfE consultation: subject summary",
+            "url": "https://assets.publishing.service.gov.uk/media/6b0aa0c31467fac8f01bd88e/Consultation_document_-_Education_for_all_-_a_national_curriculum_with_ambition_for_every_child_accessible.pdf#page=70"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-the-physical-properties-of-materials-and-the-way-materials-b7da2b8c",
+      "subject": "design-and-technology",
+      "ks": "1",
+      "year": "",
+      "group": "Design and technology Key Stage 1 - Material, structures and systems",
+      "text": "the physical properties of materials and the way materials feel and behave when they are used",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / expanded",
+        "notes": "Choosing materials by their characteristics is developed into explicit observations of their physical behaviour during use.",
+        "refs": [
+          "contentdescriptor-select-wide-range-materials-components"
+        ],
+        "readiness": "Provide material samples and compare suitability through simple tests.",
+        "authority": [
+          {
+            "label": "DfE current: KS1",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#key-stage-1"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS1",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/ks1"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/overview"
+          },
+          {
+            "label": "DfE consultation: subject summary",
+            "url": "https://assets.publishing.service.gov.uk/media/6b0aa0c31467fac8f01bd88e/Consultation_document_-_Education_for_all_-_a_national_curriculum_with_ambition_for_every_child_accessible.pdf#page=70"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-ways-materials-can-be-combined-or-changed-to-alter-how-34564e6e",
+      "subject": "design-and-technology",
+      "ks": "1",
+      "year": "",
+      "group": "Design and technology Key Stage 1 - Material, structures and systems",
+      "text": "ways materials can be combined or changed to alter how something looks or feels",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "More specific",
+        "notes": "Material and tool selection is refined into understanding how combining or changing materials affects appearance or feel.",
+        "refs": [
+          "contentdescriptor-select-range-tools-equipment-perform",
+          "contentdescriptor-select-wide-range-materials-components"
+        ],
+        "readiness": "Let pupils alter or join two materials and compare the resulting properties.",
+        "authority": [
+          {
+            "label": "DfE current: KS1",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#key-stage-1"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS1",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/ks1"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/overview"
+          },
+          {
+            "label": "DfE consultation: subject summary",
+            "url": "https://assets.publishing.service.gov.uk/media/6b0aa0c31467fac8f01bd88e/Consultation_document_-_Education_for_all_-_a_national_curriculum_with_ambition_for_every_child_accessible.pdf#page=70"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-collect-and-organise-relevant-information-from-familiar-and-cf0d531f",
+      "subject": "design-and-technology",
+      "ks": "2",
+      "year": "",
+      "group": "Design and technology Key Stage 2 - Approaches to design decisions, problem framing and impact",
+      "text": "collect and organise relevant information from familiar and unfamiliar sources about users and their needs, functions and constraints, to inform emerging design criteria",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / expanded",
+        "notes": "Research and criteria development are retained with explicit source diversity, user needs, functions and constraints.",
+        "refs": [
+          "contentdescriptor-research-design-criteria-inform-design",
+          "contentdescriptor-investigate-analyse-range-existing-products"
+        ],
+        "readiness": "Give a simple research template including constraints and competing user needs.",
+        "authority": [
+          {
+            "label": "DfE current: KS2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS2",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/ks2"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/overview"
+          },
+          {
+            "label": "DfE consultation: subject summary",
+            "url": "https://assets.publishing.service.gov.uk/media/6b0aa0c31467fac8f01bd88e/Consultation_document_-_Education_for_all_-_a_national_curriculum_with_ambition_for_every_child_accessible.pdf#page=70"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-explore-how-design-decisions-can-have-a-positive-and-bb48b18a",
+      "subject": "design-and-technology",
+      "ks": "2",
+      "year": "",
+      "group": "Design and technology Key Stage 2 - Approaches to design decisions, problem framing and impact",
+      "text": "explore how design decisions can have a positive and negative impact on the environment",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "New explicit requirement",
+        "notes": "Purpose and product evaluation already exist; environmental consequences of design choices are more directly named in the proposed KS2 outcome.",
+        "refs": [
+          "contentdescriptor-research-design-criteria-inform-design",
+          "contentdescriptor-investigate-analyse-range-existing-products"
+        ],
+        "readiness": "Compare two defensible material or manufacturing choices and their effects.",
+        "authority": [
+          {
+            "label": "DfE current: KS2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS2",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/ks2"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/overview"
+          },
+          {
+            "label": "DfE consultation: subject summary",
+            "url": "https://assets.publishing.service.gov.uk/media/6b0aa0c31467fac8f01bd88e/Consultation_document_-_Education_for_all_-_a_national_curriculum_with_ambition_for_every_child_accessible.pdf#page=70"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-identify-criteria-describing-what-a-design-should-be-like-bc9faffd",
+      "subject": "design-and-technology",
+      "ks": "2",
+      "year": "",
+      "group": "Design and technology Key Stage 2 - Approaches to design decisions, problem framing and impact",
+      "text": "identify criteria describing what a design should be like and do, its purpose and who it is for",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / clarified",
+        "notes": "The established design criteria and purpose are retained; pupils explicitly identify who the design serves and what it must do.",
+        "refs": [
+          "contentdescriptor-research-design-criteria-inform-design"
+        ],
+        "readiness": "Record agreed criteria before making rather than retrospectively.",
+        "authority": [
+          {
+            "label": "DfE current: KS2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS2",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/ks2"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/overview"
+          },
+          {
+            "label": "DfE consultation: subject summary",
+            "url": "https://assets.publishing.service.gov.uk/media/6b0aa0c31467fac8f01bd88e/Consultation_document_-_Education_for_all_-_a_national_curriculum_with_ambition_for_every_child_accessible.pdf#page=70"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-investigate-interpret-and-frame-design-problems-and-67b6596d",
+      "subject": "design-and-technology",
+      "ks": "2",
+      "year": "",
+      "group": "Design and technology Key Stage 2 - Approaches to design decisions, problem framing and impact",
+      "text": "investigate, interpret and frame design problems and opportunities considering users’ needs, preferences, contexts and purposes, and how design choices may include or exclude different users",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / expanded",
+        "notes": "Research for individuals or groups is extended to problem framing, context, preferences and potential inclusion or exclusion.",
+        "refs": [
+          "contentdescriptor-research-design-criteria-inform-design"
+        ],
+        "readiness": "Interview or observe users and test assumptions about accessibility.",
+        "authority": [
+          {
+            "label": "DfE current: KS2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS2",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/ks2"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/overview"
+          },
+          {
+            "label": "DfE consultation: subject summary",
+            "url": "https://assets.publishing.service.gov.uk/media/6b0aa0c31467fac8f01bd88e/Consultation_document_-_Education_for_all_-_a_national_curriculum_with_ambition_for_every_child_accessible.pdf#page=70"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-refine-their-ideas-by-making-changes-in-response-to-simple-6038cd2c",
+      "subject": "design-and-technology",
+      "ks": "2",
+      "year": "",
+      "group": "Design and technology Key Stage 2 - Approaches to design decisions, problem framing and impact",
+      "text": "refine their ideas by making changes in response to simple feedback, criteria or contextual requirements, recognising that ideas can be improved to better meet intended purposes",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / expanded",
+        "notes": "Current idea development and evaluation are recast as repeated changes responding to feedback, criteria or context.",
+        "refs": [
+          "contentdescriptor-generate-model-communicate-ideas-discussion",
+          "contentdescriptor-evaluate-ideas-products-own-design"
+        ],
+        "readiness": "Keep evidence of at least one purposeful refinement without prescribing a quota.",
+        "authority": [
+          {
+            "label": "DfE current: KS2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS2",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/ks2"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/overview"
+          },
+          {
+            "label": "DfE consultation: subject summary",
+            "url": "https://assets.publishing.service.gov.uk/media/6b0aa0c31467fac8f01bd88e/Consultation_document_-_Education_for_all_-_a_national_curriculum_with_ambition_for_every_child_accessible.pdf#page=70"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-suggest-adaptations-to-refine-their-early-ideas-a0a25008",
+      "subject": "design-and-technology",
+      "ks": "2",
+      "year": "",
+      "group": "Design and technology Key Stage 2 - Approaches to design decisions, problem framing and impact",
+      "text": "suggest adaptations to refine their early ideas",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / clarified",
+        "notes": "Existing idea development is made more explicit as early adaptations, before the final product.",
+        "refs": [
+          "contentdescriptor-generate-model-communicate-ideas-discussion",
+          "contentdescriptor-evaluate-ideas-products-own-design"
+        ],
+        "readiness": "Compare two proposed adaptations before committing material.",
+        "authority": [
+          {
+            "label": "DfE current: KS2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS2",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/ks2"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/overview"
+          },
+          {
+            "label": "DfE consultation: subject summary",
+            "url": "https://assets.publishing.service.gov.uk/media/6b0aa0c31467fac8f01bd88e/Consultation_document_-_Education_for_all_-_a_national_curriculum_with_ambition_for_every_child_accessible.pdf#page=70"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-use-ideation-strategies-to-explore-and-extend-possibilities-415bcb00",
+      "subject": "design-and-technology",
+      "ks": "2",
+      "year": "",
+      "group": "Design and technology Key Stage 2 - Approaches to design decisions, problem framing and impact",
+      "text": "use ideation strategies to explore and extend possibilities by drawing on a widening range of sources beyond their everyday experience, beginning to recognise how ideas can be shaped in response to criteria or context",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "More specific",
+        "notes": "Idea generation is expanded into use of wider sources and ideation strategies. Guidance illustrates several approaches, not mandatory named methods.",
+        "refs": [
+          "contentdescriptor-research-design-criteria-inform-design",
+          "contentdescriptor-generate-model-communicate-ideas-discussion",
+          "contentdescriptor-investigate-analyse-range-existing-products"
+        ],
+        "readiness": "Challenge pupils to borrow a useful idea from a contrasting product or situation.",
+        "authority": [
+          {
+            "label": "DfE current: KS2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS2",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/ks2"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/overview"
+          },
+          {
+            "label": "DfE consultation: subject summary",
+            "url": "https://assets.publishing.service.gov.uk/media/6b0aa0c31467fac8f01bd88e/Consultation_document_-_Education_for_all_-_a_national_curriculum_with_ambition_for_every_child_accessible.pdf#page=70"
+          },
+          {
+            "label": "Draft non-statutory guidance: Approaches to design decisions, problem framing and impact",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/ks2/content-descriptor/use-ideation-strategies-to-explore-and-extend-possibilities-415bcb00"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-explain-how-well-existing-products-and-others-designs-work-6386c670",
+      "subject": "design-and-technology",
+      "ks": "2",
+      "year": "",
+      "group": "Design and technology Key Stage 2 - Evaluative and critiquing processes",
+      "text": "explain how well existing products and others’ designs work, or not, in relation to their intended purpose",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / expanded",
+        "notes": "Existing product analysis is explicitly judged in relation to intended function; guidance suggests user feedback, observations and simple measures.",
+        "refs": [
+          "contentdescriptor-investigate-analyse-range-existing-products"
+        ],
+        "readiness": "Analyse why a product works for its purpose using evidence rather than preference.",
+        "authority": [
+          {
+            "label": "DfE current: KS2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS2",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/ks2"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/overview"
+          },
+          {
+            "label": "DfE consultation: subject summary",
+            "url": "https://assets.publishing.service.gov.uk/media/6b0aa0c31467fac8f01bd88e/Consultation_document_-_Education_for_all_-_a_national_curriculum_with_ambition_for_every_child_accessible.pdf#page=70"
+          },
+          {
+            "label": "Draft non-statutory guidance: Evaluative and critiquing processes",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/ks2/content-descriptor/explain-how-well-existing-products-and-others-designs-work-6386c670"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-explain-how-well-their-own-ideas-and-prototypes-work-in-0e3ed9c3",
+      "subject": "design-and-technology",
+      "ks": "2",
+      "year": "",
+      "group": "Design and technology Key Stage 2 - Evaluative and critiquing processes",
+      "text": "explain how well their own ideas and prototypes work in relation to their intended purpose, reflecting on design choices",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / expanded",
+        "notes": "Reflection on one's prototypes and choices strengthens current evaluation and modelling.",
+        "refs": [
+          "contentdescriptor-generate-model-communicate-ideas-discussion",
+          "contentdescriptor-evaluate-ideas-products-own-design"
+        ],
+        "readiness": "Ask pupils to explain the link between one design choice and its observed function.",
+        "authority": [
+          {
+            "label": "DfE current: KS2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS2",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/ks2"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/overview"
+          },
+          {
+            "label": "DfE consultation: subject summary",
+            "url": "https://assets.publishing.service.gov.uk/media/6b0aa0c31467fac8f01bd88e/Consultation_document_-_Education_for_all_-_a_national_curriculum_with_ambition_for_every_child_accessible.pdf#page=70"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-use-feedback-testing-and-design-criteria-to-modify-ideas-e7b5ab41",
+      "subject": "design-and-technology",
+      "ks": "2",
+      "year": "",
+      "group": "Design and technology Key Stage 2 - Evaluative and critiquing processes",
+      "text": "use feedback, testing and design criteria to modify ideas and prototypes, and explain how changes improve their suitability for intended users, purposes and contexts",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / expanded",
+        "notes": "Testing and feedback become an explicit iterative design-and-make outcome; improvements are justified for the user and context.",
+        "refs": [
+          "contentdescriptor-generate-model-communicate-ideas-discussion",
+          "contentdescriptor-evaluate-ideas-products-own-design"
+        ],
+        "readiness": "Build in time to test, change and retest a prototype.",
+        "authority": [
+          {
+            "label": "DfE current: KS2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS2",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/ks2"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/overview"
+          },
+          {
+            "label": "DfE consultation: subject summary",
+            "url": "https://assets.publishing.service.gov.uk/media/6b0aa0c31467fac8f01bd88e/Consultation_document_-_Education_for_all_-_a_national_curriculum_with_ambition_for_every_child_accessible.pdf#page=70"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-use-insights-about-different-users-in-making-fair-and-deff5166",
+      "subject": "design-and-technology",
+      "ks": "2",
+      "year": "",
+      "group": "Design and technology Key Stage 2 - Evaluative and critiquing processes",
+      "text": "use insights about different users in making fair and inclusive judgements about proposed design ideas, explaining how design choices may include or exclude different users or have unintended consequences",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "New explicit requirement",
+        "notes": "User-centred evaluation is established; reasoned fair and inclusive judgements and unintended consequences become explicit.",
+        "refs": [
+          "contentdescriptor-research-design-criteria-inform-design",
+          "contentdescriptor-evaluate-ideas-products-own-design"
+        ],
+        "readiness": "Evaluate designs with differing user scenarios, using evidence rather than stereotypes.",
+        "authority": [
+          {
+            "label": "DfE current: KS2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS2",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/ks2"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/overview"
+          },
+          {
+            "label": "DfE consultation: subject summary",
+            "url": "https://assets.publishing.service.gov.uk/media/6b0aa0c31467fac8f01bd88e/Consultation_document_-_Education_for_all_-_a_national_curriculum_with_ambition_for_every_child_accessible.pdf#page=70"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-apply-finishing-techniques-to-improve-appearance-and-6ed4e522",
+      "subject": "design-and-technology",
+      "ks": "2",
+      "year": "",
+      "group": "Design and technology Key Stage 2 - Making and manufacturing processes",
+      "text": "apply finishing techniques to improve appearance and performance",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "More specific",
+        "notes": "Finishing moves from an illustrative practical example to a named means of improving appearance and performance.",
+        "refs": [
+          "contentdescriptor-select-wider-range-tools-equipment",
+          "contentdescriptor-select-wider-range-materials-components"
+        ],
+        "readiness": "Compare an unfinished part and finished sample against function and appearance.",
+        "authority": [
+          {
+            "label": "DfE current: KS2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS2",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/ks2"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/overview"
+          },
+          {
+            "label": "DfE consultation: subject summary",
+            "url": "https://assets.publishing.service.gov.uk/media/6b0aa0c31467fac8f01bd88e/Consultation_document_-_Education_for_all_-_a_national_curriculum_with_ambition_for_every_child_accessible.pdf#page=70"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-apply-making-processes-for-functional-sustainable-and-d3ff3a1d",
+      "subject": "design-and-technology",
+      "ks": "2",
+      "year": "",
+      "group": "Design and technology Key Stage 2 - Making and manufacturing processes",
+      "text": "apply making processes for functional, sustainable and aesthetic outcomes, using templates, jigs and guides to improve consistency",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "More specific",
+        "notes": "Templates, jigs and guides are explicit practical means of achieving consistency and sustainable outcomes; the current accurate-making duty remains the baseline.",
+        "refs": [
+          "contentdescriptor-generate-model-communicate-ideas-discussion",
+          "contentdescriptor-select-wider-range-tools-equipment",
+          "contentdescriptor-select-wider-range-materials-components"
+        ],
+        "readiness": "Provide a simple repeatable jig or template and compare results.",
+        "authority": [
+          {
+            "label": "DfE current: KS2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS2",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/ks2"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/overview"
+          },
+          {
+            "label": "DfE consultation: subject summary",
+            "url": "https://assets.publishing.service.gov.uk/media/6b0aa0c31467fac8f01bd88e/Consultation_document_-_Education_for_all_-_a_national_curriculum_with_ambition_for_every_child_accessible.pdf#page=70"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-select-and-use-appropriate-tools-and-equipment-for-working-c8d46fac",
+      "subject": "design-and-technology",
+      "ks": "2",
+      "year": "",
+      "group": "Design and technology Key Stage 2 - Making and manufacturing processes",
+      "text": "select and use appropriate tools and equipment for working and shaping materials with accuracy",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / clarified",
+        "notes": "Appropriate tool selection and accurate making are preserved; explicit safe technique is also stated at strand level.",
+        "refs": [
+          "contentdescriptor-select-wider-range-tools-equipment"
+        ],
+        "readiness": "Check tool progression, safe operation and accessibility for accurate making.",
+        "authority": [
+          {
+            "label": "DfE current: KS2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS2",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/ks2"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/overview"
+          },
+          {
+            "label": "DfE consultation: subject summary",
+            "url": "https://assets.publishing.service.gov.uk/media/6b0aa0c31467fac8f01bd88e/Consultation_document_-_Education_for_all_-_a_national_curriculum_with_ambition_for_every_child_accessible.pdf#page=70"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-select-shape-and-finish-materials-for-the-desired-b198e80e",
+      "subject": "design-and-technology",
+      "ks": "2",
+      "year": "",
+      "group": "Design and technology Key Stage 2 - Making and manufacturing processes",
+      "text": "select, shape and finish materials for the desired performance outcomes",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / clarified",
+        "notes": "Selection based on functional and aesthetic properties is retained through shaping and finishing for the required performance.",
+        "refs": [
+          "contentdescriptor-select-wider-range-tools-equipment",
+          "contentdescriptor-select-wider-range-materials-components",
+          "contentdescriptor-apply-strengthen-stiffen-reinforce-complex"
+        ],
+        "readiness": "Have pupils justify a material choice against the intended performance.",
+        "authority": [
+          {
+            "label": "DfE current: KS2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS2",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/ks2"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/overview"
+          },
+          {
+            "label": "DfE consultation: subject summary",
+            "url": "https://assets.publishing.service.gov.uk/media/6b0aa0c31467fac8f01bd88e/Consultation_document_-_Education_for_all_-_a_national_curriculum_with_ambition_for_every_child_accessible.pdf#page=70"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-how-inputs-processes-and-outputs-work-together-so-that-6e3c9739",
+      "subject": "design-and-technology",
+      "ks": "2",
+      "year": "",
+      "group": "Design and technology Key Stage 2 - Material, structures and systems",
+      "text": "how inputs, processes and outputs work together so that control systems carry out intended functions",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Modified scope",
+        "notes": "The proposal nominates input–process–output understanding. Guidance gives circuits and mechanical systems as examples; using each type in products and applying computing to program, monitor and control are not separately reiterated in the stage list.",
+        "refs": [
+          "contentdescriptor-mechanical-systems-products-example-gears",
+          "contentdescriptor-electrical-systems-products-example-series",
+          "contentdescriptor-apply-computing-program-monitor-control"
+        ],
+        "readiness": "Retain practical mechanisms, electrical circuits and programmable projects while current duties apply.",
+        "authority": [
+          {
+            "label": "DfE current: KS2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS2",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/ks2"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/overview"
+          },
+          {
+            "label": "DfE consultation: subject summary",
+            "url": "https://assets.publishing.service.gov.uk/media/6b0aa0c31467fac8f01bd88e/Consultation_document_-_Education_for_all_-_a_national_curriculum_with_ambition_for_every_child_accessible.pdf#page=70"
+          },
+          {
+            "label": "Draft non-statutory guidance: Material, structures and systems",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/ks2/content-descriptor/how-inputs-processes-and-outputs-work-together-so-that-6e3c9739"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-how-material-combinations-and-modifications-influence-9ba1a429",
+      "subject": "design-and-technology",
+      "ks": "2",
+      "year": "",
+      "group": "Design and technology Key Stage 2 - Material, structures and systems",
+      "text": "how material combinations and modifications influence appearance and performance",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / expanded",
+        "notes": "Functional and aesthetic material choice becomes explicit knowledge of how combinations and modifications change performance.",
+        "refs": [
+          "contentdescriptor-select-wider-range-materials-components"
+        ],
+        "readiness": "Test joined or laminated samples and compare appearance and strength.",
+        "authority": [
+          {
+            "label": "DfE current: KS2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS2",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/ks2"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/overview"
+          },
+          {
+            "label": "DfE consultation: subject summary",
+            "url": "https://assets.publishing.service.gov.uk/media/6b0aa0c31467fac8f01bd88e/Consultation_document_-_Education_for_all_-_a_national_curriculum_with_ambition_for_every_child_accessible.pdf#page=70"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-how-materials-impact-the-natural-and-made-world-including-384306c8",
+      "subject": "design-and-technology",
+      "ks": "2",
+      "year": "",
+      "group": "Design and technology Key Stage 2 - Material, structures and systems",
+      "text": "how materials impact the natural and made world, including how they are used, reused, recycled or disposed of",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "New explicit requirement",
+        "notes": "Material selection already exists; reuse, recycling, disposal and effects on environments are newly explicit in the stage outcome.",
+        "refs": [
+          "contentdescriptor-select-wider-range-materials-components"
+        ],
+        "readiness": "Trace where selected materials go after use and consider waste across a project.",
+        "authority": [
+          {
+            "label": "DfE current: KS2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS2",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/ks2"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/overview"
+          },
+          {
+            "label": "DfE consultation: subject summary",
+            "url": "https://assets.publishing.service.gov.uk/media/6b0aa0c31467fac8f01bd88e/Consultation_document_-_Education_for_all_-_a_national_curriculum_with_ambition_for_every_child_accessible.pdf#page=70"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-how-structural-forms-and-arrangements-affect-stability-e1384c45",
+      "subject": "design-and-technology",
+      "ks": "2",
+      "year": "",
+      "group": "Design and technology Key Stage 2 - Material, structures and systems",
+      "text": "how structural forms and arrangements affect stability, strength and the way a structure resists forces",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / expanded",
+        "notes": "Strength, stability and resistance to forces are explicit structural knowledge. The current application to reinforcing more complex structures is still relevant.",
+        "refs": [
+          "contentdescriptor-apply-strengthen-stiffen-reinforce-complex"
+        ],
+        "readiness": "Keep making and testing reinforced structures under simple loads.",
+        "authority": [
+          {
+            "label": "DfE current: KS2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS2",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/ks2"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/overview"
+          },
+          {
+            "label": "DfE consultation: subject summary",
+            "url": "https://assets.publishing.service.gov.uk/media/6b0aa0c31467fac8f01bd88e/Consultation_document_-_Education_for_all_-_a_national_curriculum_with_ambition_for_every_child_accessible.pdf#page=70"
+          },
+          {
+            "label": "Draft non-statutory guidance: Material, structures and systems",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/ks2/content-descriptor/how-structural-forms-and-arrangements-affect-stability-e1384c45"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-how-the-properties-and-behaviour-of-materials-affect-how-ad3c1a1f",
+      "subject": "design-and-technology",
+      "ks": "2",
+      "year": "",
+      "group": "Design and technology Key Stage 2 - Material, structures and systems",
+      "text": "how the properties and behaviour of materials affect how products function",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / expanded",
+        "notes": "Functional material selection is grounded in explicit causal understanding of properties and product performance.",
+        "refs": [
+          "contentdescriptor-select-wider-range-materials-components"
+        ],
+        "readiness": "Ask pupils to predict and test how a material behaves in the intended product.",
+        "authority": [
+          {
+            "label": "DfE current: KS2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS2",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/ks2"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/overview"
+          },
+          {
+            "label": "DfE consultation: subject summary",
+            "url": "https://assets.publishing.service.gov.uk/media/6b0aa0c31467fac8f01bd88e/Consultation_document_-_Education_for_all_-_a_national_curriculum_with_ambition_for_every_child_accessible.pdf#page=70"
+          }
+        ]
+      }
+    }
+  ],
+  "old": [
+    {
+      "id": "contentdescriptor-design-purposeful-functional-appealing-products",
+      "subject": "design-and-technology",
+      "ks": "1",
+      "year": "",
+      "group": "Design and technology Key Stage 1 Design",
+      "text": "Design purposeful, functional, appealing products for themselves and other users based on design criteria.",
+      "source": "data/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / expanded",
+        "notes": "Purpose, intended user and criteria are retained and unpacked; fair adaptations are now explicit. Product appeal is less separately named.",
+        "refs": [
+          "contentdescriptor-identify-design-problems-and-opportunities-in-products-969a2b15",
+          "contentdescriptor-identify-what-a-design-should-be-like-and-do-its-purpose-7a86e4a5",
+          "contentdescriptor-suggest-simple-adaptations-that-make-designs-fair-and-c5cd8ef2",
+          "contentdescriptor-use-the-purpose-of-a-design-and-who-it-is-for-to-guide-9570d4d7"
+        ],
+        "readiness": "Keep purposeful, functional and appealing designs for real users.",
+        "authority": [
+          {
+            "label": "DfE current: KS1",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#key-stage-1"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS1",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/ks1"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/overview"
+          },
+          {
+            "label": "DfE consultation: subject summary",
+            "url": "https://assets.publishing.service.gov.uk/media/6b0aa0c31467fac8f01bd88e/Consultation_document_-_Education_for_all_-_a_national_curriculum_with_ambition_for_every_child_accessible.pdf#page=70"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-generate-model-communicate-ideas-talking",
+      "subject": "design-and-technology",
+      "ks": "1",
+      "year": "",
+      "group": "Design and technology Key Stage 1 Design",
+      "text": "Generate, develop, model and communicate their ideas through talking, drawing, templates, mock-ups and, where appropriate, information and communication technology.",
+      "source": "data/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / reframed",
+        "notes": "Generating and communicating ideas through speech, drawing, making and digital techniques continues. Templates and mock-ups are not separate KS1 requirements in the proposal; digital CAD/model examples are guidance.",
+        "refs": [
+          "contentdescriptor-communicate-their-designs-through-talking-drawing-making-805abf9c",
+          "contentdescriptor-draw-inspiration-from-familiar-objects-situations-and-cdf8df68",
+          "contentdescriptor-use-the-purpose-of-a-design-and-who-it-is-for-to-guide-9570d4d7",
+          "contentdescriptor-discuss-the-strengths-and-weaknesses-of-their-own-ideas-and-57737722",
+          "contentdescriptor-select-and-use-tools-and-materials-safely-to-make-c9706c1a"
+        ],
+        "readiness": "Retain current modelling and communication methods.",
+        "authority": [
+          {
+            "label": "DfE current: KS1",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#key-stage-1"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS1",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/ks1"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/overview"
+          },
+          {
+            "label": "DfE consultation: subject summary",
+            "url": "https://assets.publishing.service.gov.uk/media/6b0aa0c31467fac8f01bd88e/Consultation_document_-_Education_for_all_-_a_national_curriculum_with_ambition_for_every_child_accessible.pdf#page=70"
+          },
+          {
+            "label": "Draft non-statutory guidance: Approaches to design decisions, problem framing and impact",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/ks1/content-descriptor/communicate-their-designs-through-talking-drawing-making-805abf9c"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-select-range-tools-equipment-perform",
+      "subject": "design-and-technology",
+      "ks": "1",
+      "year": "",
+      "group": "Design and technology Key Stage 1 Make",
+      "text": "Select from and use a range of tools and equipment to perform practical tasks [for example, cutting, shaping, joining and finishing].",
+      "source": "data/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / expanded",
+        "notes": "Tool selection and practical making remain; safe prototype sequences and named cutting/joining/finishing are clearer.",
+        "refs": [
+          "contentdescriptor-recognise-when-something-has-been-made-successfully-c095a7d2",
+          "contentdescriptor-select-and-use-tools-and-materials-safely-to-make-c9706c1a",
+          "contentdescriptor-shape-materials-by-cutting-joining-applying-and-finishing-4b353a44",
+          "contentdescriptor-ways-materials-can-be-combined-or-changed-to-alter-how-34564e6e"
+        ],
+        "readiness": "Retain shaping and practical tool opportunities.",
+        "authority": [
+          {
+            "label": "DfE current: KS1",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#key-stage-1"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS1",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/ks1"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/overview"
+          },
+          {
+            "label": "DfE consultation: subject summary",
+            "url": "https://assets.publishing.service.gov.uk/media/6b0aa0c31467fac8f01bd88e/Consultation_document_-_Education_for_all_-_a_national_curriculum_with_ambition_for_every_child_accessible.pdf#page=70"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-select-wide-range-materials-components",
+      "subject": "design-and-technology",
+      "ks": "1",
+      "year": "",
+      "group": "Design and technology Key Stage 1 Make",
+      "text": "Select from and use a wide range of materials and components, including construction materials, textiles and ingredients, according to their characteristics.",
+      "source": "data/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / modified scope",
+        "notes": "Materials and components remain explicit, with origin, reuse and behaviour added; the current named construction materials/textiles/ingredients list is less explicit. Ingredients are addressed in the distinct proposed food programme.",
+        "refs": [
+          "contentdescriptor-identify-and-make-simple-improvements-in-response-to-f4bd50eb",
+          "contentdescriptor-select-and-use-tools-and-materials-safely-to-make-c9706c1a",
+          "contentdescriptor-the-origins-of-materials-understanding-that-resources-are-fc10758e",
+          "contentdescriptor-the-physical-properties-of-materials-and-the-way-materials-b7da2b8c",
+          "contentdescriptor-ways-materials-can-be-combined-or-changed-to-alter-how-34564e6e"
+        ],
+        "readiness": "Keep the broad existing material range; map cooking to Food separately.",
+        "authority": [
+          {
+            "label": "DfE current: KS1",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#key-stage-1"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS1",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/ks1"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/overview"
+          },
+          {
+            "label": "DfE consultation: subject summary",
+            "url": "https://assets.publishing.service.gov.uk/media/6b0aa0c31467fac8f01bd88e/Consultation_document_-_Education_for_all_-_a_national_curriculum_with_ambition_for_every_child_accessible.pdf#page=70"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-evaluate-range-existing-products",
+      "subject": "design-and-technology",
+      "ks": "1",
+      "year": "",
+      "group": "Design and technology Key Stage 1 Evaluate",
+      "text": "Explore and evaluate a range of existing products.",
+      "source": "data/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / expanded",
+        "notes": "Existing product exploration remains, including inspiration, discussion of strengths and weaknesses and peer opinions.",
+        "refs": [
+          "contentdescriptor-draw-inspiration-from-familiar-objects-situations-and-cdf8df68",
+          "contentdescriptor-identify-design-problems-and-opportunities-in-products-969a2b15",
+          "contentdescriptor-discuss-the-strengths-and-weaknesses-of-existing-products-48f21462"
+        ],
+        "readiness": "Use diverse familiar products to begin design enquiries.",
+        "authority": [
+          {
+            "label": "DfE current: KS1",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#key-stage-1"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS1",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/ks1"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/overview"
+          },
+          {
+            "label": "DfE consultation: subject summary",
+            "url": "https://assets.publishing.service.gov.uk/media/6b0aa0c31467fac8f01bd88e/Consultation_document_-_Education_for_all_-_a_national_curriculum_with_ambition_for_every_child_accessible.pdf#page=70"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-evaluate-ideas-products-design-criteria",
+      "subject": "design-and-technology",
+      "ks": "1",
+      "year": "",
+      "group": "Design and technology Key Stage 1 Evaluate",
+      "text": "Evaluate their ideas and products against design criteria.",
+      "source": "data/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / expanded",
+        "notes": "Evaluation by criteria continues, with peer feedback and early improvement made more visible.",
+        "refs": [
+          "contentdescriptor-identify-and-make-simple-improvements-in-response-to-f4bd50eb",
+          "contentdescriptor-discuss-the-strengths-and-weaknesses-of-existing-products-48f21462",
+          "contentdescriptor-discuss-the-strengths-and-weaknesses-of-their-own-ideas-and-57737722",
+          "contentdescriptor-evaluate-their-work-against-criteria-and-suggest-what-they-bd1b5208",
+          "contentdescriptor-recognise-when-something-has-been-made-successfully-c095a7d2"
+        ],
+        "readiness": "Retain criteria-based review and allow redesign.",
+        "authority": [
+          {
+            "label": "DfE current: KS1",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#key-stage-1"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS1",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/ks1"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/overview"
+          },
+          {
+            "label": "DfE consultation: subject summary",
+            "url": "https://assets.publishing.service.gov.uk/media/6b0aa0c31467fac8f01bd88e/Consultation_document_-_Education_for_all_-_a_national_curriculum_with_ambition_for_every_child_accessible.pdf#page=70"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-build-structures-made-stronger-stiffer",
+      "subject": "design-and-technology",
+      "ks": "1",
+      "year": "",
+      "group": "Design and technology Key Stage 1 Technical knowledge",
+      "text": "Build structures, exploring how they can be made stronger, stiffer and more stable.",
+      "source": "data/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / modified scope",
+        "notes": "Practical strengthening and stability are retained; self-weight and shape are more explicit. Stiffness is not separately named in the KS1 draft stage list.",
+        "refs": [
+          "contentdescriptor-strengthen-and-stabilise-their-designs-7d3e002b",
+          "contentdescriptor-how-shapes-and-their-arrangements-help-a-structure-stand-5fa39244"
+        ],
+        "readiness": "Keep the present stiffness and stability investigations.",
+        "authority": [
+          {
+            "label": "DfE current: KS1",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#key-stage-1"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS1",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/ks1"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/overview"
+          },
+          {
+            "label": "DfE consultation: subject summary",
+            "url": "https://assets.publishing.service.gov.uk/media/6b0aa0c31467fac8f01bd88e/Consultation_document_-_Education_for_all_-_a_national_curriculum_with_ambition_for_every_child_accessible.pdf#page=70"
+          },
+          {
+            "label": "Draft non-statutory guidance: Material, structures and systems",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/ks1/content-descriptor/how-shapes-and-their-arrangements-help-a-structure-stand-5fa39244"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-mechanisms-example-levers-sliders-wheels",
+      "subject": "design-and-technology",
+      "ks": "1",
+      "year": "",
+      "group": "Design and technology Key Stage 1 Technical knowledge",
+      "text": "Explore and use mechanisms [for example, levers, sliders, wheels and axles], in their products.",
+      "source": "data/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Less explicit",
+        "notes": "There is no separate KS1 draft descriptor requiring exploration and use of mechanisms in products. The shared systems strand and related making outcomes are not a direct replacement. Mechanical examples appear under KS2 control-systems guidance.",
+        "refs": [],
+        "readiness": "Retain mechanisms in KS1; seek clarification in consultation.",
+        "authority": [
+          {
+            "label": "DfE current: KS1",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#key-stage-1"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS1",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/ks1"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/overview"
+          },
+          {
+            "label": "DfE consultation: subject summary",
+            "url": "https://assets.publishing.service.gov.uk/media/6b0aa0c31467fac8f01bd88e/Consultation_document_-_Education_for_all_-_a_national_curriculum_with_ambition_for_every_child_accessible.pdf#page=70"
+          },
+          {
+            "label": "Draft non-statutory guidance: Material, structures and systems",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/ks2/content-descriptor/how-inputs-processes-and-outputs-work-together-so-that-6e3c9739"
+          },
+          {
+            "label": "DfE draft: KS2 control systems",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/ks2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-research-design-criteria-inform-design",
+      "subject": "design-and-technology",
+      "ks": "2",
+      "year": "",
+      "group": "Design and technology Key Stage 2 Design",
+      "text": "Use research and develop design criteria to inform the design of innovative, functional, appealing products that are fit for purpose, aimed at particular individuals or groups.",
+      "source": "data/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / expanded",
+        "notes": "Research, criteria and users continue with clearer constraints, problem framing, inclusivity and environmental consequences.",
+        "refs": [
+          "contentdescriptor-collect-and-organise-relevant-information-from-familiar-and-cf0d531f",
+          "contentdescriptor-explore-how-design-decisions-can-have-a-positive-and-bb48b18a",
+          "contentdescriptor-identify-criteria-describing-what-a-design-should-be-like-bc9faffd",
+          "contentdescriptor-investigate-interpret-and-frame-design-problems-and-67b6596d",
+          "contentdescriptor-use-ideation-strategies-to-explore-and-extend-possibilities-415bcb00",
+          "contentdescriptor-use-insights-about-different-users-in-making-fair-and-deff5166"
+        ],
+        "readiness": "Use real user research to set criteria and evaluate options.",
+        "authority": [
+          {
+            "label": "DfE current: KS2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS2",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/ks2"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/overview"
+          },
+          {
+            "label": "DfE consultation: subject summary",
+            "url": "https://assets.publishing.service.gov.uk/media/6b0aa0c31467fac8f01bd88e/Consultation_document_-_Education_for_all_-_a_national_curriculum_with_ambition_for_every_child_accessible.pdf#page=70"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-generate-model-communicate-ideas-discussion",
+      "subject": "design-and-technology",
+      "ks": "2",
+      "year": "",
+      "group": "Design and technology Key Stage 2 Design",
+      "text": "Generate, develop, model and communicate their ideas through discussion, annotated sketches, cross-sectional and exploded diagrams, prototypes, pattern pieces and computer-aided design.",
+      "source": "data/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / modified scope",
+        "notes": "Broad strand communication through physical/digital approaches and modelling remains. The KS2 stage list does not individually name annotated sketches, cross-sections, exploded diagrams, pattern pieces or CAD; templates/jigs are explicitly used for consistency.",
+        "refs": [
+          "contentdescriptor-refine-their-ideas-by-making-changes-in-response-to-simple-6038cd2c",
+          "contentdescriptor-suggest-adaptations-to-refine-their-early-ideas-a0a25008",
+          "contentdescriptor-use-ideation-strategies-to-explore-and-extend-possibilities-415bcb00",
+          "contentdescriptor-explain-how-well-their-own-ideas-and-prototypes-work-in-0e3ed9c3",
+          "contentdescriptor-use-feedback-testing-and-design-criteria-to-modify-ideas-e7b5ab41",
+          "contentdescriptor-apply-making-processes-for-functional-sustainable-and-d3ff3a1d"
+        ],
+        "readiness": "Retain those current communication methods, including CAD; check final wording.",
+        "authority": [
+          {
+            "label": "DfE current: KS2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS2",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/ks2"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/overview"
+          },
+          {
+            "label": "DfE consultation: subject summary",
+            "url": "https://assets.publishing.service.gov.uk/media/6b0aa0c31467fac8f01bd88e/Consultation_document_-_Education_for_all_-_a_national_curriculum_with_ambition_for_every_child_accessible.pdf#page=70"
+          },
+          {
+            "label": "Draft non-statutory guidance: Approaches to design decisions, problem framing and impact",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/ks2/content-descriptor/use-ideation-strategies-to-explore-and-extend-possibilities-415bcb00"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-select-wider-range-tools-equipment",
+      "subject": "design-and-technology",
+      "ks": "2",
+      "year": "",
+      "group": "Design and technology Key Stage 2 Make",
+      "text": "Select from and use a wider range of tools and equipment to perform practical tasks [for example, cutting, shaping, joining and finishing], accurately.",
+      "source": "data/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / expanded",
+        "notes": "Tool use and accurate practical making are retained, with consistency, performance and finishing given explicit attention.",
+        "refs": [
+          "contentdescriptor-apply-finishing-techniques-to-improve-appearance-and-6ed4e522",
+          "contentdescriptor-apply-making-processes-for-functional-sustainable-and-d3ff3a1d",
+          "contentdescriptor-select-and-use-appropriate-tools-and-equipment-for-working-c8d46fac",
+          "contentdescriptor-select-shape-and-finish-materials-for-the-desired-b198e80e"
+        ],
+        "readiness": "Audit age-appropriate equipment and practical accuracy progression.",
+        "authority": [
+          {
+            "label": "DfE current: KS2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS2",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/ks2"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/overview"
+          },
+          {
+            "label": "DfE consultation: subject summary",
+            "url": "https://assets.publishing.service.gov.uk/media/6b0aa0c31467fac8f01bd88e/Consultation_document_-_Education_for_all_-_a_national_curriculum_with_ambition_for_every_child_accessible.pdf#page=70"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-select-wider-range-materials-components",
+      "subject": "design-and-technology",
+      "ks": "2",
+      "year": "",
+      "group": "Design and technology Key Stage 2 Make",
+      "text": "Select from and use a wider range of materials and components, including construction materials, textiles and ingredients, according to their functional properties and aesthetic qualities.",
+      "source": "data/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / modified scope",
+        "notes": "Functional/aesthetic selection is retained and sustainability added; the current named range of constructions, textiles and ingredients is less explicit. Food is a distinct proposed programme.",
+        "refs": [
+          "contentdescriptor-apply-finishing-techniques-to-improve-appearance-and-6ed4e522",
+          "contentdescriptor-apply-making-processes-for-functional-sustainable-and-d3ff3a1d",
+          "contentdescriptor-select-shape-and-finish-materials-for-the-desired-b198e80e",
+          "contentdescriptor-how-material-combinations-and-modifications-influence-9ba1a429",
+          "contentdescriptor-how-materials-impact-the-natural-and-made-world-including-384306c8",
+          "contentdescriptor-how-the-properties-and-behaviour-of-materials-affect-how-ad3c1a1f"
+        ],
+        "readiness": "Preserve existing breadth and material choice.",
+        "authority": [
+          {
+            "label": "DfE current: KS2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS2",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/ks2"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/overview"
+          },
+          {
+            "label": "DfE consultation: subject summary",
+            "url": "https://assets.publishing.service.gov.uk/media/6b0aa0c31467fac8f01bd88e/Consultation_document_-_Education_for_all_-_a_national_curriculum_with_ambition_for_every_child_accessible.pdf#page=70"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-investigate-analyse-range-existing-products",
+      "subject": "design-and-technology",
+      "ks": "2",
+      "year": "",
+      "group": "Design and technology Key Stage 2 Evaluate",
+      "text": "Investigate and analyse a range of existing products.",
+      "source": "data/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / expanded",
+        "notes": "Product analysis is more explicitly connected to intended purpose, evidence and relevant user feedback.",
+        "refs": [
+          "contentdescriptor-collect-and-organise-relevant-information-from-familiar-and-cf0d531f",
+          "contentdescriptor-explore-how-design-decisions-can-have-a-positive-and-bb48b18a",
+          "contentdescriptor-use-ideation-strategies-to-explore-and-extend-possibilities-415bcb00",
+          "contentdescriptor-explain-how-well-existing-products-and-others-designs-work-6386c670"
+        ],
+        "readiness": "Continue investigating and comparing a range of products.",
+        "authority": [
+          {
+            "label": "DfE current: KS2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS2",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/ks2"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/overview"
+          },
+          {
+            "label": "DfE consultation: subject summary",
+            "url": "https://assets.publishing.service.gov.uk/media/6b0aa0c31467fac8f01bd88e/Consultation_document_-_Education_for_all_-_a_national_curriculum_with_ambition_for_every_child_accessible.pdf#page=70"
+          },
+          {
+            "label": "Draft non-statutory guidance: Evaluative and critiquing processes",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/ks2/content-descriptor/explain-how-well-existing-products-and-others-designs-work-6386c670"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-evaluate-ideas-products-own-design",
+      "subject": "design-and-technology",
+      "ks": "2",
+      "year": "",
+      "group": "Design and technology Key Stage 2 Evaluate",
+      "text": "Evaluate their ideas and products against their own design criteria and consider the views of others to improve their work.",
+      "source": "data/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / expanded",
+        "notes": "Criteria and views of others still underpin evaluation; iterations, purpose and inclusive judgements are made explicit.",
+        "refs": [
+          "contentdescriptor-refine-their-ideas-by-making-changes-in-response-to-simple-6038cd2c",
+          "contentdescriptor-suggest-adaptations-to-refine-their-early-ideas-a0a25008",
+          "contentdescriptor-explain-how-well-their-own-ideas-and-prototypes-work-in-0e3ed9c3",
+          "contentdescriptor-use-feedback-testing-and-design-criteria-to-modify-ideas-e7b5ab41",
+          "contentdescriptor-use-insights-about-different-users-in-making-fair-and-deff5166"
+        ],
+        "readiness": "Gather evidence of a change based on testing or feedback.",
+        "authority": [
+          {
+            "label": "DfE current: KS2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS2",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/ks2"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/overview"
+          },
+          {
+            "label": "DfE consultation: subject summary",
+            "url": "https://assets.publishing.service.gov.uk/media/6b0aa0c31467fac8f01bd88e/Consultation_document_-_Education_for_all_-_a_national_curriculum_with_ambition_for_every_child_accessible.pdf#page=70"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-key-events-individuals-design-technology",
+      "subject": "design-and-technology",
+      "ks": "2",
+      "year": "",
+      "group": "Design and technology Key Stage 2 Evaluate",
+      "text": "Understand how key events and individuals in design and technology have helped shape the world.",
+      "source": "data/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Less explicit",
+        "notes": "The current specific content on key events and individuals in D&T shaping the world is not repeated as a KS2 draft descriptor. Broader design contexts and product analysis alone do not ensure pupils learn historical developments.",
+        "refs": [],
+        "readiness": "Retain examples of designers, engineers, inventions and key events.",
+        "authority": [
+          {
+            "label": "DfE current: KS2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS2",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/ks2"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/overview"
+          },
+          {
+            "label": "DfE consultation: subject summary",
+            "url": "https://assets.publishing.service.gov.uk/media/6b0aa0c31467fac8f01bd88e/Consultation_document_-_Education_for_all_-_a_national_curriculum_with_ambition_for_every_child_accessible.pdf#page=70"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-apply-strengthen-stiffen-reinforce-complex",
+      "subject": "design-and-technology",
+      "ks": "2",
+      "year": "",
+      "group": "Design and technology Key Stage 2 Technical knowledge",
+      "text": "Apply their understanding of how to strengthen, stiffen and reinforce more complex structures.",
+      "source": "data/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / modified scope",
+        "notes": "Knowledge of structural form, strength, stability and resisting forces continues. The exact application to stiffening/reinforcing more complex structures is less explicitly stated in the stage list.",
+        "refs": [
+          "contentdescriptor-select-shape-and-finish-materials-for-the-desired-b198e80e",
+          "contentdescriptor-how-structural-forms-and-arrangements-affect-stability-e1384c45"
+        ],
+        "readiness": "Continue practical strengthening, stiffening and reinforcement.",
+        "authority": [
+          {
+            "label": "DfE current: KS2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS2",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/ks2"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/overview"
+          },
+          {
+            "label": "DfE consultation: subject summary",
+            "url": "https://assets.publishing.service.gov.uk/media/6b0aa0c31467fac8f01bd88e/Consultation_document_-_Education_for_all_-_a_national_curriculum_with_ambition_for_every_child_accessible.pdf#page=70"
+          },
+          {
+            "label": "Draft non-statutory guidance: Material, structures and systems",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/ks2/content-descriptor/how-structural-forms-and-arrangements-affect-stability-e1384c45"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-mechanical-systems-products-example-gears",
+      "subject": "design-and-technology",
+      "ks": "2",
+      "year": "",
+      "group": "Design and technology Key Stage 2 Technical knowledge",
+      "text": "Understand and use mechanical systems in their products [for example, gears, pulleys, cams, levers and linkages].",
+      "source": "data/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Modified scope",
+        "notes": "Mechanical systems are specifically illustrated in non-statutory guidance under the input–process–output control outcome. Understanding and using mechanical systems in products is currently an explicit statutory requirement independent of those examples.",
+        "refs": [
+          "contentdescriptor-how-inputs-processes-and-outputs-work-together-so-that-6e3c9739"
+        ],
+        "readiness": "Retain practical mechanism projects; distinguish guidance from requirements.",
+        "authority": [
+          {
+            "label": "DfE current: KS2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS2",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/ks2"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/overview"
+          },
+          {
+            "label": "DfE consultation: subject summary",
+            "url": "https://assets.publishing.service.gov.uk/media/6b0aa0c31467fac8f01bd88e/Consultation_document_-_Education_for_all_-_a_national_curriculum_with_ambition_for_every_child_accessible.pdf#page=70"
+          },
+          {
+            "label": "Draft non-statutory guidance: Material, structures and systems",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/ks2/content-descriptor/how-inputs-processes-and-outputs-work-together-so-that-6e3c9739"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-electrical-systems-products-example-series",
+      "subject": "design-and-technology",
+      "ks": "2",
+      "year": "",
+      "group": "Design and technology Key Stage 2 Technical knowledge",
+      "text": "Understand and use electrical systems in their products [for example, series circuits incorporating switches, bulbs, buzzers and motors].",
+      "source": "data/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Modified scope",
+        "notes": "Electrical circuits appear as non-statutory examples of control systems. Understanding and using electrical systems in products is now a distinct current duty, whereas the draft stage outcome does not explicitly require making electrical products.",
+        "refs": [
+          "contentdescriptor-how-inputs-processes-and-outputs-work-together-so-that-6e3c9739"
+        ],
+        "readiness": "Continue safe low-voltage circuit projects while current requirements apply.",
+        "authority": [
+          {
+            "label": "DfE current: KS2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS2",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/ks2"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/overview"
+          },
+          {
+            "label": "DfE consultation: subject summary",
+            "url": "https://assets.publishing.service.gov.uk/media/6b0aa0c31467fac8f01bd88e/Consultation_document_-_Education_for_all_-_a_national_curriculum_with_ambition_for_every_child_accessible.pdf#page=70"
+          },
+          {
+            "label": "Draft non-statutory guidance: Material, structures and systems",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/ks2/content-descriptor/how-inputs-processes-and-outputs-work-together-so-that-6e3c9739"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-apply-computing-program-monitor-control",
+      "subject": "design-and-technology",
+      "ks": "2",
+      "year": "",
+      "group": "Design and technology Key Stage 2 Technical knowledge",
+      "text": "Apply their understanding of computing to program, monitor and control their products.",
+      "source": "data/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Modified scope",
+        "notes": "Input–process–output and the strand's embedded systems/feedback wording relate to control. A specific KS2 D&T duty to apply computing to program, monitor and control products is not separately repeated; proposed computing outcomes are not automatically equivalent.",
+        "refs": [
+          "contentdescriptor-how-inputs-processes-and-outputs-work-together-so-that-6e3c9739"
+        ],
+        "readiness": "Keep programmable control projects alongside core computing; seek clarity in final text.",
+        "authority": [
+          {
+            "label": "DfE current: KS2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#key-stage-2"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS2",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/ks2"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/overview"
+          },
+          {
+            "label": "DfE consultation: subject summary",
+            "url": "https://assets.publishing.service.gov.uk/media/6b0aa0c31467fac8f01bd88e/Consultation_document_-_Education_for_all_-_a_national_curriculum_with_ambition_for_every_child_accessible.pdf#page=70"
+          },
+          {
+            "label": "Draft non-statutory guidance: Material, structures and systems",
+            "url": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/ks2/content-descriptor/how-inputs-processes-and-outputs-work-together-so-that-6e3c9739"
+          }
+        ]
+      }
+    }
+  ],
+  "practice": [],
+  "audit": {
+    "reviewedOn": "2026-12-26",
+    "draftRelease": "natcurric-2028/v0.1.0",
+    "draftRows": 38,
+    "childRows": 0,
+    "currentRows": 19,
+    "uniqueCurrentRequirements": 19,
+    "currentSource": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study",
+    "draftSources": [
+      "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/overview",
+      "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/ks1",
+      "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/ks2"
+    ],
+    "notes": "All 38 proposed KS1/KS2 stage descriptors and 19 existing design-and-make/technical-knowledge content bullets reviewed in both directions (food is separately reviewed). The four strands strengthen practical design iteration, inclusive decision-making, sustainability, material performance, jigs and finishing. KS1 use of mechanisms and KS2 study of influential people/events are no longer separate stage descriptors; KS2 mechanical/electrical systems are given as guidance examples beneath the proposed input–process–output control requirement. Explicit KS2 use of computing to program, monitor and control products, the named communication techniques, and specific stiffening/reinforcing wording are less individually visible. This is not equivalent to removing existing requirements; maintain them until final statutory text. Consultation proposes deeper projects, not a statutory project quota."
+  }
+}

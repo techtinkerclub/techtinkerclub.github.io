@@ -1,1 +1,1568 @@
-{"draft":[{"id":"contentdescriptor-know-that-food-and-drink-come-from-plants-fungi-or-animals-0b8e7803","subject":"food-and-nutrition","ks":"1","year":"","group":"Food and nutrition Key Stage 1 - Food origins","text":"know that food and drink come from plants, fungi or animals; that some plants and fungi are poisonous and cannot be eaten; and that food is grown, reared or caught, with some food being seasonal","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-know-that-food-must-be-changed-prepared-in-some-way-to-make-6fecad27","subject":"food-and-nutrition","ks":"1","year":"","group":"Food and nutrition Key Stage 1 - Food origins","text":"know that food must be changed (prepared) in some way to make it safe and ready to eat","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-dispose-of-food-waste-and-recycle-food-and-drink-packaging-a3f6f34b","subject":"food-and-nutrition","ks":"1","year":"","group":"Food and nutrition Key Stage 1 - Food preparation and cooking","text":"dispose of food waste and recycle food and drink packaging appropriately, with support","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-get-ready-to-cook-by-following-good-hygiene-practices-and-c2c68481","subject":"food-and-nutrition","ks":"1","year":"","group":"Food and nutrition Key Stage 1 - Food preparation and cooking","text":"get ready to cook by following good hygiene practices and, with help, prepare, taste and make food hygienically","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl","review":{"type":"More specific","notes":"The current KS1 food strand sets healthy diet and food origins expectations; the draft gives explicit hygiene and food safety progression.","refs":["contentdescriptor-basic-principles-healthy-varied-diet"]}},{"id":"contentdescriptor-identify-where-food-and-drinks-should-be-stored-so-they-are-7707ab31","subject":"food-and-nutrition","ks":"1","year":"","group":"Food and nutrition Key Stage 1 - Food preparation and cooking","text":"identify where food and drinks should be stored so they are safe to eat and at their best and understand that good food hygiene practices underpin all practical food activities","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl","review":{"type":"More specific","notes":"The current KS1 food strand sets healthy diet and food origins expectations; the draft gives explicit hygiene and food safety progression.","refs":["contentdescriptor-basic-principles-healthy-varied-diet"]}},{"id":"contentdescriptor-read-and-follow-simple-recipes-and-with-support-plan-and-8287c38b","subject":"food-and-nutrition","ks":"1","year":"","group":"Food and nutrition Key Stage 1 - Food preparation and cooking","text":"read and follow simple recipes and, with support, plan and make healthier, predominantly savoury dishes using basic equipment and food skills safely including:","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[{"id":"subcontentdescriptor-arranging-and-presenting-38b1739d","text":"arranging and presenting","status":"DraftStatutoryContent"},{"id":"subcontentdescriptor-cutting-snipping-and-cutting-out-b1e4afdf","text":"cutting, snipping and cutting out","status":"DraftStatutoryContent"},{"id":"subcontentdescriptor-mixing-mashing-pouring-spooning-and-spreading-79bb9904","text":"mixing, mashing, pouring, spooning and spreading","status":"DraftStatutoryContent"},{"id":"subcontentdescriptor-peeling-and-grating-f515b80e","text":"peeling and grating","status":"DraftStatutoryContent"},{"id":"subcontentdescriptor-shaping-layering-and-threading-dbae44ef","text":"shaping, layering and threading","status":"DraftStatutoryContent"},{"id":"subcontentdescriptor-weighing-and-measuring-4820e8ba","text":"weighing and measuring","status":"DraftStatutoryContent"}],"source":"data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-talk-about-what-they-like-about-the-dishes-they-have-made-06fb67ed","subject":"food-and-nutrition","ks":"1","year":"","group":"Food and nutrition Key Stage 1 - Food preparation and cooking","text":"talk about what they like about the dishes they have made and how they might improve them","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-taste-and-describe-food-and-drinks-using-simple-sensory-44eece2c","subject":"food-and-nutrition","ks":"1","year":"","group":"Food and nutrition Key Stage 1 - Food preparation and cooking","text":"taste and describe food and drinks using simple sensory words and talk about personal preferences","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-know-that-people-eat-different-food-and-drink-depending-on-2d8248d0","subject":"food-and-nutrition","ks":"1","year":"","group":"Food and nutrition Key Stage 1 - Selecting, eating and drinking","text":"know that people eat different food and drink depending on their preferences","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-know-that-people-need-a-variety-of-food-and-drink-to-live-670b6286","subject":"food-and-nutrition","ks":"1","year":"","group":"Food and nutrition Key Stage 1 - Selecting, eating and drinking","text":"know that people need a variety of food and drink to live","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-make-simple-food-and-drink-choices-that-help-us-grow-be-c90a2f31","subject":"food-and-nutrition","ks":"1","year":"","group":"Food and nutrition Key Stage 1 - Selecting, eating and drinking","text":"make simple food and drink choices that help us grow, be active and stay healthy","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-understand-that-some-people-have-allergies-and-cannot-eat-1250195f","subject":"food-and-nutrition","ks":"1","year":"","group":"Food and nutrition Key Stage 1 - Selecting, eating and drinking","text":"understand that some people have allergies and cannot eat certain foods","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-explore-the-stages-food-goes-through-as-it-is-produced-b9a95513","subject":"food-and-nutrition","ks":"2","year":"","group":"Food and nutrition Key Stage 2 - Food origins","text":"explore the stages food goes through as it is produced, processed, sold or distributed so it is edible and safe to eat","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-explore-when-and-where-ingredients-are-produced-in-the-uk-07f98aec","subject":"food-and-nutrition","ks":"2","year":"","group":"Food and nutrition Key Stage 2 - Food origins","text":"explore when and where ingredients are produced in the UK and globally and how climate, weather, seasons and other conditions affect this","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl","review":{"type":"More specific","notes":"Current KS2 includes seasonality and ingredient production; the draft specifies UK/global production and climatic factors.","refs":["contentdescriptor-seasonality-variety-ingredients-grown-reared"]}},{"id":"contentdescriptor-use-food-labels-to-make-informed-choices-about-where-food-8e6cb81d","subject":"food-and-nutrition","ks":"2","year":"","group":"Food and nutrition Key Stage 2 - Food origins","text":"use food labels to make informed choices about where food comes from","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-distinguish-between-edible-and-inedible-food-waste-to-c1076ac1","subject":"food-and-nutrition","ks":"2","year":"","group":"Food and nutrition Key Stage 2 - Food preparation and cooking","text":"distinguish between edible and inedible food waste to minimise the amount of food waste produced and independently use food waste bins","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-evaluate-dishes-suggesting-ways-they-could-be-modified-or-e1eb03bb","subject":"food-and-nutrition","ks":"2","year":"","group":"Food and nutrition Key Stage 2 - Food preparation and cooking","text":"evaluate dishes suggesting ways they could be modified or improved","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-explain-and-demonstrate-how-to-store-prepare-cook-and-taste-099156e3","subject":"food-and-nutrition","ks":"2","year":"","group":"Food and nutrition Key Stage 2 - Food preparation and cooking","text":"explain and demonstrate how to store, prepare, cook and taste food hygienically to minimise the risk of contamination, food poisoning or an allergic reaction","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-explore-and-taste-a-range-of-food-and-drinks-expressing-4ef5ed57","subject":"food-and-nutrition","ks":"2","year":"","group":"Food and nutrition Key Stage 2 - Food preparation and cooking","text":"explore and taste a range of food and drinks, expressing opinions and preferences using increasingly descriptive sensory vocabulary","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-know-that-food-can-spoil-and-decay-due-to-the-action-of-7d7220c2","subject":"food-and-nutrition","ks":"2","year":"","group":"Food and nutrition Key Stage 2 - Food preparation and cooking","text":"know that food can spoil and decay due to the action of microorganisms, insects and other pests and can become unsafe to eat","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-plan-prepare-and-cook-with-guidance-affordable-healthier-009c1c8c","subject":"food-and-nutrition","ks":"2","year":"","group":"Food and nutrition Key Stage 2 - Food preparation and cooking","text":"plan, prepare and cook, with guidance, affordable, healthier and predominantly savoury dishes, progressing to recipes using heat","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-understand-how-food-packaging-could-be-reduced-and-choose-c73559ed","subject":"food-and-nutrition","ks":"2","year":"","group":"Food and nutrition Key Stage 2 - Food preparation and cooking","text":"understand how food packaging could be reduced and choose the appropriate way to recycle food packaging independently","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-understand-the-use-of-storage-instructions-and-use-by-and-c4c2b729","subject":"food-and-nutrition","ks":"2","year":"","group":"Food and nutrition Key Stage 2 - Food preparation and cooking","text":"understand the use of storage instructions and use-by and best-before dates on food and drink labels","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-use-a-range-of-equipment-and-food-skills-safely-with-49b1cc37","subject":"food-and-nutrition","ks":"2","year":"","group":"Food and nutrition Key Stage 2 - Food preparation and cooking","text":"use a range of equipment and food skills safely, with increasing accuracy and confidence, including:","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[{"id":"subcontentdescriptor-cutting-snipping-and-cutting-out-4594b229","text":"cutting, snipping and cutting out","status":"DraftStatutoryContent"},{"id":"subcontentdescriptor-dividing-and-presenting-d2d35d8e","text":"dividing and presenting","status":"DraftStatutoryContent"},{"id":"subcontentdescriptor-mixing-and-combining-ingredients-and-kneading-e3a7ed61","text":"mixing and combining ingredients, and kneading","status":"DraftStatutoryContent"},{"id":"subcontentdescriptor-opening-food-packaging-and-draining-b991298b","text":"opening food packaging and draining","status":"DraftStatutoryContent"},{"id":"subcontentdescriptor-peeling-grating-and-cracking-an-egg-d691572b","text":"peeling, grating and cracking an egg","status":"DraftStatutoryContent"},{"id":"subcontentdescriptor-rubbing-in-and-rolling-out-b9ba9ac8","text":"rubbing-in and rolling-out","status":"DraftStatutoryContent"},{"id":"subcontentdescriptor-spreading-shaping-threading-and-brushing-02e8fe3c","text":"spreading, shaping, threading and brushing","status":"DraftStatutoryContent"},{"id":"subcontentdescriptor-using-the-hob-oven-air-fryer-and-toaster-with-support-965c9239","text":"using the hob, oven/air fryer, and toaster (with support)","status":"DraftStatutoryContent"},{"id":"subcontentdescriptor-weighing-and-measuring-63ba89f0","text":"weighing and measuring","status":"DraftStatutoryContent"}],"source":"data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-explore-different-needs-and-eating-habits-and-how-these-9a074925","subject":"food-and-nutrition","ks":"2","year":"","group":"Food and nutrition Key Stage 2 - Selecting, eating and drinking","text":"explore different needs and eating habits, and how these influence what we eat","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-know-that-healthy-eating-and-drinking-and-active-lifestyles-3e9e34a5","subject":"food-and-nutrition","ks":"2","year":"","group":"Food and nutrition Key Stage 2 - Selecting, eating and drinking","text":"know that healthy eating and drinking, and active lifestyles can support overall well-being and help reduce the risk of health problems","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-know-that-some-people-are-allergic-to-or-intolerant-to-some-2afc7a60","subject":"food-and-nutrition","ks":"2","year":"","group":"Food and nutrition Key Stage 2 - Selecting, eating and drinking","text":"know that some people are allergic to or intolerant to some food and drink and give examples, and develop an understanding of food allergies beyond eating, including the wider environmental risks they may pose to some people","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-understand-that-a-healthy-varied-diet-provides-the-energy-92c2687e","subject":"food-and-nutrition","ks":"2","year":"","group":"Food and nutrition Key Stage 2 - Selecting, eating and drinking","text":"understand that a healthy, varied diet provides the energy, nutrients and fibre the body needs, that people require different amounts, and how energy balance is achieved","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl","review":null},{"id":"contentdescriptor-use-and-apply-current-uk-healthy-eating-and-drinking-22ecf278","subject":"food-and-nutrition","ks":"2","year":"","group":"Food and nutrition Key Stage 2 - Selecting, eating and drinking","text":"use and apply current UK healthy eating and drinking guidelines and food labels to make food and drink choices","status":"DraftStatutoryContent","tier":"ContentForAllPupils","kids":[],"source":"data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl","review":null}],"old":[{"id":"contentdescriptor-basic-principles-healthy-varied-diet","subject":"food-and-nutrition","ks":"1","year":"","group":"Food and nutrition Key Stage 1 Food and nutrition","text":"Use the basic principles of a healthy and varied diet to prepare dishes.","source":"data/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl"},{"id":"contentdescriptor-understand-where-food-comes-from","subject":"food-and-nutrition","ks":"1","year":"","group":"Food and nutrition Key Stage 1 Food and nutrition","text":"Understand where food comes from.","source":"data/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl"},{"id":"contentdescriptor-apply-principles-healthy-varied-diet","subject":"food-and-nutrition","ks":"2","year":"","group":"Food and nutrition Key Stage 2 Food and nutrition","text":"Understand and apply the principles of a healthy and varied diet.","source":"data/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl"},{"id":"contentdescriptor-prepare-cook-variety-savoury-dishes","subject":"food-and-nutrition","ks":"2","year":"","group":"Food and nutrition Key Stage 2 Food and nutrition","text":"Prepare and cook a variety of predominantly savoury dishes using a range of cooking techniques.","source":"data/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl"},{"id":"contentdescriptor-seasonality-variety-ingredients-grown-reared","subject":"food-and-nutrition","ks":"2","year":"","group":"Food and nutrition Key Stage 2 Food and nutrition","text":"Understand seasonality, and know where and how a variety of ingredients are grown, reared, caught and processed.","source":"data/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl"}],"practice":[]}
+{
+  "draft": [
+    {
+      "id": "contentdescriptor-know-that-food-and-drink-come-from-plants-fungi-or-animals-0b8e7803",
+      "subject": "food-and-nutrition",
+      "ks": "1",
+      "year": "",
+      "group": "Food and nutrition Key Stage 1 - Food origins",
+      "text": "know that food and drink come from plants, fungi or animals; that some plants and fungi are poisonous and cannot be eaten; and that food is grown, reared or caught, with some food being seasonal",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / expanded",
+        "notes": "Food origins remain; plants/fungi/animals, poisonous examples, production routes and simple seasonality are now explicit at KS1, with seasonality currently named at KS2.",
+        "refs": [
+          "contentdescriptor-understand-where-food-comes-from",
+          "contentdescriptor-seasonality-variety-ingredients-grown-reared"
+        ],
+        "readiness": "Use familiar foods and their origins; teach that unknown plants and fungi must not be eaten.",
+        "authority": [
+          {
+            "label": "DfE current: cooking and nutrition",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#cooking-and-nutrition"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS1",
+            "url": "https://nationalcurriculum.uk/subjects/food-and-nutrition/by-keystage/ks1"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/food-and-nutrition/by-keystage/overview"
+          },
+          {
+            "label": "DfE consultation: subject summary",
+            "url": "https://assets.publishing.service.gov.uk/media/6b0aa0c31467fac8f01bd88e/Consultation_document_-_Education_for_all_-_a_national_curriculum_with_ambition_for_every_child_accessible.pdf#page=89"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-know-that-food-must-be-changed-prepared-in-some-way-to-make-6fecad27",
+      "subject": "food-and-nutrition",
+      "ks": "1",
+      "year": "",
+      "group": "Food and nutrition Key Stage 1 - Food origins",
+      "text": "know that food must be changed (prepared) in some way to make it safe and ready to eat",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "More specific",
+        "notes": "General origins and food preparation grow into explicit understanding that food may need processing or preparation for safety and readiness to eat.",
+        "refs": [
+          "contentdescriptor-basic-principles-healthy-varied-diet",
+          "contentdescriptor-understand-where-food-comes-from"
+        ],
+        "readiness": "Compare suitable examples of washed, peeled, prepared or cooked food.",
+        "authority": [
+          {
+            "label": "DfE current: cooking and nutrition",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#cooking-and-nutrition"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS1",
+            "url": "https://nationalcurriculum.uk/subjects/food-and-nutrition/by-keystage/ks1"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/food-and-nutrition/by-keystage/overview"
+          },
+          {
+            "label": "DfE consultation: subject summary",
+            "url": "https://assets.publishing.service.gov.uk/media/6b0aa0c31467fac8f01bd88e/Consultation_document_-_Education_for_all_-_a_national_curriculum_with_ambition_for_every_child_accessible.pdf#page=89"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-dispose-of-food-waste-and-recycle-food-and-drink-packaging-a3f6f34b",
+      "subject": "food-and-nutrition",
+      "ks": "1",
+      "year": "",
+      "group": "Food and nutrition Key Stage 1 - Food preparation and cooking",
+      "text": "dispose of food waste and recycle food and drink packaging appropriately, with support",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "New explicit requirement",
+        "notes": "Responsible disposal of waste and recycling packaging is newly explicit within the KS1 cooking content.",
+        "refs": [
+          "contentdescriptor-basic-principles-healthy-varied-diet"
+        ],
+        "readiness": "Plan supervised collection, separation and recycling of waste during cooking.",
+        "authority": [
+          {
+            "label": "DfE current: cooking and nutrition",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#cooking-and-nutrition"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS1",
+            "url": "https://nationalcurriculum.uk/subjects/food-and-nutrition/by-keystage/ks1"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/food-and-nutrition/by-keystage/overview"
+          },
+          {
+            "label": "DfE consultation: subject summary",
+            "url": "https://assets.publishing.service.gov.uk/media/6b0aa0c31467fac8f01bd88e/Consultation_document_-_Education_for_all_-_a_national_curriculum_with_ambition_for_every_child_accessible.pdf#page=89"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-get-ready-to-cook-by-following-good-hygiene-practices-and-c2c68481",
+      "subject": "food-and-nutrition",
+      "ks": "1",
+      "year": "",
+      "group": "Food and nutrition Key Stage 1 - Food preparation and cooking",
+      "text": "get ready to cook by following good hygiene practices and, with help, prepare, taste and make food hygienically",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "More specific",
+        "notes": "Preparing healthy dishes is established; personal hygiene, safe preparation and hygienic tasting with support now have explicit progression.",
+        "refs": [
+          "contentdescriptor-basic-principles-healthy-varied-diet"
+        ],
+        "readiness": "Model hygiene before practical food work and use age-appropriate equipment.",
+        "authority": [
+          {
+            "label": "DfE current: cooking and nutrition",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#cooking-and-nutrition"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS1",
+            "url": "https://nationalcurriculum.uk/subjects/food-and-nutrition/by-keystage/ks1"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/food-and-nutrition/by-keystage/overview"
+          },
+          {
+            "label": "DfE consultation: subject summary",
+            "url": "https://assets.publishing.service.gov.uk/media/6b0aa0c31467fac8f01bd88e/Consultation_document_-_Education_for_all_-_a_national_curriculum_with_ambition_for_every_child_accessible.pdf#page=89"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-identify-where-food-and-drinks-should-be-stored-so-they-are-7707ab31",
+      "subject": "food-and-nutrition",
+      "ks": "1",
+      "year": "",
+      "group": "Food and nutrition Key Stage 1 - Food preparation and cooking",
+      "text": "identify where food and drinks should be stored so they are safe to eat and at their best and understand that good food hygiene practices underpin all practical food activities",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "More specific",
+        "notes": "The current broad preparation duty is extended with explicit safe storage knowledge and the hygiene foundations of all practical food work.",
+        "refs": [
+          "contentdescriptor-basic-principles-healthy-varied-diet"
+        ],
+        "readiness": "Check pupils can choose appropriate storage and explain basic hygiene routines.",
+        "authority": [
+          {
+            "label": "DfE current: cooking and nutrition",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#cooking-and-nutrition"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS1",
+            "url": "https://nationalcurriculum.uk/subjects/food-and-nutrition/by-keystage/ks1"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/food-and-nutrition/by-keystage/overview"
+          },
+          {
+            "label": "DfE consultation: subject summary",
+            "url": "https://assets.publishing.service.gov.uk/media/6b0aa0c31467fac8f01bd88e/Consultation_document_-_Education_for_all_-_a_national_curriculum_with_ambition_for_every_child_accessible.pdf#page=89"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-read-and-follow-simple-recipes-and-with-support-plan-and-8287c38b",
+      "subject": "food-and-nutrition",
+      "ks": "1",
+      "year": "",
+      "group": "Food and nutrition Key Stage 1 - Food preparation and cooking",
+      "text": "read and follow simple recipes and, with support, plan and make healthier, predominantly savoury dishes using basic equipment and food skills safely including:",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [
+        {
+          "id": "subcontentdescriptor-arranging-and-presenting-38b1739d",
+          "text": "arranging and presenting",
+          "status": "DraftStatutoryContent"
+        },
+        {
+          "id": "subcontentdescriptor-cutting-snipping-and-cutting-out-b1e4afdf",
+          "text": "cutting, snipping and cutting out",
+          "status": "DraftStatutoryContent"
+        },
+        {
+          "id": "subcontentdescriptor-mixing-mashing-pouring-spooning-and-spreading-79bb9904",
+          "text": "mixing, mashing, pouring, spooning and spreading",
+          "status": "DraftStatutoryContent"
+        },
+        {
+          "id": "subcontentdescriptor-peeling-and-grating-f515b80e",
+          "text": "peeling and grating",
+          "status": "DraftStatutoryContent"
+        },
+        {
+          "id": "subcontentdescriptor-shaping-layering-and-threading-dbae44ef",
+          "text": "shaping, layering and threading",
+          "status": "DraftStatutoryContent"
+        },
+        {
+          "id": "subcontentdescriptor-weighing-and-measuring-4820e8ba",
+          "text": "weighing and measuring",
+          "status": "DraftStatutoryContent"
+        }
+      ],
+      "source": "data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / expanded",
+        "notes": "Preparation of healthy dishes becomes explicit recipe reading, supported planning and mostly savoury cooking. Six named child outcomes cover presenting, cutting, mixing/spreading, peeling/grating, shaping/layering/threading and measuring; these are draft content, not examples.",
+        "refs": [
+          "contentdescriptor-basic-principles-healthy-varied-diet"
+        ],
+        "readiness": "Map existing activities against all six skill groups; ensure adult support and safe tools.",
+        "authority": [
+          {
+            "label": "DfE current: cooking and nutrition",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#cooking-and-nutrition"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS1",
+            "url": "https://nationalcurriculum.uk/subjects/food-and-nutrition/by-keystage/ks1"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/food-and-nutrition/by-keystage/overview"
+          },
+          {
+            "label": "DfE consultation: subject summary",
+            "url": "https://assets.publishing.service.gov.uk/media/6b0aa0c31467fac8f01bd88e/Consultation_document_-_Education_for_all_-_a_national_curriculum_with_ambition_for_every_child_accessible.pdf#page=89"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-talk-about-what-they-like-about-the-dishes-they-have-made-06fb67ed",
+      "subject": "food-and-nutrition",
+      "ks": "1",
+      "year": "",
+      "group": "Food and nutrition Key Stage 1 - Food preparation and cooking",
+      "text": "talk about what they like about the dishes they have made and how they might improve them",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "More specific",
+        "notes": "Food preparation now explicitly includes discussing the finished dish and proposing improvements.",
+        "refs": [
+          "contentdescriptor-basic-principles-healthy-varied-diet"
+        ],
+        "readiness": "Allow a brief sensory and practical evaluation after making.",
+        "authority": [
+          {
+            "label": "DfE current: cooking and nutrition",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#cooking-and-nutrition"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS1",
+            "url": "https://nationalcurriculum.uk/subjects/food-and-nutrition/by-keystage/ks1"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/food-and-nutrition/by-keystage/overview"
+          },
+          {
+            "label": "DfE consultation: subject summary",
+            "url": "https://assets.publishing.service.gov.uk/media/6b0aa0c31467fac8f01bd88e/Consultation_document_-_Education_for_all_-_a_national_curriculum_with_ambition_for_every_child_accessible.pdf#page=89"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-taste-and-describe-food-and-drinks-using-simple-sensory-44eece2c",
+      "subject": "food-and-nutrition",
+      "ks": "1",
+      "year": "",
+      "group": "Food and nutrition Key Stage 1 - Food preparation and cooking",
+      "text": "taste and describe food and drinks using simple sensory words and talk about personal preferences",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "More specific",
+        "notes": "Current healthy-dish preparation is expanded by sensory description and explaining preferences.",
+        "refs": [
+          "contentdescriptor-basic-principles-healthy-varied-diet"
+        ],
+        "readiness": "Offer voluntary, allergy-safe tasting with words for texture, flavour and appearance.",
+        "authority": [
+          {
+            "label": "DfE current: cooking and nutrition",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#cooking-and-nutrition"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS1",
+            "url": "https://nationalcurriculum.uk/subjects/food-and-nutrition/by-keystage/ks1"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/food-and-nutrition/by-keystage/overview"
+          },
+          {
+            "label": "DfE consultation: subject summary",
+            "url": "https://assets.publishing.service.gov.uk/media/6b0aa0c31467fac8f01bd88e/Consultation_document_-_Education_for_all_-_a_national_curriculum_with_ambition_for_every_child_accessible.pdf#page=89"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-know-that-people-eat-different-food-and-drink-depending-on-2d8248d0",
+      "subject": "food-and-nutrition",
+      "ks": "1",
+      "year": "",
+      "group": "Food and nutrition Key Stage 1 - Selecting, eating and drinking",
+      "text": "know that people eat different food and drink depending on their preferences",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "New explicit requirement",
+        "notes": "Healthy choices remain; personal food and drink preferences and differences are now explicitly recognised.",
+        "refs": [
+          "contentdescriptor-basic-principles-healthy-varied-diet"
+        ],
+        "readiness": "Use non-judgemental examples of different preferences and diets.",
+        "authority": [
+          {
+            "label": "DfE current: cooking and nutrition",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#cooking-and-nutrition"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS1",
+            "url": "https://nationalcurriculum.uk/subjects/food-and-nutrition/by-keystage/ks1"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/food-and-nutrition/by-keystage/overview"
+          },
+          {
+            "label": "DfE consultation: subject summary",
+            "url": "https://assets.publishing.service.gov.uk/media/6b0aa0c31467fac8f01bd88e/Consultation_document_-_Education_for_all_-_a_national_curriculum_with_ambition_for_every_child_accessible.pdf#page=89"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-know-that-people-need-a-variety-of-food-and-drink-to-live-670b6286",
+      "subject": "food-and-nutrition",
+      "ks": "1",
+      "year": "",
+      "group": "Food and nutrition Key Stage 1 - Selecting, eating and drinking",
+      "text": "know that people need a variety of food and drink to live",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / clarified",
+        "notes": "The healthy, varied diet principle is retained in basic terms, specifically including drinking and the need for variety to live.",
+        "refs": [
+          "contentdescriptor-basic-principles-healthy-varied-diet"
+        ],
+        "readiness": "Use varied food and drink examples and simple explanations of their role.",
+        "authority": [
+          {
+            "label": "DfE current: cooking and nutrition",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#cooking-and-nutrition"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS1",
+            "url": "https://nationalcurriculum.uk/subjects/food-and-nutrition/by-keystage/ks1"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/food-and-nutrition/by-keystage/overview"
+          },
+          {
+            "label": "DfE consultation: subject summary",
+            "url": "https://assets.publishing.service.gov.uk/media/6b0aa0c31467fac8f01bd88e/Consultation_document_-_Education_for_all_-_a_national_curriculum_with_ambition_for_every_child_accessible.pdf#page=89"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-make-simple-food-and-drink-choices-that-help-us-grow-be-c90a2f31",
+      "subject": "food-and-nutrition",
+      "ks": "1",
+      "year": "",
+      "group": "Food and nutrition Key Stage 1 - Selecting, eating and drinking",
+      "text": "make simple food and drink choices that help us grow, be active and stay healthy",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / expanded",
+        "notes": "The healthy diet principle becomes explicit age-appropriate decision-making for growth, activity and health.",
+        "refs": [
+          "contentdescriptor-basic-principles-healthy-varied-diet"
+        ],
+        "readiness": "Prompt realistic food and drink choices without labelling children or their diets.",
+        "authority": [
+          {
+            "label": "DfE current: cooking and nutrition",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#cooking-and-nutrition"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS1",
+            "url": "https://nationalcurriculum.uk/subjects/food-and-nutrition/by-keystage/ks1"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/food-and-nutrition/by-keystage/overview"
+          },
+          {
+            "label": "DfE consultation: subject summary",
+            "url": "https://assets.publishing.service.gov.uk/media/6b0aa0c31467fac8f01bd88e/Consultation_document_-_Education_for_all_-_a_national_curriculum_with_ambition_for_every_child_accessible.pdf#page=89"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-understand-that-some-people-have-allergies-and-cannot-eat-1250195f",
+      "subject": "food-and-nutrition",
+      "ks": "1",
+      "year": "",
+      "group": "Food and nutrition Key Stage 1 - Selecting, eating and drinking",
+      "text": "understand that some people have allergies and cannot eat certain foods",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "New explicit requirement",
+        "notes": "The current broad diet and preparation content has no separate KS1 allergy outcome; the draft expressly recognises that particular foods are unsafe for some people.",
+        "refs": [
+          "contentdescriptor-basic-principles-healthy-varied-diet"
+        ],
+        "readiness": "Use fictional examples, follow school allergy procedures and avoid asking children to disclose health information.",
+        "authority": [
+          {
+            "label": "DfE current: cooking and nutrition",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#cooking-and-nutrition"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS1",
+            "url": "https://nationalcurriculum.uk/subjects/food-and-nutrition/by-keystage/ks1"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/food-and-nutrition/by-keystage/overview"
+          },
+          {
+            "label": "DfE consultation: subject summary",
+            "url": "https://assets.publishing.service.gov.uk/media/6b0aa0c31467fac8f01bd88e/Consultation_document_-_Education_for_all_-_a_national_curriculum_with_ambition_for_every_child_accessible.pdf#page=89"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-explore-the-stages-food-goes-through-as-it-is-produced-b9a95513",
+      "subject": "food-and-nutrition",
+      "ks": "2",
+      "year": "",
+      "group": "Food and nutrition Key Stage 2 - Food origins",
+      "text": "explore the stages food goes through as it is produced, processed, sold or distributed so it is edible and safe to eat",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / expanded",
+        "notes": "Existing ingredient origins and processing extend to stages of production, distribution and sale, with safety and edibility clearly connected.",
+        "refs": [
+          "contentdescriptor-seasonality-variety-ingredients-grown-reared"
+        ],
+        "readiness": "Trace an ingredient from source to preparation and sale.",
+        "authority": [
+          {
+            "label": "DfE current: cooking and nutrition",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#cooking-and-nutrition"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS2",
+            "url": "https://nationalcurriculum.uk/subjects/food-and-nutrition/by-keystage/ks2"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/food-and-nutrition/by-keystage/overview"
+          },
+          {
+            "label": "DfE consultation: subject summary",
+            "url": "https://assets.publishing.service.gov.uk/media/6b0aa0c31467fac8f01bd88e/Consultation_document_-_Education_for_all_-_a_national_curriculum_with_ambition_for_every_child_accessible.pdf#page=89"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-explore-when-and-where-ingredients-are-produced-in-the-uk-07f98aec",
+      "subject": "food-and-nutrition",
+      "ks": "2",
+      "year": "",
+      "group": "Food and nutrition Key Stage 2 - Food origins",
+      "text": "explore when and where ingredients are produced in the UK and globally and how climate, weather, seasons and other conditions affect this",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / expanded",
+        "notes": "Seasonality and ingredient origins remain, expanded to UK/global production and effects of weather, climate and other conditions.",
+        "refs": [
+          "contentdescriptor-seasonality-variety-ingredients-grown-reared"
+        ],
+        "readiness": "Compare seasonal ingredients grown locally and overseas, using evidence.",
+        "authority": [
+          {
+            "label": "DfE current: cooking and nutrition",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#cooking-and-nutrition"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS2",
+            "url": "https://nationalcurriculum.uk/subjects/food-and-nutrition/by-keystage/ks2"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/food-and-nutrition/by-keystage/overview"
+          },
+          {
+            "label": "DfE consultation: subject summary",
+            "url": "https://assets.publishing.service.gov.uk/media/6b0aa0c31467fac8f01bd88e/Consultation_document_-_Education_for_all_-_a_national_curriculum_with_ambition_for_every_child_accessible.pdf#page=89"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-use-food-labels-to-make-informed-choices-about-where-food-8e6cb81d",
+      "subject": "food-and-nutrition",
+      "ks": "2",
+      "year": "",
+      "group": "Food and nutrition Key Stage 2 - Food origins",
+      "text": "use food labels to make informed choices about where food comes from",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "More specific",
+        "notes": "Existing origins knowledge now explicitly informs decisions from food-label provenance.",
+        "refs": [
+          "contentdescriptor-seasonality-variety-ingredients-grown-reared"
+        ],
+        "readiness": "Use sample packaging to find where ingredients come from; distinguish origin from packaging place.",
+        "authority": [
+          {
+            "label": "DfE current: cooking and nutrition",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#cooking-and-nutrition"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS2",
+            "url": "https://nationalcurriculum.uk/subjects/food-and-nutrition/by-keystage/ks2"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/food-and-nutrition/by-keystage/overview"
+          },
+          {
+            "label": "DfE consultation: subject summary",
+            "url": "https://assets.publishing.service.gov.uk/media/6b0aa0c31467fac8f01bd88e/Consultation_document_-_Education_for_all_-_a_national_curriculum_with_ambition_for_every_child_accessible.pdf#page=89"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-distinguish-between-edible-and-inedible-food-waste-to-c1076ac1",
+      "subject": "food-and-nutrition",
+      "ks": "2",
+      "year": "",
+      "group": "Food and nutrition Key Stage 2 - Food preparation and cooking",
+      "text": "distinguish between edible and inedible food waste to minimise the amount of food waste produced and independently use food waste bins",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "New explicit requirement",
+        "notes": "The current practical cooking duty does not separately name avoidable/inedible food waste or independent bin use; the proposal adds both.",
+        "refs": [
+          "contentdescriptor-prepare-cook-variety-savoury-dishes"
+        ],
+        "readiness": "Build portion planning and correct waste separation into cooking lessons.",
+        "authority": [
+          {
+            "label": "DfE current: cooking and nutrition",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#cooking-and-nutrition"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS2",
+            "url": "https://nationalcurriculum.uk/subjects/food-and-nutrition/by-keystage/ks2"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/food-and-nutrition/by-keystage/overview"
+          },
+          {
+            "label": "DfE consultation: subject summary",
+            "url": "https://assets.publishing.service.gov.uk/media/6b0aa0c31467fac8f01bd88e/Consultation_document_-_Education_for_all_-_a_national_curriculum_with_ambition_for_every_child_accessible.pdf#page=89"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-evaluate-dishes-suggesting-ways-they-could-be-modified-or-e1eb03bb",
+      "subject": "food-and-nutrition",
+      "ks": "2",
+      "year": "",
+      "group": "Food and nutrition Key Stage 2 - Food preparation and cooking",
+      "text": "evaluate dishes suggesting ways they could be modified or improved",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "More specific",
+        "notes": "Current savoury-dish preparation develops into explicit evaluation and modification of dishes.",
+        "refs": [
+          "contentdescriptor-apply-principles-healthy-varied-diet",
+          "contentdescriptor-prepare-cook-variety-savoury-dishes"
+        ],
+        "readiness": "Have pupils suggest a reasoned recipe improvement against taste, function or nutrition.",
+        "authority": [
+          {
+            "label": "DfE current: cooking and nutrition",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#cooking-and-nutrition"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS2",
+            "url": "https://nationalcurriculum.uk/subjects/food-and-nutrition/by-keystage/ks2"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/food-and-nutrition/by-keystage/overview"
+          },
+          {
+            "label": "DfE consultation: subject summary",
+            "url": "https://assets.publishing.service.gov.uk/media/6b0aa0c31467fac8f01bd88e/Consultation_document_-_Education_for_all_-_a_national_curriculum_with_ambition_for_every_child_accessible.pdf#page=89"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-explain-and-demonstrate-how-to-store-prepare-cook-and-taste-099156e3",
+      "subject": "food-and-nutrition",
+      "ks": "2",
+      "year": "",
+      "group": "Food and nutrition Key Stage 2 - Food preparation and cooking",
+      "text": "explain and demonstrate how to store, prepare, cook and taste food hygienically to minimise the risk of contamination, food poisoning or an allergic reaction",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "More specific",
+        "notes": "Cooking knowledge now explicitly includes storage, preparation, cooking and tasting with hygiene controls for contamination, illness and allergy risk.",
+        "refs": [
+          "contentdescriptor-prepare-cook-variety-savoury-dishes"
+        ],
+        "readiness": "Check facilities, adult supervision and practical hygiene routines across the whole task.",
+        "authority": [
+          {
+            "label": "DfE current: cooking and nutrition",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#cooking-and-nutrition"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS2",
+            "url": "https://nationalcurriculum.uk/subjects/food-and-nutrition/by-keystage/ks2"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/food-and-nutrition/by-keystage/overview"
+          },
+          {
+            "label": "DfE consultation: subject summary",
+            "url": "https://assets.publishing.service.gov.uk/media/6b0aa0c31467fac8f01bd88e/Consultation_document_-_Education_for_all_-_a_national_curriculum_with_ambition_for_every_child_accessible.pdf#page=89"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-explore-and-taste-a-range-of-food-and-drinks-expressing-4ef5ed57",
+      "subject": "food-and-nutrition",
+      "ks": "2",
+      "year": "",
+      "group": "Food and nutrition Key Stage 2 - Food preparation and cooking",
+      "text": "explore and taste a range of food and drinks, expressing opinions and preferences using increasingly descriptive sensory vocabulary",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "More specific",
+        "notes": "Practical cooking expands sensory vocabulary and expressing preferences about a range of foods and drinks.",
+        "refs": [
+          "contentdescriptor-prepare-cook-variety-savoury-dishes"
+        ],
+        "readiness": "Offer opt-in sensory comparisons with a descriptive vocabulary and suitable alternatives.",
+        "authority": [
+          {
+            "label": "DfE current: cooking and nutrition",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#cooking-and-nutrition"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS2",
+            "url": "https://nationalcurriculum.uk/subjects/food-and-nutrition/by-keystage/ks2"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/food-and-nutrition/by-keystage/overview"
+          },
+          {
+            "label": "DfE consultation: subject summary",
+            "url": "https://assets.publishing.service.gov.uk/media/6b0aa0c31467fac8f01bd88e/Consultation_document_-_Education_for_all_-_a_national_curriculum_with_ambition_for_every_child_accessible.pdf#page=89"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-know-that-food-can-spoil-and-decay-due-to-the-action-of-7d7220c2",
+      "subject": "food-and-nutrition",
+      "ks": "2",
+      "year": "",
+      "group": "Food and nutrition Key Stage 2 - Food preparation and cooking",
+      "text": "know that food can spoil and decay due to the action of microorganisms, insects and other pests and can become unsafe to eat",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "New explicit requirement",
+        "notes": "Ingredient processing and cooking have indirect links, but spoilage mechanisms and unsafe food from microbes, insects and other pests are now explicit KS2 knowledge.",
+        "refs": [
+          "contentdescriptor-prepare-cook-variety-savoury-dishes",
+          "contentdescriptor-seasonality-variety-ingredients-grown-reared"
+        ],
+        "readiness": "Use safe images or sealed examples; never taste spoiled food.",
+        "authority": [
+          {
+            "label": "DfE current: cooking and nutrition",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#cooking-and-nutrition"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS2",
+            "url": "https://nationalcurriculum.uk/subjects/food-and-nutrition/by-keystage/ks2"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/food-and-nutrition/by-keystage/overview"
+          },
+          {
+            "label": "DfE consultation: subject summary",
+            "url": "https://assets.publishing.service.gov.uk/media/6b0aa0c31467fac8f01bd88e/Consultation_document_-_Education_for_all_-_a_national_curriculum_with_ambition_for_every_child_accessible.pdf#page=89"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-plan-prepare-and-cook-with-guidance-affordable-healthier-009c1c8c",
+      "subject": "food-and-nutrition",
+      "ks": "2",
+      "year": "",
+      "group": "Food and nutrition Key Stage 2 - Food preparation and cooking",
+      "text": "plan, prepare and cook, with guidance, affordable, healthier and predominantly savoury dishes, progressing to recipes using heat",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / expanded",
+        "notes": "Mostly savoury cooking is retained; affordable and healthier dish planning with guided progression to heat is named. Guidance illustrates costing and meeting dietary needs.",
+        "refs": [
+          "contentdescriptor-apply-principles-healthy-varied-diet",
+          "contentdescriptor-prepare-cook-variety-savoury-dishes"
+        ],
+        "readiness": "Audit supervised cooking access and affordable ingredients; plan from no-heat to supported heated recipes.",
+        "authority": [
+          {
+            "label": "DfE current: cooking and nutrition",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#cooking-and-nutrition"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS2",
+            "url": "https://nationalcurriculum.uk/subjects/food-and-nutrition/by-keystage/ks2"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/food-and-nutrition/by-keystage/overview"
+          },
+          {
+            "label": "DfE consultation: subject summary",
+            "url": "https://assets.publishing.service.gov.uk/media/6b0aa0c31467fac8f01bd88e/Consultation_document_-_Education_for_all_-_a_national_curriculum_with_ambition_for_every_child_accessible.pdf#page=89"
+          },
+          {
+            "label": "Draft non-statutory guidance: Food preparation and cooking",
+            "url": "https://nationalcurriculum.uk/subjects/food-and-nutrition/by-keystage/ks2/content-descriptor/plan-prepare-and-cook-with-guidance-affordable-healthier-009c1c8c"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-understand-how-food-packaging-could-be-reduced-and-choose-c73559ed",
+      "subject": "food-and-nutrition",
+      "ks": "2",
+      "year": "",
+      "group": "Food and nutrition Key Stage 2 - Food preparation and cooking",
+      "text": "understand how food packaging could be reduced and choose the appropriate way to recycle food packaging independently",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "New explicit requirement",
+        "notes": "Reducing packaging and independently choosing appropriate recycling are newly explicit in food preparation.",
+        "refs": [
+          "contentdescriptor-prepare-cook-variety-savoury-dishes"
+        ],
+        "readiness": "Compare packaging and disposal routes within local recycling arrangements.",
+        "authority": [
+          {
+            "label": "DfE current: cooking and nutrition",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#cooking-and-nutrition"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS2",
+            "url": "https://nationalcurriculum.uk/subjects/food-and-nutrition/by-keystage/ks2"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/food-and-nutrition/by-keystage/overview"
+          },
+          {
+            "label": "DfE consultation: subject summary",
+            "url": "https://assets.publishing.service.gov.uk/media/6b0aa0c31467fac8f01bd88e/Consultation_document_-_Education_for_all_-_a_national_curriculum_with_ambition_for_every_child_accessible.pdf#page=89"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-understand-the-use-of-storage-instructions-and-use-by-and-c4c2b729",
+      "subject": "food-and-nutrition",
+      "ks": "2",
+      "year": "",
+      "group": "Food and nutrition Key Stage 2 - Food preparation and cooking",
+      "text": "understand the use of storage instructions and use-by and best-before dates on food and drink labels",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "New explicit requirement",
+        "notes": "Practical preparation and ingredient understanding are expanded with storage directions and the distinction between use-by and best-before dates.",
+        "refs": [
+          "contentdescriptor-prepare-cook-variety-savoury-dishes",
+          "contentdescriptor-seasonality-variety-ingredients-grown-reared"
+        ],
+        "readiness": "Use example labels to practise storage choices and the safety/quality distinction.",
+        "authority": [
+          {
+            "label": "DfE current: cooking and nutrition",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#cooking-and-nutrition"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS2",
+            "url": "https://nationalcurriculum.uk/subjects/food-and-nutrition/by-keystage/ks2"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/food-and-nutrition/by-keystage/overview"
+          },
+          {
+            "label": "DfE consultation: subject summary",
+            "url": "https://assets.publishing.service.gov.uk/media/6b0aa0c31467fac8f01bd88e/Consultation_document_-_Education_for_all_-_a_national_curriculum_with_ambition_for_every_child_accessible.pdf#page=89"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-use-a-range-of-equipment-and-food-skills-safely-with-49b1cc37",
+      "subject": "food-and-nutrition",
+      "ks": "2",
+      "year": "",
+      "group": "Food and nutrition Key Stage 2 - Food preparation and cooking",
+      "text": "use a range of equipment and food skills safely, with increasing accuracy and confidence, including:",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [
+        {
+          "id": "subcontentdescriptor-cutting-snipping-and-cutting-out-4594b229",
+          "text": "cutting, snipping and cutting out",
+          "status": "DraftStatutoryContent"
+        },
+        {
+          "id": "subcontentdescriptor-dividing-and-presenting-d2d35d8e",
+          "text": "dividing and presenting",
+          "status": "DraftStatutoryContent"
+        },
+        {
+          "id": "subcontentdescriptor-mixing-and-combining-ingredients-and-kneading-e3a7ed61",
+          "text": "mixing and combining ingredients, and kneading",
+          "status": "DraftStatutoryContent"
+        },
+        {
+          "id": "subcontentdescriptor-opening-food-packaging-and-draining-b991298b",
+          "text": "opening food packaging and draining",
+          "status": "DraftStatutoryContent"
+        },
+        {
+          "id": "subcontentdescriptor-peeling-grating-and-cracking-an-egg-d691572b",
+          "text": "peeling, grating and cracking an egg",
+          "status": "DraftStatutoryContent"
+        },
+        {
+          "id": "subcontentdescriptor-rubbing-in-and-rolling-out-b9ba9ac8",
+          "text": "rubbing-in and rolling-out",
+          "status": "DraftStatutoryContent"
+        },
+        {
+          "id": "subcontentdescriptor-spreading-shaping-threading-and-brushing-02e8fe3c",
+          "text": "spreading, shaping, threading and brushing",
+          "status": "DraftStatutoryContent"
+        },
+        {
+          "id": "subcontentdescriptor-using-the-hob-oven-air-fryer-and-toaster-with-support-965c9239",
+          "text": "using the hob, oven/air fryer, and toaster (with support)",
+          "status": "DraftStatutoryContent"
+        },
+        {
+          "id": "subcontentdescriptor-weighing-and-measuring-63ba89f0",
+          "text": "weighing and measuring",
+          "status": "DraftStatutoryContent"
+        }
+      ],
+      "source": "data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / expanded",
+        "notes": "A range of cooking techniques is retained and specified in nine statutory child groups: cutting, dividing/presenting, mixing/kneading, opening/draining, peeling/grating/egg-cracking, rubbing-in/rolling-out, shaping/spreading/threading/brushing, supported heating appliances, weighing/measuring. Guidance explains increasing precision and supervision.",
+        "refs": [
+          "contentdescriptor-prepare-cook-variety-savoury-dishes"
+        ],
+        "readiness": "Map all nine groups; check safe appliance access and supported progression rather than assuming independent hot work.",
+        "authority": [
+          {
+            "label": "DfE current: cooking and nutrition",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#cooking-and-nutrition"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS2",
+            "url": "https://nationalcurriculum.uk/subjects/food-and-nutrition/by-keystage/ks2"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/food-and-nutrition/by-keystage/overview"
+          },
+          {
+            "label": "DfE consultation: subject summary",
+            "url": "https://assets.publishing.service.gov.uk/media/6b0aa0c31467fac8f01bd88e/Consultation_document_-_Education_for_all_-_a_national_curriculum_with_ambition_for_every_child_accessible.pdf#page=89"
+          },
+          {
+            "label": "Draft non-statutory guidance: Food preparation and cooking",
+            "url": "https://nationalcurriculum.uk/subjects/food-and-nutrition/by-keystage/ks2/content-descriptor/use-a-range-of-equipment-and-food-skills-safely-with-49b1cc37"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-explore-different-needs-and-eating-habits-and-how-these-9a074925",
+      "subject": "food-and-nutrition",
+      "ks": "2",
+      "year": "",
+      "group": "Food and nutrition Key Stage 2 - Selecting, eating and drinking",
+      "text": "explore different needs and eating habits, and how these influence what we eat",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / expanded",
+        "notes": "The healthy varied diet principle develops into consideration of differing dietary needs and habits, rather than a single uniform choice.",
+        "refs": [
+          "contentdescriptor-apply-principles-healthy-varied-diet"
+        ],
+        "readiness": "Use culturally respectful fictional meal scenarios and discuss alternatives.",
+        "authority": [
+          {
+            "label": "DfE current: cooking and nutrition",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#cooking-and-nutrition"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS2",
+            "url": "https://nationalcurriculum.uk/subjects/food-and-nutrition/by-keystage/ks2"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/food-and-nutrition/by-keystage/overview"
+          },
+          {
+            "label": "DfE consultation: subject summary",
+            "url": "https://assets.publishing.service.gov.uk/media/6b0aa0c31467fac8f01bd88e/Consultation_document_-_Education_for_all_-_a_national_curriculum_with_ambition_for_every_child_accessible.pdf#page=89"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-know-that-healthy-eating-and-drinking-and-active-lifestyles-3e9e34a5",
+      "subject": "food-and-nutrition",
+      "ks": "2",
+      "year": "",
+      "group": "Food and nutrition Key Stage 2 - Selecting, eating and drinking",
+      "text": "know that healthy eating and drinking, and active lifestyles can support overall well-being and help reduce the risk of health problems",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / expanded",
+        "notes": "Healthy diet is retained and explicitly connected to drinking, active lifestyles, overall well-being and reduced health risks.",
+        "refs": [
+          "contentdescriptor-apply-principles-healthy-varied-diet"
+        ],
+        "readiness": "Use balanced examples of activity and eating, avoiding weight targets or moral judgement.",
+        "authority": [
+          {
+            "label": "DfE current: cooking and nutrition",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#cooking-and-nutrition"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS2",
+            "url": "https://nationalcurriculum.uk/subjects/food-and-nutrition/by-keystage/ks2"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/food-and-nutrition/by-keystage/overview"
+          },
+          {
+            "label": "DfE consultation: subject summary",
+            "url": "https://assets.publishing.service.gov.uk/media/6b0aa0c31467fac8f01bd88e/Consultation_document_-_Education_for_all_-_a_national_curriculum_with_ambition_for_every_child_accessible.pdf#page=89"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-know-that-some-people-are-allergic-to-or-intolerant-to-some-2afc7a60",
+      "subject": "food-and-nutrition",
+      "ks": "2",
+      "year": "",
+      "group": "Food and nutrition Key Stage 2 - Selecting, eating and drinking",
+      "text": "know that some people are allergic to or intolerant to some food and drink and give examples, and develop an understanding of food allergies beyond eating, including the wider environmental risks they may pose to some people",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "New explicit requirement",
+        "notes": "The current food content lacks a separate allergy/intolerance outcome; the proposal includes examples and awareness of wider environmental exposure, not just eating.",
+        "refs": [
+          "contentdescriptor-apply-principles-healthy-varied-diet",
+          "contentdescriptor-prepare-cook-variety-savoury-dishes"
+        ],
+        "readiness": "Use safe fictional examples and school allergy procedures; no food exposure experiment.",
+        "authority": [
+          {
+            "label": "DfE current: cooking and nutrition",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#cooking-and-nutrition"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS2",
+            "url": "https://nationalcurriculum.uk/subjects/food-and-nutrition/by-keystage/ks2"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/food-and-nutrition/by-keystage/overview"
+          },
+          {
+            "label": "DfE consultation: subject summary",
+            "url": "https://assets.publishing.service.gov.uk/media/6b0aa0c31467fac8f01bd88e/Consultation_document_-_Education_for_all_-_a_national_curriculum_with_ambition_for_every_child_accessible.pdf#page=89"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-understand-that-a-healthy-varied-diet-provides-the-energy-92c2687e",
+      "subject": "food-and-nutrition",
+      "ks": "2",
+      "year": "",
+      "group": "Food and nutrition Key Stage 2 - Selecting, eating and drinking",
+      "text": "understand that a healthy, varied diet provides the energy, nutrients and fibre the body needs, that people require different amounts, and how energy balance is achieved",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / expanded",
+        "notes": "Healthy varied diet becomes more explicit nutrition knowledge covering energy, nutrients, fibre, differing needs and energy balance.",
+        "refs": [
+          "contentdescriptor-apply-principles-healthy-varied-diet"
+        ],
+        "readiness": "Use age-appropriate examples of varied diets and different needs, not calorie tracking.",
+        "authority": [
+          {
+            "label": "DfE current: cooking and nutrition",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#cooking-and-nutrition"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS2",
+            "url": "https://nationalcurriculum.uk/subjects/food-and-nutrition/by-keystage/ks2"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/food-and-nutrition/by-keystage/overview"
+          },
+          {
+            "label": "DfE consultation: subject summary",
+            "url": "https://assets.publishing.service.gov.uk/media/6b0aa0c31467fac8f01bd88e/Consultation_document_-_Education_for_all_-_a_national_curriculum_with_ambition_for_every_child_accessible.pdf#page=89"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-use-and-apply-current-uk-healthy-eating-and-drinking-22ecf278",
+      "subject": "food-and-nutrition",
+      "ks": "2",
+      "year": "",
+      "group": "Food and nutrition Key Stage 2 - Selecting, eating and drinking",
+      "text": "use and apply current UK healthy eating and drinking guidelines and food labels to make food and drink choices",
+      "status": "DraftStatutoryContent",
+      "tier": "ContentForAllPupils",
+      "kids": [],
+      "source": "data/natcurric-2028/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / expanded",
+        "notes": "Healthy diet application is extended to using current UK guidance and food labels to make choices.",
+        "refs": [
+          "contentdescriptor-apply-principles-healthy-varied-diet",
+          "contentdescriptor-seasonality-variety-ingredients-grown-reared"
+        ],
+        "readiness": "Use official current dietary guidance and compare example labels in a practical context.",
+        "authority": [
+          {
+            "label": "DfE current: cooking and nutrition",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#cooking-and-nutrition"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS2",
+            "url": "https://nationalcurriculum.uk/subjects/food-and-nutrition/by-keystage/ks2"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/food-and-nutrition/by-keystage/overview"
+          },
+          {
+            "label": "DfE consultation: subject summary",
+            "url": "https://assets.publishing.service.gov.uk/media/6b0aa0c31467fac8f01bd88e/Consultation_document_-_Education_for_all_-_a_national_curriculum_with_ambition_for_every_child_accessible.pdf#page=89"
+          }
+        ]
+      }
+    }
+  ],
+  "old": [
+    {
+      "id": "contentdescriptor-basic-principles-healthy-varied-diet",
+      "subject": "food-and-nutrition",
+      "ks": "1",
+      "year": "",
+      "group": "Food and nutrition Key Stage 1 Food and nutrition",
+      "text": "Use the basic principles of a healthy and varied diet to prepare dishes.",
+      "source": "data/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / expanded",
+        "notes": "Healthy and varied dish preparation remains with structured supported recipes, detailed food skills, safe storage, hygiene and awareness of allergies. Health and preferences are taught through practical activity.",
+        "refs": [
+          "contentdescriptor-know-that-food-must-be-changed-prepared-in-some-way-to-make-6fecad27",
+          "contentdescriptor-dispose-of-food-waste-and-recycle-food-and-drink-packaging-a3f6f34b",
+          "contentdescriptor-get-ready-to-cook-by-following-good-hygiene-practices-and-c2c68481",
+          "contentdescriptor-identify-where-food-and-drinks-should-be-stored-so-they-are-7707ab31",
+          "contentdescriptor-read-and-follow-simple-recipes-and-with-support-plan-and-8287c38b",
+          "contentdescriptor-talk-about-what-they-like-about-the-dishes-they-have-made-06fb67ed",
+          "contentdescriptor-taste-and-describe-food-and-drinks-using-simple-sensory-44eece2c",
+          "contentdescriptor-know-that-people-eat-different-food-and-drink-depending-on-2d8248d0",
+          "contentdescriptor-know-that-people-need-a-variety-of-food-and-drink-to-live-670b6286",
+          "contentdescriptor-make-simple-food-and-drink-choices-that-help-us-grow-be-c90a2f31",
+          "contentdescriptor-understand-that-some-people-have-allergies-and-cannot-eat-1250195f"
+        ],
+        "readiness": "Retain practical preparation and ensure safe, inclusive pupil participation.",
+        "authority": [
+          {
+            "label": "DfE current: cooking and nutrition",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#cooking-and-nutrition"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS1",
+            "url": "https://nationalcurriculum.uk/subjects/food-and-nutrition/by-keystage/ks1"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/food-and-nutrition/by-keystage/overview"
+          },
+          {
+            "label": "DfE consultation: subject summary",
+            "url": "https://assets.publishing.service.gov.uk/media/6b0aa0c31467fac8f01bd88e/Consultation_document_-_Education_for_all_-_a_national_curriculum_with_ambition_for_every_child_accessible.pdf#page=89"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-understand-where-food-comes-from",
+      "subject": "food-and-nutrition",
+      "ks": "1",
+      "year": "",
+      "group": "Food and nutrition Key Stage 1 Food and nutrition",
+      "text": "Understand where food comes from.",
+      "source": "data/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / expanded",
+        "notes": "Knowledge of where food comes from is retained and extended to fungi, plants, animals, possible hazards, preparation and early seasonality.",
+        "refs": [
+          "contentdescriptor-know-that-food-and-drink-come-from-plants-fungi-or-animals-0b8e7803",
+          "contentdescriptor-know-that-food-must-be-changed-prepared-in-some-way-to-make-6fecad27"
+        ],
+        "readiness": "Connect familiar foods and safe examples to origins.",
+        "authority": [
+          {
+            "label": "DfE current: cooking and nutrition",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#cooking-and-nutrition"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS1",
+            "url": "https://nationalcurriculum.uk/subjects/food-and-nutrition/by-keystage/ks1"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/food-and-nutrition/by-keystage/overview"
+          },
+          {
+            "label": "DfE consultation: subject summary",
+            "url": "https://assets.publishing.service.gov.uk/media/6b0aa0c31467fac8f01bd88e/Consultation_document_-_Education_for_all_-_a_national_curriculum_with_ambition_for_every_child_accessible.pdf#page=89"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-apply-principles-healthy-varied-diet",
+      "subject": "food-and-nutrition",
+      "ks": "2",
+      "year": "",
+      "group": "Food and nutrition Key Stage 2 Food and nutrition",
+      "text": "Understand and apply the principles of a healthy and varied diet.",
+      "source": "data/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / expanded",
+        "notes": "Healthy and varied diet is retained, with explicit nutrition, energy balance, needs, UK guidance, labels, activity and awareness of allergy/intolerance.",
+        "refs": [
+          "contentdescriptor-evaluate-dishes-suggesting-ways-they-could-be-modified-or-e1eb03bb",
+          "contentdescriptor-plan-prepare-and-cook-with-guidance-affordable-healthier-009c1c8c",
+          "contentdescriptor-explore-different-needs-and-eating-habits-and-how-these-9a074925",
+          "contentdescriptor-know-that-healthy-eating-and-drinking-and-active-lifestyles-3e9e34a5",
+          "contentdescriptor-know-that-some-people-are-allergic-to-or-intolerant-to-some-2afc7a60",
+          "contentdescriptor-understand-that-a-healthy-varied-diet-provides-the-energy-92c2687e",
+          "contentdescriptor-use-and-apply-current-uk-healthy-eating-and-drinking-22ecf278"
+        ],
+        "readiness": "Teach choices through practical examples, using current official UK guidance.",
+        "authority": [
+          {
+            "label": "DfE current: cooking and nutrition",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#cooking-and-nutrition"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS2",
+            "url": "https://nationalcurriculum.uk/subjects/food-and-nutrition/by-keystage/ks2"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/food-and-nutrition/by-keystage/overview"
+          },
+          {
+            "label": "DfE consultation: subject summary",
+            "url": "https://assets.publishing.service.gov.uk/media/6b0aa0c31467fac8f01bd88e/Consultation_document_-_Education_for_all_-_a_national_curriculum_with_ambition_for_every_child_accessible.pdf#page=89"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-prepare-cook-variety-savoury-dishes",
+      "subject": "food-and-nutrition",
+      "ks": "2",
+      "year": "",
+      "group": "Food and nutrition Key Stage 2 Food and nutrition",
+      "text": "Prepare and cook a variety of predominantly savoury dishes using a range of cooking techniques.",
+      "source": "data/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / expanded",
+        "notes": "Cooking predominantly savoury dishes and range of techniques remain. The draft specifies affordable healthier recipes, guided heating, nine practical skill groups, hygienic storage/preparation and evaluation; packaging and waste are also explicit.",
+        "refs": [
+          "contentdescriptor-distinguish-between-edible-and-inedible-food-waste-to-c1076ac1",
+          "contentdescriptor-evaluate-dishes-suggesting-ways-they-could-be-modified-or-e1eb03bb",
+          "contentdescriptor-explain-and-demonstrate-how-to-store-prepare-cook-and-taste-099156e3",
+          "contentdescriptor-explore-and-taste-a-range-of-food-and-drinks-expressing-4ef5ed57",
+          "contentdescriptor-know-that-food-can-spoil-and-decay-due-to-the-action-of-7d7220c2",
+          "contentdescriptor-plan-prepare-and-cook-with-guidance-affordable-healthier-009c1c8c",
+          "contentdescriptor-understand-how-food-packaging-could-be-reduced-and-choose-c73559ed",
+          "contentdescriptor-understand-the-use-of-storage-instructions-and-use-by-and-c4c2b729",
+          "contentdescriptor-use-a-range-of-equipment-and-food-skills-safely-with-49b1cc37",
+          "contentdescriptor-know-that-some-people-are-allergic-to-or-intolerant-to-some-2afc7a60"
+        ],
+        "readiness": "Audit facilities, resources, safe adult support and repeated pupil practice.",
+        "authority": [
+          {
+            "label": "DfE current: cooking and nutrition",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#cooking-and-nutrition"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS2",
+            "url": "https://nationalcurriculum.uk/subjects/food-and-nutrition/by-keystage/ks2"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/food-and-nutrition/by-keystage/overview"
+          },
+          {
+            "label": "DfE consultation: subject summary",
+            "url": "https://assets.publishing.service.gov.uk/media/6b0aa0c31467fac8f01bd88e/Consultation_document_-_Education_for_all_-_a_national_curriculum_with_ambition_for_every_child_accessible.pdf#page=89"
+          },
+          {
+            "label": "Draft non-statutory guidance: Food preparation and cooking",
+            "url": "https://nationalcurriculum.uk/subjects/food-and-nutrition/by-keystage/ks2/content-descriptor/plan-prepare-and-cook-with-guidance-affordable-healthier-009c1c8c"
+          },
+          {
+            "label": "Draft non-statutory guidance: Food preparation and cooking",
+            "url": "https://nationalcurriculum.uk/subjects/food-and-nutrition/by-keystage/ks2/content-descriptor/use-a-range-of-equipment-and-food-skills-safely-with-49b1cc37"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contentdescriptor-seasonality-variety-ingredients-grown-reared",
+      "subject": "food-and-nutrition",
+      "ks": "2",
+      "year": "",
+      "group": "Food and nutrition Key Stage 2 Food and nutrition",
+      "text": "Understand seasonality, and know where and how a variety of ingredients are grown, reared, caught and processed.",
+      "source": "data/subjects/design-and-technology/design-and-technology-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / expanded",
+        "notes": "Seasonality, origins and processing continue, including UK/global weather and climate, production/distribution, storage and labels. Provenance becomes decision-making evidence. Seasonality is also made explicit earlier at KS1.",
+        "refs": [
+          "contentdescriptor-know-that-food-and-drink-come-from-plants-fungi-or-animals-0b8e7803",
+          "contentdescriptor-explore-the-stages-food-goes-through-as-it-is-produced-b9a95513",
+          "contentdescriptor-explore-when-and-where-ingredients-are-produced-in-the-uk-07f98aec",
+          "contentdescriptor-use-food-labels-to-make-informed-choices-about-where-food-8e6cb81d",
+          "contentdescriptor-know-that-food-can-spoil-and-decay-due-to-the-action-of-7d7220c2",
+          "contentdescriptor-understand-the-use-of-storage-instructions-and-use-by-and-c4c2b729",
+          "contentdescriptor-use-and-apply-current-uk-healthy-eating-and-drinking-22ecf278"
+        ],
+        "readiness": "Keep seasonal source examples and add label interpretation.",
+        "authority": [
+          {
+            "label": "DfE current: cooking and nutrition",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#cooking-and-nutrition"
+          },
+          {
+            "label": "DfE current: aims",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study#aims"
+          },
+          {
+            "label": "DfE draft: KS2",
+            "url": "https://nationalcurriculum.uk/subjects/food-and-nutrition/by-keystage/ks2"
+          },
+          {
+            "label": "DfE draft: overview and aims",
+            "url": "https://nationalcurriculum.uk/subjects/food-and-nutrition/by-keystage/overview"
+          },
+          {
+            "label": "DfE consultation: subject summary",
+            "url": "https://assets.publishing.service.gov.uk/media/6b0aa0c31467fac8f01bd88e/Consultation_document_-_Education_for_all_-_a_national_curriculum_with_ambition_for_every_child_accessible.pdf#page=89"
+          }
+        ]
+      }
+    }
+  ],
+  "practice": [],
+  "audit": {
+    "reviewedOn": "2026-12-26",
+    "draftRelease": "natcurric-2028/v0.1.0",
+    "draftRows": 29,
+    "childRows": 15,
+    "currentRows": 5,
+    "uniqueCurrentRequirements": 5,
+    "currentSource": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study",
+    "draftSources": [
+      "https://nationalcurriculum.uk/subjects/food-and-nutrition/by-keystage/overview",
+      "https://nationalcurriculum.uk/subjects/food-and-nutrition/by-keystage/ks1",
+      "https://nationalcurriculum.uk/subjects/food-and-nutrition/by-keystage/ks2"
+    ],
+    "notes": "All 29 proposed food descriptors, their 15 statutory child skill groups and five existing cooking-and-nutrition bullets reviewed in both directions. Current cooking and nutrition forms part of D&T; a distinct proposed programme has its own aims and strands, not an established separate statutory subject. It specifies safe supported food skills, hygiene, allergens, affordable healthier savoury dishes, guided heat progression, food waste, packaging, storage dates, provenance and nutrition guidance. The parent/child lists distinguish curriculum content from optional guidance; the proposals do not impose a named recipe, kitchen layout, individual diet programme or lesson quota. Continue current statutory content pending final requirements."
+  }
+}

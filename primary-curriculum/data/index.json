@@ -36,20 +36,22 @@
     "name": "Design and technology",
     "oldURL": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study",
     "draftURL": "https://nationalcurriculum.uk/subjects/design-and-technology/by-keystage/overview",
-    "summary": "More explicit iterative design, material choices and sustainability; fewer, deeper projects.",
+    "summary": "Four connected strands emphasise iteration, inclusive design, sustainability, material behaviour and practical making. KS1 mechanisms, KS2 designers/events and explicit programming duties are less visible; KS2 mechanical/electrical examples move into guidance.",
     "rows": 38,
-    "reviewed": 0,
-    "oldRows": 19
+    "reviewed": 38,
+    "oldRows": 19,
+    "auditedCurrent": 19
   },
   {
     "id": "food-and-nutrition",
     "name": "Food and nutrition",
     "oldURL": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study",
     "draftURL": "https://nationalcurriculum.uk/subjects/food-and-nutrition/by-keystage/overview",
-    "summary": "Distinct programme of study within D&T, with clearer food safety, cooking and nutrition progression.",
+    "summary": "Distinct proposed programme, currently part of D&T. Explicit food safety, allergies, food skills (including supported use of heat), nutrition, affordability, provenance and waste progression.",
     "rows": 29,
-    "reviewed": 3,
-    "oldRows": 5
+    "reviewed": 29,
+    "oldRows": 5,
+    "auditedCurrent": 5
   },
   {
     "id": "english",
