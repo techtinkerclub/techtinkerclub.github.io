@@ -66,10 +66,11 @@
     "name": "Geography",
     "oldURL": "https://www.gov.uk/government/publications/national-curriculum-in-england-geography-programmes-of-study",
     "draftURL": "https://nationalcurriculum.uk/subjects/geography/by-keystage/overview",
-    "summary": "Reduced case-study requirements; clearer fieldwork, local geography and disciplinary knowledge.",
+    "summary": "Sustained fieldwork and explicit enquiry/concepts; wider world location selection, one UK and one overseas regional comparison, and explicit UK climate change, adaptation and sustainability. Some current named details are less explicit.",
     "rows": 29,
-    "reviewed": 0,
-    "oldRows": 19
+    "reviewed": 29,
+    "oldRows": 19,
+    "auditedCurrent": 19
   },
   {
     "id": "history",
