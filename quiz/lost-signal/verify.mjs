@@ -118,7 +118,7 @@ console.log('Wardrobe achievement unlocks, no duplicate rewards, locked selectio
 
 // Exploration and updates: preserve hidden rooms, gates, migration, and the player's local data.
 const mapModel=game.slice(game.indexOf('// EXPLORATION MODEL START'),game.indexOf('// EXPLORATION MODEL END'));
-const mapVM={IS_PROCESSOR:false};vm.createContext(mapVM);
+const mapVM={IS_PROCESSOR:false,IS_CONTROL:false};vm.createContext(mapVM);
 vm.runInContext(mapModel+';this.fresh=newMap;this.restore=restoreMap;this.survey=surveyMap;this.corners=cornerPieces;',mapVM);
 const plain=x=>JSON.parse(JSON.stringify(x));
 const tileSet=new Set(['1,1','2,1','3,1','4,1','5,1','1,2','1,3','3,3','4,3']);
@@ -433,3 +433,28 @@ for(const [model,processor] of [[cfg,false],[chapter2,true]]){
 }
 assert(game.includes("'portal','Passage'")&&html.includes('.map-legend .portal'));
 console.log('Map labels: '+labelChecks+' real room/player configurations, no marker/portal/label overlap, no fog reveal and correct chapter terminology: PASS');
+
+// Chapter 3: independent room graph, canonical bank references and verified decision semantics.
+const chapter3=JSON.parse(game.match(/const CHAPTER3_CFG=(.+?);\nif\(IS_CONTROL\)/)[1]);
+const c3ids=JSON.parse(game.match(/const CHAPTER3_IDS=(\[[^;]+?\]);/)[1]);
+const c3groups=JSON.parse(game.match(/const CHAPTER3_GROUPS=(.+?);\nconst ACTIVE_GROUPS/)[1]);
+assert.deepEqual(Object.values(c3groups).flat(),c3ids);assert.equal(c3ids.length,10);assert.equal(new Set(c3ids).size,10);
+const cp=JSON.parse(game.match(/const FIELD_PROFILES=(.+?);/)[1])[3];
+for(const id of [...c3ids,...cp.flatMap(x=>x.pool)]){assert(all.has(id));assert(['multiple-choice','drag-drop'].includes(all.get(id).type));assert(!game.includes(all.get(id).question))}
+assert(!cp.some(x=>x.pool.some(id=>c3ids.includes(id))));assert.notDeepEqual(chapter3.rooms.filter(r=>r.r[0]<32).map(r=>r.r),chapter2.rooms.filter(r=>r.r[0]<32).map(r=>r.r));
+const c3blocks=new Set(),c3objects=new Map();
+for(const o of chapter3.objects){if(o.id){assert(!c3objects.has(o.id));c3objects.set(o.id,o)}
+ for(let x=o.x;x<o.x+o.w;x++)for(let y=o.y;y<o.y+o.h;y++){let k=x+','+y;assert(Object.hasOwn(chapter3.floors,k),'chapter3 off-floor '+k);if(o.id!=='cache'&&!o.pickup){assert(!c3blocks.has(k),'chapter3 overlap '+k);c3blocks.add(k)}}
+}
+for(const f of cp){assert(chapter3.objects.some(o=>!o.id&&o.x===f.x&&o.y===f.y))}
+for(const bot of chapter3.bots){for(let i=0;i<bot.path.length;i++){let [x,y]=bot.path[i],[a,b]=bot.path[(i+1)%bot.path.length];assert(Object.hasOwn(chapter3.floors,x+','+y)&&!c3blocks.has(x+','+y));assert.equal(Math.abs(x-a)+Math.abs(y-b),1)}}
+function reach3(closed){let start=chapter3.start,q=[start],seen=new Set([start.join(',')]),gates=new Set(chapter3.gates.filter(g=>closed.includes(g.id)).flatMap(g=>g.cells.map(c=>c.join(','))));
+ for(let i=0;i<q.length;i++){let [x,y]=q[i];for(let [dx,dy]of [[0,1],[1,0],[0,-1],[-1,0]]){let a=x+dx,b=y+dy,k=a+','+b;if(Object.hasOwn(chapter3.floors,k)&&!c3blocks.has(k)&&!gates.has(k)&&!seen.has(k)){seen.add(k);q.push([a,b])}}}return seen
+}
+const stages=[['selector','reg','target','interface','vault','finalEntryGate','finalDoor'],['reg','target','interface','finalEntryGate','finalDoor'],['target','interface','finalEntryGate','finalDoor'],['finalEntryGate','finalDoor'],['finalDoor'],[]];
+for(let [i,required] of [['toolkit','bridge','usb','battery','io'],['selector','vault','scanner'],['reg','rail'],['target','quiz','interface','usbquiz','finalEntry'],['finalHardware','finalCode','finalMath','finalLogic'],['exit']].entries()){let reachable=reach3(stages[i]);for(let id of required)assert(nearSet(reachable,c3objects.get(id)),'chapter3 progression unreachable '+id)}
+assert(!nearSet(reach3(stages[0]),c3objects.get('selector')));assert(!nearSet(reach3(stages[1]),c3objects.get('reg')));assert(!nearSet(reach3(stages[4]),c3objects.get('exit')));
+const ctrl={state:{source:'usb'}};vm.createContext(ctrl);vm.runInContext(game.slice(game.indexOf('function controlMission('),game.indexOf('function controlChecklist('))+';this.m=controlMission;this.c=checkControlRule;this.w=controlWarn;this.o=controlOutput;this.d=defaultControlRule;this.js=controlJS;',ctrl);
+for(let source of ['usb','battery']){let m=ctrl.m(source),accepted=[];for(let op of ['<','>','≤','≥'])for(let then of ['warning','OK'])for(let otherwise of ['warning','OK']){let rule={op,then,otherwise};if(ctrl.c(rule,source)){accepted.push(rule);for(let n=-20;n<=255;n++)assert.equal(ctrl.o(rule,n,m)==='warning',ctrl.w(n,m));new vm.Script(ctrl.js(rule,m));}}assert.equal(accepted.length,2);assert(ctrl.c(ctrl.d(source),source))}
+assert(game.includes('ttc-lostsignal-chapter3-v1')&&game.includes('Continue to Chapter 3 · Control Room')&&game.includes('chapter3Complete'));
+console.log('Control Room: distinct authored map, all gates/objects/robots reachable, 10 verbatim canonical IDs, valid equivalent rules across 276 readings per route, new save and wardrobe: PASS');
