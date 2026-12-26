@@ -73,6 +73,20 @@ const server=http.createServer((req,res)=>{
   await page.getByRole('button',{name:'Return to world',exact:true}).click();
   await dialog.waitFor({state:'hidden'});
   assert.deepEqual(await progress(),before);
+  // A synthetic visited workbench/source room exercises the painted canvas label
+  // without revealing any undiscovered wing in the user's real save.
+  await page.evaluate(({saveKey,chapter})=>{const s=JSON.parse(localStorage.getItem(saveKey));const keys=new Set(s.explore.seen);for(let x=1;x<=(chapter===1?9:10);x++)for(let y=7;y<=(chapter===1?17:16);y++)keys.add(x+','+y);s.explore.seen=[...keys];localStorage.setItem(saveKey,JSON.stringify(s))},{saveKey,chapter});
+  await page.reload();
+  await page.getByRole('button',{name:/Open exploration map · \d+ discovered tiles/}).waitFor();
+  await map.click();
+  const expected=chapter===1?'SOURCE':'WORKBENCH';
+  const chart=page.locator('.big-map');
+  assert((await chart.getAttribute('aria-label')).includes(expected),'correct room identity drawn');
+  if(chapter===2)assert(!(await chart.getAttribute('aria-label')).includes('SOURCE'),'no old chapter 1 terminology');
+  assert.equal(await page.getByRole('button',{name:'Emergency Stores',exact:true}).isDisabled(),true);
+  assert.equal(await page.getByRole('button',{name:'Signal Archive',exact:true}).isDisabled(),true);
+  assert.equal(await page.locator('.map-legend').getByText('Passage',{exact:true}).count(),1);
+  await page.screenshot({path:path.join(out,chapter+'-'+width+'x'+height+'-room-label.png')});
   assert.deepEqual(errors,[]);
   console.log('PASS chapter',chapter,width+'x'+height,'dialog',d.rect.width+'x'+d.rect.height,'no horizontal overflow, fog, focus, trail persists and no progress loss');
   await context.close();
