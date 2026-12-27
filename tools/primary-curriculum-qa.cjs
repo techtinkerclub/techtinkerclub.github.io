@@ -32,22 +32,30 @@ for(const [rows,target] of [[pe.draft,pe.old],[pe.old,pe.draft]]) {
 }
 assert.equal(pe.old.filter(r=>r.scope==="KS1 or KS2").length,6);
 assert.ok(pe.old.filter(r=>r.id.includes("range-strokes")).every(r=>r.review.type==="Moved to proposed guidance"));
-// The two science views repeat the cross-science skills. Count occurrences in the
+// All three science views repeat the cross-science skills. Count occurrences in the
 // register while preserving stable IDs and checking both directions.
-const chemistry=read("data/chemistry.json"),physics=read("data/physics.json");
+const chemistry=read("data/chemistry.json"),physics=read("data/physics.json"),biology=read("data/biology.json");
+assert.equal(biology.draft.length,76);assert.equal(biology.old.length,59);
 assert.equal(chemistry.draft.length,38);assert.equal(physics.draft.length,47);
 assert.equal(chemistry.old.length,39);assert.equal(physics.old.length,58);
 const commonDraft=chemistry.draft.filter(r=>physics.draft.some(p=>p.id===r.id));
 const commonOld=chemistry.old.filter(r=>physics.old.some(p=>p.id===r.id));
 assert.equal(commonDraft.length,19);assert.equal(commonOld.length,21);
-for(const r of commonDraft){const p=physics.draft.find(x=>x.id===r.id);assert.equal(r.review.notes,p.review.notes);assert.deepEqual(r.review.refs,p.review.refs)}
-for(const r of commonOld){const p=physics.old.find(x=>x.id===r.id);assert.equal(r.review.notes,p.review.notes);assert.deepEqual(r.review.refs,p.review.refs)}
-for(const science of [chemistry,physics]) for(const [rows,target] of [[science.draft,science.old],[science.old,science.draft]]) for(const r of rows){
+assert.equal(biology.draft.filter(r=>chemistry.draft.some(c=>c.id===r.id)).length,19);assert.equal(biology.old.filter(r=>chemistry.old.some(c=>c.id===r.id)).length,21);
+for(const r of commonDraft){const p=physics.draft.find(x=>x.id===r.id);assert.equal(r.review.notes,p.review.notes);assert.deepEqual(r.review.refs,p.review.refs);const b=biology.draft.find(x=>x.id===r.id);assert.equal(b.review.notes,r.review.notes);assert.deepEqual(b.review.refs,r.review.refs)}
+for(const r of commonOld){const p=physics.old.find(x=>x.id===r.id);assert.equal(r.review.notes,p.review.notes);assert.deepEqual(r.review.refs,p.review.refs);const b=biology.old.find(x=>x.id===r.id);assert.equal(b.review.notes,r.review.notes);assert.deepEqual(b.review.refs,r.review.refs)}
+for(const science of [chemistry,physics,biology]) for(const [rows,target] of [[science.draft,science.old],[science.old,science.draft]]) for(const r of rows){
  assert.ok(r.review?.type&&r.review.notes&&r.review.readiness,r.id);
  assert.ok(r.review.authority.some(a=>a.url.startsWith("https://www.gov.uk/")),r.id);
  assert.ok(r.review.authority.some(a=>a.url.startsWith("https://nationalcurriculum.uk/")),r.id);
  for(const ref of r.review.refs)assert.ok(target.find(x=>x.id===ref)?.review.refs.includes(r.id),r.id+" missing reverse "+ref);
 }
+assert.equal(biology.old.find(r=>r.id==="contentdescriptor-describe-simple-functions-basic-parts").review.type,"Later explicit content");
+assert.equal(biology.old.find(r=>r.id==="contentdescriptor-investigate-way-water-transported-plants").review.type,"Moved into guidance");
+const circulation=biology.old.find(r=>r.id==="contentdescriptor-identify-name-main-parts-human").review;
+assert.equal(circulation.type,"Later explicit content");assert.equal(circulation.refs.length,0);
+assert.ok(circulation.authority.some(a=>a.url.endsWith("/ks4")));
+assert.equal(biology.draft.find(r=>r.id==="contentdescriptor-observe-that-different-types-of-soil-are-made-from-0def2885").review.type,"Moved across science disciplines");
 assert.equal(chemistry.old.find(r=>r.id==="contentdescriptor-compare-group-different-kinds-rocks").review.type,"Proposed omission");
 assert.equal(physics.old.find(r=>r.id==="contentdescriptor-recognised-symbols-representing-simple-circuit").review.type,"Later explicit content");
 assert.equal(physics.old.find(r=>r.id==="contentdescriptor-light-sun-dangerous-are-ways").review.type,"Moved into guidance");
@@ -93,7 +101,8 @@ async function main(){
       await page.selectOption("#review","");
       for(const [subject,draftCount,currentCount,query,finding] of [
         ["chemistry",38,39,"compare-group-different-kinds-rocks","Proposed omission"],
-        ["physics",47,58,"recognised-symbols-representing-simple-circuit","Later explicit content"]
+        ["physics",47,58,"recognised-symbols-representing-simple-circuit","Later explicit content"],
+        ["biology",76,59,"describe-simple-functions-basic-parts","Later explicit content"]
       ]){
         await page.selectOption("#subject",subject);
         await page.selectOption("#view","draft");
