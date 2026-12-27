@@ -148,18 +148,22 @@ const server=http.createServer((req,res)=>{
    assert(await dlg.isHidden());
    assert.equal(await page.evaluate(k=>{let s=JSON.parse(localStorage.getItem(k));return JSON.stringify([s.answers,s.io,s.testedIO,s.arc,s.reg,s.source])},key),eventBaseline);
   }
-  async function walkEvent(dx,dy){
-   for(let [delta,keyName] of [[dx,dx<0?'ArrowLeft':'ArrowRight'],[dy,dy<0?'ArrowUp':'ArrowDown']])for(let i=0;i<Math.abs(delta);i++){
-    const before=await page.evaluate(k=>{let s=JSON.parse(localStorage.getItem(k));return [s.x,s.y]},key);
+  async function walkEventTo(x,y){
+   // Real input and position readback; a key received during interpolation may be ignored.
+   const pos=()=>page.evaluate(k=>{let s=JSON.parse(localStorage.getItem(k));return [s.x,s.y]},key);
+   for(let i=0;i<36;i++){
+    const before=await pos();if(before[0]===x&&before[1]===y)return;
+    const keyName=before[0]!==x?(before[0]<x?'ArrowRight':'ArrowLeft'):(before[1]<y?'ArrowDown':'ArrowUp');
     await page.keyboard.press(keyName);
-    await page.waitForFunction(({k,before})=>{let s=JSON.parse(localStorage.getItem(k));return s.x!==before[0]||s.y!==before[1]},{k:key,before});
+    await page.waitForTimeout(165);
    }
+   assert.deepEqual(await pos(),[x,y],'event gallery path failed at '+width+'×'+height);
   }
   await useEvent('Press virtual B','display stays blank');
-  await walkEvent(-4,-2);await useEvent('Press virtual A','happy face');
-  await walkEvent(4,2);await useEvent('Press virtual B','happy face stays');
+  await walkEventTo(19,16);await useEvent('Press virtual A','happy face');
+  await walkEventTo(23,18);await useEvent('Press virtual B','happy face stays');
   await page.screenshot({path:path.join(out,'3-'+width+'x'+height+'-event-b.png')});
-  await walkEvent(0,3);await useEvent('Simulate shake','display cleared');
+  await walkEventTo(23,21);await useEvent('Simulate shake','display cleared');
   await page.screenshot({path:path.join(out,'3-'+width+'x'+height+'-event-shake.png')});
   await page.evaluate(k=>{let s=JSON.parse(localStorage.getItem(k));Object.assign(s,{x:19,y:41});localStorage.setItem(k,JSON.stringify(s))},key);
   await page.reload();await btn('Build condition').click({timeout:30000});
