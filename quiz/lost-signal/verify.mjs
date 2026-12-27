@@ -118,7 +118,7 @@ console.log('Wardrobe achievement unlocks, no duplicate rewards, locked selectio
 
 // Exploration and updates: preserve hidden rooms, gates, migration, and the player's local data.
 const mapModel=game.slice(game.indexOf('// EXPLORATION MODEL START'),game.indexOf('// EXPLORATION MODEL END'));
-const mapVM={IS_PROCESSOR:false,IS_CONTROL:false};vm.createContext(mapVM);
+const mapVM={IS_PROCESSOR:false,IS_CONTROL:false,CFG:cfg};vm.createContext(mapVM);
 vm.runInContext(mapModel+';this.fresh=newMap;this.restore=restoreMap;this.survey=surveyMap;this.corners=cornerPieces;',mapVM);
 const plain=x=>JSON.parse(JSON.stringify(x));
 const tileSet=new Set(['1,1','2,1','3,1','4,1','5,1','1,2','1,3','3,3','4,3']);
@@ -458,3 +458,35 @@ const ctrl={state:{source:'usb'}};vm.createContext(ctrl);vm.runInContext(game.sl
 for(let source of ['usb','battery']){let m=ctrl.m(source),accepted=[];for(let op of ['<','>','≤','≥'])for(let then of ['warning','OK'])for(let otherwise of ['warning','OK']){let rule={op,then,otherwise};if(ctrl.c(rule,source)){accepted.push(rule);for(let n=-20;n<=255;n++)assert.equal(ctrl.o(rule,n,m)==='warning',ctrl.w(n,m));new vm.Script(ctrl.js(rule,m));}}assert.equal(accepted.length,2);assert(ctrl.c(ctrl.d(source),source))}
 assert(game.includes('ttc-lostsignal-chapter3-v1')&&game.includes('Continue to Chapter 3 · Control Room')&&game.includes('chapter3Complete'));
 console.log('Control Room: distinct authored map, all gates/objects/robots reachable, 10 verbatim canonical IDs, valid equivalent rules across 276 readings per route, new save and wardrobe: PASS');
+
+// Physical floor test pads are optional, walkable, outside patrol pulse range.
+const pads=vm.runInNewContext(game.match(/const CONTROL_PADS=(.+?);/)[1]);
+assert.equal(chapter3.rows,77);assert.deepEqual(Array.from(pads,p=>p.offset),[-1,0,1]);
+for(let p of pads)for(let x=p.x;x<p.x+p.w;x++)for(let y=p.y;y<p.y+p.h;y++){
+ let k=x+','+y;assert(Object.hasOwn(chapter3.floors,k)&&!c3blocks.has(k));assert(!chapter3.bots.some(b=>b.path.some(([a,c])=>Math.abs(a-x)+Math.abs(c-y)<=2)));
+ assert(reach3(stages[2]).has(k));
+}
+console.log('Control Room expanded floor: all three sample pads accessible without patrol pulses: PASS');
+// Migrate the actual previously published layout. Check every walkable legacy
+// cell under each gate stage, not just a single completed campaign.
+const prev=read('game-5edc37e45c37.js'),old3=JSON.parse(prev.match(/const CHAPTER3_CFG=(.+?);\nif\(IS_CONTROL\)/)[1]);
+const oldBlock=new Set(old3.objects.filter(o=>o.id!=='cache'&&!o.pickup).flatMap(o=>Array.from({length:o.w},(_,i)=>Array.from({length:o.h},(_,j)=>(o.x+i)+','+(o.y+j))).flat()));
+const oldGates=new Map(old3.gates.flatMap(g=>g.cells.map(a=>[a.join(','),g.id]))),newGates=new Map(chapter3.gates.flatMap(g=>g.cells.map(a=>[a.join(','),g.id])));
+const migrateVM={IS_CONTROL:true,CFG:chapter3,key:(x,y)=>x+','+y,floors:new Set(Object.keys(chapter3.floors)),blocked:c3blocks,gateByCell:newGates};
+vm.createContext(migrateVM);vm.runInContext(game.slice(game.indexOf('const CONTROL_GEOMETRY='),game.indexOf('function fresh(){'))+';this.m=migrateControlGeometry;this.g=geometryGateOpen;',migrateVM);
+function mainReach(model,blocks,gates,v){let todo=[model.start],seen=new Set([model.start.join(',')]);for(let [x,y] of todo)for(let [dx,dy]of [[0,-1],[1,0],[0,1],[-1,0]]){let a=x+dx,b=y+dy,k=a+','+b;if(a<32&&Object.hasOwn(model.floors,k)&&!blocks.has(k)&&!seen.has(k)&&(!gates.has(k)||migrateVM.g(gates.get(k),v))){seen.add(k);todo.push([a,b])}}return seen}
+let migratedCells=0;
+const oldProgress=['toolkit','bridge','source','io','botA','selector','reg','botB','rail','target','quiz','interface','usbquiz'];
+for(let count of [0,3,4,6,9,13,14,15]){
+ let v=Object.fromEntries(oldProgress.slice(0,count).map(k=>[k,k==='source'?'usb':true]));v.finale={entered:count>=14,logic:count>=15};v.answers=['w1-q8'];v.arc={seed:423};v.explore={show:false,seen:['5,4','36,3'],walked:['5,4','36,3']};
+ const oldReach=mainReach(old3,oldBlock,oldGates,v),newReach=mainReach(chapter3,c3blocks,newGates,v);
+ for(let k of oldReach){let [x,y]=k.split(',').map(Number),raw={...v,x,y,anchor:[x,y]};let r=migrateVM.m(raw);
+  assert.equal(r.geometryVersion,2);assert(newReach.has(r.x+','+r.y));assert(newReach.has(r.anchor.join(',')));
+  assert(!chapter3.bots.some(b=>b.path.some(([a,c])=>Math.abs(a-r.x)+Math.abs(c-r.y)<=2)));
+  assert.deepEqual(plain(r.explore.walked),['36,3']);assert.deepEqual(plain(r.explore.seen),['36,3']);assert(r.explore.priorRooms.includes('maintenance'));assert.equal(r.explore.show,false);
+  for(let name of [...oldProgress,'answers','arc','finale'])assert.deepEqual(plain(r[name]??null),plain(raw[name]??null));
+  assert.equal(migrateVM.m(r),r);migratedCells++;
+ }
+ for(let a of [[36,3],[36,17],[41,9],[50,23]]){let r=migrateVM.m({...v,x:a[0],y:a[1],anchor:a});assert.deepEqual([r.x,r.y],a);assert.deepEqual(plain(r.anchor),a)}
+}
+console.log('Expanded Control Room: '+migratedCells+' legacy positions across eight gate stages migrate safely; previous wing map preserved: PASS');

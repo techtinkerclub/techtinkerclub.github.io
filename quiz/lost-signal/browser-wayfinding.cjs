@@ -132,7 +132,13 @@ const server=http.createServer((req,res)=>{
   assert.match(await page.title(),/Chapter 03/);assert.match(await page.locator('.title').innerText(),/CONTROL ROOM/);
   assert.match(await page.locator('#scene').getAttribute('aria-label'),/Control Room/);
   await page.screenshot({path:path.join(out,'3-'+width+'x'+height+'-arrival.png')});
-  await page.evaluate(({key,source})=>{const s=JSON.parse(localStorage.getItem(key));Object.assign(s,{x:23,y:4,source,intro:true,toolkit:true,bridge:true,io:true,testedIO:true,selector:true,botA:true,reg:false});localStorage.setItem(key,JSON.stringify(s));localStorage.setItem('ttc-lostsignal-chapter1-expanded-v2','{"complete":true}');localStorage.setItem('ttc-lostsignal-chapter2-v1','{"complete":true}')},{key,source});
+  await page.evaluate(({key,source})=>{const s=JSON.parse(localStorage.getItem(key));delete s.geometryVersion;Object.assign(s,{x:23,y:4,source,intro:true,toolkit:true,bridge:true,io:true,testedIO:true,selector:true,botA:true,reg:false});localStorage.setItem(key,JSON.stringify(s));localStorage.setItem('ttc-lostsignal-chapter1-expanded-v2','{"complete":true}');localStorage.setItem('ttc-lostsignal-chapter2-v1','{"complete":true}')},{key,source});
+  await page.reload();
+  await page.waitForFunction(k=>JSON.parse(localStorage.getItem(k))?.geometryVersion===2,key);
+  const migrated=await page.evaluate(k=>JSON.parse(localStorage.getItem(k)),key);
+  assert(migrated.x>=16&&migrated.x<=30&&migrated.y>=40&&migrated.y<=52);
+  assert(migrated.source===source&&migrated.selector&&migrated.botA&&!migrated.reg);
+  await page.evaluate(k=>{let s=JSON.parse(localStorage.getItem(k));Object.assign(s,{x:19,y:41});localStorage.setItem(k,JSON.stringify(s))},key);
   await page.reload();await btn('Build condition').click({timeout:30000});
   await page.getByRole('heading',{name:'DECISION FOUNDRY · BUILD THE RULE'}).waitFor();
   await btn('At most (≤)').click();await page.getByRole('button',{name:'Warning icon',exact:true}).nth(0).click();await page.getByRole('button',{name:'OK icon',exact:true}).nth(1).click();await btn('Run boundary tests').click();assert(await btn('Save working rule').isDisabled());
@@ -147,7 +153,7 @@ const server=http.createServer((req,res)=>{
   await btn('Save working rule').click();await dlg.waitFor({state:'hidden'});
   const rule=await page.evaluate(k=>JSON.parse(localStorage.getItem(k)).controlRule,key);
   assert.deepEqual(rule,source==='usb'?{op:'<',then:'warning',otherwise:'OK'}:{op:'≤',then:'OK',otherwise:'warning'});
-  await page.evaluate(k=>{let s=JSON.parse(localStorage.getItem(k));Object.assign(s,{x:29,y:4,botB:true});localStorage.setItem(k,JSON.stringify(s))},key);
+  await page.evaluate(k=>{let s=JSON.parse(localStorage.getItem(k));Object.assign(s,{x:29,y:41,botB:true});localStorage.setItem(k,JSON.stringify(s))},key);
   await page.reload();await btn('Try control program').click({timeout:30000});await page.getByRole('heading',{name:'DECISION SIMULATOR'}).waitFor();
   let threshold=source==='usb'?100:30,unit=source==='usb'?'':' °C';
   await btn('Reading '+(threshold-1)+unit).click();assert.equal(await page.locator('.control-leds').getAttribute('aria-label'),source==='usb'?'Warning cross':'OK check mark');
@@ -158,6 +164,16 @@ const server=http.createServer((req,res)=>{
   await dlg.evaluate(e=>e.scrollTop=0);await page.screenshot({path:path.join(out,'3-'+width+'x'+height+'-simulator.png')});
   await btn('Return to world').click();await dlg.waitFor({state:'hidden'});
   assert.deepEqual(await page.evaluate(k=>JSON.parse(localStorage.getItem(k)).controlRule,key),rule);
+  // Walk onto each of the physical boundary-test pads without a modal.
+  for(let i=0;i<3;i++){
+   await page.evaluate(({k,i})=>{let s=JSON.parse(localStorage.getItem(k));Object.assign(s,{x:19+i*3,y:51});localStorage.setItem(k,JSON.stringify(s))},{k:key,i});
+   await page.reload();await page.waitForFunction(()=>document.querySelector('#mission')?.textContent?.includes('Optional: step onto'));
+   await page.keyboard.press('ArrowRight');
+   const msg=(source==='usb'?i===0:i===2)?'WARNING':'OK';
+   await page.waitForFunction(msg=>document.querySelector('#mission')?.textContent?.includes('→ '+msg),msg);
+   await page.screenshot({path:path.join(out,'3-'+width+'x'+height+'-floor-pad-'+i+'.png')});
+   assert.deepEqual(await page.evaluate(k=>JSON.parse(localStorage.getItem(k)).controlRule,key),rule);
+  }
   assert.deepEqual(await page.evaluate(()=>[localStorage.getItem('ttc-lostsignal-chapter1-expanded-v2'),localStorage.getItem('ttc-lostsignal-chapter2-v1')]),['{"complete":true}','{"complete":true}']);
   await btn('Journal').click();await btn('Chapters').click();assert(await page.getByRole('button',{name:/03\s+Control Room · current/}).isDisabled());assert(await page.getByRole('button',{name:/01\s+Power Station/}).isEnabled());assert(await page.getByRole('button',{name:/02\s+Processor Core/}).isEnabled());assert.deepEqual(errors,[]);
   console.log('PASS chapter3',width+'x'+height,source,'actual entry, rule boundary/alternative branch, rendered LED output, code, touch targets, save isolation, chapter navigation');
