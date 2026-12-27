@@ -490,3 +490,12 @@ for(let count of [0,3,4,6,9,13,14,15]){
  for(let a of [[36,3],[36,17],[41,9],[50,23]]){let r=migrateVM.m({...v,x:a[0],y:a[1],anchor:a});assert.deepEqual([r.x,r.y],a);assert.deepEqual(plain(r.anchor),a)}
 }
 console.log('Expanded Control Room: '+migratedCells+' legacy positions across eight gate stages migrate safely; previous wing map preserved: PASS');
+
+// Service beacon offers two genuinely new readings, walkable and outside patrol range.
+const beacon=vm.runInNewContext('('+game.match(/const CONTROL_BEACON=(.+?);/)[1]+')');
+assert.deepEqual(Array.from(beacon.samples,p=>p.usb),[85,145]);assert.deepEqual(Array.from(beacon.samples,p=>p.battery),[24,33]);
+for(let y=beacon.y;y<beacon.y+beacon.h;y++)for(let x=beacon.x;x<beacon.x+beacon.w;x++){
+ let k=x+','+y;assert(Object.hasOwn(chapter3.floors,k)&&!c3blocks.has(k));assert(!chapter3.bots.some(b=>b.path.some(([a,c])=>Math.abs(a-x)+Math.abs(c-y)<=2)));assert(reach3(stages[2]).has(k));
+ assert(!pads.some(p=>x>=p.x&&x<p.x+p.w&&y>=p.y&&y<p.y+p.h));
+}
+console.log('Optional service beacon: new samples, accessible floor, no overlap: PASS');
