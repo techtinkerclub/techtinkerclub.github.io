@@ -138,6 +138,29 @@ const server=http.createServer((req,res)=>{
   const migrated=await page.evaluate(k=>JSON.parse(localStorage.getItem(k)),key);
   assert(migrated.x>=16&&migrated.x<=30&&migrated.y>=40&&migrated.y<=52);
   assert(migrated.source===source&&migrated.selector&&migrated.botA&&!migrated.reg);
+  // Three linked fixtures: use their actual action buttons and walk between them.
+  await page.evaluate(k=>{let s=JSON.parse(localStorage.getItem(k));Object.assign(s,{x:23,y:18});localStorage.setItem(k,JSON.stringify(s))},key);
+  await page.reload();await btn('Press virtual B').waitFor();
+  const eventBaseline=await page.evaluate(k=>{let s=JSON.parse(localStorage.getItem(k));return JSON.stringify([s.answers,s.io,s.testedIO,s.arc,s.reg,s.source])},key);
+  async function useEvent(label,message){
+   let b=btn(label);await b.waitFor();if(width<850)await b.tap();else await b.click();
+   await page.waitForFunction(m=>document.querySelector('#mission')?.textContent?.includes(m),message);
+   assert(await dlg.isHidden());
+   assert.equal(await page.evaluate(k=>{let s=JSON.parse(localStorage.getItem(k));return JSON.stringify([s.answers,s.io,s.testedIO,s.arc,s.reg,s.source])},key),eventBaseline);
+  }
+  async function walkEvent(dx,dy){
+   for(let [delta,keyName] of [[dx,dx<0?'ArrowLeft':'ArrowRight'],[dy,dy<0?'ArrowUp':'ArrowDown']])for(let i=0;i<Math.abs(delta);i++){
+    const before=await page.evaluate(k=>{let s=JSON.parse(localStorage.getItem(k));return [s.x,s.y]},key);
+    await page.keyboard.press(keyName);
+    await page.waitForFunction(({k,before})=>{let s=JSON.parse(localStorage.getItem(k));return s.x!==before[0]||s.y!==before[1]},{k:key,before});
+   }
+  }
+  await useEvent('Press virtual B','display stays blank');
+  await walkEvent(-4,-2);await useEvent('Press virtual A','happy face');
+  await walkEvent(4,2);await useEvent('Press virtual B','happy face stays');
+  await page.screenshot({path:path.join(out,'3-'+width+'x'+height+'-event-b.png')});
+  await walkEvent(0,3);await useEvent('Simulate shake','display cleared');
+  await page.screenshot({path:path.join(out,'3-'+width+'x'+height+'-event-shake.png')});
   await page.evaluate(k=>{let s=JSON.parse(localStorage.getItem(k));Object.assign(s,{x:19,y:41});localStorage.setItem(k,JSON.stringify(s))},key);
   await page.reload();await btn('Build condition').click({timeout:30000});
   await page.getByRole('heading',{name:'DECISION FOUNDRY · BUILD THE RULE'}).waitFor();

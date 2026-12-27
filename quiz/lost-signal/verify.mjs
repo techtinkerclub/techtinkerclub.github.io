@@ -499,3 +499,18 @@ for(let y=beacon.y;y<beacon.y+beacon.h;y++)for(let x=beacon.x;x<beacon.x+beacon.
  assert(!pads.some(p=>x>=p.x&&x<p.x+p.w&&y>=p.y&&y<p.y+p.h));
 }
 console.log('Optional service beacon: new samples, accessible floor, no overlap: PASS');
+
+// Shared event transition; B is not an implicit clear operation.
+const eventFn=game.match(/function controlEventTransition\(display,what\)\{[^\n]+\}/)[0];
+const eventVM=vm.runInNewContext('('+eventFn+')');
+for(let initial of ['blank','event']) {
+ assert.equal(eventVM(initial,'B').display,initial);
+ assert.equal(eventVM(initial,'A').display,'event');
+ assert.equal(eventVM(initial,'shake').display,'blank');
+}
+const eventStations=vm.runInNewContext('('+game.match(/const CONTROL_EVENT_STATIONS=(.+?);/)[1]+')');
+for(let station of eventStations){
+ const fixture=chapter3.objects.find(o=>o.x===station.x&&o.y===station.y);
+ assert(fixture&&(station.id==='io'?fixture.id==='io':!fixture.id));
+}
+console.log('Event gallery: shared event transition, unchanged collision fixtures: PASS');
