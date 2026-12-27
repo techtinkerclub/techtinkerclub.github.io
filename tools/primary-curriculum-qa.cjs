@@ -32,6 +32,25 @@ for(const [rows,target] of [[pe.draft,pe.old],[pe.old,pe.draft]]) {
 }
 assert.equal(pe.old.filter(r=>r.scope==="KS1 or KS2").length,6);
 assert.ok(pe.old.filter(r=>r.id.includes("range-strokes")).every(r=>r.review.type==="Moved to proposed guidance"));
+// The two science views repeat the cross-science skills. Count occurrences in the
+// register while preserving stable IDs and checking both directions.
+const chemistry=read("data/chemistry.json"),physics=read("data/physics.json");
+assert.equal(chemistry.draft.length,38);assert.equal(physics.draft.length,47);
+assert.equal(chemistry.old.length,39);assert.equal(physics.old.length,58);
+const commonDraft=chemistry.draft.filter(r=>physics.draft.some(p=>p.id===r.id));
+const commonOld=chemistry.old.filter(r=>physics.old.some(p=>p.id===r.id));
+assert.equal(commonDraft.length,19);assert.equal(commonOld.length,21);
+for(const r of commonDraft){const p=physics.draft.find(x=>x.id===r.id);assert.equal(r.review.notes,p.review.notes);assert.deepEqual(r.review.refs,p.review.refs)}
+for(const r of commonOld){const p=physics.old.find(x=>x.id===r.id);assert.equal(r.review.notes,p.review.notes);assert.deepEqual(r.review.refs,p.review.refs)}
+for(const science of [chemistry,physics]) for(const [rows,target] of [[science.draft,science.old],[science.old,science.draft]]) for(const r of rows){
+ assert.ok(r.review?.type&&r.review.notes&&r.review.readiness,r.id);
+ assert.ok(r.review.authority.some(a=>a.url.startsWith("https://www.gov.uk/")),r.id);
+ assert.ok(r.review.authority.some(a=>a.url.startsWith("https://nationalcurriculum.uk/")),r.id);
+ for(const ref of r.review.refs)assert.ok(target.find(x=>x.id===ref)?.review.refs.includes(r.id),r.id+" missing reverse "+ref);
+}
+assert.equal(chemistry.old.find(r=>r.id==="contentdescriptor-compare-group-different-kinds-rocks").review.type,"Proposed omission");
+assert.equal(physics.old.find(r=>r.id==="contentdescriptor-recognised-symbols-representing-simple-circuit").review.type,"Later explicit content");
+assert.equal(physics.old.find(r=>r.id==="contentdescriptor-light-sun-dangerous-are-ways").review.type,"Moved into guidance");
 const server=http.createServer((req,res)=>{
   const name=decodeURIComponent(req.url.split("?")[0]).replace(/^\/+|\/+$/g,"")||"index.html";
   const f=path.resolve(root,name);
@@ -72,6 +91,21 @@ async function main(){
       assert.match(csv,/"draft_reference_ids"/);assert.match(csv,/"readiness_prompt"/);assert.match(csv,/Moved to proposed guidance/);
       await page.locator("#query").fill("");
       await page.selectOption("#review","");
+      for(const [subject,draftCount,currentCount,query,finding] of [
+        ["chemistry",38,39,"compare-group-different-kinds-rocks","Proposed omission"],
+        ["physics",47,58,"recognised-symbols-representing-simple-circuit","Later explicit content"]
+      ]){
+        await page.selectOption("#subject",subject);
+        await page.selectOption("#view","draft");
+        await page.waitForFunction(n=>document.querySelector("#count").textContent.includes(n+" of "+n)&&document.querySelector("#count").textContent.includes(n+" with reviewed"),draftCount);
+        assert.match(await page.locator("#modeNotice").innerText(),/not three separate obligations/);
+        await page.selectOption("#view","old");
+        await page.waitForFunction(n=>document.querySelector("#count").textContent.includes(n+" of "+n)&&document.querySelector("#count").textContent.includes(n+" with reviewed"),currentCount);
+        await page.locator("#query").fill(query);
+        await page.waitForFunction(()=>document.querySelector("#count").textContent.includes("1 of "));
+        assert.match(await page.locator("#records tbody").innerText(),new RegExp(finding));
+        await page.locator("#query").fill("");
+      }
       await page.selectOption("#subject","mathematics");
       await page.waitForFunction(()=>document.querySelector("#count").textContent.includes("235 of 235"));
       assert.match(await page.locator("#records tbody").innerText(),/Awaiting review/);
@@ -80,6 +114,6 @@ async function main(){
       await page.close();
     }
   }finally{await browser.close();}
-  console.log("PASS primary curriculum: "+draftCount+" draft, "+childCount+" child, "+oldCount+" current, "+reviewCount+" reviewed; PE both directions, stages, reviewed filters, CSV, desktop and phone.");
+  console.log("PASS primary curriculum: "+draftCount+" draft, "+childCount+" child, "+oldCount+" current, "+reviewCount+" reviewed; PE and shared-science views both directions, stages, reviewed filters, CSV, desktop and phone.");
 }
 main().catch(e=>{console.error(e);process.exitCode=1;}).finally(()=>server.close());

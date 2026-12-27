@@ -152,19 +152,21 @@
     "name": "Science: Chemistry",
     "oldURL": "https://www.gov.uk/government/publications/national-curriculum-in-england-science-programmes-of-study",
     "draftURL": "https://nationalcurriculum.uk/subjects/chemistry/by-keystage/overview",
-    "summary": "Resequenced material concepts; proposed reduction of KS1 material-properties detail and KS2 comparison of rock types.",
+    "summary": "Earlier separation and explicit physical changes, thermal properties, air composition, Earth structure and climate chemistry. KS1 material-property detail and KS2 rock classification reduced; soil composition moves to biology, water-cycle context remains in geography.",
     "rows": 38,
-    "reviewed": 0,
-    "oldRows": 39
+    "reviewed": 38,
+    "oldRows": 39,
+    "auditedCurrent": 39
   },
   {
     "id": "physics",
     "name": "Science: Physics",
     "oldURL": "https://www.gov.uk/government/publications/national-curriculum-in-england-science-programmes-of-study",
     "draftURL": "https://nationalcurriculum.uk/subjects/physics/by-keystage/overview",
-    "summary": "Resequenced core physics and more explicit practical scientific enquiry.",
+    "summary": "Earlier forces and sound, static electricity, explicit supply choice and electrical safety. Year 6 circuit symbols explicitly deferred to KS3; closed-loop focus and shadow safety/shape move into guidance. Specific circuit experiments and mechanical advantage are less explicit.",
     "rows": 47,
-    "reviewed": 0,
-    "oldRows": 58
+    "reviewed": 47,
+    "oldRows": 58,
+    "auditedCurrent": 58
   }
 ]
