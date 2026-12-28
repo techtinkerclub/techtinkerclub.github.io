@@ -147,7 +147,7 @@ for(let [tile,neighbors] of wallGraph){
  for(let n of neighbors){assert(wallGraph.get(n).has(tile));let [x,y]=tile.split(',').map(Number),[u,v]=n.split(',').map(Number);assert.equal(Math.abs(x-u)+Math.abs(y-v),1)}
 }
 assert(degree[3]>0&&degree[4]>0);assert([...wallGraph].some(([k,n])=>n.size===2&&mapVM.junction(k,n)));
-assert(game.includes('c.getImageData(px,py,S,S)')&&game.includes('profile(cell,n)')&&game.includes('c.putImageData(out,px,py)'));
+assert(game.includes('thinWallPlan(width,height,offset,has,t)')&&game.includes('function compactGate(g)'));
 console.log('Connected wall network: L corners, T intersections and four-way intersections all present; no floor or gate painted:',degree);
 
 // Chapter 2 extends the same runtime; separate content and saves.
@@ -569,3 +569,39 @@ assert.equal(mathVM.calculatorValue('2+3×2',['2','3','+','×']),8);
 assert.equal(mathVM.calculatorValue('3×2+2',['2','3','+','×']),8);
 for(let v of ['8','2+9','2++3','2*3','2;3','2+3×'])assert.equal(mathVM.calculatorValue(v,['2','3','+','×']),null);
 console.log('Memory Vault: independent geometry, gates and canonical content; 256 fresh calculator/codebreaker visits, arbitrary valid expressions, blocked keys and unique operator solutions: PASS');
+
+// Art-only wall atlas: exact same floor cells and object/gate geometry for every chapter.
+// Independently verify all pixels in generated strips against the original tile set.
+const former=read('game-a3a8c3dbac44.js');
+function chapterCFG(src,n){return n===1?JSON.parse(src.slice(src.indexOf('CFG=')+4,src.indexOf(',QUESTIONS='))):JSON.parse(src.match(new RegExp('const CHAPTER'+n+'_CFG=(.+?);\\n'))[1])}
+const wallVM={S:32};vm.createContext(wallVM);
+vm.runInContext(game.slice(game.indexOf('const WALL_THICKNESS='),game.indexOf('function drawJoinedCorners(')),wallVM);
+let checkedSides=0,checkedCorners=0,checkedPixels=0;
+for(let ch=1;ch<=4;ch++){
+ const board=chapterCFG(game,ch);assert.deepEqual(board,chapterCFG(former,ch));
+ for(let offset of [0,32]){
+  const w=offset?28:32,h=offset?28:board.rows;
+  for(let lane of [41,50]){
+   // Match configure's two possible service-door choices; only existing wing shortcut floors vary.
+   let floor=new Set(Object.keys(board.floors));if(offset)for(let dy of [0,14]){for(let x of [41,50])for(let y of [9,10])floor.delete(x+','+(y+dy));for(let y of [9,10])floor.add(lane+','+(y+dy))}
+   let has=(x,y)=>floor.has(x+','+y),plan=wallVM.thinWallPlan(w,h,offset,has,10),pix=new Uint8Array(w*32*h*32),W=w*32,H=h*32;
+   for(let r of plan){assert(r.w<=10||r.h<=10);
+    for(let y=r.y;y<r.y+r.h;y++)for(let x=r.x;x<r.x+r.w;x++){assert(!has(Math.floor(x/32)+offset,Math.floor(y/32)));pix[y*W+x]=1;checkedPixels++}}
+   function at(x,y){return x>=0&&y>=0&&x<W&&y<H?pix[y*W+x]:null}
+   // For every walkable tile's exposed edge, all ten pixels on the outer
+   // side are filled, regardless of room boundaries, including corridor corners.
+   for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(has(x+offset,y)){
+    let u=x+offset;
+    for(let [dx,dy]of [[-1,0],[1,0],[0,-1],[0,1]])if(!has(u+dx,y+dy)){
+      for(let t=0;t<32;t++)for(let i=0;i<10;i++){let px=x*32+(dx===-1?-1-i:dx===1?32+i:t),py=y*32+(dy===-1?-1-i:dy===1?32+i:t);if(at(px,py)!==null)assert.equal(at(px,py),1)}
+      checkedSides++
+    }
+    for(let [dx,dy]of [[-1,-1],[-1,1],[1,-1],[1,1]])if(!has(u+dx,y)&&!has(u,y+dy)&&!has(u+dx,y+dy)){let px=x*32+(dx<0?-10:32),py=y*32+(dy<0?-10:32);for(let j=0;j<10;j++)for(let i=0;i<10;i++)if(at(px+i,py+j)!==null)assert.equal(at(px+i,py+j),1);checkedCorners++}
+   }
+   // No gate (open or shut) marked as a stationary wall.
+   for(let g of board.gates)for(let [x,y] of g.cells)if(x>=offset&&x<offset+w&&y<h&&has(x,y)){for(let i=0;i<32;i++)for(let j=0;j<32;j++)assert.equal(at((x-offset)*32+i,y*32+j),0)}
+  }
+ }
+}
+assert(game.includes("const WALL_THICKNESS=10")&&game.includes("if(open){\n   p(15,0,2,64")&&game.includes("p(11,0,10,64"));
+console.log('Slim walls: '+checkedSides+' exposed sides, '+checkedCorners+' convex corners and '+checkedPixels+' stripe pixels checked; shared floor/door/collision geometry identical, 10px walls with clear gates: PASS');
