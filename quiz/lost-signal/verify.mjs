@@ -243,6 +243,26 @@ for(let m=0;m<6;m++){assert(!joyVM.arcadeRepeat(m,1));assert.equal(joyVM.arcadeR
 assert(html.includes('id="expeditions"')&&html.includes('id="steer-toggle"')&&html.includes('@media(pointer:coarse)')&&html.includes('.controls.manual .dpad'));
 assert(game.includes("if(!o){openExpeditions();return}")&&game.includes("button('Explore wings & arcades',openExpeditions)"));
 console.log('Arcade thumbstick dead zone, pointer capture/cancel, six mode repeat policies and touch controls: PASS');
+// Preserve historical games, titles, pool-specific RNG calls and rewards.
+const previousArc=read('game-16fcba2553ba.js'),sliceArc=(source,a,b)=>source.slice(source.indexOf(a),source.indexOf(b,source.indexOf(a)));
+assert.equal(sliceArc(game,'function cartridge(','function thumbDirection('),sliceArc(previousArc,'function cartridge(','function thumbDirection('));
+function extractPlans(source){const c={};vm.createContext(c);vm.runInContext(sliceArc(source,'const wings=','let bays=' )+';this.titleList=titles;',c);return c}
+const oldArc=extractPlans(previousArc),newArc=extractPlans(game);
+assert.deepEqual(plain(newArc.titleList.slice(0,6)),plain(oldArc.titleList));
+let seenCargo=0;for(let seed=1;seed<=4096;seed++){
+ for(const pool of [3,6]){assert.deepEqual(plain(newArc.plans(seed,pool)),plain(oldArc.plans(seed,pool)));assert.equal(newArc.restoreRun({seed,pool}).pool,pool)}
+ const pair=newArc.plans(seed,7);assert.notEqual(pair[0].game,pair[1].game);seenCargo+=pair.some(b=>b.game===6);
+}
+assert(newArc.plans(38136,7)[0].game===6&&newArc.plans(38136,7)[0].slot===0);assert.equal(newArc.newRun().pool,7);assert.equal(newArc.restoreRun({seed:1}).pool,3);
+const cargoVM={};vm.createContext(cargoVM);vm.runInContext(sliceArc(game,'const CARGO_LEVELS=','function drawCargo(')+';this.levels=CARGO_LEVELS;',cargoVM);
+let sizes=[];for(let stage=1;stage<=3;stage++){
+ const v=cargoVM.cargoStage(stage),moves=[[0,-1],[1,0],[0,1],[-1,0]],key=(p,b)=>p+'|'+[...b].sort((a,b)=>a-b).join(','),q=[{p:v.p,b:[...v.boxes],path:[]}],seen=new Set([key(v.p,v.boxes)]);let solution=null;
+ for(let i=0;i<q.length;i++){let a=q[i];if(a.b.every(x=>v.targets.has(x))){solution=a.path;break}for(let [dx,dy] of moves){let p=a.p+dx+dy*v.w,b=[...a.b],n=p+dx+dy*v.w;if(v.walls.has(p))continue;if(b.includes(p)){if(b.includes(n)||v.walls.has(n))continue;b[b.indexOf(p)]=n}let k=key(p,b);if(!seen.has(k)){seen.add(k);q.push({p,b,path:[...a.path,[dx,dy]]})}}}
+ assert(solution);sizes.push(solution.length);const start=key(v.p,v.boxes);assert(v.step(...solution[0]));assert(v.undo());assert.equal(key(v.p,v.boxes),start);assert.equal(v.moves,0);for(let d of solution)assert(v.step(...d));assert(v.won&&v.got===v.goal);assert(!v.undo()&&!v.step(1,0));console.log('Cargo stage',stage,'shortest moves',solution.length,'states',seen.size,'verified undo and clear');
+}
+assert(sizes[0]<sizes[1]&&sizes[1]<sizes[2]);
+console.log('Arcade pool migration: 8,192 historical assignments unchanged; seven-game pair uniqueness; three solvable Cargo Shift stages: PASS');
+
 
 // Field checks: existing fixture geometry, disjoint topic pools, reproducible
 // two-question draws, and persisted selections (including old-save migration).
