@@ -260,7 +260,7 @@ for(const chapter of [1,2]){
   const r=plain(fieldVM.restoreField(null,seed));assert.deepEqual(plain(fieldVM.restoreField(null,seed)),r);
   for(let s of specs){assert.equal(new Set(r[s.id].ids).size,2);assert(r[s.id].ids.every(i=>s.pool.includes(i)));r[s.id].answered=[r[s.id].ids[0],r[s.id].ids[0],'bad-id']}
   const restored=plain(fieldVM.restoreField(r,seed+1));
-  for(let s of specs){assert.deepEqual(restored[s.id].ids,r[s.id].ids);assert.deepEqual(restored[s.id].answered,[r[s.id].ids[0]])}
+  for(let s of specs){assert.deepEqual(restored[s.id].ids,r[s.id].ids);assert.deepEqual(restored[s.id].answered,[r[s.id].ids[0]]);const unused=s.pool.find(q=>!r[s.id].ids.includes(q));if(unused){r[s.id].practice=[unused,unused,r[s.id].ids[0],'bad-id'];const saved=plain(fieldVM.restoreField(r,seed+1));assert.deepEqual(saved[s.id].practice,[unused]);assert.deepEqual(saved[s.id].ids,r[s.id].ids)}}
  }
 }
 assert(game.includes("if(o.field)return openFieldCheck(id)")&&game.includes("s.field=restoreField(v.field,s.arc.seed)")&&game.includes("fieldXP()+75*"));
@@ -286,7 +286,7 @@ for (let chapter of [1,2])for(let spec of mathVM.specs){
   const migrated=plain(mathVM.restoreMath({[spec.id]:{won:true,seen:rec.seen}}));assert(migrated[spec.id].won);assert.deepEqual(migrated[spec.id].seen,rec.seen);
  }
 }
-console.log('Four original Studio maths types in both chapters: 1,024 fresh unique visits, validation, old repair invariance, separate save and offline assets: PASS');
+console.log('Six original Studio maths types in three chapters: 2,304 fresh unique visits, validation, old repair invariance, separate save and offline assets: PASS');
 
 // Cable multiplicity must remain readable at CSS-pixel scale, in both axes
 // and in the isolated practice example. 3 px traces with an 8 px clear gap.

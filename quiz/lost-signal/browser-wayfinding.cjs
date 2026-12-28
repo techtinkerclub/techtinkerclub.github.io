@@ -15,6 +15,39 @@ const server=http.createServer((req,res)=>{
  res.writeHead(200,{'Content-Type':types[path.extname(file)]||'application/octet-stream','Cache-Control':'no-store'});fs.createReadStream(file).pipe(res);
  }catch{res.writeHead(404).end()}
 });
+// Real player panels, not a direct engine call. The synthetic save only unlocks the
+// wing and positions the player on the adjacent walkable tile.
+async function checkNewMath(page,key,chapter,width,height){
+ const dlg=page.locator('#dialog'),btn=name=>page.getByRole('button',{name,exact:true});
+ for(const [id,wing,y,label] of [['mathTriangle','store',9,'CONNECTION TRIANGLE'],['mathSymbols','archive',23,'SYMBOL DECODER']]){
+  await page.evaluate(({key,wing,y})=>{let s=JSON.parse(localStorage.getItem(key));Object.assign(s,{x:52,y:y-1,source:'usb',intro:true,io:true,[wing+'Conduit']:true,[wing+'Logic']:true,[wing+'Bot']:true,[wing+'Visited']:true});localStorage.setItem(key,JSON.stringify(s))},{key,wing,y});
+  await page.reload();await btn('Maths challenge').click({timeout:30000});await page.getByRole('heading',{name:label,exact:true}).waitFor();
+  const r=await dlg.evaluate(e=>({w:e.clientWidth,scroll:e.scrollWidth,rect:e.getBoundingClientRect().toJSON()}));assert(r.scroll<=r.w+2&&r.rect.left>=0&&r.rect.right<=width+1&&r.rect.top>=0&&r.rect.bottom<=height+1,JSON.stringify(r));
+  const blanks=page.locator('.math-cell.blank');assert((await blanks.count())>=2);for(let b of await blanks.all())assert((await b.boundingBox()).height>=44);
+  const record=()=>page.evaluate(({key,id})=>JSON.parse(localStorage.getItem(key)).math[id],{key,id});
+  const a=await record(),sig=JSON.parse(a.seen.at(-1));assert(!a.won);
+  let answer;
+  if(id==='mathTriangle'){
+   let [,op,cs,ls]=sig,pairs=[[0,1],[1,2],[2,0]],missing=cs.indexOf(null),support=pairs.findIndex((p,i)=>p.includes(missing)&&ls[i]!==null),other=pairs[support].find(x=>x!==missing);
+   cs[missing]=op==='multiply'?ls[support]/cs[other]:ls[support]-cs[other];
+   answer=[cs[missing],...pairs.flatMap(([a,b],i)=>ls[i]===null?[op==='multiply'?cs[a]*cs[b]:cs[a]+cs[b]]:[])];
+  }else{
+   let eq=sig[1].map(e=>Number(e.split('=')[1])),a=eq[0]/2,b=eq[1]-a;
+   answer=eq.length===2?[a,b]:[a,b,(eq[2]-b)/(chapter===3?2:1)];
+  }
+  assert.equal(answer.length,await blanks.count());
+  await dlg.evaluate(e=>e.scrollTop=0);await page.screenshot({path:path.join(out,chapter+'-'+width+'x'+height+'-'+id+'.png')});
+  const keypad=page.locator('.math-keypad');
+  async function fill(values){for(let i=0;i<values.length;i++){for(let digit of String(values[i]))await keypad.getByRole('button',{name:digit,exact:true}).click();if(i<values.length-1)await keypad.getByRole('button',{name:'Next',exact:true}).click()}}
+  await fill(answer.map((v,i)=>i===0?v+1:v));await btn('Check puzzle').click();assert(!(await record()).won);
+  await btn('Clear all').click();await fill(answer);await btn('Check puzzle').click();assert((await record()).won);
+  await btn('Return to world').click();await dlg.waitFor({state:'hidden'});
+  // Reopen same station and verify fresh layout, including saved first completion.
+  await btn('Maths challenge').click();await page.getByRole('heading',{name:label,exact:true}).waitFor();
+  const b=await record();assert(b.won&&b.seen.length===a.seen.length+1&&b.seen.at(-1)!==a.seen.at(-1));await btn('Return to world').click();
+ }
+ console.log('PASS chapter',chapter,width+'x'+height,'new arithmetic triangle and symbols, wrong/valid input, no overflow, one-time rewards, fresh replay');
+}
 (async()=>{
  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
  const url='http://127.0.0.1:'+server.address().port+'/quiz/lost-signal/';
@@ -177,6 +210,7 @@ const server=http.createServer((req,res)=>{
    assert.equal(await dialog.isVisible(),false);
   }
   console.log('PASS chapter',chapter,width+'x'+height,'optional experiment, immediate feedback, 44px controls, replay and save invariance');
+  if(width===320||width===768)await checkNewMath(page,saveKey,chapter,width,height);
   await context.close();
  }
  // Chapter 3: actual mission entry, persisted rule, live readouts, narrow controls and isolation.
@@ -272,6 +306,7 @@ const server=http.createServer((req,res)=>{
   assert.deepEqual(await page.evaluate(()=>[localStorage.getItem('ttc-lostsignal-chapter1-expanded-v2'),localStorage.getItem('ttc-lostsignal-chapter2-v1')]),['{"complete":true}','{"complete":true}']);
   await btn('Journal').click();await btn('Chapters').click();assert(await page.getByRole('button',{name:/03\s+Control Room · current/}).isDisabled());assert(await page.getByRole('button',{name:/01\s+Power Station/}).isEnabled());assert(await page.getByRole('button',{name:/02\s+Processor Core/}).isEnabled());assert.deepEqual(errors,[]);
   console.log('PASS chapter3',width+'x'+height,source,'actual entry, rule boundary/alternative branch, rendered LED output, code, touch targets, save isolation, chapter navigation');
+  if(width===320||width===768)await checkNewMath(page,key,3,width,height);
   await context.close();
  }
  }finally{await browser.close();server.close()}
