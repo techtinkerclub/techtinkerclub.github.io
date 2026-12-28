@@ -531,3 +531,19 @@ for(const usb of [false,true])for(const battery of [false,true]){
  const v=newModel(usb,battery);assert.equal(v.supply,usb||battery);assert.equal(v.target,usb||battery);assert.equal(v.interface,usb||battery);assert.equal(v.data,usb);
 }
 console.log('Power Station south bays: additive geometry, original floors/gates/saves, two exact supply inputs and shared rail/data truth table: PASS');
+
+const demoStep=vm.runInNewContext('('+game.slice(game.indexOf('function demoStep('),game.indexOf('function inDepot(')).trim()+')');
+let demo={on:true,count:0};
+for(let [action,count] of [['count',1],['count',2],['power',null],['count',null],['read',null],['power',0],['count',1]]){
+ demo=demoStep(demo,action);assert.equal(demo.count,count);assert.equal(demo.on,count!==null)
+}
+for(let id of ['memory_count','memory_power','memory_read'])assert(nearSet(start2,objects2.get(id)),id+' unreachable from start');
+for(let id of ['maintenance','vault']){
+ let [x,y,u,v]=chapter2.rooms.find(r=>r.id===id).r;
+ assert.equal(v,31);
+ for(let a=x;a<=u;a++)for(let b=y;b<=v;b++){
+  let k=a+','+b;assert(Object.hasOwn(chapter2.floors,k));assert(blocked2.has(k)||full2.has(k))
+ }
+}
+assert(nearSet(full2,objects2.get('vault')));
+console.log('Tool Depot and Lamp Vault accessible, demo RAM lost on power-off, startup sets count to zero: PASS');
