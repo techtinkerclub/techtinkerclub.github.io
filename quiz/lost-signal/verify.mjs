@@ -118,7 +118,7 @@ console.log('Wardrobe achievement unlocks, no duplicate rewards, locked selectio
 
 // Exploration and updates: preserve hidden rooms, gates, migration, and the player's local data.
 const mapModel=game.slice(game.indexOf('// EXPLORATION MODEL START'),game.indexOf('// EXPLORATION MODEL END'));
-const mapVM={IS_PROCESSOR:false,IS_CONTROL:false,CFG:cfg};vm.createContext(mapVM);
+const mapVM={IS_MEMORY:false,IS_PROCESSOR:false,IS_CONTROL:false,CFG:cfg};vm.createContext(mapVM);
 vm.runInContext(mapModel+';this.fresh=newMap;this.restore=restoreMap;this.survey=surveyMap;this.corners=cornerPieces;',mapVM);
 const plain=x=>JSON.parse(JSON.stringify(x));
 const tileSet=new Set(['1,1','2,1','3,1','4,1','5,1','1,2','1,3','3,3','4,3']);
@@ -277,8 +277,8 @@ const oldRepair=JSON.stringify(N.generate('hashi',{engineSettings:{hashi:{diffic
 vm.runInContext(read(mathEngineFile),repairVM);assert.equal(JSON.stringify(N.generate('hashi',{engineSettings:{hashi:{difficulty:'easy',islandCount:'7'}}},'unchanged-maths-test')),oldRepair);
 const mathVM={};vm.createContext(mathVM);vm.runInContext(vendor,mathVM);vm.runInContext(read(mathEngineFile),mathVM);
 vm.runInContext(game.slice(game.indexOf('const MATH_STATIONS='),game.indexOf('const MATH_BY_ID='))+game.slice(game.indexOf('const MATH_HISTORY_LIMIT='),game.indexOf('function fieldRecord('))+';this.specs=MATH_STATIONS;',mathVM);
-for (let chapter of [1,2])for(let spec of mathVM.specs){
- const board=chapter===1?cfg:chapter2;assert(board.objects.some(o=>o.x===spec.x&&o.y===spec.y&&!o.id));
+for (let chapter of [1,2,3,4])for(let spec of mathVM.specs){
+ const board=chapter===1?cfg:chapter===2?chapter2:JSON.parse(game.match(new RegExp("const CHAPTER"+chapter+"_CFG=(.+?);\\n"))[1]);assert(board.objects.some(o=>o.x===spec.x&&o.y===spec.y&&!o.id));
  for(let seed=1;seed<=32;seed++){
   let rec={seen:[],won:false};for(let visit=0;visit<4;visit++){
    let p=mathVM.nextMathPuzzle(spec,chapter,seed,rec);assert(mathVM.mathValid(spec,p,chapter));assert.equal(new Set(rec.seen).size,visit+1);const a=mathVM.mathTargetValues(p);assert(mathVM.mathPassed(p,a));assert(!mathVM.mathPassed(p,a.map(()=>'')));assert(!mathVM.mathPassed(p,a.map(()=>null)));let wrong=[...a];wrong[0]+=1;assert(!mathVM.mathPassed(p,wrong))
@@ -286,7 +286,7 @@ for (let chapter of [1,2])for(let spec of mathVM.specs){
   const migrated=plain(mathVM.restoreMath({[spec.id]:{won:true,seen:rec.seen}}));assert(migrated[spec.id].won);assert.deepEqual(migrated[spec.id].seen,rec.seen);
  }
 }
-console.log('Six original Studio maths types in three chapters: 2,304 fresh unique visits, validation, old repair invariance, separate save and offline assets: PASS');
+console.log('Six original Studio maths types in four chapters: 3,072 fresh unique visits, validation, old repair invariance, separate save and offline assets: PASS');
 
 // Cable multiplicity must remain readable at CSS-pixel scale, in both axes
 // and in the isolated practice example. 3 px traces with an 8 px clear gap.
@@ -547,3 +547,25 @@ for(let id of ['maintenance','vault']){
 }
 assert(nearSet(full2,objects2.get('vault')));
 console.log('Tool Depot and Lamp Vault accessible, demo RAM lost on power-off, startup sets count to zero: PASS');
+
+// Chapter 4 independent geometry and canonical pool, plus the additional original engine adapters.
+const chapter4=JSON.parse(game.match(/const CHAPTER4_CFG=(.+?);\nif\(IS_MEMORY\)/)[1]);
+const c4ids=JSON.parse(game.match(/const CHAPTER4_IDS=(\[[^;]+?\]);/)[1]),c4groups=JSON.parse(game.match(/const CHAPTER4_GROUPS=(.+?);\nconst CHAPTER3_GROUPS/)[1]);
+assert.deepEqual(Object.values(c4groups).flat(),c4ids);assert.equal(new Set(c4ids).size,10);
+const c4pool=fieldProfiles[4].flatMap(s=>s.pool);assert.equal(new Set(c4pool).size,c4pool.length);
+for(const id of [...c4ids,...c4pool]){assert(all.has(id));assert(['multiple-choice','drag-drop'].includes(all.get(id).type));assert(!game.includes(all.get(id).question))}
+assert(!c4ids.some(id=>c4pool.includes(id)));
+const c4blocks=new Set(),c4objs=new Map();
+for(const o of chapter4.objects){if(o.id){assert(!c4objs.has(o.id));c4objs.set(o.id,o)}for(let x=o.x;x<o.x+o.w;x++)for(let y=o.y;y<o.y+o.h;y++){let k=x+','+y;assert(Object.hasOwn(chapter4.floors,k));if(o.id!=='cache'&&!o.pickup){assert(!c4blocks.has(k));c4blocks.add(k)}}}
+for(const q of fieldProfiles[4])assert(chapter4.objects.some(o=>o.x===q.x&&o.y===q.y&&!o.id));
+for(const b of chapter4.bots)for(let i=0;i<b.path.length;i++){let [x,y]=b.path[i],[a,c]=b.path[(i+1)%b.path.length];assert(Object.hasOwn(chapter4.floors,x+','+y)&&!c4blocks.has(x+','+y));assert.equal(Math.abs(x-a)+Math.abs(y-c),1)}
+function reach4(closed){let q=[chapter4.start],seen=new Set([chapter4.start.join(',')]),gates=new Set(chapter4.gates.filter(g=>closed.includes(g.id)).flatMap(g=>g.cells.map(c=>c.join(','))));for(let [x,y] of q)for(let [dx,dy]of [[0,1],[1,0],[0,-1],[-1,0]]){let a=x+dx,b=y+dy,k=a+','+b;if(Object.hasOwn(chapter4.floors,k)&&!c4blocks.has(k)&&!gates.has(k)&&!seen.has(k)){seen.add(k);q.push([a,b])}}return seen}
+const stages4=[['selector','reg','target','interface','vault','finalEntryGate','finalDoor'],['reg','target','interface','vault','finalEntryGate','finalDoor'],['target','interface','vault','finalEntryGate','finalDoor'],['finalEntryGate','finalDoor'],['finalDoor'],[]];
+for(let [i,needed] of [['toolkit','bridge','usb','battery','io','storeEnter','archiveEnter'],['selector'],['reg','rail'],['target','quiz','interface','usbquiz','vault','scanner','finalEntry'],['finalHardware','finalCode','finalLogic','finalMath'],['exit']].entries()){let reach=reach4(stages4[i]);for(let id of needed)assert(nearSet(reach,c4objs.get(id)),'chapter4 missing route '+id)}
+assert(!nearSet(reach4(stages4[0]),c4objs.get('selector')));assert(!nearSet(reach4(stages4[1]),c4objs.get('reg')));assert(!nearSet(reach4(stages4[4]),c4objs.get('exit')));
+assert(game.includes('ttc-lostsignal-chapter4-v1')&&game.includes('Continue to Chapter 4 · Memory Vault')&&game.includes('chapter4Complete'));
+for(let engine of ['brokencalc','operationgrid'])for(let seed=1;seed<=32;seed++){let spec={id:engine,engine},r={seen:[],won:false};for(let visit=0;visit<4;visit++){let q=mathVM.nextMathPuzzle(spec,4,seed,r),values=mathVM.mathTargetValues(q);assert(mathVM.mathValid(spec,q,4));assert(mathVM.mathPassed(q,values));assert(!mathVM.mathPassed(q,values.map(()=>'')));assert.equal(new Set(r.seen).size,visit+1)}} 
+assert.equal(mathVM.calculatorValue('2+3×2',['2','3','+','×']),8);
+assert.equal(mathVM.calculatorValue('3×2+2',['2','3','+','×']),8);
+for(let v of ['8','2+9','2++3','2*3','2;3','2+3×'])assert.equal(mathVM.calculatorValue(v,['2','3','+','×']),null);
+console.log('Memory Vault: independent geometry, gates and canonical content; 256 fresh calculator/codebreaker visits, arbitrary valid expressions, blocked keys and unique operator solutions: PASS');

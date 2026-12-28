@@ -309,5 +309,41 @@ async function checkNewMath(page,key,chapter,width,height){
   if(width===320||width===768)await checkNewMath(page,key,3,width,height);
   await context.close();
  }
+
+ // Chapter 4: actual browser interaction at small-phone and portrait tablet sizes.
+ for(const [width,height,source] of [[320,568,'usb'],[768,1024,'battery']]){
+  const context=await browser.newContext({viewport:{width,height},hasTouch:true,reducedMotion:'reduce'});
+  const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
+  const key='ttc-lostsignal-chapter4-v1',btn=name=>page.getByRole('button',{name,exact:true}),dlg=page.locator('#dialog');
+  await page.goto(url+'?chapter=4');await btn('Enter the Memory Vault').click({timeout:30000});await dlg.waitFor({state:'hidden'});
+  assert.match(await page.title(),/Chapter 04/);
+  const state=()=>page.evaluate(k=>JSON.parse(localStorage.getItem(k)),key);
+  async function place(x,y,flags={}){await page.evaluate(({key,x,y,flags})=>{let s=JSON.parse(localStorage.getItem(key));Object.assign(s,{x,y,...flags});localStorage.setItem(key,JSON.stringify(s))},{key,x,y,flags});await page.reload()}
+  async function screen(name){const d=await dlg.evaluate(e=>({w:e.clientWidth,scroll:e.scrollWidth,r:e.getBoundingClientRect().toJSON()}));assert(d.scroll<=d.w+2&&d.r.left>=0&&d.r.right<=width+1&&d.r.top>=0&&d.r.bottom<=height+1,JSON.stringify(d));await dlg.evaluate(e=>e.scrollTop=0);await page.screenshot({path:path.join(out,'4-'+width+'x'+height+'-'+name+'.png')})}
+  await page.locator('#map-button').click();await page.getByRole('heading',{name:'EXPLORATION MAP'}).waitFor();await screen('map');await btn('Return to world').click();
+  await place(19,14,{source,toolkit:true,bridge:true});await btn('Build a record').click({timeout:30000});await page.getByRole('heading',{name:'ARRAY WORKBENCH'}).waitFor();await screen('array');
+  assert(await btn('Continue to checks').isDisabled());for(let i=0;i<5;i++)await btn('Capture next reading').click();assert.equal(await page.locator('.mem-value b').count(),5);await btn('Continue to checks').click();
+  const bank=JSON.parse(fs.readFileSync(path.join(root,'assets/quiz/questions.json'),'utf8')),qs=Object.values(bank.weeks).flatMap(w=>w.questions||[]);
+  for(let [i,id] of ['w10-q1','w10-q2','w10-q3'].entries()){let q=qs.find(q=>q.id===id);await btn(q.options[(q.correct+1)%q.options.length]).click();assert(!(await state()).answers.includes(id));await btn(q.options[q.correct]).click();await btn(i===2?'Finish checks':'Next check').click()}
+  await btn('Return to world').click();assert((await state()).io);
+  await place(4,14,{botA:true});await btn('Read by index').click({timeout:30000});await screen('index');for(let i of [4,0,2,1,3])await btn('Read ['+i+']').click();await btn('Confirm index test').click();await dlg.waitFor({state:'hidden'});assert((await state()).selector);
+  await place(4,29);await btn('Step through data').click({timeout:30000});await btn('SET total TO reading').click();for(let i=0;i<5;i++)await btn('Step once').click();assert(await btn('Accept working loop').isDisabled());await btn('CHANGE total BY reading').click();for(let i=0;i<5;i++)await btn('Step once').click();await screen('loop');await btn('Accept working loop').click();await dlg.waitFor({state:'hidden'});assert((await state()).reg);
+  await place(19,29,{botB:true,rail:true});await btn('Test volatile memory').click({timeout:30000});for(let i=0;i<3;i++)await btn('Capture RAM reading').click();await btn('Switch simulated power off').click();assert(await btn('Confirm RAM test').isDisabled());await btn('Switch simulated power on').click();assert((await dlg.innerText()).includes('RAM array · empty'));await screen('ram');await btn('Confirm RAM test').click();
+  await place(19,46);await btn('Test stored data').click({timeout:30000});for(let i=0;i<3;i++)await btn('Log next reading').click();await btn('Switch simulated power off').click();await btn('Switch simulated power on').click();assert((await dlg.innerText()).includes('RAM array · empty'));assert.match(await dlg.innerText(),source==='usb'?/Flash log · 65\s*\|\s*120\s*\|\s*80/:/Flash log · 21\s*\|\s*24\s*\|\s*19/);await screen('flash');await btn('Confirm flash log test').click();
+  // Both new original adapters use visible controls and actual generated puzzles.
+  await place(36,4,{storeConduit:true,storeVisited:true});await btn('Maths challenge').click({timeout:30000});await page.getByRole('heading',{name:'BROKEN CALCULATOR'}).waitFor();await screen('calculator');
+  let r=(await state()).math.mathCalculator,sig=JSON.parse(r.seen.at(-1)),digits=sig[1].filter(k=>/^\d$/.test(k)),ops=sig[1].filter(k=>k==='+'||k==='×');
+  function solve(target){for(let op of ops){for(let n=2;n<=8;n++){let result=null;function visit(arr,v){if(result)return;if(arr.length===n){if(v===target)result=arr.join(op);return}for(let d of digits){let next=arr.length?(op==='+'?v+Number(d):v*Number(d)):Number(d);if(next<=target)visit([...arr,d],next)}}visit([],0);if(result)return result}}throw Error('No permitted calculator expression '+target)}
+  await btn('Check puzzle').click();assert(!(await state()).math.mathCalculator.won);let keypad=page.locator('.math-keypad');
+  for(let [i,target] of sig[2].entries()){for(let k of solve(target))await keypad.getByRole('button',{name:k,exact:true}).click();if(i+1<sig[2].length)await btn('Next').click()}
+  await btn('Check puzzle').click();assert((await state()).math.mathCalculator.won);await btn('Return to world').click();await btn('Maths challenge').click();assert((await state()).math.mathCalculator.seen.length===2);await btn('Return to world').click();
+  await place(36,18,{archiveConduit:true,archiveVisited:true});await btn('Maths challenge').click({timeout:30000});await page.getByRole('heading',{name:'OPERATION CODEBREAKER'}).waitFor();await screen('operations');
+  let opSig=JSON.parse((await state()).math.mathOperations.seen.at(-1)),arr=opSig[1].map(q=>{let m=q.match(/^([\d.]+) □ ([\d.]+) = ([\d.]+)$/);assert(m,q);let a=+m[1],b=+m[2],v=+m[3],matches=[['+',a+b],['−',a-b],['×',a*b],['÷',a/b]].filter(p=>p[1]===v);assert.equal(matches.length,1);return matches[0][0]});
+  await btn('Check puzzle').click();assert(!(await state()).math.mathOperations.won);
+  for(let op of arr)await page.locator('.math-keypad').getByRole('button',{name:op,exact:true}).click();
+  await btn('Check puzzle').click();assert((await state()).math.mathOperations.won);await btn('Return to world').click();assert.deepEqual(errors,[]);
+  console.log('PASS chapter 4',width+'x'+height,source,'real browser arrays, indexes, loop correction, RAM/flash retained data, two new puzzle adapters, fresh revisit and no horizontal overflow');
+  await context.close()
+ }
  }finally{await browser.close();server.close()}
 })().catch(e=>{console.error(e);server.close();process.exitCode=1});
