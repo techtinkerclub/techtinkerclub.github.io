@@ -88,6 +88,35 @@ async function checkSharedMath(page,key,chapter,width,height){
  console.log('PASS shared maths chapter',chapter,width+'x'+height,'both original engines, legacy save, fresh replay, 25 XP once, no health change, eight stations and responsive layout');
 }
 
+// Saved cabinets retain their assignments. Practice is accessible from an
+// already repaired cabinet; only the assigned cartridge earns chapter XP.
+async function checkCargo(page,key,width,height){
+ const btn=name=>page.getByRole('button',{name,exact:true}),dlg=page.locator('#dialog');
+ const state=()=>page.evaluate(k=>JSON.parse(localStorage.getItem(k)),key);
+ const paths=['DD','LUURDRRDRUU','RUUUDRLDDRDRRUULDUUU'],names={U:'Up',D:'Down',L:'Left',R:'Right'};
+ const open=async(seed,pool)=>{await page.evaluate(({key,seed,pool})=>{let s=JSON.parse(localStorage.getItem(key));Object.assign(s,{x:34,y:9,source:s.source||'usb',intro:true,io:true,storeConduit:true,storeLogic:true,storeBot:true,storeVisited:true,arc:{seed,pool,cleared:[0,0],fitted:[7,0],online:[true,false]}});localStorage.setItem(key,JSON.stringify(s))},{key,seed,pool});await page.reload();await btn('Inspect cabinet').click({timeout:30000})};
+ async function solve(practice){
+  await page.getByRole('heading',{name:'Cargo Shift',exact:true}).waitFor();
+  let rect=await dlg.evaluate(e=>({w:e.clientWidth,scroll:e.scrollWidth,r:e.getBoundingClientRect().toJSON()}));assert(rect.scroll<=rect.w+2&&rect.r.left>=0&&rect.r.right<=width+1&&rect.r.top>=0&&rect.r.bottom<=height+1,JSON.stringify(rect));
+  for(let b of await page.locator('.cargo-pad button').all())assert((await b.boundingBox()).height>=44);
+  await dlg.evaluate(e=>e.scrollTop=0);await page.screenshot({path:path.join(out,width+'x'+height+'-cargo.png')});
+  let initial=JSON.stringify((await state()).arc);
+  await btn('Down').click();assert.match(await page.locator('.marquee').innerText(),/MOVES 1/);await btn('Undo').click();assert.match(await page.locator('.marquee').innerText(),/MOVES 0/);
+  for(let [i,steps] of paths.entries()){
+   for(let move of steps){if(width===320)await btn(names[move]).click();else await page.keyboard.press('Arrow'+names[move])}
+   await page.locator('.cargo-status').filter({hasText:i===2?(practice?'CHAMPION':'CHAMPION · +75 XP'):'STAGE CLEAR'}).waitFor();
+   if(!practice)assert.equal((await state()).arc.cleared[0],i+1);
+   if(i<2)await btn('Next stage').click();
+  }
+  if(practice){assert.equal(JSON.stringify((await state()).arc),initial);await btn('Back to cartridge').click();await page.getByRole('heading',{name:'Star Invaders',exact:true}).waitFor();await btn('Exit').click()}
+  else{await btn('Exit').click();await page.reload();await btn('Inspect cabinet').click({timeout:30000});assert.match(await page.locator('.marquee').innerText(),/STAGE 3\/3/);assert.equal((await state()).arc.cleared[0],3);await btn('Exit').click()}
+  await dlg.waitFor({state:'hidden'})
+ }
+ await open(2,6);await page.getByRole('heading',{name:'Star Invaders',exact:true}).waitFor();await btn('Start').click();await btn('Pause').click();await btn('Try Cargo Shift').click();await solve(true);assert.equal((await state()).arc.pool,6);
+ await open(38136,7);await solve(false);assert.equal((await state()).arc.pool,7);
+ console.log('PASS Cargo Shift',width+'x'+height,'all three stages via '+(width===320?'touch-size buttons':'keyboard')+', undo, old cabinet practice no XP, assigned rewards, reload');
+}
+
 (async()=>{
  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
  const url='http://127.0.0.1:'+server.address().port+'/quiz/lost-signal/';
@@ -251,6 +280,7 @@ async function checkSharedMath(page,key,chapter,width,height){
   }
   console.log('PASS chapter',chapter,width+'x'+height,'optional experiment, immediate feedback, 44px controls, replay and save invariance');
   if(width===320||width===768){await checkNewMath(page,saveKey,chapter,width,height);await checkSharedMath(page,saveKey,chapter,width,height)}
+  if(chapter===1&&(width===320||width===768))await checkCargo(page,saveKey,width,height);
   await context.close();
  }
  // Chapter 3: actual mission entry, persisted rule, live readouts, narrow controls and isolation.
