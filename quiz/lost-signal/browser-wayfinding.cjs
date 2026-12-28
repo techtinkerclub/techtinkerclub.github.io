@@ -120,6 +120,31 @@ const server=http.createServer((req,res)=>{
   if(chapter===2)assert.deepEqual(await page.locator('.experiment-value').allTextContents(),['RAM count: 0','Display: blank']);
   await btn('Return to world').click();assert.deepEqual(errors,[]);
 
+  if(chapter===2){
+   await page.evaluate(k=>{let s=JSON.parse(localStorage.getItem(k));Object.assign(s,{x:4,y:23});localStorage.setItem(k,JSON.stringify(s))},saveKey);
+   await page.reload();await page.waitForFunction(()=>document.querySelector('#dungeon-status')?.textContent==='TOOL DEPOT');
+   const stable=()=>page.evaluate(k=>{let s=JSON.parse(localStorage.getItem(k));return JSON.stringify([s.source,s.answers,s.reg,s.rail,s.arc,s.finale,s.cells,s.code])},saveKey),prior=await stable();
+   const pos=()=>page.evaluate(k=>{let s=JSON.parse(localStorage.getItem(k));return [s.x,s.y]},saveKey);
+   if(width<850&&!(await page.locator('[data-dir="down"]').isVisible()))await page.locator('#steer-toggle').tap();
+   const step=async(x,y)=>{
+    for(let i=0;i<15;i++){
+     const [u,v]=await pos();if(x===u&&y===v)return;
+     const d=u===x?(v<y?'down':'up'):(u<x?'right':'left');
+     if(width<850)await page.locator('[data-dir="'+d+'"]').tap({timeout:12000});else await page.keyboard.press('Arrow'+d[0].toUpperCase()+d.slice(1));
+     await page.waitForTimeout(175)
+    }assert.deepEqual(await pos(),[x,y])
+   };
+   const use=async(label,match)=>{let b=btn(label);if(width<850)await b.tap();else await b.click();assert.match(await page.locator('#mission').innerText(),match)};
+   await step(4,25);await use('Press demo A',/RAM count = 1/);await use('Press demo A',/RAM count = 2/);
+   await page.screenshot({path:path.join(out,'2-'+width+'x'+height+'-depot.png')});
+   await step(7,25);await use('Switch demo power',/off/);
+   await step(7,28);await use('Inspect demo memory',/gone/);
+   await step(7,25);await use('Switch demo power',/count to 0/);
+   await step(7,28);await use('Inspect demo memory',/RAM count = 0/);
+   assert.equal(await stable(),prior);
+   await page.reload();await page.waitForFunction(()=>document.querySelector('#dungeon-status')?.textContent==='TOOL DEPOT');assert.deepEqual(await pos(),[7,28]);
+   console.log('PASS memory demo',width,height)
+  }
   if(chapter===1){
    // Old save position inside the original lab still works; traverse into new floor.
    await page.evaluate(k=>{let s=JSON.parse(localStorage.getItem(k));Object.assign(s,{x:4,y:23});localStorage.setItem(k,JSON.stringify(s))},saveKey);
@@ -144,7 +169,7 @@ const server=http.createServer((req,res)=>{
    await step('ArrowLeft',5,25);await step('ArrowLeft',4,25);
    await btn('Toggle simulated USB').click();assert.match(await page.locator('#mission').innerText(),/Battery powers both chips.*does not carry USB data/);
    await step('ArrowRight',5,25);await step('ArrowDown',5,26);await step('ArrowDown',5,27);await step('ArrowDown',5,28);
-   await btn('Read supply monitor').click();assert.match(await page.locator('#mission').innerText(),/USB OFF \/ battery ON/);
+   await btn('Read supply monitor').click();assert.match(await page.locator('#mission').innerText(),/Monitor .*Battery powers both chips/);assert.match(await page.locator('#mission').innerText(),/USB OFF \/ battery ON/);
    assert.equal(await page.locator('#dungeon-status').innerText(),'HARDWARE LAB');
    await page.screenshot({path:path.join(out,'1-'+width+'x'+height+'-power-lab.png')});
    assert.deepEqual(await page.evaluate(k=>{let s=JSON.parse(localStorage.getItem(k));return JSON.stringify([s.source,s.answers,s.reg,s.rail,s.arc,s.finale,s.cells])},saveKey),stable);
