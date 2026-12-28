@@ -48,6 +48,46 @@ async function checkNewMath(page,key,chapter,width,height){
  }
  console.log('PASS chapter',chapter,width+'x'+height,'new arithmetic triangle and symbols, wrong/valid input, no overflow, one-time rewards, fresh replay');
 }
+// Shared optional stations: normal game controls, a legacy save without the
+// new keys, no health penalty, one reward, and a new puzzle upon reopening.
+async function checkSharedMath(page,key,chapter,width,height){
+ const dlg=page.locator('#dialog'),btn=name=>page.getByRole('button',{name,exact:true});
+ const state=()=>page.evaluate(k=>JSON.parse(localStorage.getItem(k)),key);
+ const xp=async()=>Number((await page.locator('#status').innerText()).match(/\d+/)[0]);
+ async function place(y,wing){
+  await page.evaluate(({key,y,wing})=>{let s=JSON.parse(localStorage.getItem(key));Object.assign(s,{x:36,y,source:s.source||'usb',intro:true,io:true,[wing+'Conduit']:true,[wing+'Visited']:true});localStorage.setItem(key,JSON.stringify(s))},{key,y,wing});
+  await page.reload();await btn('Maths challenge').waitFor({timeout:30000});
+ }
+ async function screen(label,id){
+  await page.getByRole('heading',{name:label,exact:true}).waitFor();
+  const d=await dlg.evaluate(e=>({w:e.clientWidth,scroll:e.scrollWidth,r:e.getBoundingClientRect().toJSON()}));
+  assert(d.scroll<=d.w+2&&d.r.left>=0&&d.r.right<=width+1&&d.r.top>=0&&d.r.bottom<=height+1,JSON.stringify(d));
+  await dlg.evaluate(e=>e.scrollTop=0);await page.screenshot({path:path.join(out,chapter+'-'+width+'x'+height+'-'+id+'.png')});
+  for(const b of await page.locator('.math-keypad button').all())assert((await b.boundingBox()).height>=44)
+ }
+ // Synthetic legacy save is an earlier normal campaign with only old maths keys.
+ const before=await page.evaluate(k=>{let s=JSON.parse(localStorage.getItem(k));delete s.math.mathCalculator;delete s.math.mathOperations;localStorage.setItem(k,JSON.stringify(s));return JSON.stringify(s.math)},key);
+ await place(4,'store');let initialXP=await xp(),initialCells=(await state()).cells;
+ assert.deepEqual(Object.fromEntries(Object.entries((await state()).math).filter(([k])=>!['mathCalculator','mathOperations'].includes(k))),JSON.parse(before));
+ await btn('Maths challenge').click();await screen('BROKEN CALCULATOR','shared-calc');
+ let first=(await state()).math.mathCalculator,sig=JSON.parse(first.seen.at(-1)),digits=sig[1].filter(k=>/^\d$/.test(k)),ops=sig[1].filter(k=>k==='+'||k==='×');
+ function solve(target){for(let op of ops){for(let n=2;n<=8;n++){let result=null;function visit(arr,v){if(result)return;if(arr.length===n){if(v===target)result=arr.join(op);return}for(let d of digits){let next=arr.length?(op==='+'?v+Number(d):v*Number(d)):Number(d);if(next<=target)visit([...arr,d],next)}}visit([],0);if(result)return result}}throw Error('No permitted calculator expression '+target)}
+ const keypad=page.locator('.math-keypad');
+ await btn('Check puzzle').click();assert(!(await state()).math.mathCalculator.won);assert.equal(await xp(),initialXP);
+ for(let [i,target] of sig[2].entries()){for(let k of solve(target))await keypad.getByRole('button',{name:k,exact:true}).click();if(i+1<sig[2].length)await btn('Next').click()}
+ await btn('Check puzzle').click();assert((await state()).math.mathCalculator.won);assert.equal(await xp(),initialXP+25);assert.equal((await state()).cells,initialCells);
+ await btn('Return to world').click();await btn('Maths challenge').click();let second=(await state()).math.mathCalculator;assert(second.won&&second.seen.length===2&&second.seen[0]!==second.seen[1]);await btn('Return to world').click();assert.equal(await xp(),initialXP+25);
+ await place(18,'archive');initialXP=await xp();
+ await btn('Maths challenge').click();await screen('OPERATION CODEBREAKER','shared-operations');
+ let opSig=JSON.parse((await state()).math.mathOperations.seen.at(-1)),arr=opSig[1].map(q=>{let m=q.match(/^([\d.]+) □ ([\d.]+) = ([\d.]+)$/);assert(m,q);let a=+m[1],b=+m[2],v=+m[3],matches=[['+',a+b],['−',a-b],['×',a*b],['÷',a/b]].filter(p=>p[1]===v);assert.equal(matches.length,1);return matches[0][0]});
+ await btn('Check puzzle').click();assert(!(await state()).math.mathOperations.won);assert.equal(await xp(),initialXP);
+ for(let op of arr)await keypad.getByRole('button',{name:op,exact:true}).click();await btn('Check puzzle').click();assert((await state()).math.mathOperations.won);assert.equal(await xp(),initialXP+25);assert.equal((await state()).cells,initialCells);
+ await btn('Return to world').click();await btn('Maths challenge').click();let secondOps=(await state()).math.mathOperations;assert(secondOps.won&&secondOps.seen.length===2&&secondOps.seen[0]!==secondOps.seen[1]);await btn('Return to world').click();assert.equal(await xp(),initialXP+25);
+ await page.reload();await btn('Journal').click();assert.match(await dlg.innerText(),/MATHS CHALLENGES · \d+\/8/);
+ await btn('Return to world').click();assert((await state()).math.mathOperations.won&&(await state()).math.mathCalculator.won);
+ console.log('PASS shared maths chapter',chapter,width+'x'+height,'both original engines, legacy save, fresh replay, 25 XP once, no health change, eight stations and responsive layout');
+}
+
 (async()=>{
  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
  const url='http://127.0.0.1:'+server.address().port+'/quiz/lost-signal/';
@@ -210,7 +250,7 @@ async function checkNewMath(page,key,chapter,width,height){
    assert.equal(await dialog.isVisible(),false);
   }
   console.log('PASS chapter',chapter,width+'x'+height,'optional experiment, immediate feedback, 44px controls, replay and save invariance');
-  if(width===320||width===768)await checkNewMath(page,saveKey,chapter,width,height);
+  if(width===320||width===768){await checkNewMath(page,saveKey,chapter,width,height);await checkSharedMath(page,saveKey,chapter,width,height)}
   await context.close();
  }
  // Chapter 3: actual mission entry, persisted rule, live readouts, narrow controls and isolation.
@@ -306,7 +346,7 @@ async function checkNewMath(page,key,chapter,width,height){
   assert.deepEqual(await page.evaluate(()=>[localStorage.getItem('ttc-lostsignal-chapter1-expanded-v2'),localStorage.getItem('ttc-lostsignal-chapter2-v1')]),['{"complete":true}','{"complete":true}']);
   await btn('Journal').click();await btn('Chapters').click();assert(await page.getByRole('button',{name:/03\s+Control Room · current/}).isDisabled());assert(await page.getByRole('button',{name:/01\s+Power Station/}).isEnabled());assert(await page.getByRole('button',{name:/02\s+Processor Core/}).isEnabled());assert.deepEqual(errors,[]);
   console.log('PASS chapter3',width+'x'+height,source,'actual entry, rule boundary/alternative branch, rendered LED output, code, touch targets, save isolation, chapter navigation');
-  if(width===320||width===768)await checkNewMath(page,key,3,width,height);
+  if(width===320||width===768){await checkNewMath(page,key,3,width,height);await checkSharedMath(page,key,3,width,height)}
   await context.close();
  }
 
@@ -330,19 +370,7 @@ async function checkNewMath(page,key,chapter,width,height){
   await place(4,29);await btn('Step through data').click({timeout:30000});await btn('SET total TO reading').click();for(let i=0;i<5;i++)await btn('Step once').click();assert(await btn('Accept working loop').isDisabled());await btn('CHANGE total BY reading').click();for(let i=0;i<5;i++)await btn('Step once').click();await screen('loop');await btn('Accept working loop').click();await dlg.waitFor({state:'hidden'});assert((await state()).reg);
   await place(19,29,{botB:true,rail:true});await btn('Test volatile memory').click({timeout:30000});for(let i=0;i<3;i++)await btn('Capture RAM reading').click();await btn('Switch simulated power off').click();assert(await btn('Confirm RAM test').isDisabled());await btn('Switch simulated power on').click();assert((await dlg.innerText()).includes('RAM array · empty'));await screen('ram');await btn('Confirm RAM test').click();
   await place(19,46);await btn('Test stored data').click({timeout:30000});for(let i=0;i<3;i++)await btn('Log next reading').click();await btn('Switch simulated power off').click();await btn('Switch simulated power on').click();assert((await dlg.innerText()).includes('RAM array · empty'));assert.match(await dlg.innerText(),source==='usb'?/Flash log · 65\s*\|\s*120\s*\|\s*80/:/Flash log · 21\s*\|\s*24\s*\|\s*19/);await screen('flash');await btn('Confirm flash log test').click();
-  // Both new original adapters use visible controls and actual generated puzzles.
-  await place(36,4,{storeConduit:true,storeVisited:true});await btn('Maths challenge').click({timeout:30000});await page.getByRole('heading',{name:'BROKEN CALCULATOR'}).waitFor();await screen('calculator');
-  let r=(await state()).math.mathCalculator,sig=JSON.parse(r.seen.at(-1)),digits=sig[1].filter(k=>/^\d$/.test(k)),ops=sig[1].filter(k=>k==='+'||k==='×');
-  function solve(target){for(let op of ops){for(let n=2;n<=8;n++){let result=null;function visit(arr,v){if(result)return;if(arr.length===n){if(v===target)result=arr.join(op);return}for(let d of digits){let next=arr.length?(op==='+'?v+Number(d):v*Number(d)):Number(d);if(next<=target)visit([...arr,d],next)}}visit([],0);if(result)return result}}throw Error('No permitted calculator expression '+target)}
-  await btn('Check puzzle').click();assert(!(await state()).math.mathCalculator.won);let keypad=page.locator('.math-keypad');
-  for(let [i,target] of sig[2].entries()){for(let k of solve(target))await keypad.getByRole('button',{name:k,exact:true}).click();if(i+1<sig[2].length)await btn('Next').click()}
-  await btn('Check puzzle').click();assert((await state()).math.mathCalculator.won);await btn('Return to world').click();await btn('Maths challenge').click();assert((await state()).math.mathCalculator.seen.length===2);await btn('Return to world').click();
-  await place(36,18,{archiveConduit:true,archiveVisited:true});await btn('Maths challenge').click({timeout:30000});await page.getByRole('heading',{name:'OPERATION CODEBREAKER'}).waitFor();await screen('operations');
-  let opSig=JSON.parse((await state()).math.mathOperations.seen.at(-1)),arr=opSig[1].map(q=>{let m=q.match(/^([\d.]+) □ ([\d.]+) = ([\d.]+)$/);assert(m,q);let a=+m[1],b=+m[2],v=+m[3],matches=[['+',a+b],['−',a-b],['×',a*b],['÷',a/b]].filter(p=>p[1]===v);assert.equal(matches.length,1);return matches[0][0]});
-  await btn('Check puzzle').click();assert(!(await state()).math.mathOperations.won);
-  for(let op of arr)await page.locator('.math-keypad').getByRole('button',{name:op,exact:true}).click();
-  await btn('Check puzzle').click();assert((await state()).math.mathOperations.won);await btn('Return to world').click();assert.deepEqual(errors,[]);
-  console.log('PASS chapter 4',width+'x'+height,source,'real browser arrays, indexes, loop correction, RAM/flash retained data, two new puzzle adapters, fresh revisit and no horizontal overflow');
+  await checkSharedMath(page,key,4,width,height);assert.deepEqual(errors,[]);
   await context.close()
  }
  }finally{await browser.close();server.close()}
