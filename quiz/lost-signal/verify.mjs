@@ -514,3 +514,20 @@ for(let station of eventStations){
  assert(fixture&&(station.id==='io'?fixture.id==='io':!fixture.id));
 }
 console.log('Event gallery: shared event transition, unchanged collision fixtures: PASS');
+
+// Chapter 1 additive geometry: old save coordinates and locked progression stay valid.
+const oldPower=read('game-c6d1ea448de6.js'),oldCfg=JSON.parse(oldPower.slice(oldPower.indexOf('CFG=')+4,oldPower.indexOf(',QUESTIONS=')));
+for(const [key,theme] of Object.entries(oldCfg.floors))assert.equal(cfg.floors[key],theme);
+assert.deepEqual(cfg.gates,oldCfg.gates);assert.deepEqual(cfg.bots,oldCfg.bots);assert.deepEqual(cfg.start,oldCfg.start);
+assert.deepEqual(cfg.rooms.find(r=>r.id==='training').r,[1,19,9,32]);
+assert.deepEqual(cfg.rooms.find(r=>r.id==='scanner').r,[11,19,18,31]);
+for(const o of cfg.objects.filter(o=>!oldCfg.objects.some(p=>JSON.stringify(p)===JSON.stringify(o)))){
+ for(let x=o.x;x<o.x+o.w;x++)for(let y=o.y;y<o.y+o.h;y++)assert(!Object.hasOwn(oldCfg.floors,x+','+y),'new blocker on old floor');
+}
+const oldPowerObjects=oldCfg.objects.filter(o=>o.id&&o.id!=='scanner');for(const o of oldPowerObjects)assert.deepEqual(obj.get(o.id),o);
+const allReach=reachable(cfg.start,[]);for(const id of ['labUsb','labBattery','labMonitor','scanner'])assert(nearSet(allReach,obj.get(id)),id+' must be accessible');
+const newModel=vm.runInNewContext('('+game.slice(game.indexOf('function powerPathState('),game.indexOf('function inPowerLab(')).trim()+')');
+for(const usb of [false,true])for(const battery of [false,true]){
+ const v=newModel(usb,battery);assert.equal(v.supply,usb||battery);assert.equal(v.target,usb||battery);assert.equal(v.interface,usb||battery);assert.equal(v.data,usb);
+}
+console.log('Power Station south bays: additive geometry, original floors/gates/saves, two exact supply inputs and shared rail/data truth table: PASS');

@@ -119,6 +119,27 @@ const server=http.createServer((req,res)=>{
   await action.click();assert.equal(await page.locator('.experiment-node.energized').count(),0);
   if(chapter===2)assert.deepEqual(await page.locator('.experiment-value').allTextContents(),['RAM count: 0','Display: blank']);
   await btn('Return to world').click();assert.deepEqual(errors,[]);
+
+  if(chapter===1){
+   // Old save position inside the original lab still works; traverse into new floor.
+   await page.evaluate(k=>{let s=JSON.parse(localStorage.getItem(k));Object.assign(s,{x:4,y:23});localStorage.setItem(k,JSON.stringify(s))},saveKey);
+   await page.reload();await page.waitForFunction(()=>document.querySelector('#dungeon-status')?.textContent==='HARDWARE LAB');
+   const stable=await page.evaluate(k=>{let s=JSON.parse(localStorage.getItem(k));return JSON.stringify([s.source,s.answers,s.reg,s.rail,s.arc,s.finale,s.cells])},saveKey);
+   async function step(key,x,y){await page.keyboard.press(key);await page.waitForFunction(({k,x,y})=>{let s=JSON.parse(localStorage.getItem(k));return s.x===x&&s.y===y},{k:saveKey,x,y});await page.waitForTimeout(165)}
+   await step('ArrowDown',4,24);await step('ArrowDown',4,25);
+   await btn('Toggle simulated USB').click();assert.match(await page.locator('#mission').innerText(),/USB ON \/ battery OFF/);
+   await step('ArrowRight',5,25);await step('ArrowRight',6,25);
+   await page.keyboard.press('e');assert.match(await page.locator('#mission').innerText(),/USB ON \/ battery ON/);
+   await step('ArrowLeft',5,25);await step('ArrowLeft',4,25);
+   await btn('Toggle simulated USB').click();assert.match(await page.locator('#mission').innerText(),/Battery powers both chips.*does not carry USB data/);
+   await step('ArrowRight',5,25);await step('ArrowDown',5,26);await step('ArrowDown',5,27);await step('ArrowDown',5,28);
+   await btn('Read supply monitor').click();assert.match(await page.locator('#mission').innerText(),/USB OFF \/ battery ON/);
+   assert.equal(await page.locator('#dungeon-status').innerText(),'HARDWARE LAB');
+   await page.screenshot({path:path.join(out,'1-'+width+'x'+height+'-power-lab.png')});
+   assert.deepEqual(await page.evaluate(k=>{let s=JSON.parse(localStorage.getItem(k));return JSON.stringify([s.source,s.answers,s.reg,s.rail,s.arc,s.finale,s.cells])},saveKey),stable);
+   await page.reload();await page.waitForFunction(()=>document.querySelector('#mission')?.textContent?.includes('USB OFF / battery OFF'));
+   assert.equal(await dialog.isVisible(),false);
+  }
   console.log('PASS chapter',chapter,width+'x'+height,'optional experiment, immediate feedback, 44px controls, replay and save invariance');
   await context.close();
  }
