@@ -59,20 +59,20 @@ assert.equal(biology.draft.find(r=>r.id==="contentdescriptor-observe-that-differ
 assert.equal(chemistry.old.find(r=>r.id==="contentdescriptor-compare-group-different-kinds-rocks").review.type,"Proposed omission");
 assert.equal(physics.old.find(r=>r.id==="contentdescriptor-recognised-symbols-representing-simple-circuit").review.type,"Later explicit content");
 assert.equal(physics.old.find(r=>r.id==="contentdescriptor-light-sun-dangerous-are-ways").review.type,"Moved into guidance");
-// English partial audit: all KS1 reading rows only, both directions.
+// English partial audit: all KS1/KS2 reading rows only, both directions.
 const english=read("data/english.json");
 const englishDraft=english.draft.filter(r=>r.review);
 const englishOld=english.old.filter(r=>r.review);
-assert.equal(englishDraft.length,20);assert.equal(englishOld.length,34);
-assert.equal(englishDraft.reduce((a,r)=>a+r.kids.length,0),31);
-assert.equal(english.audit.draftRows,20);assert.equal(english.audit.currentRows,34);
-for(const r of english.draft)assert.equal(!!r.review,r.ks==="1"&&/(Word reading|Fluency|Comprehension|Literature, including fiction and non-fiction)$/.test(r.group),r.id);
-for(const r of english.old)assert.equal(!!r.review,r.ks==="1"&&/(Word Reading|Comprehension)$/.test(r.group),r.id);
+assert.equal(englishDraft.length,34);assert.equal(englishOld.length,49);
+assert.equal(englishDraft.reduce((a,r)=>a+r.kids.length,0),76);
+assert.equal(english.audit.draftRows,34);assert.equal(english.audit.currentRows,49);assert.equal(english.audit.uniqueCurrentRequirements,47);
+for(const r of english.draft)assert.equal(!!r.review,/(Word reading|Fluency|Comprehension|Literature, including fiction and non-fiction)$/.test(r.group),r.id);
+for(const r of english.old)assert.equal(!!r.review,/(Word Reading|Comprehension)$/.test(r.group),r.id);
 for(const [rows,target] of [[englishDraft,englishOld],[englishOld,englishDraft]])for(const r of rows){
  assert.ok(r.review.notes&&r.review.readiness,r.id);
  assert.ok(r.review.authority.some(a=>a.url.startsWith("https://www.gov.uk/")),r.id);
  assert.ok(r.review.authority.some(a=>a.url.startsWith("https://nationalcurriculum.uk/")),r.id);
- for(const ref of r.review.refs)assert.ok(target.find(t=>t.id===ref)?.review.refs.includes(r.id),r.id+" missing reverse "+ref);
+ for(const ref of r.review.refs)assert.ok(target.some(t=>t.id===ref&&t.review?.refs.includes(r.id)),r.id+" missing reverse "+ref);
 }
 const server=http.createServer((req,res)=>{
   const name=decodeURIComponent(req.url.split("?")[0]).replace(/^\/+|\/+$/g,"")||"index.html";
@@ -132,11 +132,25 @@ async function main(){
       }
       await page.selectOption("#subject","english");
       await page.selectOption("#view","draft");
-      await page.waitForFunction(()=>document.querySelector("#count").textContent.includes("110 of 110")&&document.querySelector("#count").textContent.includes("20 with reviewed"));
+      await page.waitForFunction(()=>document.querySelector("#count").textContent.includes("110 of 110")&&document.querySelector("#count").textContent.includes("34 with reviewed"));
       await page.selectOption("#review","reviewed");
-      await page.waitForFunction(()=>document.querySelector("#count").textContent.includes("20 of 110"));
+      await page.waitForFunction(()=>document.querySelector("#count").textContent.includes("34 of 110"));
+      // Same Oak ID occurs in Years 3–4 and 5–6. Draft reference must pick its own year band.
+      await page.locator("#query").fill("contentdescriptor-apply-their-phonic-knowledge-and-skills-and-growing-ee48af74");
+      await page.waitForFunction(()=>document.querySelector("#count").textContent.includes("1 of 110"));
+      assert.match(await page.locator("#records tbody").innerText(),/Current reference, KS2 · Year 5-6/);
+      assert.doesNotMatch(await page.locator("#records tbody").innerText(),/Current reference, KS2 · Year 3-4/);
+      await page.locator("#query").fill("");
       await page.selectOption("#view","old");
-      await page.waitForFunction(()=>document.querySelector("#count").textContent.includes("34 of 153")&&document.querySelector("#count").textContent.includes("34 with reviewed"));
+      await page.waitForFunction(()=>document.querySelector("#count").textContent.includes("49 of 153")&&document.querySelector("#count").textContent.includes("49 with reviewed"));
+      assert.match(await page.locator("#overview").innerText(),/34\/110 · 49 current extract records reviewed/);
+      await page.locator("#query").fill("contentdescriptor-apply-growing-root-words-prefixes");
+      await page.waitForFunction(()=>document.querySelector("#count").textContent.includes("2 of 153"));
+      const upper=page.locator("#records tbody tr").filter({hasText:"English Year Group 5 & 6 Word Reading"});
+      assert.match(await upper.innerText(),/Draft reference, KS2 · Year 5, 6/);
+      const lower=page.locator("#records tbody tr").filter({hasText:"English Year Group 3 & 4 Word Reading"});
+      assert.match(await lower.innerText(),/Draft reference, KS2 · Year 3, 4/);
+      await page.locator("#query").fill("");
       await page.selectOption("#review","");
       await page.selectOption("#subject","mathematics");
       await page.waitForFunction(()=>document.querySelector("#count").textContent.includes("235 of 235"));
