@@ -572,7 +572,31 @@
         }
       ],
       "source": "data/natcurric-2028/subjects/english/english-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Retained / clarified",
+        "notes": "All four children match existing suffix/prefix content (Appendix 1 p.3,6). The draft separates verb endings from comparative adjective endings and explicitly connects un- to meaning. Both plural and third-person verb endings remain; the Appendix 1 teaching guidance distinguishes their sounds and spelling.",
+        "refs": [
+          "contentdescriptor-spelling-rule-adding-s-plural",
+          "contentdescriptor-using-the-prefix-un",
+          "contentdescriptor-ing-ed-est-change-needed",
+          "contentdescriptor-apply-simple-spelling-rules-guidance"
+        ],
+        "readiness": "Apply endings to nouns, verbs and adjectives without changing the root; explain how un- changes meaning.",
+        "authority": [
+          {
+            "label": "DfE current: Year 1",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#year-1-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Year 1",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year1"
+          },
+          {
+            "label": "DfE current spelling appendix pp. 2–6",
+            "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/239784/English_Appendix_1_-_Spelling.pdf#page=2"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-increase-the-legibility-consistency-and-quality-of-their-0e47a416",
@@ -621,7 +645,34 @@
         }
       ],
       "source": "data/natcurric-2028/subjects/english/english-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "More explicit",
+        "notes": "All seven children checked. Correct grip, posture, direction, capitals, digits and letter families remain. Continuous movement, consistent letter size, placement on lines, capital dimensions, letter and word spacing become more explicit in Year 1. Relative letter size and capital orientation are currently named in Year 2; spaces between words currently also sit under Year 1 grammar. Year 1 draft now emphasises fluency and legibility together.",
+        "refs": [
+          "contentdescriptor-sit-table-holding-pencil",
+          "contentdescriptor-begin-form-lower-case-letters",
+          "contentdescriptor-form-capital-letters",
+          "contentdescriptor-form-digits-0-9",
+          "contentdescriptor-letters-belong-handwriting-families-letters",
+          "contentdescriptor-form-lower-case-letters-correct",
+          "contentdescriptor-write-capital-letters-digits-correct"
+        ],
+        "readiness": "Review initial letter formation, pencil grip, alignment, numeral formation and spacing. Keep appropriate adaptations for motor needs.",
+        "authority": [
+          {
+            "label": "DfE current: Year 1",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#year-1-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Year 1",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year1"
+          },
+          {
+            "label": "DfE draft: Year 2",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year2"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-learn-additional-ways-to-spell-particular-sounds-including-d2faca91",
@@ -670,7 +721,28 @@
         }
       ],
       "source": "data/natcurric-2028/subjects/english/english-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Retained / clarified",
+        "notes": "All seven children match existing Appendix 1 pp.2–3,6: ff/ll/ss/zz/ck; n before k; tch; final /v/; final y; ph/wh; k. These are not new phonics content; exact sound-to-spelling patterns are moved from Appendix 1 into the proposed main programme.",
+        "refs": [
+          "contentdescriptor-apply-simple-spelling-rules-guidance"
+        ],
+        "readiness": "Maintain these seven spelling patterns in systematic phonics; sample spellings independently rather than just reading them.",
+        "authority": [
+          {
+            "label": "DfE current: Year 1",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#year-1-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Year 1",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year1"
+          },
+          {
+            "label": "DfE current spelling appendix pp. 2–6",
+            "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/239784/English_Appendix_1_-_Spelling.pdf#page=2"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-name-the-letters-of-the-alphabet-by-88b09db6",
@@ -694,7 +766,29 @@
         }
       ],
       "source": "data/natcurric-2028/subjects/english/english-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Retained / clarified",
+        "notes": "Both existing alphabet-name outcomes are directly retained: sequence and distinguishing alternative written forms for a sound.",
+        "refs": [
+          "contentdescriptor-naming-letters-alphabet-order",
+          "contentdescriptor-letter-names-distinguish-alternative-spellings"
+        ],
+        "readiness": "Practise alphabet names in order and contrast two graphemes for a known sound.",
+        "authority": [
+          {
+            "label": "DfE current: Year 1",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#year-1-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Year 1",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year1"
+          },
+          {
+            "label": "DfE current spelling appendix pp. 2–6",
+            "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/239784/English_Appendix_1_-_Spelling.pdf#page=2"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-spell-by-aee87a94",
@@ -738,7 +832,31 @@
         }
       ],
       "source": "data/natcurric-2028/subjects/english/english-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Partly retained",
+        "notes": "All six children checked. Existing 40+ phonemes, exception words and weekday spellings continue; Reception revision and segmenting then choosing graphemes move from Appendix 1 p.2 (and present guidance) into the main statement. Every listed vowel digraph/trigraph on pp.4–5 is represented, including alternative sounds for ea, er, oo, ow, ie and ear. The existing p.2 explicit revision of adjacent consonants and previously taught rules is less directly repeated; syllable division for spelling (p.2) is not separately named, although multisyllable reading remains. Compounds (p.6) appear explicitly in proposed Year 2, not Year 1. Example exception-word lists are guidance, not fixed requirements.",
+        "refs": [
+          "contentdescriptor-spell-words-containing-40-phonemes",
+          "contentdescriptor-spell-common-exception-words",
+          "contentdescriptor-spell-days-week",
+          "contentdescriptor-apply-simple-spelling-rules-guidance"
+        ],
+        "readiness": "Retain Reception review including adjacent consonants, syllable spelling and previously learned rules. Check all vowel correspondence variants and common words through dictation.",
+        "authority": [
+          {
+            "label": "DfE current: Year 1",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#year-1-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Year 1",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year1"
+          },
+          {
+            "label": "DfE current spelling appendix pp. 2–6",
+            "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/239784/English_Appendix_1_-_Spelling.pdf#page=2"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-write-simple-sentences-dictated-by-the-teacher-that-include-e24c3d4d",
@@ -751,7 +869,28 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/english/english-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Partly retained",
+        "notes": "Dictated sentences containing taught correspondences and common exception words remain. The official Year 1 spelling clause includes writing from memory; the corresponding proposed Year 1 clause no longer says from memory (Year 2 still does). The older extract mentions punctuation even though the official Year 1 transcription clause does not; punctuation remains separately taught.",
+        "refs": [
+          "contentdescriptor-write-memory-simple-sentences-dictated"
+        ],
+        "readiness": "Keep short dictated sentences from memory. Check both taught spellings and appropriate punctuation.",
+        "authority": [
+          {
+            "label": "DfE current: Year 1",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#year-1-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Year 1",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year1"
+          },
+          {
+            "label": "DfE current spelling appendix pp. 2–6",
+            "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/239784/English_Appendix_1_-_Spelling.pdf#page=2"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-learn-and-apply-phonic-knowledge-and-skills-as-the-route-to-fc325738",
@@ -1623,7 +1762,31 @@
         }
       ],
       "source": "data/natcurric-2028/subjects/english/english-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Reorganised / expanded",
+        "notes": "All four children checked. Relative size, orientation and spacing are handled via automatic Year 1 routines; paper position and automatic preparation are now express expectations. Initial joining strokes and proportional spaces continue. Current Year 2 also requires recognising which neighbouring letters should not join: this distinction is expressly placed in proposed Years 3–4, rather than in Year 2.",
+        "refs": [
+          "contentdescriptor-form-lower-case-letters-correct",
+          "contentdescriptor-start-diagonal-horizontal-strokes-needed",
+          "contentdescriptor-write-capital-letters-digits-correct",
+          "contentdescriptor-spacing-words-reflects-size-letters"
+        ],
+        "readiness": "Observe automatic preparation and sizing as well as early joining; continue teaching which letter pairs should remain unjoined under current requirements.",
+        "authority": [
+          {
+            "label": "DfE current: Year 2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#year-2-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Year 2",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year2"
+          },
+          {
+            "label": "DfE draft: Years 3–4",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-learn-additional-ways-to-spell-particular-sounds-including-0d483bc4",
@@ -1722,7 +1885,30 @@
         }
       ],
       "source": "data/natcurric-2028/subjects/english/english-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Retained / clarified",
+        "notes": "All 17 children correspond to Appendix 1 pp.7–9: ge/dge/g, soft c, kn/gn, wr, final le/el/al/il, final y for /aɪ/, a before l/ll, o for /ʌ/, final ey, a after w/qu, or and ar after w, s for /ʒ/, and final tion. The current appendix is explicit already; the draft integrates these patterns into transcription. Examples and detailed teaching rules remain distinct from statutory pattern headings.",
+        "refs": [
+          "contentdescriptor-new-ways-spelling-phonemes",
+          "contentdescriptor-apply-spelling-rules-and-guidance",
+          "contentdescriptor-apply-simple-spelling-rules-guidance"
+        ],
+        "readiness": "Check the complete sequence of 17 spelling patterns; include practice in choosing alternative spellings rather than rote copying.",
+        "authority": [
+          {
+            "label": "DfE current: Year 2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#year-2-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Year 2",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year2"
+          },
+          {
+            "label": "DfE current spelling appendix pp. 7–10",
+            "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/239784/English_Appendix_1_-_Spelling.pdf#page=7"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-spell-by-6d4a76f8",
@@ -1766,7 +1952,43 @@
         }
       ],
       "source": "data/natcurric-2028/subjects/english/english-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Moved / reorganised",
+        "notes": "All six children checked. Segmenting, exception words, homophones and near-homophones, contractions and singular possession remain. Noun compounding explicitly moves here from current Year 1 Appendix 1 p.6. Current Year 2 Appendix 1 pp.9–10 already covers apostrophes, homophones and exception words; learning words for alternative spellings continues via the neighbouring pattern descriptor. The current example lists are non-statutory.",
+        "refs": [
+          "contentdescriptor-segmenting-spoken-words-phonemes-representing",
+          "contentdescriptor-new-ways-spelling-phonemes",
+          "contentdescriptor-spell-common-exception-words",
+          "contentdescriptor-spell-more-words-contracted-forms",
+          "contentdescriptor-possessive-apostrophe-singular-example-girl",
+          "contentdescriptor-distinguishing-between-homophones-and-near-homophones",
+          "contentdescriptor-apply-spelling-rules-and-guidance",
+          "contentdescriptor-apply-simple-spelling-rules-guidance"
+        ],
+        "readiness": "Apply spelling in sentences; distinguish contracted and possessive apostrophes, homophones by meaning, and spell compounds by their component parts.",
+        "authority": [
+          {
+            "label": "DfE current: Year 2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#year-2-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Year 2",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year2"
+          },
+          {
+            "label": "DfE current spelling appendix pp. 7–10",
+            "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/239784/English_Appendix_1_-_Spelling.pdf#page=7"
+          },
+          {
+            "label": "DfE current: Year 1",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#year-1-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Year 1",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year1"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-use-suffixes-by-9df16152",
@@ -1805,7 +2027,30 @@
         }
       ],
       "source": "data/natcurric-2028/subjects/english/english-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Retained / clarified",
+        "notes": "All five children match Appendix 1 pp.8–9. Final y plus es, y before ed/ing/er/est, final e before vowel suffixes, single-vowel/single-consonant one-syllable roots, and ment/ness/ful/less/ly all remain. Current middle-column explanations about changing y, dropping e and doubling consonants are guidance; keep them as teaching support, not separate proposed requirements.",
+        "refs": [
+          "contentdescriptor-add-suffixes-spell-longer-words",
+          "contentdescriptor-apply-spelling-rules-and-guidance",
+          "contentdescriptor-apply-simple-spelling-rules-guidance"
+        ],
+        "readiness": "Use word families to practise all five suffix patterns; contrast when to change or retain a root spelling.",
+        "authority": [
+          {
+            "label": "DfE current: Year 2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#year-2-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Year 2",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year2"
+          },
+          {
+            "label": "DfE current spelling appendix pp. 7–10",
+            "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/239784/English_Appendix_1_-_Spelling.pdf#page=7"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-write-from-memory-simple-sentences-dictated-by-the-teacher-78310e3e",
@@ -1818,7 +2063,28 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/english/english-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Retained / clarified",
+        "notes": "Dictation from memory including taught correspondences, exception words and punctuation is retained directly in Year 2.",
+        "refs": [
+          "contentdescriptor-write-memory-simple-sentences-dictated"
+        ],
+        "readiness": "Check independent short sentence dictation with taught spellings and punctuation.",
+        "authority": [
+          {
+            "label": "DfE current: Year 2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#year-2-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Year 2",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year2"
+          },
+          {
+            "label": "DfE current spelling appendix pp. 7–10",
+            "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/239784/English_Appendix_1_-_Spelling.pdf#page=7"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-learn-and-apply-phonic-knowledge-and-skills-as-the-route-to-66b25cf9",
@@ -4461,7 +4727,29 @@
       "year": "1",
       "group": "English Year Group 1 Transcription",
       "text": "Spell words containing each of the 40+ phonemes already taught.",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / clarified",
+        "notes": "The existing 40+ phoneme spelling scope is directly retained in the proposed Year 1 spelling descriptor.",
+        "refs": [
+          "contentdescriptor-spell-by-aee87a94"
+        ],
+        "readiness": "Sample all taught phonemes using dictated words.",
+        "authority": [
+          {
+            "label": "DfE current: Year 1",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#year-1-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Year 1",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year1"
+          },
+          {
+            "label": "DfE current spelling appendix pp. 2–6",
+            "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/239784/English_Appendix_1_-_Spelling.pdf#page=2"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-spell-common-exception-words",
@@ -4470,7 +4758,29 @@
       "year": "1",
       "group": "English Year Group 1 Transcription",
       "text": "Learning to spell common exception words.",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / clarified",
+        "notes": "Exception-word spelling remains explicit at Year 1 and progresses into Year 2. Appendix 1 p.6 lists example words as non-statutory, allowing programmes to select appropriate words.",
+        "refs": [
+          "contentdescriptor-spell-by-aee87a94"
+        ],
+        "readiness": "Retain frequent practice of common exception words.",
+        "authority": [
+          {
+            "label": "DfE current: Year 1",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#year-1-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Year 1",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year1"
+          },
+          {
+            "label": "DfE current spelling appendix pp. 2–6",
+            "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/239784/English_Appendix_1_-_Spelling.pdf#page=2"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-spell-days-week",
@@ -4479,7 +4789,29 @@
       "year": "1",
       "group": "English Year Group 1 Transcription",
       "text": "Spell the days of the week.",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / clarified",
+        "notes": "Spelling weekdays remains in proposed Year 1, separate from the capitalisation requirement.",
+        "refs": [
+          "contentdescriptor-spell-by-aee87a94"
+        ],
+        "readiness": "Check weekday names in writing with initial capitals.",
+        "authority": [
+          {
+            "label": "DfE current: Year 1",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#year-1-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Year 1",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year1"
+          },
+          {
+            "label": "DfE current spelling appendix pp. 2–6",
+            "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/239784/English_Appendix_1_-_Spelling.pdf#page=2"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-naming-letters-alphabet-order",
@@ -4488,7 +4820,29 @@
       "year": "1",
       "group": "English Year Group 1 Transcription",
       "text": "Naming the letters of the alphabet in order.",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / clarified",
+        "notes": "Alphabet sequence is expressly retained.",
+        "refs": [
+          "contentdescriptor-name-the-letters-of-the-alphabet-by-88b09db6"
+        ],
+        "readiness": "Check letter naming in order.",
+        "authority": [
+          {
+            "label": "DfE current: Year 1",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#year-1-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Year 1",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year1"
+          },
+          {
+            "label": "DfE current spelling appendix pp. 2–6",
+            "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/239784/English_Appendix_1_-_Spelling.pdf#page=2"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-letter-names-distinguish-alternative-spellings",
@@ -4497,7 +4851,29 @@
       "year": "1",
       "group": "English Year Group 1 Transcription",
       "text": "Using letter names to distinguish between alternative spellings of the same sound.",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / clarified",
+        "notes": "Using letter names to distinguish alternative spellings remains.",
+        "refs": [
+          "contentdescriptor-name-the-letters-of-the-alphabet-by-88b09db6"
+        ],
+        "readiness": "Ask pupils to identify letters in alternative graphemes.",
+        "authority": [
+          {
+            "label": "DfE current: Year 1",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#year-1-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Year 1",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year1"
+          },
+          {
+            "label": "DfE current spelling appendix pp. 2–6",
+            "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/239784/English_Appendix_1_-_Spelling.pdf#page=2"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-spelling-rule-adding-s-plural",
@@ -4506,7 +4882,29 @@
       "year": "1",
       "group": "English Year Group 1 Transcription",
       "text": "Using the spelling rule for adding –s or –es as the plural marker for nouns and the third person singular marker for verbs.",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / clarified",
+        "notes": "Noun plural and third-person verb inflections remain in Year 1 and match Appendix 1 p.3.",
+        "refs": [
+          "contentdescriptor-add-prefixes-and-suffixes-by-c598825c"
+        ],
+        "readiness": "Practise both noun and verb endings in context.",
+        "authority": [
+          {
+            "label": "DfE current: Year 1",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#year-1-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Year 1",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year1"
+          },
+          {
+            "label": "DfE current spelling appendix pp. 2–6",
+            "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/239784/English_Appendix_1_-_Spelling.pdf#page=2"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-using-the-prefix-un",
@@ -4515,7 +4913,29 @@
       "year": "1",
       "group": "English Year Group 1 Transcription",
       "text": "Using the prefix un–.",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / clarified",
+        "notes": "The un- prefix is retained with its effect on meaning more explicit (Appendix 1 p.6).",
+        "refs": [
+          "contentdescriptor-add-prefixes-and-suffixes-by-c598825c"
+        ],
+        "readiness": "Compare root and prefixed words.",
+        "authority": [
+          {
+            "label": "DfE current: Year 1",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#year-1-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Year 1",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year1"
+          },
+          {
+            "label": "DfE current spelling appendix pp. 2–6",
+            "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/239784/English_Appendix_1_-_Spelling.pdf#page=2"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-ing-ed-est-change-needed",
@@ -4524,7 +4944,29 @@
       "year": "1",
       "group": "English Year Group 1 Transcription",
       "text": "Using –ing, –ed, –er and –est where no change is needed in the spelling of root words [for example, helping, helped, helper, eating, quicker, quickest].",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / clarified",
+        "notes": "Existing no-change suffix rules are separated into verbs and comparatives in the draft, preserving all four endings (Appendix 1 p.3).",
+        "refs": [
+          "contentdescriptor-add-prefixes-and-suffixes-by-c598825c"
+        ],
+        "readiness": "Distinguish verb forms and comparative adjectives.",
+        "authority": [
+          {
+            "label": "DfE current: Year 1",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#year-1-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Year 1",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year1"
+          },
+          {
+            "label": "DfE current spelling appendix pp. 2–6",
+            "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/239784/English_Appendix_1_-_Spelling.pdf#page=2"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-apply-simple-spelling-rules-guidance",
@@ -4533,7 +4975,36 @@
       "year": "1",
       "group": "English Year Group 1 Transcription",
       "text": "Apply simple spelling rules and guidance.",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Partly retained",
+        "notes": "Current Appendix 1 pp.2–6 compared as follows: Reception revision of letter sounds, consonant/vowel digraphs and segmentation retained explicitly; adjacent consonants and previously taught rules less separately named. ff/ll/ss/zz/ck, n before k, tch, final v, all p.4–5 vowel patterns, final y, ph/wh, k, plural/verb s/es, verb ing/ed/er, adjective er/est, un- and exception words remain explicitly in Year 1. Syllable division in spelling is less explicit; compounds are specified in proposed Year 2. Current middle and example columns are guidance. The extract does not enumerate these appendix entries; this comparison is supplemental, not additional counted records.",
+        "refs": [
+          "contentdescriptor-add-prefixes-and-suffixes-by-c598825c",
+          "contentdescriptor-learn-additional-ways-to-spell-particular-sounds-including-d2faca91",
+          "contentdescriptor-spell-by-aee87a94",
+          "contentdescriptor-spell-by-6d4a76f8"
+        ],
+        "readiness": "Retain the full current Appendix 1 progression and review compound words, adjacent consonants and syllable segmentation even if draft wording changes.",
+        "authority": [
+          {
+            "label": "DfE current: Year 1",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#year-1-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Year 1",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year1"
+          },
+          {
+            "label": "DfE current spelling appendix pp. 2–6",
+            "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/239784/English_Appendix_1_-_Spelling.pdf#page=2"
+          },
+          {
+            "label": "DfE draft: Year 2",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year2"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-write-memory-simple-sentences-dictated",
@@ -4542,7 +5013,29 @@
       "year": "1",
       "group": "English Year Group 1 Transcription",
       "text": "Write from memory simple sentences, dictated by the teacher, that include words and punctuation taught so far.",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Partly retained",
+        "notes": "The official current Year 1 clause specifies memory dictation and taught GPCs and common exception words, not the punctuation wording shown in this extract. Draft dictation retains taught spellings, but no longer explicitly states from memory in Year 1. Year 2 continues to require memory dictation.",
+        "refs": [
+          "contentdescriptor-write-simple-sentences-dictated-by-the-teacher-that-include-e24c3d4d"
+        ],
+        "readiness": "Keep memory dictation and check punctuation separately.",
+        "authority": [
+          {
+            "label": "DfE current: Year 1",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#year-1-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Year 1",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year1"
+          },
+          {
+            "label": "DfE current spelling appendix pp. 2–6",
+            "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/239784/English_Appendix_1_-_Spelling.pdf#page=2"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-sit-table-holding-pencil",
@@ -4551,7 +5044,25 @@
       "year": "1",
       "group": "English Year Group 1 Handwriting",
       "text": "Sit correctly at a table, holding a pencil comfortably and correctly.",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "More explicit",
+        "notes": "Posture and comfortable, correct grip continue; a grip supporting fluency and formation is explicit.",
+        "refs": [
+          "contentdescriptor-increase-the-legibility-consistency-and-quality-of-their-0e47a416"
+        ],
+        "readiness": "Observe grip and posture and adapt equipment as needed.",
+        "authority": [
+          {
+            "label": "DfE current: Year 1",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#year-1-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Year 1",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year1"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-begin-form-lower-case-letters",
@@ -4560,7 +5071,25 @@
       "year": "1",
       "group": "English Year Group 1 Handwriting",
       "text": "Begin to form lower-case letters in the correct direction, starting and finishing in the right place.",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "More explicit",
+        "notes": "Correct stroke direction and start/end points remain, with continuous movement and line positioning explicit.",
+        "refs": [
+          "contentdescriptor-increase-the-legibility-consistency-and-quality-of-their-0e47a416"
+        ],
+        "readiness": "Check correct formation before increasing fluency.",
+        "authority": [
+          {
+            "label": "DfE current: Year 1",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#year-1-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Year 1",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year1"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-form-capital-letters",
@@ -4569,7 +5098,25 @@
       "year": "1",
       "group": "English Year Group 1 Handwriting",
       "text": "Form capital letters.",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "More explicit",
+        "notes": "Capital formation remains, with size, orientation, spacing and relationship to lower case named earlier.",
+        "refs": [
+          "contentdescriptor-increase-the-legibility-consistency-and-quality-of-their-0e47a416"
+        ],
+        "readiness": "Use examples of capitals alongside lower-case letters.",
+        "authority": [
+          {
+            "label": "DfE current: Year 1",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#year-1-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Year 1",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year1"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-form-digits-0-9",
@@ -4578,7 +5125,25 @@
       "year": "1",
       "group": "English Year Group 1 Handwriting",
       "text": "Form digits 0-9.",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / clarified",
+        "notes": "Digits 0–9 continue in handwriting.",
+        "refs": [
+          "contentdescriptor-increase-the-legibility-consistency-and-quality-of-their-0e47a416"
+        ],
+        "readiness": "Check orientation and formation of each digit.",
+        "authority": [
+          {
+            "label": "DfE current: Year 1",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#year-1-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Year 1",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year1"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-letters-belong-handwriting-families-letters",
@@ -4587,7 +5152,25 @@
       "year": "1",
       "group": "English Year Group 1 Handwriting",
       "text": "Understand which letters belong to which handwriting ‘families’ (ie letters that are formed in similar ways) and to practise these.",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / clarified",
+        "notes": "Letter families and practice remain explicit.",
+        "refs": [
+          "contentdescriptor-increase-the-legibility-consistency-and-quality-of-their-0e47a416"
+        ],
+        "readiness": "Group letter practice by shared stroke patterns.",
+        "authority": [
+          {
+            "label": "DfE current: Year 1",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#year-1-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Year 1",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year1"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-saying-going-write",
@@ -5051,7 +5634,29 @@
       "year": "2",
       "group": "English Year Group 2 Transcription",
       "text": "Segmenting spoken words into phonemes and representing these by graphemes, spelling many correctly.",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / clarified",
+        "notes": "Phoneme segmentation and grapheme representation remain exactly the same learning expectation.",
+        "refs": [
+          "contentdescriptor-spell-by-6d4a76f8"
+        ],
+        "readiness": "Check spelling of unfamiliar words using taught sounds.",
+        "authority": [
+          {
+            "label": "DfE current: Year 2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#year-2-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Year 2",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year2"
+          },
+          {
+            "label": "DfE current spelling appendix pp. 7–10",
+            "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/239784/English_Appendix_1_-_Spelling.pdf#page=7"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-new-ways-spelling-phonemes",
@@ -5060,7 +5665,30 @@
       "year": "2",
       "group": "English Year Group 2 Transcription",
       "text": "Learning new ways of spelling phonemes for which 1 or more spellings are already known, and learn some words with each spelling, including a few common homophones.",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / clarified",
+        "notes": "Alternative spellings remain in a specific 17-pattern descriptor based on Appendix 1 pp.7–9. Common homophones remain within the separate spelling descriptor.",
+        "refs": [
+          "contentdescriptor-learn-additional-ways-to-spell-particular-sounds-including-0d483bc4",
+          "contentdescriptor-spell-by-6d4a76f8"
+        ],
+        "readiness": "Practise choosing an appropriate spelling and use meaning for homophones.",
+        "authority": [
+          {
+            "label": "DfE current: Year 2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#year-2-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Year 2",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year2"
+          },
+          {
+            "label": "DfE current spelling appendix pp. 7–10",
+            "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/239784/English_Appendix_1_-_Spelling.pdf#page=7"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-spell-common-exception-words",
@@ -5069,7 +5697,29 @@
       "year": "2",
       "group": "English Year Group 2 Transcription",
       "text": "Learning to spell common exception words.",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / clarified",
+        "notes": "Exception words continue; Appendix 1 p.10 examples are non-statutory.",
+        "refs": [
+          "contentdescriptor-spell-by-6d4a76f8"
+        ],
+        "readiness": "Check common exception words in independent writing.",
+        "authority": [
+          {
+            "label": "DfE current: Year 2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#year-2-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Year 2",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year2"
+          },
+          {
+            "label": "DfE current spelling appendix pp. 7–10",
+            "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/239784/English_Appendix_1_-_Spelling.pdf#page=7"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-spell-more-words-contracted-forms",
@@ -5078,7 +5728,29 @@
       "year": "2",
       "group": "English Year Group 2 Transcription",
       "text": "Learning to spell more words with contracted forms.",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / clarified",
+        "notes": "Contraction spelling continues within transcription, with apostrophe use named explicitly.",
+        "refs": [
+          "contentdescriptor-spell-by-6d4a76f8"
+        ],
+        "readiness": "Practise contractions alongside full forms.",
+        "authority": [
+          {
+            "label": "DfE current: Year 2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#year-2-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Year 2",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year2"
+          },
+          {
+            "label": "DfE current spelling appendix pp. 7–10",
+            "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/239784/English_Appendix_1_-_Spelling.pdf#page=7"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-possessive-apostrophe-singular-example-girl",
@@ -5087,7 +5759,29 @@
       "year": "2",
       "group": "English Year Group 2 Transcription",
       "text": "Learning the possessive apostrophe (singular) [for example, the girl’s book].",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / clarified",
+        "notes": "Singular possession remains within transcription.",
+        "refs": [
+          "contentdescriptor-spell-by-6d4a76f8"
+        ],
+        "readiness": "Distinguish singular possession from contractions.",
+        "authority": [
+          {
+            "label": "DfE current: Year 2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#year-2-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Year 2",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year2"
+          },
+          {
+            "label": "DfE current spelling appendix pp. 7–10",
+            "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/239784/English_Appendix_1_-_Spelling.pdf#page=7"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-distinguishing-between-homophones-and-near-homophones",
@@ -5096,7 +5790,29 @@
       "year": "2",
       "group": "English Year Group 2 Transcription",
       "text": "Distinguishing between homophones and near-homophones.",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / clarified",
+        "notes": "Homophones and near-homophones remain directly specified (Appendix 1 p.10).",
+        "refs": [
+          "contentdescriptor-spell-by-6d4a76f8"
+        ],
+        "readiness": "Use meaning in context to choose the right spelling.",
+        "authority": [
+          {
+            "label": "DfE current: Year 2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#year-2-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Year 2",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year2"
+          },
+          {
+            "label": "DfE current spelling appendix pp. 7–10",
+            "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/239784/English_Appendix_1_-_Spelling.pdf#page=7"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-add-suffixes-spell-longer-words",
@@ -5105,7 +5821,29 @@
       "year": "2",
       "group": "English Year Group 2 Transcription",
       "text": "Add suffixes to spell longer words including –ment, –ness, –ful, –less, –ly.",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / clarified",
+        "notes": "All five existing suffixes are retained with the other Appendix 1 suffix patterns grouped together.",
+        "refs": [
+          "contentdescriptor-use-suffixes-by-9df16152"
+        ],
+        "readiness": "Keep root-and-suffix practice in sentences.",
+        "authority": [
+          {
+            "label": "DfE current: Year 2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#year-2-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Year 2",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year2"
+          },
+          {
+            "label": "DfE current spelling appendix pp. 7–10",
+            "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/239784/English_Appendix_1_-_Spelling.pdf#page=7"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-apply-spelling-rules-and-guidance",
@@ -5114,7 +5852,31 @@
       "year": "2",
       "group": "English Year Group 2 Transcription",
       "text": "Apply spelling rules and guidance.",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Reorganised / expanded",
+        "notes": "Current Appendix 1 pp.7–10 fully checked: ge/dge/g, soft c, kn/gn, wr, le/el/al/il, final y, a before l/ll, o for /ʌ/, ey, a after w/qu, or/ar after w, s for /ʒ/, tion; four root-change suffix patterns plus ment/ness/ful/less/ly; contractions, singular possession, homophones/near-homophones, exception words. All statutory headings have proposed Year 2 counterparts. Revision of earlier patterns remains good practice; the official guidance and example columns are not additional legal pattern requirements. This is a supplemental appendix comparison within the broad extract row.",
+        "refs": [
+          "contentdescriptor-learn-additional-ways-to-spell-particular-sounds-including-0d483bc4",
+          "contentdescriptor-spell-by-6d4a76f8",
+          "contentdescriptor-use-suffixes-by-9df16152"
+        ],
+        "readiness": "Keep all current patterns; use the detailed current guidance for teaching root changes, sound alternatives and exceptions.",
+        "authority": [
+          {
+            "label": "DfE current: Year 2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#year-2-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Year 2",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year2"
+          },
+          {
+            "label": "DfE current spelling appendix pp. 7–10",
+            "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/239784/English_Appendix_1_-_Spelling.pdf#page=7"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-apply-simple-spelling-rules-guidance",
@@ -5123,7 +5885,31 @@
       "year": "2",
       "group": "English Year Group 2 Transcription",
       "text": "Apply simple spelling rules and guidance.",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Reorganised / expanded",
+        "notes": "This older machine-readable extract repeats the simple spelling-rule record in Year 2; the official Year 2 programme has one broad Appendix 1 instruction, not two separate duties. It is reviewed here as an occurrence, with the same complete Year 2 pattern comparison as the neighbouring record.",
+        "refs": [
+          "contentdescriptor-learn-additional-ways-to-spell-particular-sounds-including-0d483bc4",
+          "contentdescriptor-spell-by-6d4a76f8",
+          "contentdescriptor-use-suffixes-by-9df16152"
+        ],
+        "readiness": "Do not count this repeated extract item as an extra teaching requirement.",
+        "authority": [
+          {
+            "label": "DfE current: Year 2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#year-2-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Year 2",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year2"
+          },
+          {
+            "label": "DfE current spelling appendix pp. 7–10",
+            "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/239784/English_Appendix_1_-_Spelling.pdf#page=7"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-write-memory-simple-sentences-dictated",
@@ -5132,7 +5918,29 @@
       "year": "2",
       "group": "English Year Group 2 Transcription",
       "text": "Write from memory simple sentences, dictated by the teacher, that include words and punctuation taught so far.",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / clarified",
+        "notes": "Memory dictation with taught GPCs, exception words and punctuation all continue.",
+        "refs": [
+          "contentdescriptor-write-from-memory-simple-sentences-dictated-by-the-teacher-78310e3e"
+        ],
+        "readiness": "Check independent recall and correct punctuation.",
+        "authority": [
+          {
+            "label": "DfE current: Year 2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#year-2-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Year 2",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year2"
+          },
+          {
+            "label": "DfE current spelling appendix pp. 7–10",
+            "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/239784/English_Appendix_1_-_Spelling.pdf#page=7"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-form-lower-case-letters-correct",
@@ -5141,7 +5949,34 @@
       "year": "2",
       "group": "English Year Group 2 Handwriting",
       "text": "Form lower-case letters of the correct size relative to one another.",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Moved / reorganised",
+        "notes": "Relative lower-case sizing is explicitly placed in proposed Year 1 and automated in Year 2.",
+        "refs": [
+          "contentdescriptor-increase-the-legibility-consistency-and-quality-of-their-0e47a416",
+          "contentdescriptor-increase-the-legibility-consistency-and-quality-of-their-65c644b5"
+        ],
+        "readiness": "Check letter sizing before joining and speed.",
+        "authority": [
+          {
+            "label": "DfE current: Year 2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#year-2-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Year 2",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year2"
+          },
+          {
+            "label": "DfE current: Year 1",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#year-1-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Year 1",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year1"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-start-diagonal-horizontal-strokes-needed",
@@ -5150,7 +5985,29 @@
       "year": "2",
       "group": "English Year Group 2 Handwriting",
       "text": "Start using some of the diagonal and horizontal strokes needed to join letters and understand which letters, when adjacent to one another, are best left unjoined.",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Partly retained",
+        "notes": "Initial joining strokes remain in proposed Year 2; which letter pairs should remain unjoined is explicit in proposed Years 3–4 (not repeated in proposed Year 2). No current obligation disappears.",
+        "refs": [
+          "contentdescriptor-increase-the-legibility-consistency-and-quality-of-their-65c644b5"
+        ],
+        "readiness": "Teach appropriate joining and non-joining now; retain progression.",
+        "authority": [
+          {
+            "label": "DfE current: Year 2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#year-2-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Year 2",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year2"
+          },
+          {
+            "label": "DfE draft: Years 3–4",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-write-capital-letters-digits-correct",
@@ -5159,7 +6016,34 @@
       "year": "2",
       "group": "English Year Group 2 Handwriting",
       "text": "Write capital letters and digits of the correct size, orientation and relationship to one another and to lower-case letters.",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Moved / reorganised",
+        "notes": "Capital size/orientation/relationship and digit formation are placed in proposed Year 1 and consolidated through Year 2 handwriting routines. The draft does not separately restate relative digit size at Year 2.",
+        "refs": [
+          "contentdescriptor-increase-the-legibility-consistency-and-quality-of-their-0e47a416",
+          "contentdescriptor-increase-the-legibility-consistency-and-quality-of-their-65c644b5"
+        ],
+        "readiness": "Check capitals and digits are consistent in relation to lower-case letters.",
+        "authority": [
+          {
+            "label": "DfE current: Year 2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#year-2-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Year 2",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year2"
+          },
+          {
+            "label": "DfE current: Year 1",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#year-1-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Year 1",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year1"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-spacing-words-reflects-size-letters",
@@ -5168,7 +6052,25 @@
       "year": "2",
       "group": "English Year Group 2 Handwriting",
       "text": "Use spacing between words that reflects the size of the letters.",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / clarified",
+        "notes": "Spacing words relative to letter size remains directly specified.",
+        "refs": [
+          "contentdescriptor-increase-the-legibility-consistency-and-quality-of-their-65c644b5"
+        ],
+        "readiness": "Check word spacing in independent sentences.",
+        "authority": [
+          {
+            "label": "DfE current: Year 2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#year-2-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Year 2",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year2"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-positive-attitudes-stamina-writing",
@@ -6206,10 +7108,10 @@
   "audit": {
     "reviewedOn": "2026-12-28",
     "draftRelease": "natcurric-2028/v0.1.0",
-    "draftRows": 34,
-    "childRows": 76,
-    "currentRows": 49,
-    "uniqueCurrentRequirements": 47,
+    "draftRows": 45,
+    "childRows": 134,
+    "currentRows": 78,
+    "uniqueCurrentRequirements": 73,
     "currentSource": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study",
     "draftSources": [
       "https://nationalcurriculum.uk/subjects/english/by-keystage/year1",
@@ -6217,6 +7119,6 @@
       "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4",
       "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6"
     ],
-    "notes": "Partial English audit: all KS1 and KS2 reading strands (word reading, fluency, comprehension and literature) reviewed: 34 proposed parent records, 76 children, 49 current extract occurrences (47 unique IDs; two repeated in different year groups). Current year-group-specific statutory sub-bullets were checked even where the extract groups them or omits individual lines: Year 2 reading pleasure and understanding; Years 3–4 eight and six reading components; Years 5–6 eight reading-pleasure and six understanding components. The separate statutory spoken-language programme and oracy, writing, spelling Appendix 1 and grammar/punctuation Appendix 2 remain outside the completed reading audit. Some current reading performance and discussion duties are related to proposed oracy and explicitly identified as partial where appropriate. Year divisions are guidance within the key stage, not legally fixed delivery years; current duties remain in force."
+    "notes": "Partial English audit: all KS1 and KS2 reading plus KS1 transcription reviewed: 45 draft parent records, 134 children, 78 current extract occurrences (73 unique IDs). The current reading programme was checked against the full statutory sub-bullets, including those grouped or missing from the machine-readable extract. KS1 transcription checks every child and both years of current spelling Appendix 1 (pp.2–10), including statutory pattern headings, Reception revision, and handwriting; appendix detail is documented under the broad spelling-rule records rather than inflating the register counts. Some reading performance and discussion duties move towards oracy or are less directly specified. Compounds and the non-joining distinction move in year placement, while handwriting routines and letter formation become more explicit. Writing composition, grammar/punctuation Appendix 2, KS2 transcription/Appendix 1 and spoken-language/oracy remain outstanding. Year divisions are guidance within the key stage, not legally fixed delivery years; current duties remain in force."
   }
 }
