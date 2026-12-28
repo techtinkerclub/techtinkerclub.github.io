@@ -2156,7 +2156,30 @@
         }
       ],
       "source": "data/natcurric-2028/subjects/english/english-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Reorganised / expanded",
+        "notes": "All six children checked: questions (now also answers), discussion with textual evidence, justified inference, prediction, multi-paragraph summary, and retrieving/recording non-fiction remain or become more specific. The draft frames these as active monitoring strategies and explicitly extends comprehension to heard texts in the neighbouring descriptor. Current text-discussion turn-taking and listening are carried by the separate proposed oracy strand, not exactly repeated here.",
+        "refs": [
+          "contentdescriptor-read-books-read",
+          "contentdescriptor-retrieve-record-information-non-fiction",
+          "contentdescriptor-participate-discussion-books-read-read"
+        ],
+        "readiness": "Ask children to explain a misunderstanding, verify a prediction with evidence, summarise across paragraphs and record information from a subject text.",
+        "authority": [
+          {
+            "label": "DfE current: Years 3 and 4",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#years-3-and-4-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Years 3 and 4",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4"
+          },
+          {
+            "label": "DfE current: spoken language Years 1–6",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#spoken-language--years-1-to-6"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-understand-the-texts-they-read-and-those-read-to-them-by-2ec3720c",
@@ -2185,7 +2208,25 @@
         }
       ],
       "source": "data/natcurric-2028/subjects/english/english-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Reorganised / expanded",
+        "notes": "All three children checked. Background knowledge and wider cross-curricular reading are explicit; the current reading purpose/introductory expectations already value knowledge and vocabulary. Vocabulary in context and how language, structure and presentation affect meaning continue from current comprehension. Dictionary meaning remains; thesaurus meaning is now explicitly named in lower KS2 reading (currently explicit in upper KS2 spelling). Contents pages and indexes move from current non-statutory guidance into the proposed child requirement.",
+        "refs": [
+          "contentdescriptor-positive-attitudes-reading-read",
+          "contentdescriptor-read-books-read"
+        ],
+        "readiness": "Model background knowledge, unfamiliar vocabulary, dictionary/thesaurus lookup and navigation of a non-fiction contents page and index.",
+        "authority": [
+          {
+            "label": "DfE current: Years 3 and 4",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#years-3-and-4-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Years 3 and 4",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-build-their-reading-fluency-by-a6ab40f6",
@@ -2214,7 +2255,28 @@
         }
       ],
       "source": "data/natcurric-2028/subjects/english/english-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "More explicit",
+        "notes": "All three children checked: repeated oral reading, accurate recognition and expressive reading with stress and intonation now form an explicit general fluency strand. Current lower KS2 opening expectations include fluent, accurate reading; current comprehension specifically names preparing poems and play scripts for performance, and its guidance recommends rereading/rehearsal. Draft oracy recitation and acting support performance but are not identical to preparing play scripts for reading aloud with tone, volume and action.",
+        "refs": [
+          "contentdescriptor-positive-attitudes-reading-read"
+        ],
+        "readiness": "Use a short passage more than once to assess accuracy, automaticity and expression; retain prepared poetry and play-script performances.",
+        "authority": [
+          {
+            "label": "DfE current: Years 3 and 4",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#years-3-and-4-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Years 3 and 4",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4"
+          },
+          {
+            "label": "DfE current: spoken language Years 1–6",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#spoken-language--years-1-to-6"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-explore-and-analyse-speech-contexts-events-and-genres-to-5c4112d8",
@@ -2527,7 +2589,24 @@
         }
       ],
       "source": "data/natcurric-2028/subjects/english/english-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Reorganised / expanded",
+        "notes": "All six children checked. Range and quality of literature/non-fiction, varied structures and purposes, retelling fairy stories/myths/legends and recognising poetry forms continue. Browsing and actively selecting texts move from current non-statutory guidance to explicit content. Giving reasons for book recommendations becomes explicit earlier (currently Years 5–6).",
+        "refs": [
+          "contentdescriptor-positive-attitudes-reading-read"
+        ],
+        "readiness": "Keep varied, high-quality class texts and library access; include pupil choices and reasoned recommendations.",
+        "authority": [
+          {
+            "label": "DfE current: Years 3 and 4",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#years-3-and-4-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Years 3 and 4",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-develop-their-appreciation-of-literature-and-non-fiction-by-a15774a7",
@@ -2561,7 +2640,25 @@
         }
       ],
       "source": "data/natcurric-2028/subjects/english/english-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Reorganised / expanded",
+        "notes": "All four children checked. Interesting words/phrases, themes/conventions and how language, structure and presentation create meaning remain. Connecting texts to personal experience is currently explicit in KS1 and is now specified again in lower KS2.",
+        "refs": [
+          "contentdescriptor-positive-attitudes-reading-read",
+          "contentdescriptor-read-books-read"
+        ],
+        "readiness": "Compare themes, conventions and an author’s word choices, then discuss how experience shapes the reader’s interpretation.",
+        "authority": [
+          {
+            "label": "DfE current: Years 3 and 4",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#years-3-and-4-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Years 3 and 4",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-increase-the-legibility-consistency-quality-and-speed-of-0b9876c0",
@@ -2748,7 +2845,24 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/english/english-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Retained / clarified",
+        "notes": "Morphology and word origins remain explicit routes to pronunciation and understanding unfamiliar words. Current word reading refers directly to Appendix 1 spelling; the proposed word-reading descriptor does not separately refer to that appendix, so the writing/spelling content must also be assessed.",
+        "refs": [
+          "contentdescriptor-apply-growing-root-words-prefixes"
+        ],
+        "readiness": "Use word families and roots to read and interpret unfamiliar words; retain the current spelling appendix.",
+        "authority": [
+          {
+            "label": "DfE current: Years 3 and 4",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#years-3-and-4-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Years 3 and 4",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-apply-their-phonic-knowledge-to-read-the-vast-majority-of-390cef47",
@@ -2761,7 +2875,22 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/english/english-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "More explicit",
+        "notes": "Phonic knowledge supporting rapid, automatic recognition of most words becomes an express lower KS2 word-reading outcome. Current lower KS2 introductory text expects automatic word recognition and systematic phonics for pupils whose decoding is insecure, but the current two word-reading bullets do not specify this outcome separately.",
+        "refs": [],
+        "readiness": "Use an accuracy and automaticity check; maintain targeted phonics for pupils with gaps rather than assuming all have mastered decoding.",
+        "authority": [
+          {
+            "label": "DfE current: Years 3 and 4",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#years-3-and-4-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Years 3 and 4",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-read-exception-words-noting-the-unusual-correspondences-6ec5f4c3",
@@ -2774,7 +2903,24 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/english/english-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Retained / clarified",
+        "notes": "Reading words with unusual spelling-to-sound relationships remains explicit. Current progression refers to further exception words; draft does not use the word further but builds on the early years.",
+        "refs": [
+          "contentdescriptor-read-further-exception-words-noting"
+        ],
+        "readiness": "Check exception-word recognition in age-appropriate text and identify unusual correspondences.",
+        "authority": [
+          {
+            "label": "DfE current: Years 3 and 4",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#years-3-and-4-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Years 3 and 4",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-check-their-redraft-is-accurate-and-coherent-edit-by-af387351",
@@ -2990,7 +3136,33 @@
         }
       ],
       "source": "data/natcurric-2028/subjects/english/english-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Reorganised / expanded",
+        "notes": "All eight children checked: questions and answers, evidenced discussion and inference, prediction, fact/opinion distinction, reasoned views, retrieving/recording/presenting information and summary with supporting details remain; summary may now draw from one or more paragraphs rather than expressly more than one. Explicitly monitoring and correcting inaccurate comprehension reorganises existing checking. Formal presentations, debates, courteous challenge and topic focus are partly carried in proposed oracy, rather than repeated as reading requirements; note-taking where necessary is not expressly repeated here.",
+        "refs": [
+          "contentdescriptor-checking-book-sense-discussing-meaning",
+          "contentdescriptor-distinguish-statements-fact-opinion",
+          "contentdescriptor-retrieve-record-present-information-non",
+          "contentdescriptor-participate-discussions-books-read-read",
+          "contentdescriptor-explain-discuss-read-formal-presentations",
+          "contentdescriptor-provide-reasoned-justifications-views"
+        ],
+        "readiness": "Keep multi-paragraph summaries, source-based fact/opinion and information presentation; retain formal, focused discussion and use notes where appropriate.",
+        "authority": [
+          {
+            "label": "DfE current: Years 5 and 6",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#years-5-and-6-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Years 5 and 6",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6"
+          },
+          {
+            "label": "DfE current: spoken language Years 1–6",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#spoken-language--years-1-to-6"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-understand-the-texts-they-read-and-those-read-to-them-by-00c6a933",
@@ -3014,7 +3186,24 @@
         }
       ],
       "source": "data/natcurric-2028/subjects/english/english-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Reorganised / expanded",
+        "notes": "Both children checked. Prior knowledge and teacher-provided background/wider reading, including other subjects, are now named explicitly in this comprehension strand. Contextual vocabulary and language, structure and presentation carry forward from current upper KS2 comprehension. The proposed heading explicitly includes listened-to texts alongside those read independently.",
+        "refs": [
+          "contentdescriptor-checking-book-sense-discussing-meaning"
+        ],
+        "readiness": "Plan subject-related background and vocabulary; compare how two text structures shape meaning.",
+        "authority": [
+          {
+            "label": "DfE current: Years 5 and 6",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#years-5-and-6-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Years 5 and 6",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-build-their-reading-fluency-by-bcd1899a",
@@ -3038,7 +3227,28 @@
         }
       ],
       "source": "data/natcurric-2028/subjects/english/english-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "More explicit",
+        "notes": "Both children checked. Repeated reading for accuracy, automaticity and confidence, plus expressive oral and silent reading, become an explicit fluency strand. The existing upper KS2 introductory expectations include effortless reading, silent reading, speaking pace and expressive prepared readings. Current statutory preparation of poems and plays for performance also requires tone and volume for an audience; draft oracy covers recitation/drama and deliberate delivery, not the exact reading-performance wording.",
+        "refs": [
+          "contentdescriptor-maintain-positive-attitudes-reading-read"
+        ],
+        "readiness": "Assess fluent reading of prose and expressive poetry, retain prepared play performances, and give time for rereading and silent reading.",
+        "authority": [
+          {
+            "label": "DfE current: Years 5 and 6",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#years-5-and-6-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Years 5 and 6",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6"
+          },
+          {
+            "label": "DfE current: spoken language Years 1–6",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#spoken-language--years-1-to-6"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-explore-and-analyse-speech-contexts-events-and-genres-289ca349",
@@ -3376,7 +3586,24 @@
         }
       ],
       "source": "data/natcurric-2028/subjects/english/english-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Reorganised / expanded",
+        "notes": "All six children checked: wider fiction, poetry, drama, non-fiction and reference texts; literary heritage and other cultures; memorising poetry; varied purposes and structures; reasoned recommendations remain. Poetry from the shared literary heritage is expressly named. Browsing, selecting and discovering move from current choice guidance/reading aims into explicit content. Challenging, engaging texts with rich vocabulary are foregrounded.",
+        "refs": [
+          "contentdescriptor-maintain-positive-attitudes-reading-read"
+        ],
+        "readiness": "Review breadth and challenge of the book collection, poetry repertoire, different text structures and meaningful library choice.",
+        "authority": [
+          {
+            "label": "DfE current: Years 5 and 6",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#years-5-and-6-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Years 5 and 6",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-develop-their-appreciation-of-literature-and-non-fiction-by-58f0fe28",
@@ -3415,7 +3642,25 @@
         }
       ],
       "source": "data/natcurric-2028/subjects/english/english-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Reorganised / expanded",
+        "notes": "All five children checked: evaluating language and figurative language and reader impact, themes/conventions, comparison within/across books remain. Personal experience and knowledge of other texts are explicitly connected to interpretation. Questioning author intention, stance, purpose and literary decisions is more explicit; current non-statutory guidance covers author and character viewpoints, so this is not a wholly new concept.",
+        "refs": [
+          "contentdescriptor-maintain-positive-attitudes-reading-read",
+          "contentdescriptor-discuss-evaluate-authors-language-figurative"
+        ],
+        "readiness": "Use a pair of texts with different viewpoints; ask how author choices change meaning, who is addressed, and what evidence supports an interpretation.",
+        "authority": [
+          {
+            "label": "DfE current: Years 5 and 6",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#years-5-and-6-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Years 5 and 6",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-increase-the-legibility-consistency-quality-and-speed-of-ab5e8e25",
@@ -3559,7 +3804,24 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/english/english-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "More explicit",
+        "notes": "Root words, prefixes, suffixes, word structure and origin remain explicit ways to read and interpret unfamiliar words. The draft adds phonic knowledge and skills to the general upper KS2 word-reading statement. Current introductory requirements already call for systematic phonics for pupils whose decoding is poor; this does not imply restarting phonics for all fluent readers.",
+        "refs": [
+          "contentdescriptor-apply-growing-root-words-prefixes"
+        ],
+        "readiness": "Use morphology and phonic strategies for unfamiliar text and check intervention for pupils with decoding gaps.",
+        "authority": [
+          {
+            "label": "DfE current: Years 5 and 6",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#years-5-and-6-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Years 5 and 6",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6"
+          }
+        ]
+      }
     }
   ],
   "old": [
@@ -5023,7 +5285,25 @@
       "year": "3-4",
       "group": "English Year Group 3 & 4 Word Reading",
       "text": "Apply their growing knowledge of root words, prefixes and suffixes (etymology and morphology), both to read aloud and to understand the meaning of new words they meet.",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / clarified",
+        "notes": "Morphology and etymology for reading aloud and new word meanings remain in Years 3–4. Current Appendix 1 cross-reference is not repeated here; spelling appendix comparison remains outstanding.",
+        "refs": [
+          "contentdescriptor-apply-their-growing-knowledge-of-root-words-prefixes-and-a929074f"
+        ],
+        "readiness": "Retain word-structure teaching for unfamiliar spoken and written words.",
+        "authority": [
+          {
+            "label": "DfE current: Years 3 and 4",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#years-3-and-4-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Years 3 and 4",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-read-further-exception-words-noting",
@@ -5032,7 +5312,25 @@
       "year": "3-4",
       "group": "English Year Group 3 & 4 Word Reading",
       "text": "Read further exception words, noting the unusual correspondences between spelling and sound, and where these occur in the word.",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / clarified",
+        "notes": "Exception words and unusual spelling-sound correspondences remain directly specified in the lower KS2 word-reading strand.",
+        "refs": [
+          "contentdescriptor-read-exception-words-noting-the-unusual-correspondences-6ec5f4c3"
+        ],
+        "readiness": "Review progressively more difficult exception words.",
+        "authority": [
+          {
+            "label": "DfE current: Years 3 and 4",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#years-3-and-4-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Years 3 and 4",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-positive-attitudes-reading-read",
@@ -5041,7 +5339,32 @@
       "year": "3-4",
       "group": "English Year Group 3 & 4 Comprehension",
       "text": "Develop positive attitudes to reading, and an understanding of what they read.",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Reorganised / expanded",
+        "notes": "The extract groups eight current sub-bullets. Breadth, purposes/structures, tales and oral retelling, themes/conventions, interesting words and poetry forms continue in draft literature; dictionary meanings move to comprehension, with thesaurus and contents/index added explicitly. Prepared poetry/play-script reading and performance is partly reorganised into fluent reading and draft oracy recitation/drama; specific tone, volume and action for prepared scripts are less explicit. Book choice and reasoned recommendations become express outcomes.",
+        "refs": [
+          "contentdescriptor-build-their-reading-fluency-by-a6ab40f6",
+          "contentdescriptor-understand-the-texts-they-read-and-those-read-to-them-by-2ec3720c",
+          "contentdescriptor-develop-pleasure-motivation-and-positive-attitudes-towards-8b9fe246",
+          "contentdescriptor-develop-their-appreciation-of-literature-and-non-fiction-by-a15774a7"
+        ],
+        "readiness": "Retain all eight current components, including dictionaries and prepared performance, and plan pupil choice and recommendations.",
+        "authority": [
+          {
+            "label": "DfE current: Years 3 and 4",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#years-3-and-4-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Years 3 and 4",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4"
+          },
+          {
+            "label": "DfE current: spoken language Years 1–6",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#spoken-language--years-1-to-6"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-read-books-read",
@@ -5050,7 +5373,27 @@
       "year": "3-4",
       "group": "English Year Group 3 & 4 Comprehension",
       "text": "Understand what they read, in books they can read independently.",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Reorganised / expanded",
+        "notes": "The six official sub-bullets are compressed in this extract. The draft retains monitoring sense, discussion, contextual word meaning, questioning, justified inference, stated/implied prediction, summarising multiple paragraphs and language/structure/presentation across comprehension and literature. Answering questions and textual evidence in discussion become explicit; the draft also names pre-existing background knowledge and listened-to texts.",
+        "refs": [
+          "contentdescriptor-understand-the-texts-they-read-and-those-read-to-them-by-2ec3720c",
+          "contentdescriptor-check-that-the-text-makes-sense-to-them-as-they-read-and-fc101273",
+          "contentdescriptor-develop-their-appreciation-of-literature-and-non-fiction-by-a15774a7"
+        ],
+        "readiness": "Check pupils can explain a misunderstanding and cite text evidence, summarise several paragraphs, and explain language and presentation.",
+        "authority": [
+          {
+            "label": "DfE current: Years 3 and 4",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#years-3-and-4-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Years 3 and 4",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-retrieve-record-information-non-fiction",
@@ -5059,7 +5402,25 @@
       "year": "3-4",
       "group": "English Year Group 3 & 4 Comprehension",
       "text": "Retrieve and record information from non-fiction.",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / clarified",
+        "notes": "Retrieval and recording of non-fiction information are retained explicitly within the new comprehension-monitoring grouping.",
+        "refs": [
+          "contentdescriptor-check-that-the-text-makes-sense-to-them-as-they-read-and-fc101273"
+        ],
+        "readiness": "Use relevant information in science, geography and history texts.",
+        "authority": [
+          {
+            "label": "DfE current: Years 3 and 4",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#years-3-and-4-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Years 3 and 4",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-participate-discussion-books-read-read",
@@ -5068,7 +5429,29 @@
       "year": "3-4",
       "group": "English Year Group 3 & 4 Comprehension",
       "text": "Participate in discussion about both books that are read to them and those they can read for themselves, taking turns and listening to what others say.",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Moved / reorganised",
+        "notes": "Discussion of reading continues in proposed literature and comprehension. The explicit turn-taking and listening expectations are reorganised within the draft oracy outcomes about participation, thoughtful contribution and listening to summarise others. Oracy audit is pending, not counted here.",
+        "refs": [
+          "contentdescriptor-check-that-the-text-makes-sense-to-them-as-they-read-and-fc101273"
+        ],
+        "readiness": "Retain shared book discussion, equitable contribution and active listening.",
+        "authority": [
+          {
+            "label": "DfE current: Years 3 and 4",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#years-3-and-4-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Years 3 and 4",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4"
+          },
+          {
+            "label": "DfE current: spoken language Years 1–6",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#spoken-language--years-1-to-6"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-further-prefixes-suffixes-add",
@@ -5284,7 +5667,25 @@
       "year": "5-6",
       "group": "English Year Group 5 & 6 Word Reading",
       "text": "Apply their growing knowledge of root words, prefixes and suffixes (etymology and morphology), both to read aloud and to understand the meaning of new words they meet.",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "More explicit",
+        "notes": "The upper KS2 current word-reading clause remains in the proposed word-reading strand and explicitly incorporates phonic knowledge. Current introductory text already requires catch-up systematic phonics where decoding is insecure. Detailed current spelling appendix scope is not assessed in this reading batch.",
+        "refs": [
+          "contentdescriptor-apply-their-phonic-knowledge-and-skills-and-growing-ee48af74"
+        ],
+        "readiness": "Check independent decoding and word-family strategies without stopping intervention for pupils who need it.",
+        "authority": [
+          {
+            "label": "DfE current: Years 5 and 6",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#years-5-and-6-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Years 5 and 6",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-maintain-positive-attitudes-reading-read",
@@ -5293,7 +5694,31 @@
       "year": "5-6",
       "group": "English Year Group 5 & 6 Comprehension",
       "text": "Maintain positive attitudes to reading and an understanding of what they read.",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Reorganised / expanded",
+        "notes": "This extract groups eight statutory reading-pleasure sub-bullets. Broad text range, varied structures/purposes, myths/traditional/modern/heritage and other cultures, recommendations, themes/conventions, comparisons and memorised poetry remain. Prepared poetic and dramatic reading/performance is partly reorganised into expressive fluency and proposed oracy recitation/drama; explicit preparation of plays to read aloud with particular tone and volume is less direct. Browsing/choice becomes explicit.",
+        "refs": [
+          "contentdescriptor-build-their-reading-fluency-by-bcd1899a",
+          "contentdescriptor-develop-pleasure-motivation-and-positive-attitudes-towards-f7926b6b",
+          "contentdescriptor-develop-their-appreciation-of-literature-and-non-fiction-by-58f0fe28"
+        ],
+        "readiness": "Retain diverse literature, comparison, memorised poetry, and purposeful preparation of poems and plays for audiences.",
+        "authority": [
+          {
+            "label": "DfE current: Years 5 and 6",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#years-5-and-6-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Years 5 and 6",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6"
+          },
+          {
+            "label": "DfE current: spoken language Years 1–6",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#spoken-language--years-1-to-6"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-checking-book-sense-discussing-meaning",
@@ -5302,7 +5727,26 @@
       "year": "5-6",
       "group": "English Year Group 5 & 6 Comprehension",
       "text": "Checking that the book makes sense to them, discussing their understanding and exploring the meaning of words in context.",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Reorganised / expanded",
+        "notes": "The extract contains the first of six current understanding sub-bullets, omitting the other five as separate indexed records. Official text confirms that asking questions, evidenced inference, stated/implied prediction, multi-paragraph summarising with key details, and language/structure/presentation all continue in proposed comprehension/literature. The draft explicitly includes answers, comprehension repair and active monitoring; summaries may draw from one or more paragraphs.",
+        "refs": [
+          "contentdescriptor-understand-the-texts-they-read-and-those-read-to-them-by-00c6a933",
+          "contentdescriptor-check-that-the-text-makes-sense-to-them-as-they-read-f0dbf395"
+        ],
+        "readiness": "Check every official component, including multi-paragraph summaries and language/structure/presentation, rather than treating the extract as exhaustive.",
+        "authority": [
+          {
+            "label": "DfE current: Years 5 and 6",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#years-5-and-6-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Years 5 and 6",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-discuss-evaluate-authors-language-figurative",
@@ -5311,7 +5755,25 @@
       "year": "5-6",
       "group": "English Year Group 5 & 6 Comprehension",
       "text": "Discuss and evaluate how authors use language, including figurative language, considering the impact on the reader.",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / clarified",
+        "notes": "Evaluation of authors’ language including figurative language and impact on the reader is retained explicitly in literature appreciation. Questioning intent, stance and literary choices is an added explicit focus.",
+        "refs": [
+          "contentdescriptor-develop-their-appreciation-of-literature-and-non-fiction-by-58f0fe28"
+        ],
+        "readiness": "Discuss how evidence of figurative or other language choices affects readers and supports an interpretation.",
+        "authority": [
+          {
+            "label": "DfE current: Years 5 and 6",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#years-5-and-6-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Years 5 and 6",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-distinguish-statements-fact-opinion",
@@ -5320,7 +5782,25 @@
       "year": "5-6",
       "group": "English Year Group 5 & 6 Comprehension",
       "text": "Distinguish between statements of fact and opinion.",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / clarified",
+        "notes": "Distinguishing fact from opinion is expressly retained in the comprehension-monitoring strand.",
+        "refs": [
+          "contentdescriptor-check-that-the-text-makes-sense-to-them-as-they-read-f0dbf395"
+        ],
+        "readiness": "Use examples in authentic fiction and non-fiction contexts and justify the distinction.",
+        "authority": [
+          {
+            "label": "DfE current: Years 5 and 6",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#years-5-and-6-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Years 5 and 6",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-retrieve-record-present-information-non",
@@ -5329,7 +5809,25 @@
       "year": "5-6",
       "group": "English Year Group 5 & 6 Comprehension",
       "text": "Retrieve, record and present information from non-fiction.",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / clarified",
+        "notes": "Retrieving, recording and presenting non-fiction information is expressly retained.",
+        "refs": [
+          "contentdescriptor-check-that-the-text-makes-sense-to-them-as-they-read-f0dbf395"
+        ],
+        "readiness": "Have pupils select relevant information and present it clearly across subjects.",
+        "authority": [
+          {
+            "label": "DfE current: Years 5 and 6",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#years-5-and-6-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Years 5 and 6",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-participate-discussions-books-read-read",
@@ -5338,7 +5836,29 @@
       "year": "5-6",
       "group": "English Year Group 5 & 6 Comprehension",
       "text": "Participate in discussions about books that are read to them and those they can read for themselves, building on their own and others’ ideas and challenging views courteously.",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Moved / reorganised",
+        "notes": "Reading discussion and evidence continue. Draft oracy explicitly includes balanced contributions, building on and synthesising others’ ideas, probing questions and reasoned challenge. Courtesy is supported by the broader respectful communication expectations, rather than the exact current book-discussion wording. Oracy review remains pending.",
+        "refs": [
+          "contentdescriptor-check-that-the-text-makes-sense-to-them-as-they-read-f0dbf395"
+        ],
+        "readiness": "Retain courteous challenge and listening to different interpretations of texts.",
+        "authority": [
+          {
+            "label": "DfE current: Years 5 and 6",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#years-5-and-6-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Years 5 and 6",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6"
+          },
+          {
+            "label": "DfE current: spoken language Years 1–6",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#spoken-language--years-1-to-6"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-explain-discuss-read-formal-presentations",
@@ -5347,7 +5867,29 @@
       "year": "5-6",
       "group": "English Year Group 5 & 6 Comprehension",
       "text": "Explain and discuss their understanding of what they have read, including through formal presentations and debates, maintaining a focus on the topic and using notes where necessary.",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Partly retained",
+        "notes": "Explanation, discussion and justification remain in comprehension; formal presentation and debate are re-expressed within draft oracy inform/persuade outcomes and argument response. The reading-specific qualification to stay on topic and use notes if needed is not separately repeated. No current duty changes.",
+        "refs": [
+          "contentdescriptor-check-that-the-text-makes-sense-to-them-as-they-read-f0dbf395"
+        ],
+        "readiness": "Retain formal presentation/debate about a text with topic focus and purposeful notes; check final oracy wording.",
+        "authority": [
+          {
+            "label": "DfE current: Years 5 and 6",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#years-5-and-6-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Years 5 and 6",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6"
+          },
+          {
+            "label": "DfE current: spoken language Years 1–6",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#spoken-language--years-1-to-6"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-provide-reasoned-justifications-views",
@@ -5356,7 +5898,25 @@
       "year": "5-6",
       "group": "English Year Group 5 & 6 Comprehension",
       "text": "Provide reasoned justifications for their views.",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / clarified",
+        "notes": "Reasoned justifications for views are expressly retained in comprehension and reinforced by proposed oracy.",
+        "refs": [
+          "contentdescriptor-check-that-the-text-makes-sense-to-them-as-they-read-f0dbf395"
+        ],
+        "readiness": "Ask pupils to explain why and cite relevant textual evidence.",
+        "authority": [
+          {
+            "label": "DfE current: Years 5 and 6",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#years-5-and-6-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Years 5 and 6",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-further-prefixes-suffixes-guidance-adding",
@@ -5644,17 +6204,19 @@
     }
   ],
   "audit": {
-    "reviewedOn": "2026-12-27",
+    "reviewedOn": "2026-12-28",
     "draftRelease": "natcurric-2028/v0.1.0",
-    "draftRows": 20,
-    "childRows": 31,
-    "currentRows": 34,
-    "uniqueCurrentRequirements": 33,
+    "draftRows": 34,
+    "childRows": 76,
+    "currentRows": 49,
+    "uniqueCurrentRequirements": 47,
     "currentSource": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study",
     "draftSources": [
       "https://nationalcurriculum.uk/subjects/english/by-keystage/year1",
-      "https://nationalcurriculum.uk/subjects/english/by-keystage/year2"
+      "https://nationalcurriculum.uk/subjects/english/by-keystage/year2",
+      "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4",
+      "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6"
     ],
-    "notes": "Partial English audit: KS1 reading only (word reading, fluency, comprehension and literature). All 20 proposed parent records and their 31 children checked against 34 current extract records. The Year 2 comprehension extract compresses the eight reading-pleasure and five understanding sub-bullets; each actual statutory sub-bullet was checked against the proposed strands and described in the two reverse records. Current spoken-language requirements and Year 1/2 introductory guidance were used for context, not counted as separately reviewed current records; the full oracy, writing, KS2 reading and statutory spelling and grammar appendices remain for subsequent passes. Year allocations are guidance within the key stage. Current statutory requirements remain in force."
+    "notes": "Partial English audit: all KS1 and KS2 reading strands (word reading, fluency, comprehension and literature) reviewed: 34 proposed parent records, 76 children, 49 current extract occurrences (47 unique IDs; two repeated in different year groups). Current year-group-specific statutory sub-bullets were checked even where the extract groups them or omits individual lines: Year 2 reading pleasure and understanding; Years 3–4 eight and six reading components; Years 5–6 eight reading-pleasure and six understanding components. The separate statutory spoken-language programme and oracy, writing, spelling Appendix 1 and grammar/punctuation Appendix 2 remain outside the completed reading audit. Some current reading performance and discussion duties are related to proposed oracy and explicitly identified as partial where appropriate. Year divisions are guidance within the key stage, not legally fixed delivery years; current duties remain in force."
   }
 }

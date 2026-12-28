@@ -9,21 +9,24 @@ let index=[],cache={},viewRows=[],sequence=0,selectedData;const overviewCells={}
 // In-memory subject caching still applies while searching or changing views.
 const loadTag=Date.now().toString(36);
 function fetchData(path){return fetch(path+"?load="+loadTag,{cache:"no-store"}).then(r=>{if(!r.ok)throw Error(r.status);return r.json();});}
-function overviewCount(s){return s.reviewed+"/"+s.rows+(s.auditedCurrent?" · "+s.auditedCurrent+" current bullets reviewed":"");}
+function overviewCount(s){return s.reviewed+"/"+s.rows+(s.auditedCurrent?" · "+s.auditedCurrent+" "+(s.auditedCurrentLabel||"current bullets reviewed"):"");}
 const append=(parent,...children)=>{parent.append(...children);return parent;};
 function option(value,label){let n=el("option",label);n.value=value;return n;}
 function txt(t){return String(t??"");}
 function status(s){return s==="DraftStatutoryContent"?"Proposed statutory":s==="DraftNonStatutoryContent"?"Proposed non-statutory":s||"Not specified";}
 function phase(r){return r.scope||("KS"+r.ks+(r.year?" · Year "+r.year+" (guidance)":""));}
+// Some historical IDs repeat across different year bands. Preserve the exact occurrence where one matches.
+function yearKey(y){return (String(y??"").match(/\d+/g)||[]).join(",");}
+function resolveReference(matches,r){const y=yearKey(r.year);return (y&&matches.find(m=>m.ks===r.ks&&yearKey(m.year)===y))||matches.find(m=>m.ks===r.ks)||matches[0];}
 function evidence(r,d,view){const c=el("td");if(!r.review){append(c,el("span","Awaiting review","unreviewed"),el("p","No requirement-level mapping has been assessed."));return c;}
 append(c,el("span",r.review.type,"reviewed"),el("p",r.review.notes));
 if(r.review.readiness)append(c,el("p","Readiness prompt: "+r.review.readiness));
-for(let ref of r.review.refs){let matches=(view==="draft"?d.old:d.draft).filter(o=>o.id===ref);let o=matches.find(m=>m.ks===r.ks)||matches[0];if(o){const p=el("p");append(p,el("small",view==="draft"?"Current reference, "+phase(o)+" (check DfE wording)":"Draft reference, "+phase(o)),el("span",o.text),el("br"),link("Reference source",(view==="draft"?OLD:DRAFT)+o.source));c.append(p);}}
+for(let ref of r.review.refs){let matches=(view==="draft"?d.old:d.draft).filter(o=>o.id===ref);let o=resolveReference(matches,r);if(o){const p=el("p");append(p,el("small",view==="draft"?"Current reference, "+phase(o)+" (check DfE wording)":"Draft reference, "+phase(o)),el("span",o.text),el("br"),link("Reference source",(view==="draft"?OLD:DRAFT)+o.source));c.append(p);}}
 if(r.review.authority?.length){const p=el("p");r.review.authority.forEach((a,i)=>{if(i)p.append(document.createTextNode(" · "));p.append(link(a.label,a.url));});c.append(p);}return c;}
 function draw(){const seq=++sequence;let subj=index.find(s=>s.id===$("subject").value);if(!subj)return;const view=$("view").value,query=$("query").value.toLowerCase().trim(),ks=$("stage").value,rev=$("review").value;$("stage").disabled=view==="practice";$("review").disabled=view==="practice";$("count").textContent="Loading…";$("export").disabled=true;$("records").querySelector("tbody").replaceChildren();$("sourceLinks").replaceChildren(link("Current authoritative programme",subj.oldURL),document.createTextNode(" · "),link("Draft authoritative programme",subj.draftURL));
 (cache[subj.id]?Promise.resolve(cache[subj.id]):fetchData("data/"+subj.id+".json")).then(d=>{if(seq!==sequence)return;cache[subj.id]=d;selectedData=d;
 // Reconcile a subject count with its loaded data even if deployment crossed the page load.
-subj.rows=d.draft.length;subj.reviewed=d.draft.filter(r=>r.review).length;if(Number.isInteger(d.audit?.uniqueCurrentRequirements))subj.auditedCurrent=d.audit.uniqueCurrentRequirements;if(overviewCells[subj.id])overviewCells[subj.id].textContent=overviewCount(subj);
+subj.rows=d.draft.length;subj.reviewed=d.draft.filter(r=>r.review).length;if(subj.auditedCurrentLabel&&Number.isInteger(d.audit?.currentRows))subj.auditedCurrent=d.audit.currentRows;else if(Number.isInteger(d.audit?.uniqueCurrentRequirements))subj.auditedCurrent=d.audit.uniqueCurrentRequirements;if(overviewCells[subj.id])overviewCells[subj.id].textContent=overviewCount(subj);
 let rows=view==="practice"?d.practice.flatMap(p=>p.statements.map(st=>({...st,group:p.label}))) :d[view];
 viewRows=rows.filter(r=>(view==="practice"||!ks||r.ks===ks)&&(view==="practice"||!rev||(rev==="reviewed"?!!r.review:!r.review))&&(!query||JSON.stringify(r).toLowerCase().includes(query)));
 $("modeNotice").textContent=(view==="old"?"Current reference: machine-readable extract, not independently audited for completeness or exactness except where review notes are provided. Use the DfE programme for legal wording.":view==="practice"?"Cross-phase practice statements: may include secondary education context.":subj.id==="relationships-sex-and-health-education"?"This is the prototype's RSHE navigation content. The September 2026 statutory guidance prevails.":"Draft record labels and status as published; not current law.")+(d.audit&&view!=="practice"?" "+d.audit.notes:"");
