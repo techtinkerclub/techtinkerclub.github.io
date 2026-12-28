@@ -2948,7 +2948,25 @@
         }
       ],
       "source": "data/natcurric-2028/subjects/english/english-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "More explicit",
+        "notes": "Both children checked. Earlier joining/non-joining and legibility, consistency and quality remain; speed and an automatic routine encompassing posture, grip, paper placement, stroke direction, sizing, spacing and rhythm are expressly introduced at lower KS2. The current downstroke and line-space illustrations are examples, not separate outcomes.",
+        "refs": [
+          "contentdescriptor-diagonal-horizontal-strokes-needed-join",
+          "contentdescriptor-increase-legibility-consistency-quality-handwriting"
+        ],
+        "readiness": "Observe independent preparation, appropriate joining, legibility and fluency; retain adaptations for pupils who need them.",
+        "authority": [
+          {
+            "label": "DfE current: Years 3–4",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#years-3-and-4-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Years 3–4",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-learn-additional-ways-to-spell-particular-sounds-including-0a1cb848",
@@ -3012,7 +3030,29 @@
         }
       ],
       "source": "data/natcurric-2028/subjects/english/english-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Retained / clarified",
+        "notes": "All ten children match existing Appendix 1 pp.11–14: tion/sion/ssion/cian; /ʒən/; medial y for /ɪ/; ou for /ʌ/; gue/que; sure/ture sounds; ei/eigh/ey; ch representing /k/ and /ʃ/; and sc for /s/. The proposed programme incorporates these previously statutory pattern headings directly. The current extract lacks individual appendix pattern records; the linked current spelling clauses are broader, not one-to-one equivalents.",
+        "refs": [
+          "contentdescriptor-further-prefixes-suffixes-add",
+          "contentdescriptor-spell-words-misspelt"
+        ],
+        "readiness": "Check the ten sound/spelling alternatives in independent writing, including word origins.",
+        "authority": [
+          {
+            "label": "DfE current: Years 3–4",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#years-3-and-4-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Years 3–4",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4"
+          },
+          {
+            "label": "DfE current spelling appendix pp. 11–16",
+            "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/239784/English_Appendix_1_-_Spelling.pdf#page=11"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-spell-by-31ea148a",
@@ -3046,7 +3086,39 @@
         }
       ],
       "source": "data/natcurric-2028/subjects/english/english-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Partly retained",
+        "notes": "All four children checked: further homophones and plural possessives remain (Appendix 1 p.15); phonology, morphology and etymology move from supporting guidance into an explicit lower-KS2 spelling strategy. Practice of frequently used and misspelt words remains, but the current statutory 100-word list (p.16) becomes non-statutory exemplification in the proposal. Dictionary use for checking spelling by initial letters is less explicit; dictionaries and thesauruses are named for understanding meanings in proposed lower-KS2 reading, not as a spelling-check outcome.",
+        "refs": [
+          "contentdescriptor-spell-further-homophones",
+          "contentdescriptor-spell-words-misspelt",
+          "contentdescriptor-place-possessive-apostrophe-words-regular",
+          "contentdescriptor-first-2-3-letters-word"
+        ],
+        "readiness": "Retain the current 100-word list, plural possession and dictionary skills; check that pupils apply spelling strategies independently.",
+        "authority": [
+          {
+            "label": "DfE current: Years 3–4",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#years-3-and-4-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Years 3–4",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4"
+          },
+          {
+            "label": "DfE current spelling appendix pp. 11–16",
+            "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/239784/English_Appendix_1_-_Spelling.pdf#page=11"
+          },
+          {
+            "label": "Current statutory Years 3–4 word list, p. 16",
+            "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/239784/English_Appendix_1_-_Spelling.pdf#page=16"
+          },
+          {
+            "label": "Draft word-list status: Years 3–4",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4/sub-content-descriptor/practising-spelling-frequently-used-or-commonly-misspelt-a7a9c5c5"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-use-prefixes-and-suffixes-by-ce95c7a9",
@@ -3085,7 +3157,28 @@
         }
       ],
       "source": "data/natcurric-2028/subjects/english/english-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Retained / clarified",
+        "notes": "All five children reflect existing Appendix 1 pp.11–13: vowel-initial suffixes on multisyllable roots, additional prefixes, -ation, -ly and -ous. The proposed descriptor explicitly explains the word-class effect of -ation and -ly (already explained in current guidance). Specific prefix examples, stress/doubling explanations and suffix exceptions are guidance.",
+        "refs": [
+          "contentdescriptor-further-prefixes-suffixes-add"
+        ],
+        "readiness": "Practise stressed versus unstressed final syllables, prefixes and suffixes in context; link to word classes.",
+        "authority": [
+          {
+            "label": "DfE current: Years 3–4",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#years-3-and-4-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Years 3–4",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4"
+          },
+          {
+            "label": "DfE current spelling appendix pp. 11–16",
+            "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/239784/English_Appendix_1_-_Spelling.pdf#page=11"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-write-from-memory-simple-sentences-dictated-by-the-teacher-19c7f26b",
@@ -3098,7 +3191,28 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/english/english-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Retained / clarified",
+        "notes": "Dictation from memory using taught words and punctuation remains directly specified.",
+        "refs": [
+          "contentdescriptor-write-memory-simple-sentences-dictated"
+        ],
+        "readiness": "Use short cumulative dictation, checking both spelling and punctuation without copying.",
+        "authority": [
+          {
+            "label": "DfE current: Years 3–4",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#years-3-and-4-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Years 3–4",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4"
+          },
+          {
+            "label": "DfE current spelling appendix pp. 11–16",
+            "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/239784/English_Appendix_1_-_Spelling.pdf#page=11"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-apply-their-growing-knowledge-of-root-words-prefixes-and-a929074f",
@@ -3950,7 +4064,25 @@
         }
       ],
       "source": "data/natcurric-2028/subjects/english/english-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Partly retained",
+        "notes": "Both children checked. Choosing whether to join particular letters and selecting a writing implement remain, with fluent diagonal/horizontal joins made explicit. The current named choice between alternative letter shapes is not separately restated in the proposed descriptor. Speed remains alongside legibility and consistency.",
+        "refs": [
+          "contentdescriptor-choosing-shape-letter-given-choices",
+          "contentdescriptor-choosing-writing-implement-suited-task"
+        ],
+        "readiness": "Let pupils select an appropriate implement and letter forms for notes or final work; check writing fluency.",
+        "authority": [
+          {
+            "label": "DfE current: Years 5–6",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#years-5-and-6-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Years 5–6",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-learn-additional-ways-to-spell-particular-sounds-including-083b426c",
@@ -3994,7 +4126,29 @@
         }
       ],
       "source": "data/natcurric-2028/subjects/english/english-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Retained / clarified",
+        "notes": "All six children correspond to Appendix 1 pp.18–20: /ʃəl/, /ʃəs/ (cious/tious), ough, able/ible/ably/ibly, ant/ance/ancy/ent/ence/ency and ei after c for /iː/. Existing separate able/ible and ably/ibly headings are combined; pattern knowledge is not new. Broad old clauses link to this appendix material rather than representing exact individual patterns.",
+        "refs": [
+          "contentdescriptor-further-prefixes-suffixes-guidance-adding",
+          "contentdescriptor-morphology-etymology-spelling-spelling-words"
+        ],
+        "readiness": "Check pupils select spelling by sound, word family and meaning; contrast alternative spellings and exceptions.",
+        "authority": [
+          {
+            "label": "DfE current: Years 5–6",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#years-5-and-6-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Years 5–6",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6"
+          },
+          {
+            "label": "DfE current spelling appendix pp. 18–23",
+            "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/239784/English_Appendix_1_-_Spelling.pdf#page=18"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-learn-further-rules-for-adding-prefixes-and-suffixes-80102932",
@@ -4023,7 +4177,36 @@
         }
       ],
       "source": "data/natcurric-2028/subjects/english/english-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Partly retained",
+        "notes": "All three children checked. The -fer suffix pattern remains (Appendix 1 p.19). Forming verbs from nouns/adjectives and using verb prefixes are made specific in transcription; these categories already feature in current Year 5 grammar Appendix 2. Appendix 1 p.19 has a statutory hyphen heading, including joining prefixes to roots as guidance; the proposed upper-KS2 programme does not name this spelling heading explicitly. The two word-formation examples are not exhaustive requirements.",
+        "refs": [
+          "contentdescriptor-further-prefixes-suffixes-guidance-adding"
+        ],
+        "readiness": "Maintain suffix stress rules and word-class transformations; continue teaching hyphenated prefix/root spellings under current requirements.",
+        "authority": [
+          {
+            "label": "DfE current: Years 5–6",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#years-5-and-6-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Years 5–6",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6"
+          },
+          {
+            "label": "DfE current spelling appendix pp. 18–23",
+            "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/239784/English_Appendix_1_-_Spelling.pdf#page=18"
+          },
+          {
+            "label": "Current statutory Year 5 grammar appendix, p. 5",
+            "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/335190/English_Appendix_2_-_Vocabulary_grammar_and_punctuation.pdf#page=5"
+          },
+          {
+            "label": "Current spelling appendix: hyphenation, p. 19",
+            "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/239784/English_Appendix_1_-_Spelling.pdf#page=19"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-spell-by-b71fd2d8",
@@ -4057,7 +4240,45 @@
         }
       ],
       "source": "data/natcurric-2028/subjects/english/english-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Partly retained",
+        "notes": "All four children checked. Silent letters and frequently confused words remain (Appendix 1 pp.20–22), morphology and etymology continue with phonology explicit. Frequently used/misspelt words remain, but the current statutory 100-word list (p.23) is now non-statutory exemplification in the proposed guidance. The current dictionary spelling/meaning and first-three-or-four-letter lookup duties and thesaurus use are not repeated explicitly in upper-KS2 transcription. Lower-KS2 reading names dictionary/thesaurus meaning use; upper-KS2 writing names synonym/antonym choice, not the lookup tool.",
+        "refs": [
+          "contentdescriptor-spell-words-silent-letters-example",
+          "contentdescriptor-continue-distinguish-homophones-other-words",
+          "contentdescriptor-morphology-etymology-spelling-spelling-words",
+          "contentdescriptor-dictionaries-check-spelling-meaning-words",
+          "contentdescriptor-first-3-4-letters-word",
+          "contentdescriptor-use-a-thesaurus"
+        ],
+        "readiness": "Retain the current 100-word list and explicit dictionary/thesaurus practice; check independent spelling of unusual words.",
+        "authority": [
+          {
+            "label": "DfE current: Years 5–6",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#years-5-and-6-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Years 5–6",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6"
+          },
+          {
+            "label": "DfE current spelling appendix pp. 18–23",
+            "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/239784/English_Appendix_1_-_Spelling.pdf#page=18"
+          },
+          {
+            "label": "Current statutory Years 5–6 word list, p. 23",
+            "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/239784/English_Appendix_1_-_Spelling.pdf#page=23"
+          },
+          {
+            "label": "Draft word-list status: Years 5–6",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6/sub-content-descriptor/practising-spelling-frequently-used-or-commonly-misspelt-82b1cbed"
+          },
+          {
+            "label": "DfE draft: lower-KS2 reading (dictionary/thesaurus)",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-apply-their-phonic-knowledge-and-skills-and-growing-ee48af74",
@@ -6362,7 +6583,30 @@
       "year": "3-4",
       "group": "English Year Group 3 & 4 Transcription",
       "text": "Use further prefixes and suffixes and understand how to add them.",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / clarified",
+        "notes": "All lower-KS2 Appendix 1 pp.11–15 statutory pattern headings checked: multisyllable suffixes, more prefixes, -ation/-ly/-ous, medial y, ou, sure/ture, /ʒən/, tion/sion/ssion/cian, ch (/k/ and /ʃ/), gue/que, sc, ei/eigh/ey, plural possessives and homophones/near-homophones. These continue in the proposed transcription children; the current appendix middle/right columns supply guidance and examples. Supplemental pattern comparison, not extra counted extract records.",
+        "refs": [
+          "contentdescriptor-learn-additional-ways-to-spell-particular-sounds-including-0a1cb848",
+          "contentdescriptor-use-prefixes-and-suffixes-by-ce95c7a9"
+        ],
+        "readiness": "Keep cumulative prefix/suffix practice and the full pattern sequence.",
+        "authority": [
+          {
+            "label": "DfE current: Years 3–4",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#years-3-and-4-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Years 3–4",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4"
+          },
+          {
+            "label": "DfE current spelling appendix pp. 11–16",
+            "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/239784/English_Appendix_1_-_Spelling.pdf#page=11"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-spell-further-homophones",
@@ -6371,7 +6615,29 @@
       "year": "3-4",
       "group": "English Year Group 3 & 4 Transcription",
       "text": "Spell further homophones.",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / clarified",
+        "notes": "Further homophones remain expressly named; current Appendix 1 p.15 has a combined homophone/near-homophone heading. Draft examples support that work.",
+        "refs": [
+          "contentdescriptor-spell-by-31ea148a"
+        ],
+        "readiness": "Check meaning and spelling in sentence contexts.",
+        "authority": [
+          {
+            "label": "DfE current: Years 3–4",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#years-3-and-4-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Years 3–4",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4"
+          },
+          {
+            "label": "DfE current spelling appendix pp. 11–16",
+            "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/239784/English_Appendix_1_-_Spelling.pdf#page=11"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-spell-words-misspelt",
@@ -6380,7 +6646,38 @@
       "year": "3-4",
       "group": "English Year Group 3 & 4 Transcription",
       "text": "Spell words that are often misspelt.",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Partly retained",
+        "notes": "Current Appendix 1 p.16 specifies a statutory 100-word list. The proposed lower-KS2 spelling outcome remains, but its linked guidance explicitly calls the word list non-statutory: it is no longer a proposed fixed statutory list. Examples in the pattern tables were already non-statutory.",
+        "refs": [
+          "contentdescriptor-learn-additional-ways-to-spell-particular-sounds-including-0a1cb848",
+          "contentdescriptor-spell-by-31ea148a"
+        ],
+        "readiness": "Retain the full current list and use diagnostic spelling evidence to supplement it.",
+        "authority": [
+          {
+            "label": "DfE current: Years 3–4",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#years-3-and-4-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Years 3–4",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4"
+          },
+          {
+            "label": "DfE current spelling appendix pp. 11–16",
+            "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/239784/English_Appendix_1_-_Spelling.pdf#page=11"
+          },
+          {
+            "label": "Current statutory Years 3–4 word list, p. 16",
+            "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/239784/English_Appendix_1_-_Spelling.pdf#page=16"
+          },
+          {
+            "label": "Draft word-list status: Years 3–4",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4/sub-content-descriptor/practising-spelling-frequently-used-or-commonly-misspelt-a7a9c5c5"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-place-possessive-apostrophe-words-regular",
@@ -6389,7 +6686,29 @@
       "year": "3-4",
       "group": "English Year Group 3 & 4 Transcription",
       "text": "Place the possessive apostrophe accurately in words with regular plurals [for example, girls’, boys’] and in words with irregular plurals [for example, children’s].",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / clarified",
+        "notes": "Regular and irregular plural possession remains explicit, as in Appendix 1 p.15.",
+        "refs": [
+          "contentdescriptor-spell-by-31ea148a"
+        ],
+        "readiness": "Contrast possessive singulars and both plural forms in writing.",
+        "authority": [
+          {
+            "label": "DfE current: Years 3–4",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#years-3-and-4-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Years 3–4",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4"
+          },
+          {
+            "label": "DfE current spelling appendix pp. 11–16",
+            "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/239784/English_Appendix_1_-_Spelling.pdf#page=11"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-first-2-3-letters-word",
@@ -6398,7 +6717,29 @@
       "year": "3-4",
       "group": "English Year Group 3 & 4 Transcription",
       "text": "Use the first 2 or 3 letters of a word to check its spelling in a dictionary.",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Partly retained",
+        "notes": "The current instruction to locate a spelling by its first two or three letters is not separately required in proposed transcription. The proposed lower-KS2 reading statement requires dictionary and thesaurus use for meanings, not a particular spelling-lookup method. The linked spelling row is a related outcome, not an equivalent.",
+        "refs": [
+          "contentdescriptor-spell-by-31ea148a"
+        ],
+        "readiness": "Keep alphabetical dictionary navigation and independent spelling checks.",
+        "authority": [
+          {
+            "label": "DfE current: Years 3–4",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#years-3-and-4-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Years 3–4",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4"
+          },
+          {
+            "label": "DfE current spelling appendix pp. 11–16",
+            "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/239784/English_Appendix_1_-_Spelling.pdf#page=11"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-write-memory-simple-sentences-dictated",
@@ -6407,7 +6748,29 @@
       "year": "3-4",
       "group": "English Year Group 3 & 4 Transcription",
       "text": "Write from memory simple sentences, dictated by the teacher, that include words and punctuation taught so far.",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / clarified",
+        "notes": "Memory dictation with the words and punctuation taught so far is directly retained.",
+        "refs": [
+          "contentdescriptor-write-from-memory-simple-sentences-dictated-by-the-teacher-19c7f26b"
+        ],
+        "readiness": "Use short independent sentences covering the taught patterns.",
+        "authority": [
+          {
+            "label": "DfE current: Years 3–4",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#years-3-and-4-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Years 3–4",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4"
+          },
+          {
+            "label": "DfE current spelling appendix pp. 11–16",
+            "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/239784/English_Appendix_1_-_Spelling.pdf#page=11"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-diagonal-horizontal-strokes-needed-join",
@@ -6416,7 +6779,25 @@
       "year": "3-4",
       "group": "English Year Group 3 & 4 Handwriting",
       "text": "Use the diagonal and horizontal strokes that are needed to join letters and understand which letters, when adjacent to one another, are best left unjoined.",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / clarified",
+        "notes": "The choice of appropriate adjacent letters to join and both stroke types remain in lower KS2; it is also explicit in Year 2 current handwriting and appears in proposed lower KS2.",
+        "refs": [
+          "contentdescriptor-increase-the-legibility-consistency-quality-and-speed-of-0b9876c0"
+        ],
+        "readiness": "Sample joined and unjoined writing with accurate formation.",
+        "authority": [
+          {
+            "label": "DfE current: Years 3–4",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#years-3-and-4-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Years 3–4",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-increase-legibility-consistency-quality-handwriting",
@@ -6425,7 +6806,25 @@
       "year": "3-4",
       "group": "English Year Group 3 & 4 Handwriting",
       "text": "Increase the legibility, consistency and quality of their handwriting, [for example, by ensuring that the downstrokes of letters are parallel and equidistant, and that lines of writing are spaced sufficiently so that the ascenders and descenders of letters do not touch].",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "More explicit",
+        "notes": "Legibility, consistency and quality remain; the draft adds speed and automatic preparation routines explicitly. Current line-spacing and downstroke detail are illustrations of quality.",
+        "refs": [
+          "contentdescriptor-increase-the-legibility-consistency-quality-and-speed-of-0b9876c0"
+        ],
+        "readiness": "Observe appropriately spaced, legible and increasingly fluent handwriting.",
+        "authority": [
+          {
+            "label": "DfE current: Years 3–4",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#years-3-and-4-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Years 3–4",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-plan-their-writing",
@@ -6827,7 +7226,38 @@
       "year": "5-6",
       "group": "English Year Group 5 & 6 Transcription",
       "text": "Use further prefixes and suffixes and understand the guidance for adding them.",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Partly retained",
+        "notes": "All upper-KS2 Appendix 1 pp.18–22 headings checked: cious/tious, /ʃəl/, ant/ance/ancy/ent/ence/ency, able/ible and ably/ibly, -fer suffix, ei after c, ough, silent letters, and confused words continue, reorganised across three proposed descriptors. The statutory hyphen heading on p.19 is not separately named in the draft upper-KS2 programme. Current examples and explanations are guidance. Verb affixes and word-class transformations were already in current grammar Appendix 2 Year 5; they are now explicit in transcription.",
+        "refs": [
+          "contentdescriptor-learn-additional-ways-to-spell-particular-sounds-including-083b426c",
+          "contentdescriptor-learn-further-rules-for-adding-prefixes-and-suffixes-80102932"
+        ],
+        "readiness": "Continue existing pattern teaching, including hyphenation; distinguish examples from required outcomes.",
+        "authority": [
+          {
+            "label": "DfE current: Years 5–6",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#years-5-and-6-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Years 5–6",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6"
+          },
+          {
+            "label": "DfE current spelling appendix pp. 18–23",
+            "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/239784/English_Appendix_1_-_Spelling.pdf#page=18"
+          },
+          {
+            "label": "Current statutory Year 5 grammar appendix, p. 5",
+            "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/335190/English_Appendix_2_-_Vocabulary_grammar_and_punctuation.pdf#page=5"
+          },
+          {
+            "label": "Current spelling appendix: hyphenation, p. 19",
+            "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/239784/English_Appendix_1_-_Spelling.pdf#page=19"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-spell-words-silent-letters-example",
@@ -6836,7 +7266,29 @@
       "year": "5-6",
       "group": "English Year Group 5 & 6 Transcription",
       "text": "Spell some words with ‘silent’ letters [for example, knight, psalm, solemn].",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / clarified",
+        "notes": "Spelling words with silent letters is directly retained, with the sound-to-letter difficulty explained (Appendix 1 p.20).",
+        "refs": [
+          "contentdescriptor-spell-by-b71fd2d8"
+        ],
+        "readiness": "Teach silent-letter words and useful related words.",
+        "authority": [
+          {
+            "label": "DfE current: Years 5–6",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#years-5-and-6-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Years 5–6",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6"
+          },
+          {
+            "label": "DfE current spelling appendix pp. 18–23",
+            "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/239784/English_Appendix_1_-_Spelling.pdf#page=18"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-continue-distinguish-homophones-other-words",
@@ -6845,7 +7297,29 @@
       "year": "5-6",
       "group": "English Year Group 5 & 6 Transcription",
       "text": "Continue to distinguish between homophones and other words which are often confused.",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / clarified",
+        "notes": "Homophones and frequently confused words remain expressly taught (Appendix 1 pp.21–22).",
+        "refs": [
+          "contentdescriptor-spell-by-b71fd2d8"
+        ],
+        "readiness": "Contrast likely confusions using meaning and word class.",
+        "authority": [
+          {
+            "label": "DfE current: Years 5–6",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#years-5-and-6-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Years 5–6",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6"
+          },
+          {
+            "label": "DfE current spelling appendix pp. 18–23",
+            "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/239784/English_Appendix_1_-_Spelling.pdf#page=18"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-morphology-etymology-spelling-spelling-words",
@@ -6854,7 +7328,38 @@
       "year": "5-6",
       "group": "English Year Group 5 & 6 Transcription",
       "text": "Use knowledge of morphology and etymology in spelling and understand that the spelling of some words needs to be learnt specifically.",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Partly retained",
+        "notes": "Morphology and etymology remain, with phonology explicitly named; the current statutory 100-word list (Appendix 1 p.23) becomes proposed non-statutory examples, although learning frequently used or commonly misspelt words remains a proposed statutory outcome. The appendix rules/guidance columns were already non-statutory.",
+        "refs": [
+          "contentdescriptor-learn-additional-ways-to-spell-particular-sounds-including-083b426c",
+          "contentdescriptor-spell-by-b71fd2d8"
+        ],
+        "readiness": "Retain specifically learned spellings and the existing statutory list while expanding word-family strategies.",
+        "authority": [
+          {
+            "label": "DfE current: Years 5–6",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#years-5-and-6-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Years 5–6",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6"
+          },
+          {
+            "label": "DfE current spelling appendix pp. 18–23",
+            "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/239784/English_Appendix_1_-_Spelling.pdf#page=18"
+          },
+          {
+            "label": "Current statutory Years 5–6 word list, p. 23",
+            "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/239784/English_Appendix_1_-_Spelling.pdf#page=23"
+          },
+          {
+            "label": "Draft word-list status: Years 5–6",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6/sub-content-descriptor/practising-spelling-frequently-used-or-commonly-misspelt-82b1cbed"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-dictionaries-check-spelling-meaning-words",
@@ -6863,7 +7368,33 @@
       "year": "5-6",
       "group": "English Year Group 5 & 6 Transcription",
       "text": "Use dictionaries to check the spelling and meaning of words.",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Partly retained",
+        "notes": "The proposed lower-KS2 reading descriptor names dictionaries and thesauruses for meanings, but upper-KS2 transcription does not restate checking spelling and meaning with a dictionary. Related spelling/meaning outcomes are not identical to the current tool-use requirement.",
+        "refs": [
+          "contentdescriptor-spell-by-b71fd2d8"
+        ],
+        "readiness": "Retain spelling and meaning checks using suitable dictionaries.",
+        "authority": [
+          {
+            "label": "DfE current: Years 5–6",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#years-5-and-6-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Years 5–6",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6"
+          },
+          {
+            "label": "DfE current spelling appendix pp. 18–23",
+            "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/239784/English_Appendix_1_-_Spelling.pdf#page=18"
+          },
+          {
+            "label": "DfE draft: lower-KS2 reading (dictionary/thesaurus)",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-first-3-4-letters-word",
@@ -6872,7 +7403,33 @@
       "year": "5-6",
       "group": "English Year Group 5 & 6 Transcription",
       "text": "Use the first 3 or 4 letters of a word to check spelling, meaning or both of these in a dictionary.",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Partly retained",
+        "notes": "The current upper-KS2 first-three-or-four-letter dictionary lookup technique no longer appears explicitly in the proposed transcription wording. Lower-KS2 reading names dictionaries for meanings, without a letter-count lookup technique.",
+        "refs": [
+          "contentdescriptor-spell-by-b71fd2d8"
+        ],
+        "readiness": "Keep alphabetical search and independent correction skills.",
+        "authority": [
+          {
+            "label": "DfE current: Years 5–6",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#years-5-and-6-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Years 5–6",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6"
+          },
+          {
+            "label": "DfE current spelling appendix pp. 18–23",
+            "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/239784/English_Appendix_1_-_Spelling.pdf#page=18"
+          },
+          {
+            "label": "DfE draft: lower-KS2 reading (dictionary/thesaurus)",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-use-a-thesaurus",
@@ -6881,7 +7438,33 @@
       "year": "5-6",
       "group": "English Year Group 5 & 6 Transcription",
       "text": "Use a thesaurus.",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Moved / reorganised",
+        "notes": "Thesaurus use for meanings is expressly named in proposed lower-KS2 reading. Upper-KS2 writing specifies drawing on synonyms and antonyms, but does not explicitly require the thesaurus tool as a separate transcription outcome.",
+        "refs": [
+          "contentdescriptor-spell-by-b71fd2d8"
+        ],
+        "readiness": "Maintain purposeful thesaurus use and discuss which synonym fits the context.",
+        "authority": [
+          {
+            "label": "DfE current: Years 5–6",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#years-5-and-6-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Years 5–6",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6"
+          },
+          {
+            "label": "DfE current spelling appendix pp. 18–23",
+            "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/239784/English_Appendix_1_-_Spelling.pdf#page=18"
+          },
+          {
+            "label": "DfE draft: lower-KS2 reading (dictionary/thesaurus)",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-choosing-shape-letter-given-choices",
@@ -6890,7 +7473,25 @@
       "year": "5-6",
       "group": "English Year Group 5 & 6 Handwriting",
       "text": "Choosing which shape of a letter to use when given choices and deciding whether or not to join specific letters.",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Partly retained",
+        "notes": "Choosing whether to join letters remains directly stated, including two joining strokes. Choosing between alternative shapes of individual letters is not expressly restated in upper-KS2 transcription.",
+        "refs": [
+          "contentdescriptor-increase-the-legibility-consistency-quality-and-speed-of-ab5e8e25"
+        ],
+        "readiness": "Keep pupils able to choose letter forms suited to task and fluency.",
+        "authority": [
+          {
+            "label": "DfE current: Years 5–6",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#years-5-and-6-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Years 5–6",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-choosing-writing-implement-suited-task",
@@ -6899,7 +7500,25 @@
       "year": "5-6",
       "group": "English Year Group 5 & 6 Handwriting",
       "text": "Choosing the writing implement that is best suited for a task.",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / clarified",
+        "notes": "Choosing a writing implement appropriate for the task remains directly specified.",
+        "refs": [
+          "contentdescriptor-increase-the-legibility-consistency-quality-and-speed-of-ab5e8e25"
+        ],
+        "readiness": "Provide appropriate implements and opportunities to choose independently.",
+        "authority": [
+          {
+            "label": "DfE current: Years 5–6",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#years-5-and-6-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Years 5–6",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-plan-their-writing",
@@ -7108,10 +7727,10 @@
   "audit": {
     "reviewedOn": "2026-12-28",
     "draftRelease": "natcurric-2028/v0.1.0",
-    "draftRows": 45,
-    "childRows": 134,
-    "currentRows": 78,
-    "uniqueCurrentRequirements": 73,
+    "draftRows": 54,
+    "childRows": 170,
+    "currentRows": 95,
+    "uniqueCurrentRequirements": 89,
     "currentSource": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study",
     "draftSources": [
       "https://nationalcurriculum.uk/subjects/english/by-keystage/year1",
@@ -7119,6 +7738,6 @@
       "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4",
       "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6"
     ],
-    "notes": "Partial English audit: all KS1 and KS2 reading plus KS1 transcription reviewed: 45 draft parent records, 134 children, 78 current extract occurrences (73 unique IDs). The current reading programme was checked against the full statutory sub-bullets, including those grouped or missing from the machine-readable extract. KS1 transcription checks every child and both years of current spelling Appendix 1 (pp.2–10), including statutory pattern headings, Reception revision, and handwriting; appendix detail is documented under the broad spelling-rule records rather than inflating the register counts. Some reading performance and discussion duties move towards oracy or are less directly specified. Compounds and the non-joining distinction move in year placement, while handwriting routines and letter formation become more explicit. Writing composition, grammar/punctuation Appendix 2, KS2 transcription/Appendix 1 and spoken-language/oracy remain outstanding. Year divisions are guidance within the key stage, not legally fixed delivery years; current duties remain in force."
+    "notes": "Partial English audit: all KS1 and KS2 reading and transcription reviewed: 54 draft parent records, 170 children, 95 current extract occurrences (89 unique IDs). The current reading programme was checked against the full statutory sub-bullets, including grouped or missing extract records. Transcription checks every proposed child and all current spelling Appendix 1 KS1/KS2 statutory pattern headings (pp.2–15,18–22), both statutory KS2 word lists (pp.16,23), and handwriting. Appendix comparisons supplement broad extract rows rather than inflating counts. Both KS2 lists are explicitly non-statutory examples in the proposal; spelling practice remains required. Current dictionary spelling-lookup techniques and upper-KS2 prefix hyphenation are less explicitly named. Some reading performance and discussion duties move towards oracy or are less directly specified. Compounds and non-joining letters move in year placement; handwriting routines and fluency become more explicit. Writing composition, grammar/punctuation Appendix 2 and spoken-language/oracy remain outstanding. Year divisions are guidance within the key stage, not legally fixed delivery years; current duties remain in force."
   }
 }
