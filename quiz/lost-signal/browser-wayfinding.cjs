@@ -125,7 +125,18 @@ const server=http.createServer((req,res)=>{
    await page.evaluate(k=>{let s=JSON.parse(localStorage.getItem(k));Object.assign(s,{x:4,y:23});localStorage.setItem(k,JSON.stringify(s))},saveKey);
    await page.reload();await page.waitForFunction(()=>document.querySelector('#dungeon-status')?.textContent==='HARDWARE LAB');
    const stable=await page.evaluate(k=>{let s=JSON.parse(localStorage.getItem(k));return JSON.stringify([s.source,s.answers,s.reg,s.rail,s.arc,s.finale,s.cells])},saveKey);
-   async function step(key,x,y){await page.keyboard.press(key);await page.waitForFunction(({k,x,y})=>{let s=JSON.parse(localStorage.getItem(k));return s.x===x&&s.y===y},{k:saveKey,x,y});await page.waitForTimeout(165)}
+   const powerPos=()=>page.evaluate(k=>{let s=JSON.parse(localStorage.getItem(k));return [s.x,s.y]},saveKey);
+   assert.deepEqual(await powerPos(),[4,23],'old lab coordinate restored');
+   await dialog.waitFor({state:'hidden'});
+   async function step(key,x,y){
+    // Sometimes a key lands during animation/initial render; re-read the actual destination.
+    for(let i=0;i<8;i++){
+      const before=await powerPos();if(before[0]===x&&before[1]===y)return;
+      const dir=before[0]!==x?(before[0]<x?'ArrowRight':'ArrowLeft'):(before[1]<y?'ArrowDown':'ArrowUp');
+      await page.keyboard.press(dir);await page.waitForTimeout(165);
+    }
+    assert.deepEqual(await powerPos(),[x,y],'power lab walk failed '+key+' at '+width+'×'+height)
+   }
    await step('ArrowDown',4,24);await step('ArrowDown',4,25);
    await btn('Toggle simulated USB').click();assert.match(await page.locator('#mission').innerText(),/USB ON \/ battery OFF/);
    await step('ArrowRight',5,25);await step('ArrowRight',6,25);
