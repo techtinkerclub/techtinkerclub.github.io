@@ -117,6 +117,45 @@ async function checkCargo(page,key,width,height){
  console.log('PASS Cargo Shift',width+'x'+height,'all three stages via '+(width===320?'touch-size buttons':'keyboard')+', undo, old cabinet practice no XP, assigned rewards, reload');
 }
 
+
+// Real field-terminal entry using the Journal from an adjacent tile. Set a
+// legacy completed pair and mark old practice seen; each new canonical check
+// must be reachable and save only its own practice result, with no new XP.
+async function checkCoding(page,key,chapter,width,height){
+ const btn=name=>page.getByRole('button',{name,exact:true}),dlg=page.locator('#dialog');
+ const bank=JSON.parse(fs.readFileSync(path.join(root,'assets/quiz/questions.json'),'utf8')),qs=Object.values(bank.weeks).flatMap(w=>w.questions||[]);
+ const html=fs.readFileSync(path.join(__dirname,'index.html'),'utf8'),game=fs.readFileSync(path.join(__dirname,html.match(/src="\.\/(game-[a-f0-9]{12}\.js)"/)[1]),'utf8');
+ const specs=JSON.parse(game.match(/const FIELD_PROFILES=(.+?);/)[1])[chapter],state=()=>page.evaluate(k=>JSON.parse(localStorage.getItem(k)),key);
+ const xp=async()=>Number((await page.locator('#status').innerText()).match(/\d+/)[0]);
+ const places={fieldProgram:[25,9],fieldEvents:[7,2],fieldEvents3:[26,16],fieldInputs3:[26,29],fieldLoops4:[9,31]};
+ for(const spec of specs.filter(s=>s.pool.some(id=>id.startsWith('w13-'))))for(const id of spec.pool.filter(id=>id.startsWith('w13-'))){
+  const q=qs.find(q=>q.id===id),[x,y]=places[spec.id],ids=spec.pool.filter(i=>!i.startsWith('w13-')).slice(0,2),practice=spec.pool.filter(i=>i!==id&&!ids.includes(i));
+  await page.evaluate(({key,spec,x,y,ids,practice})=>{let s=JSON.parse(localStorage.getItem(key));Object.assign(s,{x,y,intro:true,source:'usb',toolkit:true,bridge:true,io:true,selector:true,reg:true,rail:true,target:true,interface:true,quiz:true,usbquiz:true,botA:true,botB:true,botC:true});s.field[spec.id]={ids,answered:ids,practice};localStorage.setItem(key,JSON.stringify(s))},{key,spec,x,y,ids,practice});
+  await page.reload();await page.locator('#journal').click({timeout:30000});
+  const card=page.locator('.field-card').filter({has:page.getByText(spec.label,{exact:true})});await card.getByRole('button',{name:'Walk to practice',exact:true}).click();
+  await page.getByText(q.question,{exact:true}).waitFor();
+  let before=await state(),points=await xp();
+  const rect=await dlg.evaluate(e=>({w:e.clientWidth,scroll:e.scrollWidth,r:e.getBoundingClientRect().toJSON()}));assert(rect.scroll<=rect.w+2&&rect.r.left>=0&&rect.r.right<=width+1&&rect.r.top>=0&&rect.r.bottom<=height+1,JSON.stringify(rect));
+  for(const b of await page.locator('.canonical-console button').all())assert((await b.boundingBox()).height>=44);
+  await dlg.evaluate(e=>e.scrollTop=0);await page.screenshot({path:path.join(out,chapter+'-'+width+'x'+height+'-'+id+'.png')});
+  if(q.type==='order'){
+   async function arrange(order){for(let [i,name]of order.entries()){const piece=q.pieces.find(p=>p.id===name);if(width===768)await page.locator('.canonical-tray').getByRole('button',{name:piece.label,exact:true}).dragTo(btn('Slot '+(i+1)+': empty'));else{await page.locator('.canonical-tray').getByRole('button',{name:piece.label,exact:true}).click();await btn('Slot '+(i+1)+': empty').click()}}}
+   assert(await btn('Check programme').isDisabled());await arrange([...q.correctOrder].reverse());await btn('Check programme').click();assert.deepEqual((await state()).field[spec.id],before.field[spec.id]);await btn('Clear slots').click();await arrange(q.correctOrder);await btn('Check programme').click();
+  }else if(q.type==='block-choice'){
+   await btn('MakeCode JavaScript').click();assert.equal(await page.locator('.canonical-source').innerText(),q.makecode);await btn('Pseudocode').click();assert.equal(await page.locator('.canonical-source').innerText(),q.code);
+   await btn(q.options[(q.correct+1)%q.options.length]).click();assert.deepEqual((await state()).field[spec.id],before.field[spec.id]);await btn(q.options[q.correct]).click();
+  }else{
+   await btn('MakeCode JavaScript').click();assert.equal(await page.locator('.canonical-source').innerText(),q.makecode);await btn('Pseudocode').click();
+   await btn('LED x 2, y 2').click();await btn('Check display').click();assert.deepEqual((await state()).field[spec.id],before.field[spec.id]);await btn('Clear LEDs').click();
+   for(let n of q.lit)await btn('LED x '+n%5+', y '+Math.floor(n/5)).click();await btn('Check display').click()
+  }
+  assert.deepEqual((await state()).field[spec.id].ids,ids);assert.deepEqual((await state()).field[spec.id].answered,ids);assert((await state()).field[spec.id].practice.includes(id));assert.equal(await xp(),points);
+  await btn('Finish checks').click();assert.match(await dlg.innerText(),/Practice complete/);await btn('Return to world').click();await page.reload();await page.locator('#journal').click({timeout:30000});
+  assert((await state()).field[spec.id].practice.includes(id));assert.equal(await xp(),points);await btn('Return to world').click();
+  console.log('PASS canonical coding',chapter,width+'x'+height,id,q.type,'wrong/correct, touch-size controls, saved practice and unchanged XP');
+ }
+}
+
 (async()=>{
  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
  const url='http://127.0.0.1:'+server.address().port+'/quiz/lost-signal/';
@@ -281,6 +320,7 @@ async function checkCargo(page,key,width,height){
   console.log('PASS chapter',chapter,width+'x'+height,'optional experiment, immediate feedback, 44px controls, replay and save invariance');
   if(width===320||width===768){await checkNewMath(page,saveKey,chapter,width,height);await checkSharedMath(page,saveKey,chapter,width,height)}
   if(chapter===1&&(width===320||width===768))await checkCargo(page,saveKey,width,height);
+  if(width===320||width===768)await checkCoding(page,saveKey,chapter,width,height);
   await context.close();
  }
  // Chapter 3: actual mission entry, persisted rule, live readouts, narrow controls and isolation.
@@ -376,7 +416,7 @@ async function checkCargo(page,key,width,height){
   assert.deepEqual(await page.evaluate(()=>[localStorage.getItem('ttc-lostsignal-chapter1-expanded-v2'),localStorage.getItem('ttc-lostsignal-chapter2-v1')]),['{"complete":true}','{"complete":true}']);
   await btn('Journal').click();await btn('Chapters').click();assert(await page.getByRole('button',{name:/03\s+Control Room · current/}).isDisabled());assert(await page.getByRole('button',{name:/01\s+Power Station/}).isEnabled());assert(await page.getByRole('button',{name:/02\s+Processor Core/}).isEnabled());assert.deepEqual(errors,[]);
   console.log('PASS chapter3',width+'x'+height,source,'actual entry, rule boundary/alternative branch, rendered LED output, code, touch targets, save isolation, chapter navigation');
-  if(width===320||width===768){await checkNewMath(page,key,3,width,height);await checkSharedMath(page,key,3,width,height)}
+  if(width===320||width===768){await checkNewMath(page,key,3,width,height);await checkSharedMath(page,key,3,width,height);await checkCoding(page,key,3,width,height)}
   await context.close();
  }
 
@@ -400,7 +440,7 @@ async function checkCargo(page,key,width,height){
   await place(4,29);await btn('Step through data').click({timeout:30000});await btn('SET total TO reading').click();for(let i=0;i<5;i++)await btn('Step once').click();assert(await btn('Accept working loop').isDisabled());await btn('CHANGE total BY reading').click();for(let i=0;i<5;i++)await btn('Step once').click();await screen('loop');await btn('Accept working loop').click();await dlg.waitFor({state:'hidden'});assert((await state()).reg);
   await place(19,29,{botB:true,rail:true});await btn('Test volatile memory').click({timeout:30000});for(let i=0;i<3;i++)await btn('Capture RAM reading').click();await btn('Switch simulated power off').click();assert(await btn('Confirm RAM test').isDisabled());await btn('Switch simulated power on').click();assert((await dlg.innerText()).includes('RAM array · empty'));await screen('ram');await btn('Confirm RAM test').click();
   await place(19,46);await btn('Test stored data').click({timeout:30000});for(let i=0;i<3;i++)await btn('Log next reading').click();await btn('Switch simulated power off').click();await btn('Switch simulated power on').click();assert((await dlg.innerText()).includes('RAM array · empty'));assert.match(await dlg.innerText(),source==='usb'?/Flash log · 65\s*\|\s*120\s*\|\s*80/:/Flash log · 21\s*\|\s*24\s*\|\s*19/);await screen('flash');await btn('Confirm flash log test').click();
-  await checkSharedMath(page,key,4,width,height);assert.deepEqual(errors,[]);
+  await checkSharedMath(page,key,4,width,height);await checkCoding(page,key,4,width,height);assert.deepEqual(errors,[]);
   await context.close()
  }
  }finally{await browser.close();server.close()}

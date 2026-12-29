@@ -272,7 +272,7 @@ for(const chapter of [1,2]){
  assert.equal(specs.length,chapter===1?2:3);
  for(const s of specs){
   assert(board.objects.some(o=>o.x===s.x&&o.y===s.y&&!o.id),s.id);
-  assert(s.pool.length>=2);for(const id of s.pool){assert(all.has(id)&&!main.has(id)&&!allField.has(id),id);allField.add(id);assert(['multiple-choice','drag-drop'].includes(all.get(id).type))}
+  assert(s.pool.length>=2);for(const id of s.pool){assert(all.has(id)&&!main.has(id)&&!allField.has(id),id);allField.add(id);assert(['multiple-choice','drag-drop','order','block-choice','led-grid'].includes(all.get(id).type))}
  }
  const fieldVM={FIELD_STATIONS:specs,MAIN_QUESTION_IDS:main,QMAP:Object.fromEntries(all)};
  vm.createContext(fieldVM);vm.runInContext(game.slice(game.indexOf('function fieldPool('),game.indexOf('function fieldRecord(')),fieldVM);
@@ -466,7 +466,7 @@ const c3ids=JSON.parse(game.match(/const CHAPTER3_IDS=(\[[^;]+?\]);/)[1]);
 const c3groups=JSON.parse(game.match(/const CHAPTER3_GROUPS=(.+?);\nconst ACTIVE_GROUPS/)[1]);
 assert.deepEqual(Object.values(c3groups).flat(),c3ids);assert.equal(c3ids.length,10);assert.equal(new Set(c3ids).size,10);
 const cp=JSON.parse(game.match(/const FIELD_PROFILES=(.+?);/)[1])[3];
-for(const id of [...c3ids,...cp.flatMap(x=>x.pool)]){assert(all.has(id));assert(['multiple-choice','drag-drop'].includes(all.get(id).type));assert(!game.includes(all.get(id).question))}
+for(const id of [...c3ids,...cp.flatMap(x=>x.pool)]){assert(all.has(id));assert(['multiple-choice','drag-drop','order','block-choice','led-grid'].includes(all.get(id).type));assert(!game.includes(all.get(id).question))}
 assert(!cp.some(x=>x.pool.some(id=>c3ids.includes(id))));assert.notDeepEqual(chapter3.rooms.filter(r=>r.r[0]<32).map(r=>r.r),chapter2.rooms.filter(r=>r.r[0]<32).map(r=>r.r));
 const c3blocks=new Set(),c3objects=new Map();
 for(const o of chapter3.objects){if(o.id){assert(!c3objects.has(o.id));c3objects.set(o.id,o)}
@@ -579,7 +579,7 @@ const chapter4=JSON.parse(game.match(/const CHAPTER4_CFG=(.+?);\nif\(IS_MEMORY\)
 const c4ids=JSON.parse(game.match(/const CHAPTER4_IDS=(\[[^;]+?\]);/)[1]),c4groups=JSON.parse(game.match(/const CHAPTER4_GROUPS=(.+?);\nconst CHAPTER3_GROUPS/)[1]);
 assert.deepEqual(Object.values(c4groups).flat(),c4ids);assert.equal(new Set(c4ids).size,10);
 const c4pool=fieldProfiles[4].flatMap(s=>s.pool);assert.equal(new Set(c4pool).size,c4pool.length);
-for(const id of [...c4ids,...c4pool]){assert(all.has(id));assert(['multiple-choice','drag-drop'].includes(all.get(id).type));assert(!game.includes(all.get(id).question))}
+for(const id of [...c4ids,...c4pool]){assert(all.has(id));assert(['multiple-choice','drag-drop','order','block-choice','led-grid'].includes(all.get(id).type));assert(!game.includes(all.get(id).question))}
 assert(!c4ids.some(id=>c4pool.includes(id)));
 const c4blocks=new Set(),c4objs=new Map();
 for(const o of chapter4.objects){if(o.id){assert(!c4objs.has(o.id));c4objs.set(o.id,o)}for(let x=o.x;x<o.x+o.w;x++)for(let y=o.y;y<o.y+o.h;y++){let k=x+','+y;assert(Object.hasOwn(chapter4.floors,k));if(o.id!=='cache'&&!o.pickup){assert(!c4blocks.has(k));c4blocks.add(k)}}}
@@ -631,3 +631,13 @@ for(let ch=1;ch<=4;ch++){
 }
 assert(game.includes("const WALL_THICKNESS=10")&&game.includes("if(open){\n   p(15,0,2,64")&&game.includes("p(11,0,10,64"));
 console.log('Slim walls: '+checkedSides+' exposed sides, '+checkedCorners+' convex corners and '+checkedPixels+' stripe pixels checked; shared floor/door/collision geometry identical, 10px walls with clear gates: PASS');
+
+const codingVM={};vm.createContext(codingVM);vm.runInContext(game.slice(game.indexOf('function isCodingCheck('),game.indexOf('function codingCheck(')),codingVM);
+const codingIds=Object.values(fieldProfiles).flatMap(v=>v.flatMap(s=>s.pool)).filter(id=>codingVM.isCodingCheck(all.get(id)));
+assert.equal(new Set(codingIds).size,6);
+for(const id of codingIds){const q=all.get(id);assert(!game.includes(q.question));
+ let good=q.type==='order'?q.correctOrder:q.type==='led-grid'?q.lit:q.correct;
+ let bad=q.type==='order'?[...q.correctOrder].reverse():q.type==='led-grid'?[...q.lit,12]:(q.correct+1)%q.options.length;
+ assert(codingVM.codeCheckCorrect(q,good));assert(!codingVM.codeCheckCorrect(q,bad));
+}
+console.log('Six bank-only interactive coding checks: correct and incorrect answers, distinct chapter-appropriate pools: PASS');
