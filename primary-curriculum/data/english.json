@@ -360,7 +360,28 @@
         }
       ],
       "source": "data/natcurric-2028/subjects/english/english-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "More explicit",
+        "notes": "All three children checked. Using newly learnt vocabulary, synonyms and antonyms and replacing subject or object nouns with pronouns are explicit Year 1 writing outcomes. Current Year 1 vocabulary development is broader; current Appendix 2 moves explicit synonyms/antonyms to Year 6 and purposeful pronoun choice to Year 4. The draft brings these accessible sentence-level practices earlier. Word formation from current Appendix 2 is retained in proposed transcription, not repeated here.",
+        "refs": [
+          "contentdescriptor-grammar-year-1"
+        ],
+        "readiness": "Check that pupils try a new word, find a near-opposite or similar word and replace a repeated noun with a suitable pronoun.",
+        "authority": [
+          {
+            "label": "DfE current: Year 1 programme",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#year-1-programme-of-study"
+          },
+          {
+            "label": "DfE current: Appendix 2, p. 2",
+            "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/335190/English_Appendix_2_-_Vocabulary_grammar_and_punctuation.pdf#page=2"
+          },
+          {
+            "label": "DfE draft: Year 1",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year1"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-use-sentence-structure-grammar-and-punctuation-by-a9cef99c",
@@ -399,7 +420,40 @@
         }
       ],
       "source": "data/natcurric-2028/subjects/english/english-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Partly retained",
+        "notes": "All five children checked. Identifying a verb and usually a subject (including implied subjects in commands), supported oral single-clause construction and supported past/present sentences are more explicit in Year 1. Capitals for people, places, weekdays and I remain. Full stops and question marks remain; exclamation marks are first named in proposed Year 2. Word spacing is retained in Year 1 transcription. Current Year 1 joining words and clauses using and is not named here: coordinating two clauses becomes explicit in proposed Year 2. Narrative sequencing remains in composition.",
+        "refs": [
+          "contentdescriptor-leaving-spaces-between-words",
+          "contentdescriptor-joining-words-joining-clauses",
+          "contentdescriptor-beginning-punctuate-sentences-capital-letter",
+          "contentdescriptor-capital-letter-names-people-places",
+          "contentdescriptor-grammar-year-1"
+        ],
+        "readiness": "Teach sentence boundaries, subject/verb patterns, spaces, capital letters and all three existing end marks; retain simple joining with and and use supported oral sentence rehearsal.",
+        "authority": [
+          {
+            "label": "DfE current: Year 1 programme",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#year-1-programme-of-study"
+          },
+          {
+            "label": "DfE current: Appendix 2, p. 2",
+            "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/335190/English_Appendix_2_-_Vocabulary_grammar_and_punctuation.pdf#page=2"
+          },
+          {
+            "label": "DfE draft: Year 1",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year1"
+          },
+          {
+            "label": "Draft Year 1: beginning sentence punctuation",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year1/sub-content-descriptor/beginning-to-punctuate-sentences-using-a-capital-letter-and-4a3a57da"
+          },
+          {
+            "label": "Draft Year 2: grammar and transcription",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year2"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-use-the-following-terminology-in-discussing-writing-letter-de9ce9e2",
@@ -412,7 +466,32 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/english/english-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Reorganised / expanded",
+        "notes": "Current Appendix 2 Year 1 list compared item by item. The draft adds consonant, vowel, noun, pronoun and verb in Year 1; existing letter/capital, word/singular/plural, sentence, punctuation/full stop/question mark remain. Exclamation mark terminology moves to Year 2. Noun and verb currently begin in Year 2, consonant/vowel in Year 3, and pronoun in Year 4; all are anticipated earlier.",
+        "refs": [
+          "contentdescriptor-grammatical-terminology-english-discussing-writing"
+        ],
+        "readiness": "Use the words pupils need to explain real sentences, not just definitions, and retain exclamation mark under the current programme.",
+        "authority": [
+          {
+            "label": "DfE current: Year 1 programme",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#year-1-programme-of-study"
+          },
+          {
+            "label": "DfE current: Appendix 2, p. 2",
+            "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/335190/English_Appendix_2_-_Vocabulary_grammar_and_punctuation.pdf#page=2"
+          },
+          {
+            "label": "DfE draft: Year 1",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year1"
+          },
+          {
+            "label": "Draft Year 2: grammar and transcription",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year2"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-engage-in-and-sustain-talk-including-f7a9fdfe",
@@ -1647,7 +1726,37 @@
         }
       ],
       "source": "data/natcurric-2028/subjects/english/english-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Reorganised / expanded",
+        "notes": "All four children checked. New vocabulary, further synonyms and antonyms, adjectives/adverbs for description or precision and possessive pronouns become explicit in Year 2. Current expanded noun phrases are partly covered by adjective use (draft examples illustrate simple adjective–noun phrases); wider noun-phrase expansion is explicitly developed in KS2 and the term noun phrase is first listed at Years 3–4. Current Year 2 word formation by compounding and suffixes is addressed in transcription; the distinction between word classes remains useful.",
+        "refs": [
+          "contentdescriptor-expanded-noun-phrases-describe-specify",
+          "contentdescriptor-grammar-year-2"
+        ],
+        "readiness": "Ask pupils to expand nouns with meaningful description, select an adverb for a verb, vary words for meaning and use a possessive pronoun in a sentence.",
+        "authority": [
+          {
+            "label": "DfE current: Year 2 programme",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#year-2-programme-of-study"
+          },
+          {
+            "label": "DfE current: Appendix 2, pp. 2–3",
+            "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/335190/English_Appendix_2_-_Vocabulary_grammar_and_punctuation.pdf#page=2"
+          },
+          {
+            "label": "DfE draft: Year 2",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year2"
+          },
+          {
+            "label": "Draft Year 2: adjectives and adverbs examples",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year2/sub-content-descriptor/using-adjectives-and-adverbs-to-add-description-and-389c343e"
+          },
+          {
+            "label": "Draft Years 3–4 grammar",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-use-sentence-structure-grammar-and-punctuation-by-5373d10b",
@@ -1696,7 +1805,49 @@
         }
       ],
       "source": "data/natcurric-2028/subjects/english/english-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Partly retained",
+        "notes": "All seven children checked. Sentence forms, end punctuation, list commas, coordinated clauses and consistent present/past tense remain; agreement and verbs of action, feeling and being are more explicit. Contraction and singular possessive apostrophes remain mandatory in proposed transcription. Current Year 2 subordination is only proposed non-statutory guidance for pupils secure in coordination, with subordinate clauses explicit in Years 3–4. Progressive forms currently required become examples of naturally emerging verb forms in non-statutory guidance; secure tense choice remains required. Current broad written Standard English is represented by supported sentence construction, tense and agreement, but that named Year 2 outcome is not repeated.",
+        "refs": [
+          "contentdescriptor-familiar-new-punctuation-full-stops",
+          "contentdescriptor-sentences-different-forms-statement-question",
+          "contentdescriptor-present-past-tenses-progressive-form",
+          "contentdescriptor-subordination-co-ordination",
+          "contentdescriptor-grammar-year-2",
+          "contentdescriptor-features-written-standard-english"
+        ],
+        "readiness": "Check varied sentence forms, punctuation, agreement and coherent tense across several sentences. Retain current subordination and progressive forms and both sorts of apostrophe within writing practice.",
+        "authority": [
+          {
+            "label": "DfE current: Year 2 programme",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#year-2-programme-of-study"
+          },
+          {
+            "label": "DfE current: Appendix 2, pp. 2–3",
+            "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/335190/English_Appendix_2_-_Vocabulary_grammar_and_punctuation.pdf#page=2"
+          },
+          {
+            "label": "DfE draft: Year 2",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year2"
+          },
+          {
+            "label": "Draft Year 2: coordination and optional subordination",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year2/sub-content-descriptor/linking-two-single-clause-sentences-with-the-coordinating-3666763f"
+          },
+          {
+            "label": "Draft Year 2: guidance on progressive and perfect forms",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year2/sub-content-descriptor/with-support-maintaining-consistent-and-appropriate-present-b8e99a74"
+          },
+          {
+            "label": "Draft Years 3–4 grammar",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4"
+          },
+          {
+            "label": "Draft Years 5–6 grammar",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-use-the-following-terminology-in-discussing-writing-5cc076cf",
@@ -1709,7 +1860,33 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/english/english-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Reorganised / expanded",
+        "notes": "Current Year 2 terminology in Appendix 2 compared in full. Statement/question/exclamation/command, suffix, adjective/adverb, tense, apostrophe and comma remain; noun and verb move to Year 1. Prefix and coordinating conjunction become named earlier; exclamation mark moves from Year 1. Noun phrase is named in proposed Years 3–4 rather than Year 2. Compound is demonstrated in Year 2 transcription, but the separate terminology list does not name it. Current accurate appropriate use when discussing writing remains; current extract also names reading, while draft specifies writing.",
+        "refs": [
+          "contentdescriptor-grammatical-terminology-discussing-writing-reading",
+          "contentdescriptor-grammar-year-2"
+        ],
+        "readiness": "Use terminology to discuss pupils’ writing and reading, including compound and noun phrase under the current Appendix 2.",
+        "authority": [
+          {
+            "label": "DfE current: Year 2 programme",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#year-2-programme-of-study"
+          },
+          {
+            "label": "DfE current: Appendix 2, pp. 2–3",
+            "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/335190/English_Appendix_2_-_Vocabulary_grammar_and_punctuation.pdf#page=2"
+          },
+          {
+            "label": "DfE draft: Year 2",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year2"
+          },
+          {
+            "label": "Draft Years 3–4 grammar",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-engage-in-and-sustain-talk-including-34764579",
@@ -6029,7 +6206,29 @@
       "year": "1",
       "group": "English Year Group 1 Vocabulary Grammar Punctuation",
       "text": "Leaving spaces between words.",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Moved within primary",
+        "notes": "Word separation remains explicit in proposed Year 1 handwriting rather than language/grammar: even word spacing supports legibility. Year 2 transcription builds on this with size-appropriate spacing.",
+        "refs": [
+          "contentdescriptor-use-sentence-structure-grammar-and-punctuation-by-a9cef99c"
+        ],
+        "readiness": "Check that spaces visibly separate words in ordinary writing.",
+        "authority": [
+          {
+            "label": "DfE current: Year 1 programme",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#year-1-programme-of-study"
+          },
+          {
+            "label": "DfE current: Appendix 2, p. 2",
+            "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/335190/English_Appendix_2_-_Vocabulary_grammar_and_punctuation.pdf#page=2"
+          },
+          {
+            "label": "DfE draft: Year 1",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year1"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-joining-words-joining-clauses",
@@ -6038,7 +6237,37 @@
       "year": "1",
       "group": "English Year Group 1 Vocabulary Grammar Punctuation",
       "text": "Joining words and joining clauses using ‘and’.",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Moved within primary",
+        "notes": "Current Year 1 joining words and clauses with and is not a named proposed Year 1 outcome. Year 1 focuses on supported single-clause sentences; coordinating clauses with and, but or or is explicit in proposed Year 2. Joining individual words is not a separate proposed Year 2 grammar statement.",
+        "refs": [
+          "contentdescriptor-use-sentence-structure-grammar-and-punctuation-by-a9cef99c"
+        ],
+        "readiness": "Retain simple sentence and word joining in Year 1, then extend coordination in Year 2.",
+        "authority": [
+          {
+            "label": "DfE current: Year 1 programme",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#year-1-programme-of-study"
+          },
+          {
+            "label": "DfE current: Appendix 2, p. 2",
+            "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/335190/English_Appendix_2_-_Vocabulary_grammar_and_punctuation.pdf#page=2"
+          },
+          {
+            "label": "DfE draft: Year 1",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year1"
+          },
+          {
+            "label": "Draft Year 2: grammar and transcription",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year2"
+          },
+          {
+            "label": "Draft Year 2: coordination and optional subordination",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year2/sub-content-descriptor/linking-two-single-clause-sentences-with-the-coordinating-3666763f"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-beginning-punctuate-sentences-capital-letter",
@@ -6047,7 +6276,37 @@
       "year": "1",
       "group": "English Year Group 1 Vocabulary Grammar Punctuation",
       "text": "Beginning to punctuate sentences using a capital letter and a full stop, question mark or exclamation mark.",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Partly retained",
+        "notes": "Capital letters, full stops and question marks remain in the Year 1 draft. Exclamation marks are not named until proposed Year 2, both in sentence punctuation and terminology. Current Appendix 2 and the current main programme require introduction in Year 1.",
+        "refs": [
+          "contentdescriptor-use-sentence-structure-grammar-and-punctuation-by-a9cef99c"
+        ],
+        "readiness": "Keep all existing sentence-end marks in Year 1 while laying foundations for accurate Year 2 use.",
+        "authority": [
+          {
+            "label": "DfE current: Year 1 programme",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#year-1-programme-of-study"
+          },
+          {
+            "label": "DfE current: Appendix 2, p. 2",
+            "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/335190/English_Appendix_2_-_Vocabulary_grammar_and_punctuation.pdf#page=2"
+          },
+          {
+            "label": "DfE draft: Year 1",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year1"
+          },
+          {
+            "label": "Draft Year 1: beginning sentence punctuation",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year1/sub-content-descriptor/beginning-to-punctuate-sentences-using-a-capital-letter-and-4a3a57da"
+          },
+          {
+            "label": "Draft Year 2: grammar and transcription",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year2"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-capital-letter-names-people-places",
@@ -6056,7 +6315,29 @@
       "year": "1",
       "group": "English Year Group 1 Vocabulary Grammar Punctuation",
       "text": "Using a capital letter for names of people, places, the days of the week, and the personal pronoun ‘I’.",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / clarified",
+        "notes": "Capitalising names of people and places, weekdays and personal pronoun I remains explicitly listed in proposed Year 1. The current main programme names all four, whereas Appendix 2 summarises names and I.",
+        "refs": [
+          "contentdescriptor-use-sentence-structure-grammar-and-punctuation-by-a9cef99c"
+        ],
+        "readiness": "Check capitals in familiar personal and calendar contexts, not just at sentence starts.",
+        "authority": [
+          {
+            "label": "DfE current: Year 1 programme",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#year-1-programme-of-study"
+          },
+          {
+            "label": "DfE current: Appendix 2, p. 2",
+            "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/335190/English_Appendix_2_-_Vocabulary_grammar_and_punctuation.pdf#page=2"
+          },
+          {
+            "label": "DfE draft: Year 1",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year1"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-grammar-year-1",
@@ -6065,7 +6346,34 @@
       "year": "1",
       "group": "English Year Group 1 Vocabulary Grammar Punctuation",
       "text": "Learning the grammar for year 1.",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Reorganised / expanded",
+        "notes": "All Appendix 2 Year 1 word, sentence, text and punctuation headings checked. Regular plural endings, verb suffixes with unchanged roots and un- meaning changes remain in proposed transcription; narrative sequencing remains in composition; spacing in transcription. Sentence construction is expanded to verb/subject and supported oral single clauses. Joining with and and exclamation marks are less explicit in Year 1, with clause coordination and exclamation marks in Year 2. New words, synonyms/antonyms and pronouns are explicit earlier.",
+        "refs": [
+          "contentdescriptor-express-themselves-clearly-and-effectively-using-a-range-of-0d831443",
+          "contentdescriptor-use-sentence-structure-grammar-and-punctuation-by-a9cef99c"
+        ],
+        "readiness": "Map each Appendix 2 pattern to transcription, sentence-level grammar and composition; retain earlier coordination and exclamation mark practice.",
+        "authority": [
+          {
+            "label": "DfE current: Year 1 programme",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#year-1-programme-of-study"
+          },
+          {
+            "label": "DfE current: Appendix 2, p. 2",
+            "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/335190/English_Appendix_2_-_Vocabulary_grammar_and_punctuation.pdf#page=2"
+          },
+          {
+            "label": "DfE draft: Year 1",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year1"
+          },
+          {
+            "label": "Draft Year 2: grammar and transcription",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year2"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-grammatical-terminology-english-discussing-writing",
@@ -6074,7 +6382,33 @@
       "year": "1",
       "group": "English Year Group 1 Vocabulary Grammar Punctuation",
       "text": "Using the grammatical terminology in English in discussing their writing.",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Reorganised / expanded",
+        "notes": "Current Year 1 Appendix 2 terms compared individually. All remain proposed in Year 1 except exclamation mark, named in Year 2. Consonant/vowel, noun, pronoun and verb are explicitly introduced earlier in the draft.",
+        "refs": [
+          "contentdescriptor-use-the-following-terminology-in-discussing-writing-letter-de9ce9e2"
+        ],
+        "readiness": "Embed the terms in discussion of real writing and retain current Year 1 exclamation mark terminology.",
+        "authority": [
+          {
+            "label": "DfE current: Year 1 programme",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#year-1-programme-of-study"
+          },
+          {
+            "label": "DfE current: Appendix 2, p. 2",
+            "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/335190/English_Appendix_2_-_Vocabulary_grammar_and_punctuation.pdf#page=2"
+          },
+          {
+            "label": "DfE draft: Year 1",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year1"
+          },
+          {
+            "label": "Draft Year 2: grammar and transcription",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year2"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-continue-apply-phonic-skills-route",
@@ -7002,7 +7336,29 @@
       "year": "2",
       "group": "English Year Group 2 Vocabulary Grammar Punctuation",
       "text": "Learning how to use both familiar and new punctuation correctly, including full stops, capital letters, exclamation marks, question marks, commas for lists and apostrophes for contracted forms and the possessive (singular).",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / clarified",
+        "notes": "Full stops, capitals, question/exclamation marks and commas in lists remain explicit in Year 2 language and grammar. Both contracted forms and singular possessive apostrophes are explicit in proposed Year 2 transcription; this is a relocation between sub-strands, not removal.",
+        "refs": [
+          "contentdescriptor-use-sentence-structure-grammar-and-punctuation-by-5373d10b"
+        ],
+        "readiness": "Review all current punctuation in independent writing, including contrasting missing-letter and possession apostrophes.",
+        "authority": [
+          {
+            "label": "DfE current: Year 2 programme",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#year-2-programme-of-study"
+          },
+          {
+            "label": "DfE current: Appendix 2, pp. 2–3",
+            "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/335190/English_Appendix_2_-_Vocabulary_grammar_and_punctuation.pdf#page=2"
+          },
+          {
+            "label": "DfE draft: Year 2",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year2"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-sentences-different-forms-statement-question",
@@ -7011,7 +7367,29 @@
       "year": "2",
       "group": "English Year Group 2 Vocabulary Grammar Punctuation",
       "text": "Sentences with different forms: statement, question, exclamation, command.",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / clarified",
+        "notes": "All four sentence forms remain expressly distinguished in the proposed Year 2 grammar, and Appendix 2 also emphasises grammatical patterns that signal their function.",
+        "refs": [
+          "contentdescriptor-use-sentence-structure-grammar-and-punctuation-by-5373d10b"
+        ],
+        "readiness": "Ask pupils to recognise and compose each sentence form in useful contexts.",
+        "authority": [
+          {
+            "label": "DfE current: Year 2 programme",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#year-2-programme-of-study"
+          },
+          {
+            "label": "DfE current: Appendix 2, pp. 2–3",
+            "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/335190/English_Appendix_2_-_Vocabulary_grammar_and_punctuation.pdf#page=2"
+          },
+          {
+            "label": "DfE draft: Year 2",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year2"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-expanded-noun-phrases-describe-specify",
@@ -7020,7 +7398,41 @@
       "year": "2",
       "group": "English Year Group 2 Vocabulary Grammar Punctuation",
       "text": "Expanded noun phrases to describe and specify [for example, the blue butterfly].",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Partly retained",
+        "notes": "Proposed Year 2 requires adjectives and adverbs for detail and specificity, with simple adjective–noun examples in non-statutory examples. Current expanded noun phrases encompass wider elaboration than adjective modification alone (including a prepositional phrase in Appendix 2). Proposed Years 3–4 broaden ways of adding information and name noun phrase terminology; upper KS2 explicitly includes noun phrases among choices for effect.",
+        "refs": [
+          "contentdescriptor-express-themselves-clearly-and-effectively-using-a-range-of-80fa4248"
+        ],
+        "readiness": "Continue a variety of expanded noun phrases in Year 2, distinguishing adjective description from adverb modification of verbs.",
+        "authority": [
+          {
+            "label": "DfE current: Year 2 programme",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#year-2-programme-of-study"
+          },
+          {
+            "label": "DfE current: Appendix 2, pp. 2–3",
+            "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/335190/English_Appendix_2_-_Vocabulary_grammar_and_punctuation.pdf#page=2"
+          },
+          {
+            "label": "DfE draft: Year 2",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year2"
+          },
+          {
+            "label": "Draft Year 2: adjectives and adverbs examples",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year2/sub-content-descriptor/using-adjectives-and-adverbs-to-add-description-and-389c343e"
+          },
+          {
+            "label": "Draft Years 3–4 grammar",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4"
+          },
+          {
+            "label": "Draft Years 5–6 grammar",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-present-past-tenses-progressive-form",
@@ -7029,7 +7441,33 @@
       "year": "2",
       "group": "English Year Group 2 Vocabulary Grammar Punctuation",
       "text": "The present and past tenses correctly and consistently, including the progressive form.",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Partly retained",
+        "notes": "Appropriate consistent past/present tense with support remains proposed in Year 2. Current progressive form is an explicit statutory duty in both main programme and Appendix 2; the draft names progressive and perfect forms only in non-statutory guidance for naturally emerging oral forms, not an equivalent compulsory Year 2 form.",
+        "refs": [
+          "contentdescriptor-use-sentence-structure-grammar-and-punctuation-by-5373d10b"
+        ],
+        "readiness": "Retain practice contrasting simple and progressive past/present, within coherent sentence sequences.",
+        "authority": [
+          {
+            "label": "DfE current: Year 2 programme",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#year-2-programme-of-study"
+          },
+          {
+            "label": "DfE current: Appendix 2, pp. 2–3",
+            "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/335190/English_Appendix_2_-_Vocabulary_grammar_and_punctuation.pdf#page=2"
+          },
+          {
+            "label": "DfE draft: Year 2",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year2"
+          },
+          {
+            "label": "Draft Year 2: guidance on progressive and perfect forms",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year2/sub-content-descriptor/with-support-maintaining-consistent-and-appropriate-present-b8e99a74"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-subordination-co-ordination",
@@ -7038,7 +7476,37 @@
       "year": "2",
       "group": "English Year Group 2 Vocabulary Grammar Punctuation",
       "text": "Subordination (using when, if, that, or because) and co-ordination (using or, and, or but).",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Partly retained",
+        "notes": "Coordination using and, but, or remains explicit. Current Year 2 subordination with when, if, that or because is not a named statutory Year 2 draft child: proposed guidance suggests some subordinating conjunctions for pupils already secure in coordination. Proposed Years 3–4 explicitly require subordinate clauses and related conjunctions. This is a change in stated progression, not a ban on teaching earlier.",
+        "refs": [
+          "contentdescriptor-use-sentence-structure-grammar-and-punctuation-by-5373d10b"
+        ],
+        "readiness": "Maintain current Year 2 subordination by combining suitable clauses in spoken and written contexts.",
+        "authority": [
+          {
+            "label": "DfE current: Year 2 programme",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#year-2-programme-of-study"
+          },
+          {
+            "label": "DfE current: Appendix 2, pp. 2–3",
+            "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/335190/English_Appendix_2_-_Vocabulary_grammar_and_punctuation.pdf#page=2"
+          },
+          {
+            "label": "DfE draft: Year 2",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year2"
+          },
+          {
+            "label": "Draft Year 2: coordination and optional subordination",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year2/sub-content-descriptor/linking-two-single-clause-sentences-with-the-coordinating-3666763f"
+          },
+          {
+            "label": "Draft Years 3–4 grammar",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-grammar-year-2",
@@ -7047,7 +7515,47 @@
       "year": "2",
       "group": "English Year Group 2 Vocabulary Grammar Punctuation",
       "text": "The grammar for year 2.",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Reorganised / expanded",
+        "notes": "All Appendix 2 Year 2 word, sentence, text and punctuation sections checked. Compounding and suffixes (including -ness, -ful, -less, -er/-est and -ly patterns) are covered across draft transcription (comparative/superlative endings begin in Year 1 and recur in Year 2). Explicit adjective/adverb use remains, but the grammatical transformation of adjectives to adverbs using -ly and noun formation with -er/-ness are less directly stated as formation rules in Year 2 grammar. Sentence functions, coordination, tense and punctuation remain, apostrophes move to transcription, wider expanded noun phrases are less exact, subordination moves to guidance and KS2, progressive forms to guidance. Possessive pronouns and supported subject–verb agreement are explicit.",
+        "refs": [
+          "contentdescriptor-express-themselves-clearly-and-effectively-using-a-range-of-80fa4248",
+          "contentdescriptor-use-sentence-structure-grammar-and-punctuation-by-5373d10b",
+          "contentdescriptor-use-the-following-terminology-in-discussing-writing-5cc076cf"
+        ],
+        "readiness": "Check that the word-building rules are used to discuss function and meaning, as well as spelling, and keep the current sentence-level progression.",
+        "authority": [
+          {
+            "label": "DfE current: Year 2 programme",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#year-2-programme-of-study"
+          },
+          {
+            "label": "DfE current: Appendix 2, pp. 2–3",
+            "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/335190/English_Appendix_2_-_Vocabulary_grammar_and_punctuation.pdf#page=2"
+          },
+          {
+            "label": "DfE draft: Year 2",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year2"
+          },
+          {
+            "label": "Draft Year 2: coordination and optional subordination",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year2/sub-content-descriptor/linking-two-single-clause-sentences-with-the-coordinating-3666763f"
+          },
+          {
+            "label": "Draft Year 2: guidance on progressive and perfect forms",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year2/sub-content-descriptor/with-support-maintaining-consistent-and-appropriate-present-b8e99a74"
+          },
+          {
+            "label": "Draft Year 2: adjectives and adverbs examples",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year2/sub-content-descriptor/using-adjectives-and-adverbs-to-add-description-and-389c343e"
+          },
+          {
+            "label": "Draft Years 3–4 grammar",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-features-written-standard-english",
@@ -7056,7 +7564,33 @@
       "year": "2",
       "group": "English Year Group 2 Vocabulary Grammar Punctuation",
       "text": "Some features of written Standard English.",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Partly retained",
+        "notes": "Current Year 2 requires some features of written Standard English. The proposal does not repeat this broad Year 2 wording, but explicitly teaches supported use of written grammar, subject–verb agreement and tense. Later draft grammar distinguishes spoken informal and formal writing/speech. Related practices remain; the named broad outcome is less explicit.",
+        "refs": [
+          "contentdescriptor-use-sentence-structure-grammar-and-punctuation-by-5373d10b"
+        ],
+        "readiness": "Use writing and speech examples to model Standard English conventions while respecting pupils’ home language varieties.",
+        "authority": [
+          {
+            "label": "DfE current: Year 2 programme",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#year-2-programme-of-study"
+          },
+          {
+            "label": "DfE current: Appendix 2, pp. 2–3",
+            "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/335190/English_Appendix_2_-_Vocabulary_grammar_and_punctuation.pdf#page=2"
+          },
+          {
+            "label": "DfE draft: Year 2",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year2"
+          },
+          {
+            "label": "Draft Years 5–6 grammar",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-grammatical-terminology-discussing-writing-reading",
@@ -7065,7 +7599,33 @@
       "year": "2",
       "group": "English Year Group 2 Vocabulary Grammar Punctuation",
       "text": "Use and understand the grammatical terminology accurately and appropriately in discussing their writing and reading.",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Reorganised / expanded",
+        "notes": "All current Appendix 2 Year 2 terms checked. Noun and verb are already proposed in Year 1; the four sentence forms, suffix, adjective, adverb, tense, apostrophe and comma stay in Year 2. Prefix and coordinating conjunction are named earlier; exclamation mark moves from Year 1. Noun phrase moves to Years 3–4 terminology; compound is practised in Year 2 transcription but not separately listed as terminology. The draft specifies discussion of writing, not the broader reading/writing wording in this extract (current main programme specifically refers to writing).",
+        "refs": [
+          "contentdescriptor-use-the-following-terminology-in-discussing-writing-5cc076cf"
+        ],
+        "readiness": "Retain accurate terminology in discussion of written work, including noun phrase and compound as currently required.",
+        "authority": [
+          {
+            "label": "DfE current: Year 2 programme",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#year-2-programme-of-study"
+          },
+          {
+            "label": "DfE current: Appendix 2, pp. 2–3",
+            "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/335190/English_Appendix_2_-_Vocabulary_grammar_and_punctuation.pdf#page=2"
+          },
+          {
+            "label": "DfE draft: Year 2",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year2"
+          },
+          {
+            "label": "Draft Years 3–4 grammar",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-apply-growing-root-words-prefixes",
@@ -8625,10 +9185,10 @@
   "audit": {
     "reviewedOn": "2026-12-29",
     "draftRelease": "natcurric-2028/v0.1.0",
-    "draftRows": 76,
-    "childRows": 222,
-    "currentRows": 115,
-    "uniqueCurrentRequirements": 105,
+    "draftRows": 82,
+    "childRows": 241,
+    "currentRows": 129,
+    "uniqueCurrentRequirements": 119,
     "currentSource": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study",
     "draftSources": [
       "https://nationalcurriculum.uk/subjects/english/by-keystage/year1",
@@ -8636,6 +9196,6 @@
       "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4",
       "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6"
     ],
-    "notes": "Partial English audit: all KS1/KS2 reading, transcription and composition checked both ways: 76 draft parents, 222 children, 115 current extract occurrences (105 unique IDs). Full current statutory sub-bullets checked, including grouped or missing extract records. Transcription includes current Appendix 1 KS1/KS2 statutory pattern headings (pp.2–15,18–22), both KS2 statutory word lists (pp.16,23) and handwriting; lists become non-statutory examples, systematic spelling stays. Composition includes all six Year 1, eleven Year 2, ten Years 3–4 and fourteen Years 5–6 current sub-bullets (20 extract occurrences). Early writing stages become explicit; reading pupils’ own writing aloud shifts to guidance only in KS1, remains expressly required in KS2. KS2 model texts, audience/purpose, paragraphing, cohesion and editing retained or expanded; reviewing other pupils’ writing and upper KS2 use of research move to proposed guidance. Upper KS2 written précis of longer passages is not explicitly restated in composition; reading summaries remain, including longer passages in guidance. Current performance movement is less specifically prescribed, but proposed oracy retains performance and offers physical techniques in guidance. Current progressive-form detail less explicit in proposed Year 2 grammar; KS2 detailed grammar/punctuation Appendix 2 and spoken-language/oracy remain outstanding. Year divisions guide teaching within KS1/KS2; current duties remain in force."
+    "notes": "Partial English audit: all KS1/KS2 reading, transcription and composition checked both ways: 82 draft parents, 241 children, 129 current extract occurrences (119 unique IDs). Full current statutory sub-bullets checked, including grouped or missing extract records. Transcription includes current Appendix 1 KS1/KS2 statutory pattern headings (pp.2–15,18–22), both KS2 statutory word lists (pp.16,23) and handwriting; lists become non-statutory examples, systematic spelling stays. Composition includes all six Year 1, eleven Year 2, ten Years 3–4 and fourteen Years 5–6 current sub-bullets (20 extract occurrences). Early writing stages become explicit; reading pupils’ own writing aloud shifts to guidance only in KS1, remains expressly required in KS2. KS2 model texts, audience/purpose, paragraphing, cohesion and editing retained or expanded; reviewing other pupils’ writing and upper KS2 use of research move to proposed guidance. Upper KS2 written précis of longer passages is not explicitly restated in composition; reading summaries remain, including longer passages in guidance. Current performance movement is less specifically prescribed, but proposed oracy retains performance and offers physical techniques in guidance. KS1 grammar now checked both directions, including current Appendix 2 pp.2–3 and all 14 current main programme extract clauses. Proposed Year 1 clause coordination and exclamation mark move to Year 2; Year 2 subordination becomes guidance with explicit KS2 progression, progressive verb forms become non-statutory guidance. Apostrophes and word spacing remain in transcription. Pronouns, synonyms/antonyms and sentence subject/verb knowledge become explicit earlier. KS2 detailed grammar/punctuation Appendix 2 and spoken-language/oracy remain outstanding. Year divisions guide teaching within KS1/KS2; current duties remain in force."
   }
 }
