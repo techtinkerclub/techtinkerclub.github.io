@@ -118,6 +118,34 @@ async function checkCargo(page,key,width,height){
 }
 
 
+async function checkCourier(page,key,width,height){
+ const btn=name=>page.getByRole('button',{name,exact:true}),dlg=page.locator('#dialog'),state=()=>page.evaluate(k=>JSON.parse(localStorage.getItem(k)),key),xp=async()=>Number((await page.locator('#status').innerText()).match(/\d+/)[0]);
+ const paths=['CCCCCB B'.replaceAll(' ',''),'CRCRCBLB','CCLLLBRBRB'],labels={C:'Coast ↓',B:'Brake ↑',L:'← Left',R:'Right →'},keys={C:'ArrowDown',B:'ArrowUp',L:'ArrowLeft',R:'ArrowRight'};
+ async function open(seed,pool){await page.evaluate(({key,seed,pool})=>{let s=JSON.parse(localStorage.getItem(key));Object.assign(s,{x:34,y:9,source:s.source||'usb',intro:true,io:true,storeConduit:true,storeLogic:true,storeBot:true,storeVisited:true,arc:{seed,pool,cleared:[0,0],fitted:[7,0],online:[true,false]}});localStorage.setItem(key,JSON.stringify(s))},{key,seed,pool});await page.reload();await btn('Inspect cabinet').click({timeout:30000})}
+ async function solve(practice){
+  await page.getByRole('heading',{name:'Lunar Courier',exact:true}).waitFor();
+  const r=await dlg.evaluate(e=>({w:e.clientWidth,scroll:e.scrollWidth,r:e.getBoundingClientRect().toJSON()}));assert(r.scroll<=r.w+2&&r.r.left>=0&&r.r.right<=width+1&&r.r.top>=0&&r.r.bottom<=height+1,JSON.stringify(r));
+  for(const b of await page.locator('.courier-pad button').all())assert((await b.boundingBox()).height>=44);
+  let before=JSON.stringify((await state()).arc),points=await xp(),cells=(await state()).cells;
+  await dlg.evaluate(e=>e.scrollTop=0);await page.screenshot({path:path.join(out,width+'x'+height+'-courier.png')});
+  for(let n=0;n<6;n++)await btn('Coast ↓').click();
+  assert.match(await page.locator('.cargo-status').innerText(),/Touchdown too fast/);assert(await btn('Brake ↑').isDisabled());assert.equal(JSON.stringify((await state()).arc),before);
+  await btn('Restart').click();assert.match(await page.locator('.marquee').innerText(),/HEIGHT 19/);
+  for(const [i,steps] of paths.entries()){
+   for(let step of steps){if(width===320)await btn(labels[step]).click();else await page.keyboard.press(keys[step])}
+   await page.locator('.cargo-status').filter({hasText:i===2?(practice?'CHAMPION':'CHAMPION · +75 XP'):'STAGE CLEAR'}).waitFor();
+   if(!practice)assert.equal((await state()).arc.cleared[0],i+1);if(i<2)await btn('Next stage').click();
+  }
+  assert.equal((await state()).cells,cells);
+  if(practice){assert.equal(JSON.stringify((await state()).arc),before);assert.equal(await xp(),points);await btn('Back to cartridge').click();await page.getByRole('heading',{name:'Cargo Shift',exact:true}).waitFor();await btn('Exit').click()}
+  else {await btn('Exit').click();assert.equal(await xp(),points+75);await page.reload();await btn('Inspect cabinet').click({timeout:30000});assert.match(await page.locator('.marquee').innerText(),/STAGE 3\/3/);assert.equal((await state()).arc.cleared[0],3);await btn('Exit').click()}
+  await dlg.waitFor({state:'hidden'});
+ }
+ await open(38136,7);await btn('Try Lunar Courier').click();await solve(true);assert.equal((await state()).arc.pool,7);
+ await page.waitForFunction(()=>Boolean(navigator.serviceWorker.controller));await page.context().setOffline(true);await open(38929,8);await solve(false);assert.equal((await state()).arc.pool,8);let points=await xp();await btn('Inspect cabinet').click({timeout:30000});for(let step of paths[2])await btn(labels[step]).click();await page.locator('.cargo-status').filter({hasText:'CHAMPION'}).waitFor();assert.equal(await page.locator('.cargo-status').innerText(),'CHAMPION');await btn('Exit').click();assert.equal(await xp(),points);await page.context().setOffline(false);
+ console.log('PASS Lunar Courier',width+'x'+height,'three stages, hard landing recovery, touch/keyboard, old pool practice, 75 XP once, reload');
+}
+
 // Real field-terminal entry using the Journal from an adjacent tile. Set a
 // legacy completed pair and mark old practice seen; each new canonical check
 // must be reachable and save only its own practice result, with no new XP.
@@ -336,7 +364,7 @@ async function checkCoding(page,key,chapter,width,height){
   }
   console.log('PASS chapter',chapter,width+'x'+height,'optional experiment, immediate feedback, 44px controls, replay and save invariance');
   if(width===320||width===768){await checkNewMath(page,saveKey,chapter,width,height);await checkSharedMath(page,saveKey,chapter,width,height)}
-  if(chapter===1&&(width===320||width===768))await checkCargo(page,saveKey,width,height);
+  if(chapter===1&&(width===320||width===768)){await checkCargo(page,saveKey,width,height);await checkCourier(page,saveKey,width,height);}
   if(width===320||width===768)await checkCoding(page,saveKey,chapter,width,height);
   await context.close();
  }
