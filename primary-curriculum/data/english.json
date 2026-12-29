@@ -22,7 +22,28 @@
         }
       ],
       "source": "data/natcurric-2028/subjects/english/english-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Reorganised / expanded",
+        "notes": "Both children checked: generating and organising ideas become distinct proposed steps. Current Year 1 expressly requires pupils to say their intended content aloud; the draft requires planning ideas but specifies oral idea generation only as a guidance example. Oral sentence composition remains a separate proposed drafting requirement.",
+        "refs": [
+          "contentdescriptor-saying-going-write"
+        ],
+        "readiness": "Use a brief talk-and-order activity before independent writing; keep oral planning under the current programme.",
+        "authority": [
+          {
+            "label": "DfE current: Year 1 composition",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#year-1-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Year 1 composition",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year1"
+          },
+          {
+            "label": "Draft guidance: oral idea generation",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year1/sub-content-descriptor/thinking-of-their-ideas-before-they-write-a6685dec"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-review-and-revise-their-draft-by-ec2894fb",
@@ -51,7 +72,25 @@
         }
       ],
       "source": "data/natcurric-2028/subjects/english/english-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "More explicit",
+        "notes": "All three children checked. Rereading for sense and discussing work remain. Supported additions and revisions become explicit in Year 1, earlier than the current named Year 2 revision obligation. The current Year 1 guidance already models rereading and clarifying meaning.",
+        "refs": [
+          "contentdescriptor-re-reading-written-check-sense",
+          "contentdescriptor-discuss-written-teacher-other"
+        ],
+        "readiness": "Model a simple improvement to a sentence after rereading, then support pupils to make their own change.",
+        "authority": [
+          {
+            "label": "DfE current: Year 1 composition",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#year-1-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Year 1 composition",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year1"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-share-what-they-have-written-so-that-others-can-read-or-6429f68e",
@@ -64,7 +103,28 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/english/english-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Partly retained",
+        "notes": "The proposed outcome broadens sharing of writing. Current Year 1 specifically requires pupils to read their own work aloud so peers and the teacher can hear it; proposed non-statutory guidance offers reading aloud or having someone else read it. The specific audience/audibility condition is not restated here.",
+        "refs": [
+          "contentdescriptor-read-writing-enough-heard-peers"
+        ],
+        "readiness": "Keep opportunities for pupils to read their own work audibly to others, with accessible alternatives as appropriate.",
+        "authority": [
+          {
+            "label": "DfE current: Year 1 composition",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#year-1-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Year 1 composition",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year1"
+          },
+          {
+            "label": "Draft guidance: sharing Year 1 writing",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year1/content-descriptor/share-what-they-have-written-so-that-others-can-read-or-6429f68e"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-turn-their-ideas-or-plans-into-writing-draft-by-b6f0f171",
@@ -88,7 +148,25 @@
         }
       ],
       "source": "data/natcurric-2028/subjects/english/english-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Retained / clarified",
+        "notes": "Both children directly retain oral sentence composition and sequencing into a short narrative; the proposed structure gives these the distinct drafting stage. No change in the underlying requirements is evident.",
+        "refs": [
+          "contentdescriptor-composing-sentence-writing",
+          "contentdescriptor-sequencing-sentences-form-short-narratives"
+        ],
+        "readiness": "Ask pupils to rehearse each sentence and write a short sequence with a clear order.",
+        "authority": [
+          {
+            "label": "DfE current: Year 1 composition",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#year-1-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Year 1 composition",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year1"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-check-that-the-text-makes-sense-to-them-as-they-read-and-ad79d396",
@@ -1100,7 +1178,28 @@
         }
       ],
       "source": "data/natcurric-2028/subjects/english/english-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Reorganised / expanded",
+        "notes": "All three children checked. Current proofreading for spelling, grammar and punctuation is reorganised into a distinct editing stage: taught spelling patterns, taught sentence structures and learned punctuation. Checking tense consistency is also explicit in proposed Year 2 grammar, but the progressive verb form is named in guidance, not as a separate requirement.",
+        "refs": [
+          "contentdescriptor-simple-additions-revisions-corrections-own"
+        ],
+        "readiness": "Separate revision for meaning from a short check of taught spellings, sentence structures and punctuation; include current tense requirements.",
+        "authority": [
+          {
+            "label": "DfE current: Year 2 composition",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#year-2-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Year 2 composition",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year2"
+          },
+          {
+            "label": "Draft grammar guidance: tense and progressive forms",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year2/sub-content-descriptor/with-support-maintaining-consistent-and-appropriate-present-b8e99a74"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-create-short-written-narratives-poems-and-information-texts-cacf793d",
@@ -1113,7 +1212,28 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/english/english-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Partly retained",
+        "notes": "Current Year 2 develops positive attitudes and writing stamina through four activities: personal and others’ real/fictional narratives, real events, poetry and different purposes. The draft expressly specifies short narrative, poetry and information forms, with purpose identified in planning; personal/others’ experiences and real events are not separately named. Stamina and motivation remain in the proposed writing overview; guidance says a few sentences may be sufficient for this descriptor, not that longer writing is prohibited.",
+        "refs": [
+          "contentdescriptor-positive-attitudes-stamina-writing"
+        ],
+        "readiness": "Sample short story, poem and information text; retain writing about real events and experiences and build stamina progressively.",
+        "authority": [
+          {
+            "label": "DfE current: Year 2 composition",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#year-2-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Year 2 composition",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year2"
+          },
+          {
+            "label": "Draft guidance: short texts",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year2/content-descriptor/create-short-written-narratives-poems-and-information-texts-cacf793d"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-plan-what-they-are-going-to-write-by-59618e0c",
@@ -1142,7 +1262,25 @@
         }
       ],
       "source": "data/natcurric-2028/subjects/english/english-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Reorganised / expanded",
+        "notes": "All three children checked. Purpose is explicitly identified before writing, alongside generating/developing and organising/sequencing ideas and noting ideas, keywords or new vocabulary. Current Year 2 requires planning or oral statement of intended content, noting ideas, and composing sentence by sentence. The last is represented in the proposed drafting stage; the spoken planning approach is no longer a separately prescribed route.",
+        "refs": [
+          "contentdescriptor-going-write-beginning",
+          "contentdescriptor-positive-attitudes-stamina-writing"
+        ],
+        "readiness": "Ask pupils to name why they are writing, order ideas and note useful words; keep oral planning available.",
+        "authority": [
+          {
+            "label": "DfE current: Year 2 composition",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#year-2-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Year 2 composition",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year2"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-present-all-or-part-of-their-writing-to-others-1d081d0d",
@@ -1155,7 +1293,28 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/english/english-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Partly retained",
+        "notes": "Presentation remains a proposed outcome, but the current requirement to read one’s own text aloud with intonation for meaning is more specific. The draft guidance offers reading aloud or formal publishing as examples. Proposed Year 2 reading fluency and oracy address expressive delivery more generally, not specifically reading one’s own writing.",
+        "refs": [
+          "contentdescriptor-read-written-appropriate-intonation-meaning"
+        ],
+        "readiness": "Ask pupils to read their own writing aloud, making meaning clear through intonation; other presentation formats can complement this.",
+        "authority": [
+          {
+            "label": "DfE current: Year 2 composition",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#year-2-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Year 2 composition",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year2"
+          },
+          {
+            "label": "Draft guidance: presenting Year 2 writing",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year2/content-descriptor/present-all-or-part-of-their-writing-to-others-1d081d0d"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-review-and-revise-their-draft-by-9466af6f",
@@ -1184,7 +1343,32 @@
         }
       ],
       "source": "data/natcurric-2028/subjects/english/english-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Reorganised / expanded",
+        "notes": "All three children checked: reread for meaning and intended purpose, discuss with teacher or peers, and make simple additions/revisions. Current evaluation and revision remain; explicit checking against purpose is added. The current proofreading element is separated into proposed editing, and tense consistency moves into proposed grammar: progressive forms are described in guidance rather than a named statutory outcome.",
+        "refs": [
+          "contentdescriptor-simple-additions-revisions-corrections-own"
+        ],
+        "readiness": "Compare the first draft and revised version against the original purpose; support discussion and one meaningful change.",
+        "authority": [
+          {
+            "label": "DfE current: Year 2 composition",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#year-2-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Year 2 composition",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year2"
+          },
+          {
+            "label": "Draft guidance: revising for purpose",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year2/sub-content-descriptor/re-reading-what-they-have-written-to-check-that-it-makes-ff438759"
+          },
+          {
+            "label": "Draft grammar guidance: tense and progressive forms",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year2/sub-content-descriptor/with-support-maintaining-consistent-and-appropriate-present-b8e99a74"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-turn-their-plan-into-writing-draft-by-68879945",
@@ -1208,7 +1392,24 @@
         }
       ],
       "source": "data/natcurric-2028/subjects/english/english-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "More explicit",
+        "notes": "Both children checked. Current Year 2 sentence-by-sentence composition is made more specific through oral rehearsal just before transcription; sequencing sentences into short texts is explicit rather than relying on the current Year 1 narrative sequence and Year 2 varied writing contexts.",
+        "refs": [
+          "contentdescriptor-going-write-beginning"
+        ],
+        "readiness": "Have pupils say a planned sentence immediately before writing and check the order of sentences in the finished text.",
+        "authority": [
+          {
+            "label": "DfE current: Year 2 composition",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#year-2-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Year 2 composition",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year2"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-check-that-the-text-makes-sense-to-them-as-they-read-and-1ca009dd",
@@ -5400,7 +5601,29 @@
       "year": "1",
       "group": "English Year Group 1 Composition",
       "text": "Saying out loud what they are going to write about.",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Partly retained",
+        "notes": "Thinking and organising ideas remain, but the current explicit oral announcement of intended content is not itself restated as a proposed requirement. Oral generation is a guidance example; composing individual sentences aloud remains a separate drafting duty.",
+        "refs": [
+          "contentdescriptor-plan-what-they-are-going-to-write-by-e6831924"
+        ],
+        "readiness": "Retain spoken planning and distinguish it from rehearsing each individual sentence.",
+        "authority": [
+          {
+            "label": "DfE current: Year 1 composition",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#year-1-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Year 1 composition",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year1"
+          },
+          {
+            "label": "Draft guidance: oral idea generation",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year1/sub-content-descriptor/thinking-of-their-ideas-before-they-write-a6685dec"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-composing-sentence-writing",
@@ -5409,7 +5632,25 @@
       "year": "1",
       "group": "English Year Group 1 Composition",
       "text": "Composing a sentence orally before writing it.",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / clarified",
+        "notes": "Oral composition of a sentence before writing is expressly retained in the draft drafting stage.",
+        "refs": [
+          "contentdescriptor-turn-their-ideas-or-plans-into-writing-draft-by-b6f0f171"
+        ],
+        "readiness": "Observe pupils orally rehearsing one sentence before transcription.",
+        "authority": [
+          {
+            "label": "DfE current: Year 1 composition",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#year-1-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Year 1 composition",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year1"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-sequencing-sentences-form-short-narratives",
@@ -5418,7 +5659,25 @@
       "year": "1",
       "group": "English Year Group 1 Composition",
       "text": "Sequencing sentences to form short narratives.",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / clarified",
+        "notes": "The proposed Year 1 drafting strand retains the explicit sequencing of sentences into short narratives.",
+        "refs": [
+          "contentdescriptor-turn-their-ideas-or-plans-into-writing-draft-by-b6f0f171"
+        ],
+        "readiness": "Review simple stories for a meaningful sequence of sentences.",
+        "authority": [
+          {
+            "label": "DfE current: Year 1 composition",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#year-1-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Year 1 composition",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year1"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-re-reading-written-check-sense",
@@ -5427,7 +5686,25 @@
       "year": "1",
       "group": "English Year Group 1 Composition",
       "text": "Re-reading what they have written to check that it makes sense.",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / clarified",
+        "notes": "Rereading writing to check its meaning remains an explicit proposed Year 1 revision step.",
+        "refs": [
+          "contentdescriptor-review-and-revise-their-draft-by-ec2894fb"
+        ],
+        "readiness": "Give pupils time to reread their own sentence and check it makes sense.",
+        "authority": [
+          {
+            "label": "DfE current: Year 1 composition",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#year-1-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Year 1 composition",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year1"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-discuss-written-teacher-other",
@@ -5436,7 +5713,25 @@
       "year": "1",
       "group": "English Year Group 1 Composition",
       "text": "Discuss what they have written with the teacher or other pupils.",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / clarified",
+        "notes": "Discussion of writing with the teacher or other pupils remains explicit, within the proposed review stage.",
+        "refs": [
+          "contentdescriptor-review-and-revise-their-draft-by-ec2894fb"
+        ],
+        "readiness": "Use a short partner or teacher conversation to support revision.",
+        "authority": [
+          {
+            "label": "DfE current: Year 1 composition",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#year-1-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Year 1 composition",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year1"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-read-writing-enough-heard-peers",
@@ -5445,7 +5740,29 @@
       "year": "1",
       "group": "English Year Group 1 Composition",
       "text": "Read their writing aloud, clearly enough to be heard by their peers and the teacher.",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Moved to proposed guidance",
+        "notes": "Current Year 1 specifically requires audible reading of pupils’ own writing to classmates and the teacher. Sharing remains proposed statutory content, but reading aloud is given as a non-statutory option alongside someone else reading the text. Proposed oracy includes presentation generally; the specific audibility requirement is less explicit.",
+        "refs": [
+          "contentdescriptor-share-what-they-have-written-so-that-others-can-read-or-6429f68e"
+        ],
+        "readiness": "Continue providing accessible opportunities for pupils themselves to read their work aloud to others.",
+        "authority": [
+          {
+            "label": "DfE current: Year 1 composition",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#year-1-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Year 1 composition",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year1"
+          },
+          {
+            "label": "Draft guidance: sharing Year 1 writing",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year1/content-descriptor/share-what-they-have-written-so-that-others-can-read-or-6429f68e"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-leaving-spaces-between-words",
@@ -6300,7 +6617,30 @@
       "year": "2",
       "group": "English Year Group 2 Composition",
       "text": "Develop positive attitudes towards and stamina for writing.",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Partly retained",
+        "notes": "The four current statutory sub-bullets are checked separately: personal/others’ real or fictional narratives partly map to the proposed short narrative form; writing about actual events is no longer separately named; poetry is retained explicitly; writing for different purposes is retained through the three named text forms and purpose-led planning. Stamina and positive attitudes remain in the writing overview rather than a separate proposed composition requirement. Guidance permits short texts for this descriptor.",
+        "refs": [
+          "contentdescriptor-create-short-written-narratives-poems-and-information-texts-cacf793d",
+          "contentdescriptor-plan-what-they-are-going-to-write-by-59618e0c"
+        ],
+        "readiness": "Maintain personal and real-event writing, poetry, information writing and varied purposes; gradually increase stamina where appropriate.",
+        "authority": [
+          {
+            "label": "DfE current: Year 2 composition",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#year-2-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Year 2 composition",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year2"
+          },
+          {
+            "label": "Draft guidance: short texts",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year2/content-descriptor/create-short-written-narratives-poems-and-information-texts-cacf793d"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-going-write-beginning",
@@ -6309,7 +6649,26 @@
       "year": "2",
       "group": "English Year Group 2 Composition",
       "text": "Consider what they are going to write before beginning.",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Reorganised / expanded",
+        "notes": "All three current statutory sub-bullets checked: planning or saying aloud the intended content maps to explicit thinking/organising; recording ideas, keywords and new vocabulary remains; conceiving each sentence maps to oral rehearsal immediately before writing. The draft separately names the purpose of the writing; oral planning is not specified as a distinct method.",
+        "refs": [
+          "contentdescriptor-plan-what-they-are-going-to-write-by-59618e0c",
+          "contentdescriptor-turn-their-plan-into-writing-draft-by-68879945"
+        ],
+        "readiness": "Check that pupils can identify a purpose, plan key ideas and rehearse individual sentences.",
+        "authority": [
+          {
+            "label": "DfE current: Year 2 composition",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#year-2-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Year 2 composition",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year2"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-simple-additions-revisions-corrections-own",
@@ -6318,7 +6677,34 @@
       "year": "2",
       "group": "English Year Group 2 Composition",
       "text": "Make simple additions, revisions and corrections to their own writing.",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Reorganised / expanded",
+        "notes": "All three current statutory sub-bullets checked: evaluation with adults/peers and checking sense remain in review; checking spelling, grammar and punctuation becomes a distinct editing stage. Correct, consistent tense moves into proposed Year 2 grammar with support. Current specifically named continuous verb forms appear as proposed non-statutory examples (progressive forms), not as a separate requirement.",
+        "refs": [
+          "contentdescriptor-check-their-redraft-is-accurate-and-coherent-edit-by-98ef5da6",
+          "contentdescriptor-review-and-revise-their-draft-by-9466af6f"
+        ],
+        "readiness": "Retain a staged process: discuss and improve meaning, then proofread and check consistent tense including the continuous form under current requirements.",
+        "authority": [
+          {
+            "label": "DfE current: Year 2 composition",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#year-2-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Year 2 composition",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year2"
+          },
+          {
+            "label": "Draft guidance: revising for purpose",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year2/sub-content-descriptor/re-reading-what-they-have-written-to-check-that-it-makes-ff438759"
+          },
+          {
+            "label": "Draft grammar guidance: tense and progressive forms",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year2/sub-content-descriptor/with-support-maintaining-consistent-and-appropriate-present-b8e99a74"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-read-written-appropriate-intonation-meaning",
@@ -6327,7 +6713,29 @@
       "year": "2",
       "group": "English Year Group 2 Composition",
       "text": "Read aloud what they have written with appropriate intonation to make the meaning clear.",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Moved to proposed guidance",
+        "notes": "Current Year 2 requires pupils to read their own writing aloud using intonation to convey meaning. Proposed presentation of some or all writing remains; the non-statutory guidance gives reading aloud and publishing as alternatives. General intonation in the reading strand and delivery in oracy are related but not equivalent to reading one’s own writing aloud.",
+        "refs": [
+          "contentdescriptor-present-all-or-part-of-their-writing-to-others-1d081d0d"
+        ],
+        "readiness": "Keep an oral reading opportunity, checking meaning and expressive delivery, rather than replacing it entirely with display or publication.",
+        "authority": [
+          {
+            "label": "DfE current: Year 2 composition",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#year-2-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Year 2 composition",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year2"
+          },
+          {
+            "label": "Draft guidance: presenting Year 2 writing",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year2/content-descriptor/present-all-or-part-of-their-writing-to-others-1d081d0d"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-familiar-new-punctuation-full-stops",
@@ -7725,12 +8133,12 @@
     }
   ],
   "audit": {
-    "reviewedOn": "2026-12-28",
+    "reviewedOn": "2026-12-29",
     "draftRelease": "natcurric-2028/v0.1.0",
-    "draftRows": 54,
-    "childRows": 170,
-    "currentRows": 95,
-    "uniqueCurrentRequirements": 89,
+    "draftRows": 64,
+    "childRows": 188,
+    "currentRows": 105,
+    "uniqueCurrentRequirements": 99,
     "currentSource": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study",
     "draftSources": [
       "https://nationalcurriculum.uk/subjects/english/by-keystage/year1",
@@ -7738,6 +8146,6 @@
       "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4",
       "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6"
     ],
-    "notes": "Partial English audit: all KS1 and KS2 reading and transcription reviewed: 54 draft parent records, 170 children, 95 current extract occurrences (89 unique IDs). The current reading programme was checked against the full statutory sub-bullets, including grouped or missing extract records. Transcription checks every proposed child and all current spelling Appendix 1 KS1/KS2 statutory pattern headings (pp.2–15,18–22), both statutory KS2 word lists (pp.16,23), and handwriting. Appendix comparisons supplement broad extract rows rather than inflating counts. Both KS2 lists are explicitly non-statutory examples in the proposal; spelling practice remains required. Current dictionary spelling-lookup techniques and upper-KS2 prefix hyphenation are less explicitly named. Some reading performance and discussion duties move towards oracy or are less directly specified. Compounds and non-joining letters move in year placement; handwriting routines and fluency become more explicit. Writing composition, grammar/punctuation Appendix 2 and spoken-language/oracy remain outstanding. Year divisions are guidance within the key stage, not legally fixed delivery years; current duties remain in force."
+    "notes": "Partial English audit: all KS1 and KS2 reading and transcription and KS1 composition reviewed: 64 draft parent records, 188 children, 105 current extract occurrences (99 unique IDs). Current reading programme checked against full statutory sub-bullets, including grouped or missing extract records. Transcription checks all proposed children and current spelling Appendix 1 KS1/KS2 statutory pattern headings (pp.2–15,18–22), both statutory KS2 word lists (pp.16,23), and handwriting. Supplemental comparisons do not inflate counts. Both KS2 lists are proposed non-statutory examples; systematic spelling practice remains. Current dictionary spelling-lookup technique and upper-KS2 prefix hyphenation less explicit; handwriting routines and fluency more explicit. All six Year 1 and eleven Year 2 composition sub-bullets checked (10 extract records), including real-life writing contexts, oral planning, proofreading, tense and reading own writing aloud. Early composition is more explicitly structured; supported revision named in Year 1, purpose-led planning in Year 2. Reading pupils’ own writing aloud is a proposed guidance option, not the same specific requirement. Current progressive verb-form detail is less explicit in draft Year 2 grammar. KS2 composition, grammar/punctuation Appendix 2 and spoken-language/oracy remain outstanding. Year divisions are guidance within KS1/KS2; current duties remain in force."
   }
 }
