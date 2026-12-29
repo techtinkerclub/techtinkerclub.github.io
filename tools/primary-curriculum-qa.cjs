@@ -59,15 +59,15 @@ assert.equal(biology.draft.find(r=>r.id==="contentdescriptor-observe-that-differ
 assert.equal(chemistry.old.find(r=>r.id==="contentdescriptor-compare-group-different-kinds-rocks").review.type,"Proposed omission");
 assert.equal(physics.old.find(r=>r.id==="contentdescriptor-recognised-symbols-representing-simple-circuit").review.type,"Later explicit content");
 assert.equal(physics.old.find(r=>r.id==="contentdescriptor-light-sun-dangerous-are-ways").review.type,"Moved into guidance");
-// English partial audit: all KS1/KS2 reading and transcription, and KS1 composition, both directions.
+// English partial audit: all KS1/KS2 reading, transcription and composition, both directions.
 const english=read("data/english.json");
 const englishDraft=english.draft.filter(r=>r.review);
 const englishOld=english.old.filter(r=>r.review);
-assert.equal(englishDraft.length,64);assert.equal(englishOld.length,105);
-assert.equal(englishDraft.reduce((a,r)=>a+r.kids.length,0),188);
-assert.equal(english.audit.draftRows,64);assert.equal(english.audit.currentRows,105);assert.equal(english.audit.uniqueCurrentRequirements,99);
-for(const r of english.draft)assert.equal(!!r.review,/(Word reading|Fluency|Comprehension|Literature, including fiction and non-fiction)$/.test(r.group)||/Transcription$/.test(r.group)||(/Composition$/.test(r.group)&&r.ks==="1"),r.id);
-for(const r of english.old)assert.equal(!!r.review,/(Word Reading|Comprehension)$/.test(r.group)||/(Transcription|Handwriting)$/.test(r.group)||(/Composition$/.test(r.group)&&r.ks==="1"),r.id);
+assert.equal(englishDraft.length,76);assert.equal(englishOld.length,115);
+assert.equal(englishDraft.reduce((a,r)=>a+r.kids.length,0),222);
+assert.equal(english.audit.draftRows,76);assert.equal(english.audit.currentRows,115);assert.equal(english.audit.uniqueCurrentRequirements,105);
+for(const r of english.draft)assert.equal(!!r.review,/(Word reading|Fluency|Comprehension|Literature, including fiction and non-fiction)$/.test(r.group)||/Transcription$/.test(r.group)||/Composition$/.test(r.group),r.id);
+for(const r of english.old)assert.equal(!!r.review,/(Word Reading|Comprehension)$/.test(r.group)||/(Transcription|Handwriting)$/.test(r.group)||/Composition$/.test(r.group),r.id);
 for(const [rows,target] of [[englishDraft,englishOld],[englishOld,englishDraft]])for(const r of rows){
  assert.ok(r.review.notes&&r.review.readiness,r.id);
  assert.ok(r.review.authority.some(a=>a.url.startsWith("https://www.gov.uk/")),r.id);
@@ -83,6 +83,19 @@ for(const [id,link] of [["contentdescriptor-read-writing-enough-heard-peers","sh
  assert.equal(r.review.type,"Moved to proposed guidance");
  assert.match(r.review.notes,/non-statutory/);assert.ok(r.review.authority.some(a=>a.url.includes(link)));
 }
+const ks2Composition=englishDraft.filter(r=>r.ks==="2"&&r.group.endsWith("Composition"));
+assert.equal(ks2Composition.length,12);assert.equal(ks2Composition.reduce((a,r)=>a+r.kids.length,0),34);
+const ks2CompositionOld=englishOld.filter(r=>r.ks==="2"&&r.group.endsWith("Composition"));assert.equal(ks2CompositionOld.length,10);
+for(const [year,link] of [["3-4","26ba0c44"],["5-6","76dbce88"]]){
+ const r=ks2CompositionOld.find(r=>r.year===year&&r.id==="contentdescriptor-evaluate-and-edit");
+ assert.match(r.review.notes,/non-statutory/);assert.ok(r.review.authority.some(a=>a.url.endsWith(link)));
+}
+const precis=ks2CompositionOld.find(r=>r.year==="5-6"&&r.id==="contentdescriptor-draft-and-write");
+assert.match(precis.review.notes,/précis of longer passages is not restated/);assert.ok(precis.review.authority.some(a=>a.url.endsWith("ca1579a6")));
+assert.match(ks2CompositionOld.find(r=>r.year==="5-6"&&r.id==="contentdescriptor-plan-their-writing").review.notes,/non-statutory guidance on researching/);
+const lowerRead=ks2CompositionOld.find(r=>r.id==="contentdescriptor-read-own-writing-group-whole");assert.equal(lowerRead.review.type,"Retained / clarified");
+const upperRead=ks2CompositionOld.find(r=>r.id==="contentdescriptor-perform-own-compositions-appropriate-intonation");assert.match(upperRead.review.notes,/physical techniques.*non-statutory/);assert.ok(upperRead.review.authority.some(a=>a.url.endsWith("9e131e0a")));
+for(const row of ks2Composition)for(const ref of row.review.refs)assert.ok(ks2CompositionOld.some(t=>t.id===ref&&t.year[0]===row.year[0]&&t.review.refs.includes(row.id)));
 const tenseComposition=englishOld.find(r=>r.id==="contentdescriptor-simple-additions-revisions-corrections-own");
 assert.match(tenseComposition.review.notes,/continuous verb forms.*non-statutory/);
 assert.ok(tenseComposition.review.authority.some(a=>a.url.includes("with-support-maintaining-consistent")));
@@ -162,9 +175,9 @@ async function main(){
       }
       await page.selectOption("#subject","english");
       await page.selectOption("#view","draft");
-      await page.waitForFunction(()=>document.querySelector("#count").textContent.includes("110 of 110")&&document.querySelector("#count").textContent.includes("64 with reviewed"));
+      await page.waitForFunction(()=>document.querySelector("#count").textContent.includes("110 of 110")&&document.querySelector("#count").textContent.includes("76 with reviewed"));
       await page.selectOption("#review","reviewed");
-      await page.waitForFunction(()=>document.querySelector("#count").textContent.includes("64 of 110"));
+      await page.waitForFunction(()=>document.querySelector("#count").textContent.includes("76 of 110"));
       // Same Oak ID occurs in Years 3–4 and 5–6. Draft reference must pick its own year band.
       await page.locator("#query").fill("contentdescriptor-apply-their-phonic-knowledge-and-skills-and-growing-ee48af74");
       await page.waitForFunction(()=>document.querySelector("#count").textContent.includes("1 of 110"));
@@ -172,8 +185,8 @@ async function main(){
       assert.doesNotMatch(await page.locator("#records tbody").innerText(),/Current reference, KS2 · Year 3-4/);
       await page.locator("#query").fill("");
       await page.selectOption("#view","old");
-      await page.waitForFunction(()=>document.querySelector("#count").textContent.includes("105 of 153")&&document.querySelector("#count").textContent.includes("105 with reviewed"));
-      assert.match(await page.locator("#overview").innerText(),/64\/110 · 105 current extract records reviewed/);
+      await page.waitForFunction(()=>document.querySelector("#count").textContent.includes("115 of 153")&&document.querySelector("#count").textContent.includes("115 with reviewed"));
+      assert.match(await page.locator("#overview").innerText(),/76\/110 · 115 current extract records reviewed/);
       for(const [id,link] of [["contentdescriptor-read-writing-enough-heard-peers","share-what-they-have-written"],["contentdescriptor-read-written-appropriate-intonation-meaning","present-all-or-part"]]){
         await page.locator("#query").fill(id);
         await page.waitForFunction(()=>document.querySelector("#count").textContent.includes("1 of 153"));
@@ -181,6 +194,15 @@ async function main(){
         assert.match(await page.locator("#records tbody").innerText(),/non-statutory/);
         assert.ok(await page.locator('#records a[href*="'+link+'"]').count()>=1);
       }
+      await page.locator("#query").fill("contentdescriptor-draft-and-write");
+      await page.waitForFunction(()=>document.querySelector("#count").textContent.includes("2 of 153"));
+      const upperComposition=page.locator("#records tbody tr").filter({hasText:"English Year Group 5 & 6 Composition"});
+      assert.match(await upperComposition.innerText(),/précis of longer passages is not restated/);
+      assert.ok(await upperComposition.locator('a[href*="ca1579a6"]').count()>=1);
+      await page.locator("#query").fill("contentdescriptor-evaluate-and-edit");
+      await page.waitForFunction(()=>document.querySelector("#count").textContent.includes("2 of 153"));
+      assert.ok(await page.locator('#records a[href*="26ba0c44"]').count()>=1);
+      assert.ok(await page.locator('#records a[href*="76dbce88"]').count()>=1);
       await page.locator("#query").fill("contentdescriptor-apply-simple-spelling-rules-guidance");
       await page.waitForFunction(()=>document.querySelector("#count").textContent.includes("2 of 153"));
       assert.match(await page.locator("#records tbody").innerText(),/Syllable division/);
