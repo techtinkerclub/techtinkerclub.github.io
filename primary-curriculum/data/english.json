@@ -2435,7 +2435,25 @@
         }
       ],
       "source": "data/natcurric-2028/subjects/english/english-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Reorganised / expanded",
+        "notes": "All three children checked. Current proofreading is retained and editing now explicitly covers the accuracy of already taught sentence patterns alongside spelling and punctuation. Current consistency changes and accurate pronoun use also map to proposed language and grammar in use (especially personal and possessive pronouns). The proposal distinguishes editing for accuracy from revising for meaning.",
+        "refs": [
+          "contentdescriptor-evaluate-and-edit",
+          "contentdescriptor-spelling-punctuation-errors"
+        ],
+        "readiness": "Keep separate opportunities to improve meaning, then check taught sentence patterns, pronouns, spelling and punctuation.",
+        "authority": [
+          {
+            "label": "DfE current: Years 3 and 4 composition",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#years-3-and-4-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Years 3 and 4",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-create-clearly-structured-narratives-poems-information-and-20d7f902",
@@ -2448,7 +2466,25 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/english/english-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "More explicit",
+        "notes": "The four named forms (narrative, poetry, information and persuasion) and their clear structure are an explicit proposed outcome. Current lower KS2 planning and drafting cover narrative and non-narrative texts; range of real purposes and audiences is explained in current guidance. Present draft goals are more specific; this does not imply poetry and persuasive writing are absent from current teaching.",
+        "refs": [
+          "contentdescriptor-plan-their-writing",
+          "contentdescriptor-draft-and-write"
+        ],
+        "readiness": "Check a balanced writing sequence across the four named forms; use suitable model texts and purposes.",
+        "authority": [
+          {
+            "label": "DfE current: Years 3 and 4 composition",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#years-3-and-4-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Years 3 and 4",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-plan-what-they-are-going-to-write-by-9b952634",
@@ -2492,7 +2528,25 @@
         }
       ],
       "source": "data/natcurric-2028/subjects/english/english-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Reorganised / expanded",
+        "notes": "All six children checked: suitable models and recorded ideas retain both current planning elements; audience, purpose and personal goals become express planning criteria (audience and purpose currently in lower KS2 guidance). Draft moves thematic paragraphs and headings into planning, adds explicit planning of each paragraph and narrative openings, conflict and resolution. Current narrative setting, characters and plot remain across planning and drafting.",
+        "refs": [
+          "contentdescriptor-plan-their-writing",
+          "contentdescriptor-draft-and-write"
+        ],
+        "readiness": "Compare a plan with the finished piece: identify audience and purpose, order paragraphs, develop one main idea in each, and map a narrative problem to its resolution.",
+        "authority": [
+          {
+            "label": "DfE current: Years 3 and 4 composition",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#years-3-and-4-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Years 3 and 4",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-publish-or-share-what-they-have-written-by-686080a2",
@@ -2516,7 +2570,24 @@
         }
       ],
       "source": "data/natcurric-2028/subjects/english/english-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "More explicit",
+        "notes": "Both children checked. The current Years 3–4 requirement for sharing one’s own writing aloud with the group or class, intonation, tone and volume is retained explicitly. Making a finished text suitable for others to read is additionally required; publishing is not a substitute for the separate read-aloud child.",
+        "refs": [
+          "contentdescriptor-read-own-writing-group-whole"
+        ],
+        "readiness": "Give pupils both a chance to read their own work aloud expressively and a chance to prepare a readable final version.",
+        "authority": [
+          {
+            "label": "DfE current: Years 3 and 4 composition",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#years-3-and-4-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Years 3 and 4",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-review-and-revise-their-draft-by-26ba0c44",
@@ -2545,7 +2616,28 @@
         }
       ],
       "source": "data/natcurric-2028/subjects/english/english-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Partly retained",
+        "notes": "All three children checked: rereading against plan and goals, cohesion between and within paragraphs/sentences, and changes for audience and purpose make self-revision more explicit. Current evaluation of other pupils’ writing is not a named statutory outcome here; it is encouraged as non-statutory guidance. Current pronoun and grammatical consistency are covered in proposed grammar and editing.",
+        "refs": [
+          "contentdescriptor-evaluate-and-edit"
+        ],
+        "readiness": "Keep pupil-to-pupil evaluation and constructive suggestions under current duties; compare an original and revised passage for clarity, cohesion and audience.",
+        "authority": [
+          {
+            "label": "DfE current: Years 3 and 4 composition",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#years-3-and-4-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Years 3 and 4",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4"
+          },
+          {
+            "label": "Draft guidance: reviewing peers’ writing",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4/content-descriptor/review-and-revise-their-draft-by-26ba0c44"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-turn-their-plan-into-writing-draft-by-2e2597d7",
@@ -2579,7 +2671,28 @@
         }
       ],
       "source": "data/natcurric-2028/subjects/english/english-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Reorganised / expanded",
+        "notes": "All four children checked. Oral rehearsal and vocabulary development remain, alongside applying taught sentence structures. The guidance envisages gradual internal rather than spoken rehearsal. Sequencing sentences into paragraphs maps to current thematic paragraphs; headings move to planning. Narrative settings, character and plot remain and atmosphere is named earlier. Current dialogue is no longer named within this drafting child but direct-speech punctuation is explicit in proposed grammar; dialogue remains express in upper KS2 composition.",
+        "refs": [
+          "contentdescriptor-draft-and-write"
+        ],
+        "readiness": "Practise oral rehearsal including dialogue as needed, link sentences around one theme, and use description to develop character, setting and plot.",
+        "authority": [
+          {
+            "label": "DfE current: Years 3 and 4 composition",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#years-3-and-4-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Years 3 and 4",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4"
+          },
+          {
+            "label": "Draft guidance: oral to internal sentence rehearsal",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4/sub-content-descriptor/composing-and-rehearsing-sentences-orally-progressively-53c75d30"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-check-that-the-text-makes-sense-to-them-as-they-read-and-fc101273",
@@ -3514,7 +3627,29 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/english/english-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Reorganised / expanded",
+        "notes": "Current proofreading for spelling and punctuation remains; the draft expressly adds grammatical errors in an editing stage separate from revision for effect. Current consistent subject–verb agreement and distinctions between speech and formal written language are represented in the draft grammar strand; the requirement to maintain tense consistently across an entire piece is less specifically phrased here, though tense is named in grammar and consistent present/past tense in lower KS2. Peer proofreading is proposed guidance.",
+        "refs": [
+          "contentdescriptor-evaluate-and-edit",
+          "contentdescriptor-spelling-punctuation-errors"
+        ],
+        "readiness": "Keep a taught editing routine that checks spelling, punctuation, grammatical accuracy, agreement and consistency of tense over the whole piece.",
+        "authority": [
+          {
+            "label": "DfE current: Years 5 and 6 composition",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#years-5-and-6-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Years 5 and 6",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6"
+          },
+          {
+            "label": "Draft guidance: proofreading practice",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6/content-descriptor/check-their-redraft-is-accurate-and-coherent-edit-by-af387351"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-create-engaging-and-clearly-structured-narratives-poems-and-432672e7",
@@ -3527,7 +3662,25 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/english/english-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "More explicit",
+        "notes": "The five writing forms and variety of audiences are explicitly listed. Current upper KS2 audience, purpose and selecting an appropriate form are statutory, with narrative and non-narrative drafting guidance; the new proposed list makes poetry, persuasion and discussion visible as specific outcomes rather than assuming them from the range.",
+        "refs": [
+          "contentdescriptor-plan-their-writing",
+          "contentdescriptor-draft-and-write"
+        ],
+        "readiness": "Check that pupils write narrative, poetry, information, persuasive and discussion texts for different audiences, with an authentic purpose.",
+        "authority": [
+          {
+            "label": "DfE current: Years 5 and 6 composition",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#years-5-and-6-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Years 5 and 6",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-plan-what-they-are-going-to-write-by-5e3b8700",
@@ -3571,7 +3724,32 @@
         }
       ],
       "source": "data/natcurric-2028/subjects/english/english-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Partly retained",
+        "notes": "All six children checked: analysing comparable texts, intended effect and goals, recording ideas, structuring paragraphs, detailed narrative arc and theme/mood/tone are explicit. The current audience/purpose, selecting form and working from models remain across planning, forms and drafting. Current research where necessary is now given as non-statutory guidance; considering how individual authors develop narrative characters/settings is represented by broader model-text study and the KS2 overview, rather than a dedicated planning requirement.",
+        "refs": [
+          "contentdescriptor-plan-their-writing"
+        ],
+        "readiness": "Work from a model narrative, identify audience, research facts when needed, plan the narrative arc and discuss how mood and tone serve the reader.",
+        "authority": [
+          {
+            "label": "DfE current: Years 5 and 6 composition",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#years-5-and-6-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Years 5 and 6",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6"
+          },
+          {
+            "label": "Draft guidance: research in planning",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6/sub-content-descriptor/collecting-and-noting-ideas-content-language-and-vocabulary-2be0789e"
+          },
+          {
+            "label": "Draft guidance: model texts",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6/sub-content-descriptor/listening-to-reading-and-discussing-writing-similar-to-that-df410cc5"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-publish-or-share-what-they-have-written-by-682b7116",
@@ -3595,7 +3773,36 @@
         }
       ],
       "source": "data/natcurric-2028/subjects/english/english-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Partly retained",
+        "notes": "Both children checked. Proposed sharing retains reading own writing to others with suitable intonation, tone and volume, and adds preparing a readable final text. Current upper KS2 requires performance of own compositions and expressly names movement; general performance of pupils’ own poetry, stories and drama is retained in proposed oracy, but physical techniques appear as flexible examples there rather than a specific composition requirement.",
+        "refs": [
+          "contentdescriptor-perform-own-compositions-appropriate-intonation"
+        ],
+        "readiness": "Retain accessible expressive performance of pupils’ own compositions, using movement where appropriate, alongside preparing written work for a reader.",
+        "authority": [
+          {
+            "label": "DfE current: Years 5 and 6 composition",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#years-5-and-6-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Years 5 and 6",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6"
+          },
+          {
+            "label": "Draft guidance: ways to publish",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6/sub-content-descriptor/ensuring-that-their-text-is-in-a-form-that-can-be-presented-86618123"
+          },
+          {
+            "label": "Draft oracy guidance: physical and vocal techniques",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6/sub-content-descriptor/to-entertain-reciting-poetry-and-telling-stories-including-9e131e0a"
+          },
+          {
+            "label": "Draft oracy guidance: different approaches to delivery",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6/sub-content-descriptor/making-deliberate-choices-about-delivery-that-effectively-8818ad4c"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-review-and-revise-their-draft-by-76dbce88",
@@ -3624,7 +3831,33 @@
         }
       ],
       "source": "data/natcurric-2028/subjects/english/english-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Partly retained",
+        "notes": "All three children checked. Reviewing sense, purpose, reader engagement and cohesion more clearly distinguishes revision from proofreading. The current duty to assess other people’s writing is represented as non-statutory peer-review guidance, including feedback from peers/adults. Current vocabulary, grammar and punctuation changes remain across drafting, revision and editing; the separate current tense and agreement checks map in part to draft grammar.",
+        "refs": [
+          "contentdescriptor-evaluate-and-edit",
+          "contentdescriptor-draft-and-write"
+        ],
+        "readiness": "Compare drafts and improve cohesion and effect; keep peer evaluation and targeted feedback, then check grammar and tense across the final text.",
+        "authority": [
+          {
+            "label": "DfE current: Years 5 and 6 composition",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#years-5-and-6-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Years 5 and 6",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6"
+          },
+          {
+            "label": "Draft guidance: reviewing peers’ writing",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6/content-descriptor/review-and-revise-their-draft-by-76dbce88"
+          },
+          {
+            "label": "Draft guidance: sources of feedback",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6/sub-content-descriptor/making-additions-and-revisions-that-improve-their-readers-890a7d4f"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-turn-their-plan-into-writing-draft-by-3fcc5fce",
@@ -3663,7 +3896,32 @@
         }
       ],
       "source": "data/natcurric-2028/subjects/english/english-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Partly retained",
+        "notes": "All five children checked: grammar/vocabulary choices for effect, narrative description and dialogue, linked paragraphs, cohesion and presentational devices all remain; sequencing paragraphs and theme/mood/tone are explicit. The current named writing requirement to produce a précis of longer passages has no equivalent explicit KS2 composition child. Draft KS2 reading retains identifying and summarising main ideas with supporting details; longer-passage summary is reading guidance, and KS3 planning names summarising material. Related skills remain but this is not the same explicit writing outcome.",
+        "refs": [
+          "contentdescriptor-draft-and-write"
+        ],
+        "readiness": "Keep a short written précis exercise using a longer passage, alongside independent narrative and non-fiction composition and cohesive paragraphing.",
+        "authority": [
+          {
+            "label": "DfE current: Years 5 and 6 composition",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#years-5-and-6-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Years 5 and 6",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6"
+          },
+          {
+            "label": "Draft reading: summaries and longer passages",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6/sub-content-descriptor/summarising-the-main-ideas-drawn-from-one-or-more-ca1579a6"
+          },
+          {
+            "label": "Draft writing: KS3 planning and summaries",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-strand/writing"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-check-that-the-text-makes-sense-to-them-as-they-read-f0dbf395",
@@ -7241,7 +7499,26 @@
       "year": "3-4",
       "group": "English Year Group 3 & 4 Composition",
       "text": "Plan their writing.",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Reorganised / expanded",
+        "notes": "Both current statutory planning sub-bullets checked: discussion of similar writing (structure, vocabulary and grammar) and discussing/recording ideas map to proposed model texts and idea collection. Proposed planning adds audience/purpose/goals (previously lower KS2 guidance), paragraph plan and a more detailed narrative arc; the types of writing are explicitly named.",
+        "refs": [
+          "contentdescriptor-create-clearly-structured-narratives-poems-information-and-20d7f902",
+          "contentdescriptor-plan-what-they-are-going-to-write-by-9b952634"
+        ],
+        "readiness": "Ask pupils to discuss a model, record and organise ideas, name their audience and plan paragraphs before drafting.",
+        "authority": [
+          {
+            "label": "DfE current: Years 3 and 4 composition",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#years-3-and-4-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Years 3 and 4",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-draft-and-write",
@@ -7250,7 +7527,31 @@
       "year": "3-4",
       "group": "English Year Group 3 & 4 Composition",
       "text": "Draft and write.",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Reorganised / expanded",
+        "notes": "All four current statutory drafting sub-bullets checked: oral sentence rehearsal and growing vocabulary/structures remain, though oral dialogue is less specifically named here (direct speech remains in grammar); thematic paragraphs map to single-idea planning and sentence sequencing; narrative settings, characters and plot remain with atmosphere added; non-narrative organisation including headings moves to planning.",
+        "refs": [
+          "contentdescriptor-create-clearly-structured-narratives-poems-information-and-20d7f902",
+          "contentdescriptor-plan-what-they-are-going-to-write-by-9b952634",
+          "contentdescriptor-turn-their-plan-into-writing-draft-by-2e2597d7"
+        ],
+        "readiness": "Continue oral rehearsal including dialogue and use a clear progression from theme/paragraph plan to final narrative or non-fiction organisation.",
+        "authority": [
+          {
+            "label": "DfE current: Years 3 and 4 composition",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#years-3-and-4-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Years 3 and 4",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4"
+          },
+          {
+            "label": "Draft guidance: oral to internal sentence rehearsal",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4/sub-content-descriptor/composing-and-rehearsing-sentences-orally-progressively-53c75d30"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-evaluate-and-edit",
@@ -7259,7 +7560,30 @@
       "year": "3-4",
       "group": "English Year Group 3 & 4 Composition",
       "text": "Evaluate and edit.",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Partly retained",
+        "notes": "Both current statutory evaluation/editing sub-bullets checked: assessing one’s own work and suggesting improvements map to self-review and revision, but evaluating others’ writing explicitly appears in proposed non-statutory guidance. Current grammar and vocabulary consistency, including accurate pronouns, link to revised language choices, accuracy editing and proposed language/grammar (personal and possessive pronouns for cohesion).",
+        "refs": [
+          "contentdescriptor-check-their-redraft-is-accurate-and-coherent-edit-by-4e86def3",
+          "contentdescriptor-review-and-revise-their-draft-by-26ba0c44"
+        ],
+        "readiness": "Retain peer assessment and specific suggestions, with personal/possessive pronoun checks and a staged self-revision/editing routine.",
+        "authority": [
+          {
+            "label": "DfE current: Years 3 and 4 composition",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#years-3-and-4-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Years 3 and 4",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4"
+          },
+          {
+            "label": "Draft guidance: reviewing peers’ writing",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4/content-descriptor/review-and-revise-their-draft-by-26ba0c44"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-spelling-punctuation-errors",
@@ -7268,7 +7592,25 @@
       "year": "3-4",
       "group": "English Year Group 3 & 4 Composition",
       "text": "Proofread for spelling and punctuation errors.",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / clarified",
+        "notes": "Current spelling and punctuation proofreading is retained in proposed lower KS2 editing, with separate accuracy checks for taught spelling, sentence patterns and necessary punctuation.",
+        "refs": [
+          "contentdescriptor-check-their-redraft-is-accurate-and-coherent-edit-by-4e86def3"
+        ],
+        "readiness": "Give pupils a final proofreading pass using the spelling and punctuation taught so far.",
+        "authority": [
+          {
+            "label": "DfE current: Years 3 and 4 composition",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#years-3-and-4-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Years 3 and 4",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-read-own-writing-group-whole",
@@ -7277,7 +7619,25 @@
       "year": "3-4",
       "group": "English Year Group 3 & 4 Composition",
       "text": "Read their own writing aloud to a group or the whole class, using appropriate intonation and controlling the tone and volume so that the meaning is clear.",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / clarified",
+        "notes": "The proposed Years 3–4 sharing strand explicitly keeps reading pupils’ own writing to a group or class, intonation and controlling tone and volume for meaning. Preparing the text for readers is a separate additional proposed requirement. Unlike proposed KS1 guidance, read-aloud remains a named proposed requirement in KS2.",
+        "refs": [
+          "contentdescriptor-publish-or-share-what-they-have-written-by-686080a2"
+        ],
+        "readiness": "Maintain opportunities to read one’s own writing aloud to peers with meaningful expression, tone and volume.",
+        "authority": [
+          {
+            "label": "DfE current: Years 3 and 4 composition",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#years-3-and-4-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Years 3 and 4",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-extending-range-sentences-more-one",
@@ -7935,7 +8295,34 @@
       "year": "5-6",
       "group": "English Year Group 5 & 6 Composition",
       "text": "Plan their writing.",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Partly retained",
+        "notes": "All three current statutory planning sub-bullets checked: audience and purpose, appropriate form and comparable model texts map to proposed goals and forms; recording initial ideas remains, but current use of reading and research where necessary is represented by model-text study and specifically non-statutory guidance on researching supporting material. Current considering authors’ creation of characters and settings is covered more broadly through model texts and narrative planning, without the same separate wording. Proposed planning adds a more developed story arc, paragraph sequence and theme/mood/tone.",
+        "refs": [
+          "contentdescriptor-create-engaging-and-clearly-structured-narratives-poems-and-432672e7",
+          "contentdescriptor-plan-what-they-are-going-to-write-by-5e3b8700"
+        ],
+        "readiness": "Retain close study of authors’ settings and characters and research fact-based writing when needed; plan for audience, desired effect, structure and form.",
+        "authority": [
+          {
+            "label": "DfE current: Years 5 and 6 composition",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#years-5-and-6-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Years 5 and 6",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6"
+          },
+          {
+            "label": "Draft guidance: research in planning",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6/sub-content-descriptor/collecting-and-noting-ideas-content-language-and-vocabulary-2be0789e"
+          },
+          {
+            "label": "Draft guidance: model texts",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6/sub-content-descriptor/listening-to-reading-and-discussing-writing-similar-to-that-df410cc5"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-draft-and-write",
@@ -7944,7 +8331,35 @@
       "year": "5-6",
       "group": "English Year Group 5 & 6 Composition",
       "text": "Draft and write.",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Partly retained",
+        "notes": "All five current statutory drafting sub-bullets checked: meaning-enhancing grammar/vocabulary; narrative description and dialogue; cohesion; and reader-facing organisational devices all remain. The specific current requirement to write a précis of longer passages is not restated in proposed KS2 composition. Draft reading explicitly retains main-idea summarising with key details, and its non-statutory guidance models longer-passage summaries. Draft KS3 writing also names summarising material. These overlaps do not establish equivalent KS2 written précis practice.",
+        "refs": [
+          "contentdescriptor-create-engaging-and-clearly-structured-narratives-poems-and-432672e7",
+          "contentdescriptor-review-and-revise-their-draft-by-76dbce88",
+          "contentdescriptor-turn-their-plan-into-writing-draft-by-3fcc5fce"
+        ],
+        "readiness": "Retain written précis of longer texts within existing reading/writing lessons, alongside description, dialogue, cohesive paragraphs and presentational devices.",
+        "authority": [
+          {
+            "label": "DfE current: Years 5 and 6 composition",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#years-5-and-6-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Years 5 and 6",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6"
+          },
+          {
+            "label": "Draft reading: summaries and longer passages",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6/sub-content-descriptor/summarising-the-main-ideas-drawn-from-one-or-more-ca1579a6"
+          },
+          {
+            "label": "Draft writing: KS3 planning and summaries",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-strand/writing"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-evaluate-and-edit",
@@ -7953,7 +8368,34 @@
       "year": "5-6",
       "group": "English Year Group 5 & 6 Composition",
       "text": "Evaluate and edit.",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Partly retained",
+        "notes": "All four current statutory evaluation/editing sub-bullets checked: evaluating own work and improving effect/clarity remain, while assessing others’ writing is moved to proposed non-statutory peer-review guidance. Vocabulary, grammar and punctuation changes remain in revision/editing; consistent tense across a whole piece is less specifically stated in upper KS2 composition (lower KS2 grammar explicitly covers consistency across sentences, upper grammar consolidates prior structures and names tenses). Subject–verb agreement is explicitly retained within upper KS2 grammar, and distinguishing formal written language from informal speech is in language/grammar with broader register also in oracy.",
+        "refs": [
+          "contentdescriptor-check-their-redraft-is-accurate-and-coherent-edit-by-af387351",
+          "contentdescriptor-review-and-revise-their-draft-by-76dbce88"
+        ],
+        "readiness": "Preserve peer evaluation, whole-text tense and agreement checks, and discussion of register; distinguish revision for meaning from proofreading.",
+        "authority": [
+          {
+            "label": "DfE current: Years 5 and 6 composition",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#years-5-and-6-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Years 5 and 6",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6"
+          },
+          {
+            "label": "Draft guidance: reviewing peers’ writing",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6/content-descriptor/review-and-revise-their-draft-by-76dbce88"
+          },
+          {
+            "label": "Draft guidance: sources of feedback",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6/sub-content-descriptor/making-additions-and-revisions-that-improve-their-readers-890a7d4f"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-spelling-punctuation-errors",
@@ -7962,7 +8404,29 @@
       "year": "5-6",
       "group": "English Year Group 5 & 6 Composition",
       "text": "Proofread for spelling and punctuation errors.",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / clarified",
+        "notes": "Current spelling and punctuation proofreading remains an explicit proposed editing requirement, expanded to correcting grammar. Non-statutory guidance suggests peer proofreading and deliberate-error practice.",
+        "refs": [
+          "contentdescriptor-check-their-redraft-is-accurate-and-coherent-edit-by-af387351"
+        ],
+        "readiness": "Use a final independent check of spelling, punctuation and grammar; a partner can support feedback.",
+        "authority": [
+          {
+            "label": "DfE current: Years 5 and 6 composition",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#years-5-and-6-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Years 5 and 6",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6"
+          },
+          {
+            "label": "Draft guidance: proofreading practice",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6/content-descriptor/check-their-redraft-is-accurate-and-coherent-edit-by-af387351"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-perform-own-compositions-appropriate-intonation",
@@ -7971,7 +8435,33 @@
       "year": "5-6",
       "group": "English Year Group 5 & 6 Composition",
       "text": "Perform their own compositions, using appropriate intonation, volume, and movement so that meaning is clear.",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Partly retained",
+        "notes": "Current upper KS2 performance of pupils’ own compositions expressly requires intonation, volume and movement. Draft composition retains reading one’s own writing aloud to a group/class with intonation, tone and volume. Proposed oracy adds performance of self-devised poetry, story and drama plus varied delivery approaches; physical techniques such as use of space or stillness appear in non-statutory examples, not a universally prescribed movement requirement.",
+        "refs": [
+          "contentdescriptor-publish-or-share-what-they-have-written-by-682b7116"
+        ],
+        "readiness": "Keep inclusive opportunities for pupils to perform their own writing, with vocal and physical choices that support meaning.",
+        "authority": [
+          {
+            "label": "DfE current: Years 5 and 6 composition",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#years-5-and-6-programme-of-study"
+          },
+          {
+            "label": "DfE draft: Years 5 and 6",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6"
+          },
+          {
+            "label": "Draft oracy guidance: physical and vocal techniques",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6/sub-content-descriptor/to-entertain-reciting-poetry-and-telling-stories-including-9e131e0a"
+          },
+          {
+            "label": "Draft oracy guidance: different approaches to delivery",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6/sub-content-descriptor/making-deliberate-choices-about-delivery-that-effectively-8818ad4c"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-vocabulary-structures-appropriate-formal-speech",
@@ -8135,10 +8625,10 @@
   "audit": {
     "reviewedOn": "2026-12-29",
     "draftRelease": "natcurric-2028/v0.1.0",
-    "draftRows": 64,
-    "childRows": 188,
-    "currentRows": 105,
-    "uniqueCurrentRequirements": 99,
+    "draftRows": 76,
+    "childRows": 222,
+    "currentRows": 115,
+    "uniqueCurrentRequirements": 105,
     "currentSource": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study",
     "draftSources": [
       "https://nationalcurriculum.uk/subjects/english/by-keystage/year1",
@@ -8146,6 +8636,6 @@
       "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4",
       "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6"
     ],
-    "notes": "Partial English audit: all KS1 and KS2 reading and transcription and KS1 composition reviewed: 64 draft parent records, 188 children, 105 current extract occurrences (99 unique IDs). Current reading programme checked against full statutory sub-bullets, including grouped or missing extract records. Transcription checks all proposed children and current spelling Appendix 1 KS1/KS2 statutory pattern headings (pp.2–15,18–22), both statutory KS2 word lists (pp.16,23), and handwriting. Supplemental comparisons do not inflate counts. Both KS2 lists are proposed non-statutory examples; systematic spelling practice remains. Current dictionary spelling-lookup technique and upper-KS2 prefix hyphenation less explicit; handwriting routines and fluency more explicit. All six Year 1 and eleven Year 2 composition sub-bullets checked (10 extract records), including real-life writing contexts, oral planning, proofreading, tense and reading own writing aloud. Early composition is more explicitly structured; supported revision named in Year 1, purpose-led planning in Year 2. Reading pupils’ own writing aloud is a proposed guidance option, not the same specific requirement. Current progressive verb-form detail is less explicit in draft Year 2 grammar. KS2 composition, grammar/punctuation Appendix 2 and spoken-language/oracy remain outstanding. Year divisions are guidance within KS1/KS2; current duties remain in force."
+    "notes": "Partial English audit: all KS1/KS2 reading, transcription and composition checked both ways: 76 draft parents, 222 children, 115 current extract occurrences (105 unique IDs). Full current statutory sub-bullets checked, including grouped or missing extract records. Transcription includes current Appendix 1 KS1/KS2 statutory pattern headings (pp.2–15,18–22), both KS2 statutory word lists (pp.16,23) and handwriting; lists become non-statutory examples, systematic spelling stays. Composition includes all six Year 1, eleven Year 2, ten Years 3–4 and fourteen Years 5–6 current sub-bullets (20 extract occurrences). Early writing stages become explicit; reading pupils’ own writing aloud shifts to guidance only in KS1, remains expressly required in KS2. KS2 model texts, audience/purpose, paragraphing, cohesion and editing retained or expanded; reviewing other pupils’ writing and upper KS2 use of research move to proposed guidance. Upper KS2 written précis of longer passages is not explicitly restated in composition; reading summaries remain, including longer passages in guidance. Current performance movement is less specifically prescribed, but proposed oracy retains performance and offers physical techniques in guidance. Current progressive-form detail less explicit in proposed Year 2 grammar; KS2 detailed grammar/punctuation Appendix 2 and spoken-language/oracy remain outstanding. Year divisions guide teaching within KS1/KS2; current duties remain in force."
   }
 }
