@@ -43,6 +43,16 @@ handlers.activate({waitUntil:x=>p=x});await p;assert.deepEqual(deleted,['ttc-los
 function request(url,mode='cors'){let result;handlers.fetch({request:{url,method:'GET',mode},respondWith:x=>result=x});return result}
 online=false;assert.equal(await request(scope,'navigate'),'cached:'+scope+'index.html');assert.equal(await request('https://techtinker.club/assets/quiz/questions.json'),'cached:https://techtinker.club/assets/quiz/questions.json');assert.equal(await request(scope+artFile),'cached:'+scope+artFile);assert.equal(await request(scope+dungeonFile),'cached:'+scope+dungeonFile);assert.equal(await request(scope+gameFile),'cached:'+scope+gameFile);
 assert.equal(request(scope+'game.js'),undefined);assert.equal(request(scope+'art.json'),undefined);assert.equal(request('https://techtinker.club/quiz/'),undefined);
+
+// Official renderer image cache is keyed only by exact code and mode, never by answers.
+const visualsName=game.match(/fetch\('\.\/(makecode-visuals-[a-f0-9]{12}\.json)'\)/)[1];assert.equal(visualsName,'makecode-visuals-'+hash(visualsName)+'.json');
+const visuals=JSON.parse(read(visualsName));assert.equal(visuals.format,'ttc-makecode-visuals-v1');assert.equal(visuals.provenance.run,51087537654);
+const visualKey=vm.runInNewContext(game.slice(game.indexOf('function visualKey('),game.indexOf('function visualRecord('))+';visualKey');
+const expectedVisuals=new Set();
+for(let i=1;i<=6;i++){let q=all.get('w13-q'+i),sources=[...(q.makecode?[[q.makecode,false]]:[]),...(q.pieces||[]).map(p=>[p.makecode,true]),...(q.blockOptions||[]).map(p=>[p,true])];for(const [code,mode] of sources){let key=visualKey(code,mode),entry=visuals.images[key];assert(entry,'missing renderer image for '+q.id);expectedVisuals.add(key);assert(/^[a-f0-9]{16}$/.test(entry.source));assert(entry.width>0&&entry.height>0);assert.match(entry.image,/^data:image\/webp;base64,/);let b=Buffer.from(entry.image.split(',')[1],'base64');assert.equal(b.subarray(0,4).toString(),'RIFF');assert.equal(b.subarray(8,12).toString(),'WEBP');assert(!visuals.images[visualKey(code+' ',mode)]);}}
+assert.equal(expectedVisuals.size,19);assert.equal(Object.keys(visuals.images).length,19);
+assert(cacheContent.has(scope+visualsName));assert.equal(await request(scope+visualsName),'cached:'+scope+visualsName);
+console.log('19 canonical MakeCode renderer visuals, exact source/mode keys, immutable cache offline: PASS');
 console.log('PWA immutable build assets, old-worker bypass, scoped offline cache, manifest/icons, canonical question IDs, scene art and route repairs: PASS');
 
 // Chapter contract. No question text, solutions or executable test hooks in the app shell.
