@@ -257,13 +257,13 @@ console.log('Arcade thumbstick dead zone, pointer capture/cancel, six mode repea
 const previousArc=read('game-16fcba2553ba.js'),sliceArc=(source,a,b)=>source.slice(source.indexOf(a),source.indexOf(b,source.indexOf(a)));
 assert.equal(sliceArc(game,'function cartridge(','function thumbDirection('),sliceArc(previousArc,'function cartridge(','function thumbDirection('));
 function extractPlans(source){const c={};vm.createContext(c);vm.runInContext(sliceArc(source,'const wings=','let bays=' )+';this.titleList=titles;',c);return c}
-const oldArc=extractPlans(previousArc),newArc=extractPlans(game);
+const oldArc=extractPlans(previousArc),priorSeven=extractPlans(read('game-2add3705027a.js')),newArc=extractPlans(game);
 assert.deepEqual(plain(newArc.titleList.slice(0,6)),plain(oldArc.titleList));
 let seenCargo=0;for(let seed=1;seed<=4096;seed++){
  for(const pool of [3,6]){assert.deepEqual(plain(newArc.plans(seed,pool)),plain(oldArc.plans(seed,pool)));assert.equal(newArc.restoreRun({seed,pool}).pool,pool)}
- const pair=newArc.plans(seed,7);assert.notEqual(pair[0].game,pair[1].game);seenCargo+=pair.some(b=>b.game===6);
+ const pair=newArc.plans(seed,7);assert.deepEqual(plain(pair),plain(priorSeven.plans(seed,7)));assert.equal(newArc.restoreRun({seed,pool:7}).pool,7);assert.notEqual(pair[0].game,pair[1].game);seenCargo+=pair.some(b=>b.game===6);const newer=newArc.plans(seed,8);assert.notEqual(newer[0].game,newer[1].game);assert(newer.every(b=>b.game>=0&&b.game<8));
 }
-assert(newArc.plans(38136,7)[0].game===6&&newArc.plans(38136,7)[0].slot===0);assert.equal(newArc.newRun().pool,7);assert.equal(newArc.restoreRun({seed:1}).pool,3);
+assert(newArc.plans(38136,7)[0].game===6&&newArc.plans(38136,7)[0].slot===0);assert.equal(newArc.newRun().pool,8);assert.equal(newArc.restoreRun({seed:1}).pool,3);
 const cargoVM={};vm.createContext(cargoVM);vm.runInContext(sliceArc(game,'const CARGO_LEVELS=','function drawCargo(')+';this.levels=CARGO_LEVELS;',cargoVM);
 let sizes=[];for(let stage=1;stage<=3;stage++){
  const v=cargoVM.cargoStage(stage),moves=[[0,-1],[1,0],[0,1],[-1,0]],key=(p,b)=>p+'|'+[...b].sort((a,b)=>a-b).join(','),q=[{p:v.p,b:[...v.boxes],path:[]}],seen=new Set([key(v.p,v.boxes)]);let solution=null;
@@ -273,6 +273,18 @@ let sizes=[];for(let stage=1;stage<=3;stage++){
 assert(sizes[0]<sizes[1]&&sizes[1]<sizes[2]);
 console.log('Arcade pool migration: 8,192 historical assignments unchanged; seven-game pair uniqueness; three solvable Cargo Shift stages: PASS');
 
+
+// Untimed arcade descent: independently enumerate reachable states and verify increasing difficulty and failure.
+const courierVM={};vm.createContext(courierVM);vm.runInContext(sliceArc(game,'const COURIER_LEVELS=','function drawCourier('),courierVM);
+let lengths=[];for(let stage=1;stage<=3;stage++){
+ const initial=courierVM.courierStage(stage),key=v=>[v.x,v.h,v.vx,v.vy,v.fuel].join(','),q=[{v:initial,steps:[]}],seen=new Set([key(initial)]);let solution;
+ for(let i=0;i<q.length;i++){let {v,steps}=q[i];if(v.won){solution={v,steps};break}if(v.lost||steps.length>=35)continue;for(let a of ['coast','brake','left','right']){let n=courierVM.courierStep(v,a),id=key(n);if(!seen.has(id)){seen.add(id);q.push({v:n,steps:[...steps,a]})}}}
+ assert(solution&&solution.v.h===0&&solution.v.vy<=2&&Math.abs(solution.v.vx)<=1&&Math.abs(solution.v.x-solution.v.pad)<=solution.v.half);assert.equal(courierVM.courierStep(solution.v,'coast'),solution.v);lengths.push(solution.steps.length);
+ let fall=initial;for(let j=0;j<20&&!fall.lost&&!fall.won;j++)fall=courierVM.courierStep(fall,'coast');assert(fall.lost);assert.equal(courierVM.courierStep(fall,'brake'),fall);
+ assert.equal(courierVM.courierStep({...initial,fuel:0},'brake').turn,0);console.log('Lunar Courier stage',stage,'shortest',solution.steps.length,'steps,',seen.size,'states');
+}
+assert.deepEqual(lengths,[7,8,10]);assert.equal(newArc.plans(38929,8)[0].game,7);assert.equal(newArc.plans(38929,8)[0].slot,0);
+console.log('12,288 legacy arcade assignments unchanged; eight-cartridge pool; all three Lunar Courier stages solvable: PASS');
 
 // Field checks: existing fixture geometry, disjoint topic pools, reproducible
 // two-question draws, and persisted selections (including old-save migration).
