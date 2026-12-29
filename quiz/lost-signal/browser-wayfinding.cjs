@@ -131,13 +131,29 @@ async function checkCoding(page,key,chapter,width,height){
  for(const spec of specs.filter(s=>s.pool.some(id=>id.startsWith('w13-'))))for(const id of spec.pool.filter(id=>id.startsWith('w13-'))){
   const q=qs.find(q=>q.id===id),[x,y]=places[spec.id],ids=spec.pool.filter(i=>!i.startsWith('w13-')).slice(0,2),practice=spec.pool.filter(i=>i!==id&&!ids.includes(i));
   await page.evaluate(({key,spec,x,y,ids,practice})=>{let s=JSON.parse(localStorage.getItem(key));Object.assign(s,{x,y,intro:true,source:'usb',toolkit:true,bridge:true,io:true,selector:true,reg:true,rail:true,target:true,interface:true,quiz:true,usbquiz:true,botA:true,botB:true,botC:true});s.field[spec.id]={ids,answered:ids,practice};localStorage.setItem(key,JSON.stringify(s))},{key,spec,x,y,ids,practice});
-  await page.reload();await page.locator('#journal').click({timeout:30000});
+  // Run every coding terminal offline after the versioned worker installs.
+  await page.waitForFunction(()=>Boolean(navigator.serviceWorker.controller));
+  await page.context().setOffline(true);
+  await page.reload();await page.waitForFunction(()=>typeof document.getElementById('journal').onclick==='function'&&Boolean(document.getElementById('journal').title));await page.locator('#journal').click({timeout:30000});await page.getByRole('heading',{name:'FIELD JOURNAL',exact:true}).waitFor();
   const card=page.locator('.field-card').filter({has:page.getByText(spec.label,{exact:true})});await card.getByRole('button',{name:'Walk to practice',exact:true}).click();
   await page.getByText(q.question,{exact:true}).waitFor();
   let before=await state(),points=await xp();
+  const images=page.locator('.canonical-console .makecode-art:visible');
+  await images.first().waitFor();
+  await page.waitForFunction(()=>Array.from(document.querySelectorAll('.canonical-console .makecode-art')).filter(e=>e.offsetWidth).every(e=>e.complete&&e.naturalWidth>0));
+  assert.equal(await images.count(),q.type==='order'?q.pieces.length:q.type==='block-choice'?q.options.length+1:1);
+  for(const im of await images.all()){const r=await im.boundingBox();assert(r.width>100&&r.x>=0&&r.x+r.width<=width+1,JSON.stringify(r));}
+
   const rect=await dlg.evaluate(e=>({w:e.clientWidth,scroll:e.scrollWidth,r:e.getBoundingClientRect().toJSON()}));assert(rect.scroll<=rect.w+2&&rect.r.left>=0&&rect.r.right<=width+1&&rect.r.top>=0&&rect.r.bottom<=height+1,JSON.stringify(rect));
   for(const b of await page.locator('.canonical-console button').all())assert((await b.boundingBox()).height>=44);
   await dlg.evaluate(e=>e.scrollTop=0);await page.screenshot({path:path.join(out,chapter+'-'+width+'x'+height+'-'+id+'.png')});
+  await images.first().scrollIntoViewIfNeeded();await page.screenshot({path:path.join(out,chapter+'-'+width+'x'+height+'-'+id+'-blocks.png')});
+  // Capture full option graphics too, then verify a missing program image's text fallback.
+  if(q.type==='block-choice'){
+   await images.last().scrollIntoViewIfNeeded();await page.screenshot({path:path.join(out,chapter+'-'+width+'x'+height+'-'+id+'-choices.png')});
+   await page.locator('.canonical-console > img').evaluate(im=>im.dispatchEvent(new Event('error')));
+   assert.equal(await page.locator('.canonical-source').innerText(),q.code);assert(await page.locator('.canonical-source').isVisible());
+  }
   if(q.type==='order'){
    async function arrange(order){for(let [i,name]of order.entries()){const piece=q.pieces.find(p=>p.id===name);if(width===768)await page.locator('.canonical-tray').getByRole('button',{name:piece.label,exact:true}).dragTo(btn('Slot '+(i+1)+': empty'));else{await page.locator('.canonical-tray').getByRole('button',{name:piece.label,exact:true}).click();await btn('Slot '+(i+1)+': empty').click()}}}
    assert(await btn('Check programme').isDisabled());await arrange([...q.correctOrder].reverse());await btn('Check programme').click();assert.deepEqual((await state()).field[spec.id],before.field[spec.id]);await btn('Clear slots').click();await arrange(q.correctOrder);await btn('Check programme').click();
@@ -150,9 +166,10 @@ async function checkCoding(page,key,chapter,width,height){
    for(let n of q.lit)await btn('LED x '+n%5+', y '+Math.floor(n/5)).click();await btn('Check display').click()
   }
   assert.deepEqual((await state()).field[spec.id].ids,ids);assert.deepEqual((await state()).field[spec.id].answered,ids);assert((await state()).field[spec.id].practice.includes(id));assert.equal(await xp(),points);
-  await btn('Finish checks').click();assert.match(await dlg.innerText(),/Practice complete/);await btn('Return to world').click();await page.reload();await page.locator('#journal').click({timeout:30000});
+  await btn('Finish checks').click();assert.match(await dlg.innerText(),/Practice complete/);await btn('Return to world').click();await page.reload();await page.waitForFunction(()=>typeof document.getElementById('journal').onclick==='function'&&Boolean(document.getElementById('journal').title));await page.locator('#journal').click({timeout:30000});await page.getByRole('heading',{name:'FIELD JOURNAL',exact:true}).waitFor();
   assert((await state()).field[spec.id].practice.includes(id));assert.equal(await xp(),points);await btn('Return to world').click();
-  console.log('PASS canonical coding',chapter,width+'x'+height,id,q.type,'wrong/correct, touch-size controls, saved practice and unchanged XP');
+  await page.context().setOffline(false);
+  console.log('PASS canonical coding',chapter,width+'x'+height,id,q.type,'genuine cached renderer visuals, offline wrong/correct, fallback, touch-size controls, saved practice and unchanged XP');
  }
 }
 
