@@ -331,7 +331,25 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/english/english-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "New explicit content",
+        "notes": "Recognition of different ways of speaking is a distinct early language-awareness outcome. Current appropriate registers and Standard English support awareness but do not explicitly require pupils to notice language variation.",
+        "refs": [
+          "dfe-english-spoken-language-08",
+          "dfe-english-spoken-language-12"
+        ],
+        "readiness": "Compare different familiar ways of speaking without ranking accents.",
+        "authority": [
+          {
+            "label": "DfE current: spoken language, Years 1–6",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#spoken-language--years-1-to-6"
+          },
+          {
+            "label": "DfE draft: Year 1 oracy",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year1"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-express-themselves-clearly-and-effectively-using-a-range-of-0d831443",
@@ -520,7 +538,26 @@
         }
       ],
       "source": "data/natcurric-2028/subjects/english/english-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Retained / more specific",
+        "notes": "All three children carry forward participation, responding and expression of feelings. Starting and joining familiar conversations and taking turns become specified teaching outcomes; turn-taking is in current non-statutory guidance.",
+        "refs": [
+          "dfe-english-spoken-language-01",
+          "dfe-english-spoken-language-05",
+          "dfe-english-spoken-language-06"
+        ],
+        "readiness": "Use partner talk and adult conversation to observe turn-taking, joining in and expressing feelings.",
+        "authority": [
+          {
+            "label": "DfE current: spoken language, Years 1–6",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#spoken-language--years-1-to-6"
+          },
+          {
+            "label": "DfE draft: Year 1 oracy",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year1"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-explore-ideas-and-develop-understanding-through-talk-59f0c263",
@@ -569,7 +606,30 @@
         }
       ],
       "source": "data/natcurric-2028/subjects/english/english-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Retained / more specific",
+        "notes": "Seven children checked: respect contributions, justify ideas, respond to agreement/disagreement, speculate, ask clarifying questions, recall points and use newly learnt language. Current enquiry, vocabulary, reasoning and perspective outcomes remain; recalling points and recognising misunderstanding are more explicitly sequenced.",
+        "refs": [
+          "dfe-english-spoken-language-01",
+          "dfe-english-spoken-language-02",
+          "dfe-english-spoken-language-03",
+          "dfe-english-spoken-language-04",
+          "dfe-english-spoken-language-06",
+          "dfe-english-spoken-language-07",
+          "dfe-english-spoken-language-11"
+        ],
+        "readiness": "Ask pupils to explain a prediction, listen to a peer and ask one question when unsure.",
+        "authority": [
+          {
+            "label": "DfE current: spoken language, Years 1–6",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#spoken-language--years-1-to-6"
+          },
+          {
+            "label": "DfE draft: Year 1 oracy",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year1"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-present-and-perform-for-different-audiences-and-purposes-72092b4a",
@@ -598,7 +658,28 @@
         }
       ],
       "source": "data/natcurric-2028/subjects/english/english-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Retained / more specific",
+        "notes": "Three children specify short poems/songs, dramatic group retelling and simple informative structure with audience interest. Current performances, structured explanations and listener engagement remain, with concrete Year 1 purposes.",
+        "refs": [
+          "dfe-english-spoken-language-05",
+          "dfe-english-spoken-language-08",
+          "dfe-english-spoken-language-09",
+          "dfe-english-spoken-language-10",
+          "dfe-english-spoken-language-12"
+        ],
+        "readiness": "Use a short retelling or oral explanation with a recognisable beginning and ending.",
+        "authority": [
+          {
+            "label": "DfE current: spoken language, Years 1–6",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#spoken-language--years-1-to-6"
+          },
+          {
+            "label": "DfE draft: Year 1 oracy",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year1"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-develop-pleasure-motivation-and-positive-attitudes-towards-a080af59",
@@ -1655,7 +1736,25 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/english/english-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "More specific",
+        "notes": "The current register requirement expects effective choices; the draft separately asks pupils to investigate audience and context differences rather than only make appropriate choices.",
+        "refs": [
+          "dfe-english-spoken-language-10",
+          "dfe-english-spoken-language-12"
+        ],
+        "readiness": "Compare explaining a game to a friend and to a new visitor.",
+        "authority": [
+          {
+            "label": "DfE current: spoken language, Years 1–6",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#spoken-language--years-1-to-6"
+          },
+          {
+            "label": "DfE draft: Year 2 oracy",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year2"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-understand-and-compare-different-modes-of-communicating-7631c658",
@@ -1679,7 +1778,25 @@
         }
       ],
       "source": "data/natcurric-2028/subjects/english/english-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "New explicit content",
+        "notes": "Both children checked: speech and writing conventions are distinguished, and sign language, communication aids and assistive technology explicitly support inclusion. Current spoken-language outcomes and guidance do not themselves specify these modes as teaching content.",
+        "refs": [
+          "dfe-english-spoken-language-01",
+          "dfe-english-spoken-language-12"
+        ],
+        "readiness": "Compare a spoken message and written instruction; recognise different ways classmates communicate.",
+        "authority": [
+          {
+            "label": "DfE current: spoken language, Years 1–6",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#spoken-language--years-1-to-6"
+          },
+          {
+            "label": "DfE draft: Year 2 oracy",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year2"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-variation-in-spoken-language-noticing-that-people-speak-in-ce9af0ce",
@@ -1692,7 +1809,25 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/english/english-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "New explicit content",
+        "notes": "Languages, accents and dialects as part of identity make the Year 1 awareness into explicit Year 2 knowledge. Current increasing command of Standard English and appropriate registers do not require study of identity or dialect.",
+        "refs": [
+          "dfe-english-spoken-language-08",
+          "dfe-english-spoken-language-12"
+        ],
+        "readiness": "Listen to varied speakers and discuss differences respectfully, without treating an accent as an error.",
+        "authority": [
+          {
+            "label": "DfE current: spoken language, Years 1–6",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#spoken-language--years-1-to-6"
+          },
+          {
+            "label": "DfE draft: Year 2 oracy",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year2"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-express-themselves-clearly-and-effectively-using-a-range-of-80fa4248",
@@ -1915,7 +2050,27 @@
         }
       ],
       "source": "data/natcurric-2028/subjects/english/english-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Retained / more specific",
+        "notes": "All three children carry forward collaborative conversation, expression and participation; maintaining familiar conversations and expressing preferences/opinions add detail to Year 1. Turn-taking is current guidance, now explicitly listed.",
+        "refs": [
+          "dfe-english-spoken-language-01",
+          "dfe-english-spoken-language-04",
+          "dfe-english-spoken-language-05",
+          "dfe-english-spoken-language-06"
+        ],
+        "readiness": "Ask a pair to sustain a conversation and explain different preferences.",
+        "authority": [
+          {
+            "label": "DfE current: spoken language, Years 1–6",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#spoken-language--years-1-to-6"
+          },
+          {
+            "label": "DfE draft: Year 2 oracy",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year2"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-explore-ideas-and-develop-understanding-through-talk-54083f9a",
@@ -1964,7 +2119,30 @@
         }
       ],
       "source": "data/natcurric-2028/subjects/english/english-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Retained / more specific",
+        "notes": "Seven children checked: questioning to deepen understanding; reasons and evidence; imagining/speculating; respectful listening; recalling main points; responding and reconsidering; using new language. Existing enquiry and justification remain, with explicit willingness to change a view and age-appropriate evidence.",
+        "refs": [
+          "dfe-english-spoken-language-01",
+          "dfe-english-spoken-language-02",
+          "dfe-english-spoken-language-03",
+          "dfe-english-spoken-language-04",
+          "dfe-english-spoken-language-06",
+          "dfe-english-spoken-language-07",
+          "dfe-english-spoken-language-11"
+        ],
+        "readiness": "Use a discussion where evidence may change a prediction and pupils summarise a peer’s view.",
+        "authority": [
+          {
+            "label": "DfE current: spoken language, Years 1–6",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#spoken-language--years-1-to-6"
+          },
+          {
+            "label": "DfE draft: Year 2 oracy",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year2"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-present-and-perform-for-different-audiences-and-purposes-d78aaf33",
@@ -1993,7 +2171,28 @@
         }
       ],
       "source": "data/natcurric-2028/subjects/english/english-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Retained / more specific",
+        "notes": "Three children retain performance, role play and informative explanation, now specifying delivery for meaning, imaginative characterisation and logical structure with audience prior knowledge.",
+        "refs": [
+          "dfe-english-spoken-language-05",
+          "dfe-english-spoken-language-08",
+          "dfe-english-spoken-language-09",
+          "dfe-english-spoken-language-10",
+          "dfe-english-spoken-language-12"
+        ],
+        "readiness": "Retell a familiar story in role, then explain a process for someone unfamiliar with it.",
+        "authority": [
+          {
+            "label": "DfE current: spoken language, Years 1–6",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#spoken-language--years-1-to-6"
+          },
+          {
+            "label": "DfE draft: Year 2 oracy",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year2"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-develop-pleasure-motivation-and-positive-attitudes-towards-ab4f2d7d",
@@ -3046,7 +3245,25 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/english/english-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "More specific",
+        "notes": "Current appropriate register and listener-interest outcomes carry forward as analysis of deliberate language choices in different spoken events and genres. This is an explicit analytic skill, not just participation.",
+        "refs": [
+          "dfe-english-spoken-language-10",
+          "dfe-english-spoken-language-12"
+        ],
+        "readiness": "Compare an announcement and a persuasive talk, identifying a choice made for its audience.",
+        "authority": [
+          {
+            "label": "DfE current: spoken language, Years 1–6",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#spoken-language--years-1-to-6"
+          },
+          {
+            "label": "DfE draft: Year 3, 4 oracy",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-understand-and-compare-different-modes-of-communicating-a8d243fb",
@@ -3070,7 +3287,25 @@
         }
       ],
       "source": "data/natcurric-2028/subjects/english/english-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "More specific / new content",
+        "notes": "Both children distinguish speech from writing and effective respectful communication across modes. Current effective-register and listening clauses are related but do not explicitly specify cross-mode comparisons.",
+        "refs": [
+          "dfe-english-spoken-language-01",
+          "dfe-english-spoken-language-12"
+        ],
+        "readiness": "Compare an oral explanation, written message and accessible communication mode for the same purpose.",
+        "authority": [
+          {
+            "label": "DfE current: spoken language, Years 1–6",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#spoken-language--years-1-to-6"
+          },
+          {
+            "label": "DfE draft: Year 3, 4 oracy",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-variation-in-spoken-language-including-d043e9c7",
@@ -3094,7 +3329,25 @@
         }
       ],
       "source": "data/natcurric-2028/subjects/english/english-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "New explicit content",
+        "notes": "Both children make dialect and language change across communities/generations explicit subject knowledge. Current Standard English and appropriate registers are related but not equivalent to studying variation or historical change.",
+        "refs": [
+          "dfe-english-spoken-language-08",
+          "dfe-english-spoken-language-12"
+        ],
+        "readiness": "Compare respectfully a word or expression used by different generations or communities.",
+        "authority": [
+          {
+            "label": "DfE current: spoken language, Years 1–6",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#spoken-language--years-1-to-6"
+          },
+          {
+            "label": "DfE draft: Year 3, 4 oracy",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-express-themselves-clearly-and-effectively-using-a-range-of-e3f3dd6e",
@@ -3331,7 +3584,26 @@
         }
       ],
       "source": "data/natcurric-2028/subjects/english/english-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Extended",
+        "notes": "Both children retain starting/joining/sustaining conversation across contexts and extend it to peer negotiation and social problem-solving. Current collaborative conversation and different viewpoints support this but do not name negotiation separately.",
+        "refs": [
+          "dfe-english-spoken-language-01",
+          "dfe-english-spoken-language-06",
+          "dfe-english-spoken-language-11"
+        ],
+        "readiness": "Give a small group a practical decision with competing preferences and observe negotiation.",
+        "authority": [
+          {
+            "label": "DfE current: spoken language, Years 1–6",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#spoken-language--years-1-to-6"
+          },
+          {
+            "label": "DfE draft: Year 3, 4 oracy",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-explore-ideas-and-develop-understanding-through-talk-0fc1017e",
@@ -3380,7 +3652,30 @@
         }
       ],
       "source": "data/natcurric-2028/subjects/english/english-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Extended",
+        "notes": "Seven children retain and deepen enquiry, vocabulary, speculation, evidence-based contribution and responding to prior speakers. Summarising others in own words while preserving meaning and actively helping peers to be heard become explicit.",
+        "refs": [
+          "dfe-english-spoken-language-01",
+          "dfe-english-spoken-language-02",
+          "dfe-english-spoken-language-03",
+          "dfe-english-spoken-language-04",
+          "dfe-english-spoken-language-06",
+          "dfe-english-spoken-language-07",
+          "dfe-english-spoken-language-11"
+        ],
+        "readiness": "Observe an enquiry discussion: contributions build on others, pupils refine questions and summarise fairly.",
+        "authority": [
+          {
+            "label": "DfE current: spoken language, Years 1–6",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#spoken-language--years-1-to-6"
+          },
+          {
+            "label": "DfE draft: Year 3, 4 oracy",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-present-and-perform-for-different-audiences-and-purposes-65d4ae8b",
@@ -3419,7 +3714,29 @@
         }
       ],
       "source": "data/natcurric-2028/subjects/english/english-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Extended / more specific",
+        "notes": "Five children specify informative and persuasive presentation (including reasons/evidence), creative drama, own or existing poetry/songs and reflection. Current discussion, performance, debate, audible speech and listener interest underpin these; reflection becomes explicit rather than only feedback guidance.",
+        "refs": [
+          "dfe-english-spoken-language-04",
+          "dfe-english-spoken-language-05",
+          "dfe-english-spoken-language-08",
+          "dfe-english-spoken-language-09",
+          "dfe-english-spoken-language-10",
+          "dfe-english-spoken-language-12"
+        ],
+        "readiness": "Include a short evidence-based argument, a performance and a chance for pupils to reflect on delivery.",
+        "authority": [
+          {
+            "label": "DfE current: spoken language, Years 1–6",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#spoken-language--years-1-to-6"
+          },
+          {
+            "label": "DfE draft: Year 3, 4 oracy",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-develop-pleasure-motivation-and-positive-attitudes-towards-8b9fe246",
@@ -4394,7 +4711,27 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/english/english-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "More specific",
+        "notes": "Analysing vocabulary, structures, delivery and context across speakers becomes explicit knowledge for informing, persuading, reasoning and entertaining. Current register choice and effective listener engagement provide a related performance expectation.",
+        "refs": [
+          "dfe-english-spoken-language-03",
+          "dfe-english-spoken-language-08",
+          "dfe-english-spoken-language-10",
+          "dfe-english-spoken-language-12"
+        ],
+        "readiness": "Compare how two speakers use words, structure and delivery to achieve different purposes.",
+        "authority": [
+          {
+            "label": "DfE current: spoken language, Years 1–6",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#spoken-language--years-1-to-6"
+          },
+          {
+            "label": "DfE draft: Year 5, 6 oracy",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-understand-and-compare-different-modes-of-communicating-a6fb395e",
@@ -4418,7 +4755,25 @@
         }
       ],
       "source": "data/natcurric-2028/subjects/english/english-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "More specific / new content",
+        "notes": "Both children progress from speech/writing differences to recognition of overlap and adaptation across modes. Current register choice supports adaptation, but the non-absolute distinction and analysis across modes are newly explicit.",
+        "refs": [
+          "dfe-english-spoken-language-01",
+          "dfe-english-spoken-language-12"
+        ],
+        "readiness": "Compare a formal spoken address, informal message and prepared written text without imposing rigid speech/writing categories.",
+        "authority": [
+          {
+            "label": "DfE current: spoken language, Years 1–6",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#spoken-language--years-1-to-6"
+          },
+          {
+            "label": "DfE draft: Year 5, 6 oracy",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-variation-in-spoken-language-including-f3d34c69",
@@ -4447,7 +4802,25 @@
         }
       ],
       "source": "data/natcurric-2028/subjects/english/english-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Extended / new content",
+        "notes": "Three children develop knowledge of context-specific Standard English, social/cultural/geographical variation and classification of expressions by audience/use. Current increasing command of Standard English and register selection remain related; the draft makes variation and reasons for expectations explicit.",
+        "refs": [
+          "dfe-english-spoken-language-08",
+          "dfe-english-spoken-language-12"
+        ],
+        "readiness": "Identify appropriate language choices in contrasting contexts and discuss why, respecting dialects.",
+        "authority": [
+          {
+            "label": "DfE current: spoken language, Years 1–6",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#spoken-language--years-1-to-6"
+          },
+          {
+            "label": "DfE draft: Year 5, 6 oracy",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-express-themselves-clearly-and-effectively-using-a-range-of-cf0b5ff0",
@@ -4705,7 +5078,25 @@
         }
       ],
       "source": "data/natcurric-2028/subjects/english/english-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Extended",
+        "notes": "Both children extend collaborative talk to evaluating options, negotiated social problem-solving and organising collaborative tasks. Current active conversation and attention to others remain, with explicit task coordination.",
+        "refs": [
+          "dfe-english-spoken-language-06",
+          "dfe-english-spoken-language-11"
+        ],
+        "readiness": "Give a group a shared problem requiring roles, evaluation and a reasoned joint decision.",
+        "authority": [
+          {
+            "label": "DfE current: spoken language, Years 1–6",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#spoken-language--years-1-to-6"
+          },
+          {
+            "label": "DfE draft: Year 5, 6 oracy",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-explore-ideas-and-develop-understanding-through-talk-e3fa885e",
@@ -4754,7 +5145,30 @@
         }
       ],
       "source": "data/natcurric-2028/subjects/english/english-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Extended",
+        "notes": "Seven children advance to probing questions, repertoire for thinking, competing perspectives/speculation, synthesis, evidence-based refinement, building on others and balanced participation. Current enquiry, vocabulary, reasoning, conversation and viewpoint clauses remain, with explicit synthesis and inclusion.",
+        "refs": [
+          "dfe-english-spoken-language-01",
+          "dfe-english-spoken-language-02",
+          "dfe-english-spoken-language-03",
+          "dfe-english-spoken-language-04",
+          "dfe-english-spoken-language-06",
+          "dfe-english-spoken-language-07",
+          "dfe-english-spoken-language-11"
+        ],
+        "readiness": "Use a structured enquiry in which pupils challenge evidence respectfully, synthesise views and include quieter participants.",
+        "authority": [
+          {
+            "label": "DfE current: spoken language, Years 1–6",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#spoken-language--years-1-to-6"
+          },
+          {
+            "label": "DfE draft: Year 5, 6 oracy",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-present-and-perform-for-different-audiences-and-purposes-9879e2e0",
@@ -4803,7 +5217,30 @@
         }
       ],
       "source": "data/natcurric-2028/subjects/english/english-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Extended / more specific",
+        "notes": "Seven children cover deliberate delivery and language repertoire, feedback, poetry/storytelling, group drama and refinement, informative structure and persuasive argument anticipating challenge. Current performance, explanation, justification, register and listener engagement remain. Audible fluent speech is less directly named here; delivery and engagement remain explicit.",
+        "refs": [
+          "dfe-english-spoken-language-03",
+          "dfe-english-spoken-language-04",
+          "dfe-english-spoken-language-05",
+          "dfe-english-spoken-language-08",
+          "dfe-english-spoken-language-09",
+          "dfe-english-spoken-language-10",
+          "dfe-english-spoken-language-12"
+        ],
+        "readiness": "Offer a presentation or short drama with feedback and revision, followed by questions and a reasoned response.",
+        "authority": [
+          {
+            "label": "DfE current: spoken language, Years 1–6",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#spoken-language--years-1-to-6"
+          },
+          {
+            "label": "DfE draft: Year 5, 6 oracy",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-develop-pleasure-motivation-and-positive-attitudes-towards-f7926b6b",
@@ -10135,8 +10572,8 @@
   "audit": {
     "reviewedOn": "2026-12-30",
     "draftRelease": "natcurric-2028/v0.1.0",
-    "draftRows": 88,
-    "childRows": 265,
+    "draftRows": 110,
+    "childRows": 332,
     "currentRows": 153,
     "uniqueCurrentRequirements": 141,
     "currentSource": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study",
@@ -10146,6 +10583,550 @@
       "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4",
       "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6"
     ],
-    "notes": "Partial English audit: all KS1/KS2 reading, transcription and composition checked both ways: 88 draft parents, 265 children, 153 current extract occurrences (141 unique IDs). Full current statutory sub-bullets checked, including grouped or missing extract records. Transcription includes current Appendix 1 KS1/KS2 statutory pattern headings (pp.2–15,18–22), both KS2 statutory word lists (pp.16,23) and handwriting; lists become non-statutory examples, systematic spelling stays. Composition includes all six Year 1, eleven Year 2, ten Years 3–4 and fourteen Years 5–6 current sub-bullets (20 extract occurrences). Early writing stages become explicit; reading pupils’ own writing aloud shifts to guidance only in KS1, remains expressly required in KS2. KS2 model texts, audience/purpose, paragraphing, cohesion and editing retained or expanded; reviewing other pupils’ writing and upper KS2 use of research move to proposed guidance. Upper KS2 written précis of longer passages is not explicitly restated in composition; reading summaries remain, including longer passages in guidance. Current performance movement is less specifically prescribed, but proposed oracy retains performance and offers physical techniques in guidance. KS1 grammar now checked both directions, including current Appendix 2 pp.2–3 and all 14 current main programme extract clauses. Proposed Year 1 clause coordination and exclamation mark move to Year 2; Year 2 subordination becomes guidance with explicit KS2 progression, progressive verb forms become non-statutory guidance. Apostrophes and word spacing remain in transcription. Pronouns, synonyms/antonyms and sentence subject/verb knowledge become explicit earlier. KS2 grammar/punctuation now audited in both directions, including all 24 current extract clauses and Appendix 2 Years 3–6, pp.3–6. Current lower KS2 present-perfect contrast and fronting move to proposed guidance; specific fronted commas are less explicit, while plural possessive apostrophes remain in transcription. Current modal possibility, passive voice, hyphens for ambiguity, semicolons within lists and clause-boundary punctuation, including dashes, are explicitly named in proposed KS3; parenthesis brackets/commas, relative clauses, direct speech, list colons and bullet points remain in KS2. Formal subjunctive forms and general perfect-form time/cause choice are less explicit. All current extract rows are now reviewed, but 22 draft oracy parents and the 12 current statutory spoken-language bullets outside the extract still need separate bidirectional audit. Year divisions guide teaching within KS1/KS2; current duties remain in force."
-  }
+    "notes": "English audit: all KS1/KS2 reading, transcription and composition checked both ways: 110 draft parents, 332 children, 153 current extract occurrences (141 unique IDs). Full current statutory sub-bullets checked, including grouped or missing extract records. Transcription includes current Appendix 1 KS1/KS2 statutory pattern headings (pp.2–15,18–22), both KS2 statutory word lists (pp.16,23) and handwriting; lists become non-statutory examples, systematic spelling stays. Composition includes all six Year 1, eleven Year 2, ten Years 3–4 and fourteen Years 5–6 current sub-bullets (20 extract occurrences). Early writing stages become explicit; reading pupils’ own writing aloud shifts to guidance only in KS1, remains expressly required in KS2. KS2 model texts, audience/purpose, paragraphing, cohesion and editing retained or expanded; reviewing other pupils’ writing and upper KS2 use of research move to proposed guidance. Upper KS2 written précis of longer passages is not explicitly restated in composition; reading summaries remain, including longer passages in guidance. Current performance movement is less specifically prescribed, but proposed oracy retains performance and offers physical techniques in guidance. KS1 grammar now checked both directions, including current Appendix 2 pp.2–3 and all 14 current main programme extract clauses. Proposed Year 1 clause coordination and exclamation mark move to Year 2; Year 2 subordination becomes guidance with explicit KS2 progression, progressive verb forms become non-statutory guidance. Apostrophes and word spacing remain in transcription. Pronouns, synonyms/antonyms and sentence subject/verb knowledge become explicit earlier. KS2 grammar/punctuation now audited in both directions, including all 24 current extract clauses and Appendix 2 Years 3–6, pp.3–6. Current lower KS2 present-perfect contrast and fronting move to proposed guidance; specific fronted commas are less explicit, while plural possessive apostrophes remain in transcription. Current modal possibility, passive voice, hyphens for ambiguity, semicolons within lists and clause-boundary punctuation, including dashes, are explicitly named in proposed KS3; parenthesis brackets/commas, relative clauses, direct speech, list colons and bullet points remain in KS2. Formal subjunctive forms and general perfect-form time/cause choice are less explicit. All 22 oracy parents and 67 children are now audited against the 12 statutory spoken-language bullets applying across Years 1–6. Those 12 are separately displayed as paraphrased current statutory supplements, not added to the 153 Oak extract occurrences. The draft adds explicit knowledge of dialect, identity, language change and accessible communication modes; it develops discussion, evidence, synthesis, presentation and feedback across the year bands. The current explicit audible and fluent speech with increasing Standard English formulation is less directly repeated; delivery and contextual Standard English remain explicit. The draft strand introduction recommends embedding oracy in English and across subjects rather than isolated lessons; that is contextual teaching guidance, not a separate scored descriptor. Year divisions guide teaching within KS1/KS2; current duties remain in force.",
+    "supplementRows": 12
+  },
+  "supplement": [
+    {
+      "id": "dfe-english-spoken-language-01",
+      "subject": "english",
+      "scope": "Years 1–6 · KS1 and KS2",
+      "group": "DfE current spoken language · bullet 1",
+      "text": "Respond appropriately when listening to peers and adults.",
+      "source": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#spoken-language--years-1-to-6",
+      "status": "Current statutory (paraphrased)",
+      "review": {
+        "type": "Retained / extended",
+        "notes": "Respectful listening, responding to others and increasingly considered contributions are explicit throughout the proposed progression.",
+        "refs": [
+          "contentdescriptor-engage-in-and-sustain-talk-including-f7a9fdfe",
+          "contentdescriptor-explore-ideas-and-develop-understanding-through-talk-59f0c263",
+          "contentdescriptor-understand-and-compare-different-modes-of-communicating-7631c658",
+          "contentdescriptor-engage-in-and-sustain-talk-including-34764579",
+          "contentdescriptor-explore-ideas-and-develop-understanding-through-talk-54083f9a",
+          "contentdescriptor-understand-and-compare-different-modes-of-communicating-a8d243fb",
+          "contentdescriptor-engage-in-and-sustain-talk-including-5a0a9096",
+          "contentdescriptor-explore-ideas-and-develop-understanding-through-talk-0fc1017e",
+          "contentdescriptor-understand-and-compare-different-modes-of-communicating-a6fb395e",
+          "contentdescriptor-explore-ideas-and-develop-understanding-through-talk-e3fa885e"
+        ],
+        "readiness": "Observe responses to peers and adults in ordinary classroom talk.",
+        "authority": [
+          {
+            "label": "DfE current: spoken language Years 1–6 (statutory bullet 1)",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#spoken-language--years-1-to-6"
+          },
+          {
+            "label": "DfE draft: Year 1",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year1"
+          },
+          {
+            "label": "DfE draft: Year 2",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year2"
+          },
+          {
+            "label": "DfE draft: Year 3&4",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4"
+          },
+          {
+            "label": "DfE draft: Year 5&6",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dfe-english-spoken-language-02",
+      "subject": "english",
+      "scope": "Years 1–6 · KS1 and KS2",
+      "group": "DfE current spoken language · bullet 2",
+      "text": "Ask relevant questions to develop knowledge and understanding.",
+      "source": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#spoken-language--years-1-to-6",
+      "status": "Current statutory (paraphrased)",
+      "review": {
+        "type": "Retained / extended",
+        "notes": "Clarifying questions in Year 1 develop into deeper enquiry in Year 2, refining questions in Years 3–4 and probing questions in Years 5–6.",
+        "refs": [
+          "contentdescriptor-explore-ideas-and-develop-understanding-through-talk-59f0c263",
+          "contentdescriptor-explore-ideas-and-develop-understanding-through-talk-54083f9a",
+          "contentdescriptor-explore-ideas-and-develop-understanding-through-talk-0fc1017e",
+          "contentdescriptor-explore-ideas-and-develop-understanding-through-talk-e3fa885e"
+        ],
+        "readiness": "Check that questions clarify, extend and later challenge understanding.",
+        "authority": [
+          {
+            "label": "DfE current: spoken language Years 1–6 (statutory bullet 2)",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#spoken-language--years-1-to-6"
+          },
+          {
+            "label": "DfE draft: Year 1",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year1"
+          },
+          {
+            "label": "DfE draft: Year 2",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year2"
+          },
+          {
+            "label": "DfE draft: Year 3&4",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4"
+          },
+          {
+            "label": "DfE draft: Year 5&6",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dfe-english-spoken-language-03",
+      "subject": "english",
+      "scope": "Years 1–6 · KS1 and KS2",
+      "group": "DfE current spoken language · bullet 3",
+      "text": "Employ appropriate ways of expanding vocabulary.",
+      "source": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#spoken-language--years-1-to-6",
+      "status": "Current statutory (paraphrased)",
+      "review": {
+        "type": "Retained / more specific",
+        "notes": "The draft emphasises applying newly learned words, features and structures, including building and drawing on a repertoire at KS2; current vocabulary-building strategies remain relevant, including in reading.",
+        "refs": [
+          "contentdescriptor-explore-ideas-and-develop-understanding-through-talk-59f0c263",
+          "contentdescriptor-explore-ideas-and-develop-understanding-through-talk-54083f9a",
+          "contentdescriptor-explore-ideas-and-develop-understanding-through-talk-0fc1017e",
+          "contentdescriptor-explore-and-analyse-speech-contexts-events-and-genres-289ca349",
+          "contentdescriptor-explore-ideas-and-develop-understanding-through-talk-e3fa885e",
+          "contentdescriptor-present-and-perform-for-different-audiences-and-purposes-9879e2e0"
+        ],
+        "readiness": "Look for deliberate vocabulary acquisition and use, not merely word recognition.",
+        "authority": [
+          {
+            "label": "DfE current: spoken language Years 1–6 (statutory bullet 3)",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#spoken-language--years-1-to-6"
+          },
+          {
+            "label": "DfE draft: Year 1",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year1"
+          },
+          {
+            "label": "DfE draft: Year 2",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year2"
+          },
+          {
+            "label": "DfE draft: Year 3&4",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4"
+          },
+          {
+            "label": "DfE draft: Year 5&6",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dfe-english-spoken-language-04",
+      "subject": "english",
+      "scope": "Years 1–6 · KS1 and KS2",
+      "group": "DfE current spoken language · bullet 4",
+      "text": "Express and justify responses, arguments and opinions.",
+      "source": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#spoken-language--years-1-to-6",
+      "status": "Current statutory (paraphrased)",
+      "review": {
+        "type": "Retained / extended",
+        "notes": "Reason-giving begins in Year 1, evidence is added in Year 2 and KS2, and persuasion with challenge and rebuttal is explicit in Years 5–6.",
+        "refs": [
+          "contentdescriptor-explore-ideas-and-develop-understanding-through-talk-59f0c263",
+          "contentdescriptor-engage-in-and-sustain-talk-including-34764579",
+          "contentdescriptor-explore-ideas-and-develop-understanding-through-talk-54083f9a",
+          "contentdescriptor-explore-ideas-and-develop-understanding-through-talk-0fc1017e",
+          "contentdescriptor-present-and-perform-for-different-audiences-and-purposes-65d4ae8b",
+          "contentdescriptor-explore-ideas-and-develop-understanding-through-talk-e3fa885e",
+          "contentdescriptor-present-and-perform-for-different-audiences-and-purposes-9879e2e0"
+        ],
+        "readiness": "Ask pupils to support viewpoints with reasons and increasingly with evidence.",
+        "authority": [
+          {
+            "label": "DfE current: spoken language Years 1–6 (statutory bullet 4)",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#spoken-language--years-1-to-6"
+          },
+          {
+            "label": "DfE draft: Year 1",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year1"
+          },
+          {
+            "label": "DfE draft: Year 2",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year2"
+          },
+          {
+            "label": "DfE draft: Year 3&4",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4"
+          },
+          {
+            "label": "DfE draft: Year 5&6",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dfe-english-spoken-language-05",
+      "subject": "english",
+      "scope": "Years 1–6 · KS1 and KS2",
+      "group": "DfE current spoken language · bullet 5",
+      "text": "Structure explanations, descriptions and narratives for varied purposes, including feelings.",
+      "source": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#spoken-language--years-1-to-6",
+      "status": "Current statutory (paraphrased)",
+      "review": {
+        "type": "Retained / reorganised",
+        "notes": "Feelings and experiences feature in KS1 conversation. Informative presentations and dramatic retellings develop into structured explanations, drama and storytelling at KS2; descriptions are less separately named in oracy.",
+        "refs": [
+          "contentdescriptor-engage-in-and-sustain-talk-including-f7a9fdfe",
+          "contentdescriptor-present-and-perform-for-different-audiences-and-purposes-72092b4a",
+          "contentdescriptor-engage-in-and-sustain-talk-including-34764579",
+          "contentdescriptor-present-and-perform-for-different-audiences-and-purposes-d78aaf33",
+          "contentdescriptor-present-and-perform-for-different-audiences-and-purposes-65d4ae8b",
+          "contentdescriptor-present-and-perform-for-different-audiences-and-purposes-9879e2e0"
+        ],
+        "readiness": "Include description, explanation, narrative and discussion of feelings across subjects.",
+        "authority": [
+          {
+            "label": "DfE current: spoken language Years 1–6 (statutory bullet 5)",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#spoken-language--years-1-to-6"
+          },
+          {
+            "label": "DfE draft: Year 1",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year1"
+          },
+          {
+            "label": "DfE draft: Year 2",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year2"
+          },
+          {
+            "label": "DfE draft: Year 3&4",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4"
+          },
+          {
+            "label": "DfE draft: Year 5&6",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dfe-english-spoken-language-06",
+      "subject": "english",
+      "scope": "Years 1–6 · KS1 and KS2",
+      "group": "DfE current spoken language · bullet 6",
+      "text": "Stay attentive and contribute actively to collaborative conversations, initiating and responding on topic.",
+      "source": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#spoken-language--years-1-to-6",
+      "status": "Current statutory (paraphrased)",
+      "review": {
+        "type": "Retained / extended",
+        "notes": "Starting and sustaining conversations, relevant contributions, negotiation and synthesis become progressively specified. Current attention and staying on topic remain relevant even where not repeated verbatim.",
+        "refs": [
+          "contentdescriptor-engage-in-and-sustain-talk-including-f7a9fdfe",
+          "contentdescriptor-explore-ideas-and-develop-understanding-through-talk-59f0c263",
+          "contentdescriptor-engage-in-and-sustain-talk-including-34764579",
+          "contentdescriptor-explore-ideas-and-develop-understanding-through-talk-54083f9a",
+          "contentdescriptor-engage-in-and-sustain-talk-including-5a0a9096",
+          "contentdescriptor-explore-ideas-and-develop-understanding-through-talk-0fc1017e",
+          "contentdescriptor-engage-in-and-sustain-talk-including-7f4b43b4",
+          "contentdescriptor-explore-ideas-and-develop-understanding-through-talk-e3fa885e"
+        ],
+        "readiness": "Observe attention, topic relevance, turn-taking and collaborative task management.",
+        "authority": [
+          {
+            "label": "DfE current: spoken language Years 1–6 (statutory bullet 6)",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#spoken-language--years-1-to-6"
+          },
+          {
+            "label": "DfE draft: Year 1",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year1"
+          },
+          {
+            "label": "DfE draft: Year 2",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year2"
+          },
+          {
+            "label": "DfE draft: Year 3&4",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4"
+          },
+          {
+            "label": "DfE draft: Year 5&6",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dfe-english-spoken-language-07",
+      "subject": "english",
+      "scope": "Years 1–6 · KS1 and KS2",
+      "group": "DfE current spoken language · bullet 7",
+      "text": "Explore understanding using speculation, hypotheses, imagination and ideas in talk.",
+      "source": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#spoken-language--years-1-to-6",
+      "status": "Current statutory (paraphrased)",
+      "review": {
+        "type": "Retained / clarified",
+        "notes": "Imagining, speculating and hypothesising recur across all four proposed year bands; upper KS2 incorporates differing perspectives and interpretations.",
+        "refs": [
+          "contentdescriptor-explore-ideas-and-develop-understanding-through-talk-59f0c263",
+          "contentdescriptor-explore-ideas-and-develop-understanding-through-talk-54083f9a",
+          "contentdescriptor-explore-ideas-and-develop-understanding-through-talk-0fc1017e",
+          "contentdescriptor-explore-ideas-and-develop-understanding-through-talk-e3fa885e"
+        ],
+        "readiness": "Use discussion to explain and test predictions in science or other subjects.",
+        "authority": [
+          {
+            "label": "DfE current: spoken language Years 1–6 (statutory bullet 7)",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#spoken-language--years-1-to-6"
+          },
+          {
+            "label": "DfE draft: Year 1",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year1"
+          },
+          {
+            "label": "DfE draft: Year 2",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year2"
+          },
+          {
+            "label": "DfE draft: Year 3&4",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4"
+          },
+          {
+            "label": "DfE draft: Year 5&6",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dfe-english-spoken-language-08",
+      "subject": "english",
+      "scope": "Years 1–6 · KS1 and KS2",
+      "group": "DfE current spoken language · bullet 8",
+      "text": "Speak so others can hear and understand, becoming increasingly fluent in Standard English.",
+      "source": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#spoken-language--years-1-to-6",
+      "status": "Current statutory (paraphrased)",
+      "review": {
+        "type": "Partly retained / less explicit",
+        "notes": "Delivery and audience engagement appear throughout, and Years 5–6 explicitly study expectations for Standard English. The current distinct audible/ fluent speech and increasing command formulation is not reproduced as one proposed oracy outcome; effective speaking remains.",
+        "refs": [
+          "contentdescriptor-variation-in-spoken-language-noticing-that-people-speak-in-40aee5ab",
+          "contentdescriptor-present-and-perform-for-different-audiences-and-purposes-72092b4a",
+          "contentdescriptor-variation-in-spoken-language-noticing-that-people-speak-in-ce9af0ce",
+          "contentdescriptor-present-and-perform-for-different-audiences-and-purposes-d78aaf33",
+          "contentdescriptor-variation-in-spoken-language-including-d043e9c7",
+          "contentdescriptor-present-and-perform-for-different-audiences-and-purposes-65d4ae8b",
+          "contentdescriptor-explore-and-analyse-speech-contexts-events-and-genres-289ca349",
+          "contentdescriptor-variation-in-spoken-language-including-f3d34c69",
+          "contentdescriptor-present-and-perform-for-different-audiences-and-purposes-9879e2e0"
+        ],
+        "readiness": "Retain appropriately audible, fluent speech and Standard English teaching, with inclusive adaptations and respect for dialect.",
+        "authority": [
+          {
+            "label": "DfE current: spoken language Years 1–6 (statutory bullet 8)",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#spoken-language--years-1-to-6"
+          },
+          {
+            "label": "DfE draft: Year 1",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year1"
+          },
+          {
+            "label": "DfE draft: Year 2",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year2"
+          },
+          {
+            "label": "DfE draft: Year 3&4",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4"
+          },
+          {
+            "label": "DfE draft: Year 5&6",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dfe-english-spoken-language-09",
+      "subject": "english",
+      "scope": "Years 1–6 · KS1 and KS2",
+      "group": "DfE current spoken language · bullet 9",
+      "text": "Take part in discussion, presentations, performance, improvised role play and debates.",
+      "source": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#spoken-language--years-1-to-6",
+      "status": "Current statutory (paraphrased)",
+      "review": {
+        "type": "Retained / more specific",
+        "notes": "Social talk, informative and persuasive presentations and drama cover these contexts; the proposed strand introduction names debate, with persuasive argument and response explicit in KS2. Retain varied opportunities, including improvisation.",
+        "refs": [
+          "contentdescriptor-present-and-perform-for-different-audiences-and-purposes-72092b4a",
+          "contentdescriptor-present-and-perform-for-different-audiences-and-purposes-d78aaf33",
+          "contentdescriptor-present-and-perform-for-different-audiences-and-purposes-65d4ae8b",
+          "contentdescriptor-present-and-perform-for-different-audiences-and-purposes-9879e2e0"
+        ],
+        "readiness": "Provide discussion, performance and debate opportunities in existing lessons.",
+        "authority": [
+          {
+            "label": "DfE current: spoken language Years 1–6 (statutory bullet 9)",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#spoken-language--years-1-to-6"
+          },
+          {
+            "label": "DfE draft: Year 1",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year1"
+          },
+          {
+            "label": "DfE draft: Year 2",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year2"
+          },
+          {
+            "label": "DfE draft: Year 3&4",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4"
+          },
+          {
+            "label": "DfE draft: Year 5&6",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dfe-english-spoken-language-10",
+      "subject": "english",
+      "scope": "Years 1–6 · KS1 and KS2",
+      "group": "DfE current spoken language · bullet 10",
+      "text": "Attract, sustain and judge listeners’ interest.",
+      "source": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#spoken-language--years-1-to-6",
+      "status": "Current statutory (paraphrased)",
+      "review": {
+        "type": "Retained / more specific",
+        "notes": "Audience interest starts with simple presentations; delivery choices, reflection and feedback develop across KS2. Continuous monitoring of listener interest is less separately named.",
+        "refs": [
+          "contentdescriptor-present-and-perform-for-different-audiences-and-purposes-72092b4a",
+          "contentdescriptor-explore-and-analyse-how-language-and-communication-vary-91142d23",
+          "contentdescriptor-present-and-perform-for-different-audiences-and-purposes-d78aaf33",
+          "contentdescriptor-explore-and-analyse-speech-contexts-events-and-genres-to-5c4112d8",
+          "contentdescriptor-present-and-perform-for-different-audiences-and-purposes-65d4ae8b",
+          "contentdescriptor-explore-and-analyse-speech-contexts-events-and-genres-289ca349",
+          "contentdescriptor-present-and-perform-for-different-audiences-and-purposes-9879e2e0"
+        ],
+        "readiness": "Check pupils adapt delivery to audience response, not merely read a prepared script.",
+        "authority": [
+          {
+            "label": "DfE current: spoken language Years 1–6 (statutory bullet 10)",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#spoken-language--years-1-to-6"
+          },
+          {
+            "label": "DfE draft: Year 1",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year1"
+          },
+          {
+            "label": "DfE draft: Year 2",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year2"
+          },
+          {
+            "label": "DfE draft: Year 3&4",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4"
+          },
+          {
+            "label": "DfE draft: Year 5&6",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dfe-english-spoken-language-11",
+      "subject": "english",
+      "scope": "Years 1–6 · KS1 and KS2",
+      "group": "DfE current spoken language · bullet 11",
+      "text": "Weigh different viewpoints and build on other people’s contributions.",
+      "source": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#spoken-language--years-1-to-6",
+      "status": "Current statutory (paraphrased)",
+      "review": {
+        "type": "Retained / extended",
+        "notes": "Respect, agreement/disagreement, willingness to reconsider, negotiating, inclusive discussion, synthesis and evaluating perspectives are progressively specified.",
+        "refs": [
+          "contentdescriptor-explore-ideas-and-develop-understanding-through-talk-59f0c263",
+          "contentdescriptor-explore-ideas-and-develop-understanding-through-talk-54083f9a",
+          "contentdescriptor-engage-in-and-sustain-talk-including-5a0a9096",
+          "contentdescriptor-explore-ideas-and-develop-understanding-through-talk-0fc1017e",
+          "contentdescriptor-engage-in-and-sustain-talk-including-7f4b43b4",
+          "contentdescriptor-explore-ideas-and-develop-understanding-through-talk-e3fa885e"
+        ],
+        "readiness": "Observe whether pupils consider and build on different perspectives instead of simply taking turns.",
+        "authority": [
+          {
+            "label": "DfE current: spoken language Years 1–6 (statutory bullet 11)",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#spoken-language--years-1-to-6"
+          },
+          {
+            "label": "DfE draft: Year 1",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year1"
+          },
+          {
+            "label": "DfE draft: Year 2",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year2"
+          },
+          {
+            "label": "DfE draft: Year 3&4",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4"
+          },
+          {
+            "label": "DfE draft: Year 5&6",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dfe-english-spoken-language-12",
+      "subject": "english",
+      "scope": "Years 1–6 · KS1 and KS2",
+      "group": "DfE current spoken language · bullet 12",
+      "text": "Choose a register that suits the communication purpose.",
+      "source": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#spoken-language--years-1-to-6",
+      "status": "Current statutory (paraphrased)",
+      "review": {
+        "type": "Retained / extended",
+        "notes": "Purpose, audience and style choices appear across year bands; new language-awareness outcomes cover context, identity, dialect, Standard English and different communication modes.",
+        "refs": [
+          "contentdescriptor-variation-in-spoken-language-noticing-that-people-speak-in-40aee5ab",
+          "contentdescriptor-present-and-perform-for-different-audiences-and-purposes-72092b4a",
+          "contentdescriptor-explore-and-analyse-how-language-and-communication-vary-91142d23",
+          "contentdescriptor-understand-and-compare-different-modes-of-communicating-7631c658",
+          "contentdescriptor-variation-in-spoken-language-noticing-that-people-speak-in-ce9af0ce",
+          "contentdescriptor-present-and-perform-for-different-audiences-and-purposes-d78aaf33",
+          "contentdescriptor-explore-and-analyse-speech-contexts-events-and-genres-to-5c4112d8",
+          "contentdescriptor-understand-and-compare-different-modes-of-communicating-a8d243fb",
+          "contentdescriptor-variation-in-spoken-language-including-d043e9c7",
+          "contentdescriptor-present-and-perform-for-different-audiences-and-purposes-65d4ae8b",
+          "contentdescriptor-explore-and-analyse-speech-contexts-events-and-genres-289ca349",
+          "contentdescriptor-understand-and-compare-different-modes-of-communicating-a6fb395e",
+          "contentdescriptor-variation-in-spoken-language-including-f3d34c69",
+          "contentdescriptor-present-and-perform-for-different-audiences-and-purposes-9879e2e0"
+        ],
+        "readiness": "Compare communication choices for two audiences without treating dialect as deficiency.",
+        "authority": [
+          {
+            "label": "DfE current: spoken language Years 1–6 (statutory bullet 12)",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#spoken-language--years-1-to-6"
+          },
+          {
+            "label": "DfE draft: Year 1",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year1"
+          },
+          {
+            "label": "DfE draft: Year 2",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year2"
+          },
+          {
+            "label": "DfE draft: Year 3&4",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4"
+          },
+          {
+            "label": "DfE draft: Year 5&6",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6"
+          }
+        ]
+      }
+    }
+  ]
 }
