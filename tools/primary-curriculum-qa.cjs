@@ -59,15 +59,15 @@ assert.equal(biology.draft.find(r=>r.id==="contentdescriptor-observe-that-differ
 assert.equal(chemistry.old.find(r=>r.id==="contentdescriptor-compare-group-different-kinds-rocks").review.type,"Proposed omission");
 assert.equal(physics.old.find(r=>r.id==="contentdescriptor-recognised-symbols-representing-simple-circuit").review.type,"Later explicit content");
 assert.equal(physics.old.find(r=>r.id==="contentdescriptor-light-sun-dangerous-are-ways").review.type,"Moved into guidance");
-// English partial audit: all KS1/KS2 reading, transcription and composition; KS1 grammar, both directions.
+// English partial audit: all KS1/KS2 reading, transcription and composition; KS1 and KS2 grammar, both directions.
 const english=read("data/english.json");
 const englishDraft=english.draft.filter(r=>r.review);
 const englishOld=english.old.filter(r=>r.review);
-assert.equal(englishDraft.length,82);assert.equal(englishOld.length,129);
-assert.equal(englishDraft.reduce((a,r)=>a+r.kids.length,0),241);
-assert.equal(english.audit.draftRows,82);assert.equal(english.audit.currentRows,129);assert.equal(english.audit.uniqueCurrentRequirements,119);
-for(const r of english.draft)assert.equal(!!r.review,/(Word reading|Fluency|Comprehension|Literature, including fiction and non-fiction)$/.test(r.group)||/Transcription$/.test(r.group)||/Composition$/.test(r.group)||(r.ks==="1"&&/Language and grammar in use$/.test(r.group)),r.id);
-for(const r of english.old)assert.equal(!!r.review,/(Word Reading|Comprehension)$/.test(r.group)||/(Transcription|Handwriting)$/.test(r.group)||/Composition$/.test(r.group)||(r.ks==="1"&&/Vocabulary Grammar Punctuation$/.test(r.group)),r.id);
+assert.equal(englishDraft.length,88);assert.equal(englishOld.length,153);
+assert.equal(englishDraft.reduce((a,r)=>a+r.kids.length,0),265);
+assert.equal(english.audit.draftRows,88);assert.equal(english.audit.currentRows,153);assert.equal(english.audit.uniqueCurrentRequirements,141);
+for(const r of english.draft)assert.equal(!!r.review,/(Word reading|Fluency|Comprehension|Literature, including fiction and non-fiction)$/.test(r.group)||/Transcription$/.test(r.group)||/Composition$/.test(r.group)||/Language and grammar in use$/.test(r.group),r.id);
+for(const r of english.old)assert.equal(!!r.review,/(Word Reading|Comprehension)$/.test(r.group)||/(Transcription|Handwriting)$/.test(r.group)||/Composition$/.test(r.group)||/Vocabulary Grammar Punctuation$/.test(r.group),r.id);
 for(const [rows,target] of [[englishDraft,englishOld],[englishOld,englishDraft]])for(const r of rows){
  assert.ok(r.review.notes&&r.review.readiness,r.id);
  assert.ok(r.review.authority.some(a=>a.url.startsWith("https://www.gov.uk/")),r.id);
@@ -127,6 +127,21 @@ assert.match(subordination.review.notes,/Years 3–4 explicitly require subordin
 const progressive=ks1GrammarOld.find(r=>r.id==="contentdescriptor-present-past-tenses-progressive-form");
 assert.match(progressive.review.notes,/non-statutory guidance/);assert.ok(progressive.review.authority.some(a=>a.url.endsWith("b8e99a74")));
 assert.match(ks1GrammarOld.find(r=>r.id==="contentdescriptor-familiar-new-punctuation-full-stops").review.notes,/transcription/);
+const ks2Grammar=englishDraft.filter(r=>r.ks==="2"&&r.group.endsWith("Language and grammar in use"));
+const ks2GrammarOld=englishOld.filter(r=>r.ks==="2"&&r.group.endsWith("Vocabulary Grammar Punctuation"));
+assert.equal(ks2Grammar.length,6);assert.equal(ks2Grammar.reduce((a,r)=>a+r.kids.length,0),24);assert.equal(ks2GrammarOld.length,24);
+for(const row of [...ks2Grammar,...ks2GrammarOld])assert.ok(row.review.authority.some(a=>a.url.includes("English_Appendix_2")),row.id);
+for(const row of ks2Grammar)for(const ref of row.review.refs)assert.ok(ks2GrammarOld.some(t=>t.id===ref&&t.year[0]===row.year[0]&&t.review.refs.includes(row.id)));
+const presentPerfect=ks2GrammarOld.find(r=>r.id==="contentdescriptor-present-perfect-form-verbs-contrast");
+assert.equal(presentPerfect.review.type,"Moved to proposed guidance");assert.match(presentPerfect.review.notes,/non-statutory guidance/);assert.ok(presentPerfect.review.authority.some(a=>a.url.endsWith("6d6470a6")));
+const fronted=ks2GrammarOld.find(r=>r.id==="contentdescriptor-using-fronted-adverbials");
+assert.equal(fronted.review.type,"Moved to proposed guidance");assert.ok(fronted.review.authority.some(a=>a.url.endsWith("99f4a5e3")));
+for(const id of ["contentdescriptor-passive-verbs-affect-presentation-information","contentdescriptor-modal-verbs-adverbs-indicate-degrees","contentdescriptor-using-hyphens-to-avoid-ambiguity","contentdescriptor-semicolons-colons-dashes-mark-boundaries"]){
+ const r=ks2GrammarOld.find(r=>r.id===id);assert.equal(r.review.type,"Moved / reorganised");
+ assert.match(r.review.notes,/KS3/);assert.ok(r.review.authority.some(a=>a.url.endsWith("/ks3")));
+}
+assert.match(ks2GrammarOld.find(r=>r.id==="contentdescriptor-indicating-possession-possessive-apostrophe-plural").review.notes,/transcription/);
+assert.match(ks2GrammarOld.find(r=>r.id==="contentdescriptor-brackets-dashes-commas-indicate-parenthesis").review.notes,/Dashes.*KS3/);
 const server=http.createServer((req,res)=>{
   const name=decodeURIComponent(req.url.split("?")[0]).replace(/^\/+|\/+$/g,"")||"index.html";
   const f=path.resolve(root,name);
@@ -185,9 +200,9 @@ async function main(){
       }
       await page.selectOption("#subject","english");
       await page.selectOption("#view","draft");
-      await page.waitForFunction(()=>document.querySelector("#count").textContent.includes("110 of 110")&&document.querySelector("#count").textContent.includes("82 with reviewed"));
+      await page.waitForFunction(()=>document.querySelector("#count").textContent.includes("110 of 110")&&document.querySelector("#count").textContent.includes("88 with reviewed"));
       await page.selectOption("#review","reviewed");
-      await page.waitForFunction(()=>document.querySelector("#count").textContent.includes("82 of 110"));
+      await page.waitForFunction(()=>document.querySelector("#count").textContent.includes("88 of 110"));
       // Same Oak ID occurs in Years 3–4 and 5–6. Draft reference must pick its own year band.
       await page.locator("#query").fill("contentdescriptor-apply-their-phonic-knowledge-and-skills-and-growing-ee48af74");
       await page.waitForFunction(()=>document.querySelector("#count").textContent.includes("1 of 110"));
@@ -195,8 +210,8 @@ async function main(){
       assert.doesNotMatch(await page.locator("#records tbody").innerText(),/Current reference, KS2 · Year 3-4/);
       await page.locator("#query").fill("");
       await page.selectOption("#view","old");
-      await page.waitForFunction(()=>document.querySelector("#count").textContent.includes("129 of 153")&&document.querySelector("#count").textContent.includes("129 with reviewed"));
-      assert.match(await page.locator("#overview").innerText(),/82\/110 · 129 current extract records reviewed/);
+      await page.waitForFunction(()=>document.querySelector("#count").textContent.includes("153 of 153")&&document.querySelector("#count").textContent.includes("153 with reviewed"));
+      assert.match(await page.locator("#overview").innerText(),/88\/110 · 153 current extract records reviewed/);
       for(const [id,link] of [["contentdescriptor-read-writing-enough-heard-peers","share-what-they-have-written"],["contentdescriptor-read-written-appropriate-intonation-meaning","present-all-or-part"]]){
         await page.locator("#query").fill(id);
         await page.waitForFunction(()=>document.querySelector("#count").textContent.includes("1 of 153"));
@@ -205,6 +220,12 @@ async function main(){
         assert.ok(await page.locator('#records a[href*="'+link+'"]').count()>=1);
       }
       for(const [id,link,finding] of [["contentdescriptor-subordination-co-ordination","3666763f","Years 3–4 explicitly require subordinate clauses"],["contentdescriptor-present-past-tenses-progressive-form","b8e99a74","non-statutory guidance"]]){
+        await page.locator("#query").fill(id);
+        await page.waitForFunction(()=>document.querySelector("#count").textContent.includes("1 of 153"));
+        assert.match(await page.locator("#records tbody").innerText(),new RegExp(finding));
+        assert.ok(await page.locator('#records a[href*="'+link+'"]').count()>=1);
+      }
+      for(const [id,link,finding] of [["contentdescriptor-present-perfect-form-verbs-contrast","6d6470a6","non-statutory guidance"],["contentdescriptor-modal-verbs-adverbs-indicate-degrees","/ks3","proposed KS3"],["contentdescriptor-semicolons-colons-dashes-mark-boundaries","/ks3","proposed KS3"]]){
         await page.locator("#query").fill(id);
         await page.waitForFunction(()=>document.querySelector("#count").textContent.includes("1 of 153"));
         assert.match(await page.locator("#records tbody").innerText(),new RegExp(finding));
