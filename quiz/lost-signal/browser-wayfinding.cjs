@@ -68,8 +68,21 @@ async function checkSharedMath(page,key,chapter,width,height){
  // Synthetic legacy save is an earlier normal campaign with only old maths keys.
  const before=await page.evaluate(k=>{let s=JSON.parse(localStorage.getItem(k));delete s.math.mathCalculator;delete s.math.mathOperations;localStorage.setItem(k,JSON.stringify(s));return JSON.stringify(s.math)},key);
  await place(4,'store');let initialXP=await xp(),initialCells=(await state()).cells;
+ const checkTarget=async(id,label)=>{
+  const action=page.locator('#action');
+  assert.equal(await action.getAttribute('data-target-id'),id);
+  assert.equal(await action.getAttribute('aria-labelledby'),'action-text');
+  assert.equal(await action.getAttribute('aria-describedby'),'action-target');
+  assert.equal(await page.locator('#action-target').innerText(),label);
+  assert.equal(await page.locator('#action-target').isVisible(),true);
+  const r=await action.boundingBox();assert(r.height>=44&&r.x>=0&&r.x+r.width<=width+1&&r.y>=0&&r.y+r.height<=height+1,JSON.stringify(r));
+  await page.screenshot({path:path.join(out,chapter+'-'+width+'x'+height+'-nearby-'+id+'.png')});
+ };
+ await checkTarget('mathCalculator','BROKEN CALCULATOR');
  assert.deepEqual(Object.fromEntries(Object.entries((await state()).math).filter(([k])=>!['mathCalculator','mathOperations'].includes(k))),JSON.parse(before));
  await btn('Maths challenge').click();await screen('BROKEN CALCULATOR','shared-calc');
+ assert.equal(await page.locator('#action').isDisabled(),true);
+ assert.equal(await page.locator('#action-target').isVisible(),false);
  let first=(await state()).math.mathCalculator,sig=JSON.parse(first.seen.at(-1)),digits=sig[1].filter(k=>/^\d$/.test(k)),ops=sig[1].filter(k=>k==='+'||k==='×');
  function solve(target){for(let op of ops){for(let n=2;n<=8;n++){let result=null;function visit(arr,v){if(result)return;if(arr.length===n){if(v===target)result=arr.join(op);return}for(let d of digits){let next=arr.length?(op==='+'?v+Number(d):v*Number(d)):Number(d);if(next<=target)visit([...arr,d],next)}}visit([],0);if(result)return result}}throw Error('No permitted calculator expression '+target)}
  const keypad=page.locator('.math-keypad');
@@ -78,6 +91,7 @@ async function checkSharedMath(page,key,chapter,width,height){
  await btn('Check puzzle').click();assert((await state()).math.mathCalculator.won);assert.equal(await xp(),initialXP+25);assert.equal((await state()).cells,initialCells);
  await btn('Return to world').click();await btn('Maths challenge').click();let second=(await state()).math.mathCalculator;assert(second.won&&second.seen.length===2&&second.seen[0]!==second.seen[1]);await btn('Return to world').click();assert.equal(await xp(),initialXP+25);
  await place(18,'archive');initialXP=await xp();
+ await checkTarget('mathOperations','OPERATION CODEBREAKER');
  await btn('Maths challenge').click();await screen('OPERATION CODEBREAKER','shared-operations');
  let opSig=JSON.parse((await state()).math.mathOperations.seen.at(-1)),arr=opSig[1].map(q=>{let m=q.match(/^([\d.]+) □ ([\d.]+) = ([\d.]+)$/);assert(m,q);let a=+m[1],b=+m[2],v=+m[3],matches=[['+',a+b],['−',a-b],['×',a*b],['÷',a/b]].filter(p=>p[1]===v);assert.equal(matches.length,1);return matches[0][0]});
  await btn('Check puzzle').click();assert(!(await state()).math.mathOperations.won);assert.equal(await xp(),initialXP);
