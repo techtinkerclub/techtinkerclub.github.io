@@ -83,7 +83,7 @@ async function checkSharedMath(page,key,chapter,width,height){
  await btn('Check puzzle').click();assert(!(await state()).math.mathOperations.won);assert.equal(await xp(),initialXP);
  for(let op of arr)await keypad.getByRole('button',{name:op,exact:true}).click();await btn('Check puzzle').click();assert((await state()).math.mathOperations.won);assert.equal(await xp(),initialXP+25);assert.equal((await state()).cells,initialCells);
  await btn('Return to world').click();await btn('Maths challenge').click();let secondOps=(await state()).math.mathOperations;assert(secondOps.won&&secondOps.seen.length===2&&secondOps.seen[0]!==secondOps.seen[1]);await btn('Return to world').click();assert.equal(await xp(),initialXP+25);
- await page.reload();await btn('Journal').click();assert.match(await dlg.innerText(),/MATHS CHALLENGES · \d+\/8/);
+ await page.reload();await page.waitForFunction(()=>typeof document.getElementById('journal').onclick==='function'&&Boolean(document.getElementById('journal').title));await btn('Journal').click();await page.getByRole('heading',{name:'FIELD JOURNAL',exact:true}).waitFor();assert.match(await dlg.innerText(),/MATHS CHALLENGES · \d+\/8/);
  await btn('Return to world').click();assert((await state()).math.mathOperations.won&&(await state()).math.mathCalculator.won);
  console.log('PASS shared maths chapter',chapter,width+'x'+height,'both original engines, legacy save, fresh replay, 25 XP once, no health change, eight stations and responsive layout');
 }
