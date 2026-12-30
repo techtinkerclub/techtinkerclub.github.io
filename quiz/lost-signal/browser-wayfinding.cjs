@@ -184,7 +184,18 @@ async function checkCoding(page,key,chapter,width,height){
   }
   if(q.type==='order'){
    async function arrange(order){for(let [i,name]of order.entries()){const piece=q.pieces.find(p=>p.id===name);if(width===768)await page.locator('.canonical-tray').getByRole('button',{name:piece.label,exact:true}).dragTo(btn('Slot '+(i+1)+': empty'));else{await page.locator('.canonical-tray').getByRole('button',{name:piece.label,exact:true}).click();await btn('Slot '+(i+1)+': empty').click()}}}
-   assert(await btn('Check programme').isDisabled());await arrange([...q.correctOrder].reverse());await btn('Check programme').click();assert.deepEqual((await state()).field[spec.id],before.field[spec.id]);await btn('Clear slots').click();await arrange(q.correctOrder);await btn('Check programme').click();
+   assert(await btn('Check programme').isDisabled());await arrange([...q.correctOrder].reverse());await btn('Check programme').click();assert.deepEqual((await state()).field[spec.id],before.field[spec.id]);await btn('Clear slots').click();
+   if(width===320){
+    for(let [i,id]of q.correctOrder.entries()){
+     const piece=q.pieces.find(p=>p.id===id),tile=page.locator('.canonical-tray').getByRole('button',{name:piece.label,exact:true});
+     await tile.tap();const quick=btn('Place in slot '+(i+1));assert(await quick.isVisible());
+     const r=await quick.boundingBox(),d=await dlg.boundingBox();assert(r.height>=44&&r.y>=d.y-1&&r.y+r.height<=Math.min(height,d.y+d.height)+1,JSON.stringify({r,d}));
+     if(i===0)await page.screenshot({path:path.join(out,chapter+'-'+width+'x'+height+'-'+q.id+'-quick-place.png')});
+     await quick.tap();assert(await btn('Slot '+(i+1)+': '+piece.label).isVisible());
+    }
+    assert.equal(await page.locator('.canonical-quick-place').count(),0);
+   }else await arrange(q.correctOrder);
+   await btn('Check programme').click();
   }else if(q.type==='block-choice'){
    await btn('MakeCode JavaScript').click();assert.equal(await page.locator('.canonical-source').innerText(),q.makecode);await btn('Pseudocode').click();assert.equal(await page.locator('.canonical-source').innerText(),q.code);
    await btn(q.options[(q.correct+1)%q.options.length]).click();assert.deepEqual((await state()).field[spec.id],before.field[spec.id]);await btn(q.options[q.correct]).click();
