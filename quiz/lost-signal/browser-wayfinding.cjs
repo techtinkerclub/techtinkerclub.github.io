@@ -226,11 +226,57 @@ async function checkCoding(page,key,chapter,width,height){
  }
 }
 
+
+// Real touch layouts at compact landscape sizes (including mobile device emulation).
+// A paused synthetic save selects an existing machine without modifying the real quiz bank.
+async function checkLandscape(browser,url){
+ for(const [chapter,width,height] of [[1,844,390],[2,667,375],[3,740,360],[4,640,320]]){
+  const context=await browser.newContext({viewport:{width,height},hasTouch:true,isMobile:true,deviceScaleFactor:1,reducedMotion:'reduce'});
+  const page=await context.newPage(),errors=[],dlg=page.locator('#dialog');page.on('pageerror',e=>errors.push(e.message));
+  const key=['','ttc-lostsignal-chapter1-expanded-v2','ttc-lostsignal-chapter2-v1','ttc-lostsignal-chapter3-v1','ttc-lostsignal-chapter4-v1'][chapter];
+  const btn=name=>page.getByRole('button',{name,exact:true});
+  await page.goto(url+'?chapter='+chapter);
+  await dlg.getByRole('button',{name:/^Enter (the micro:bit|Processor Core|the Control Room|Control Room|the Memory Vault)$/}).tap({timeout:30000});await dlg.waitFor({state:'hidden'});
+  await page.locator('#journal').tap();await page.getByRole('heading',{name:'FIELD JOURNAL',exact:true}).waitFor();
+  await page.evaluate(key=>{let s=JSON.parse(localStorage.getItem(key));Object.assign(s,{x:36,y:4,intro:true,source:'usb',io:true,storeConduit:true,storeVisited:true});localStorage.setItem(key,JSON.stringify(s))},key);
+  await page.reload();await page.waitForFunction(()=>document.querySelector('#action').dataset.targetId==='mathCalculator');
+  assert(await page.evaluate(()=>matchMedia('(pointer:coarse)').matches));
+  const initial=await page.locator('#playfield').boundingBox();
+  async function inspect(manual){
+   const boxes=await page.evaluate(()=>{const nodes=[...document.querySelectorAll('.controls button,#guide,#map-button')].filter(e=>e.getClientRects().length);return nodes.map(e=>({id:e.id||e.dataset.dir,rect:e.getBoundingClientRect().toJSON(),client:e.clientWidth,scroll:e.scrollWidth}))});
+   const size=await page.evaluate(()=>({width:innerWidth,height:innerHeight,scroll:document.documentElement.scrollWidth}));
+   assert(size.scroll<=size.width+1);
+   for(const {id,rect:r,client,scroll} of boxes){assert(r.width>=44&&r.height>=44&&r.left>=0&&r.top>=0&&r.right<=size.width+1&&r.bottom<=size.height+1&&scroll<=client+1,JSON.stringify({chapter,manual,id,r,client,scroll}));}
+   for(let i=0;i<boxes.length;i++)for(let j=i+1;j<boxes.length;j++){let a=boxes[i].rect,b=boxes[j].rect;assert(!(Math.min(a.right,b.right)-Math.max(a.left,b.left)>1&&Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>1),'Overlap '+boxes[i].id+' '+boxes[j].id)}
+   assert.equal(await page.locator('#action-target').innerText(),'BROKEN CALCULATOR');
+   assert.equal(await page.locator('.dpad').isVisible(),manual);
+   const field=await page.locator('#playfield').boundingBox();assert(field.width>=160&&field.height>=128);
+   if(manual)assert(field.height<=initial.height-90);else assert.equal(field.height,initial.height);
+   await page.screenshot({path:path.join(out,'landscape-'+chapter+'-'+width+'x'+height+'-'+manual+'.png')});
+  }
+  await inspect(false);
+  await page.locator('#steer-toggle').tap();await inspect(true);
+  assert.equal(await page.locator('#steer-toggle').getAttribute('aria-pressed'),'true');
+  await page.locator('#journal').tap();await page.getByRole('heading',{name:'FIELD JOURNAL',exact:true}).waitFor();await btn('Return to world').tap();
+  await page.locator('#expeditions').tap();await page.getByRole('heading',{name:'OPTIONAL EXPEDITIONS',exact:true}).waitFor();await btn('Return to world').tap();
+  await page.locator('#map-button').tap();await page.getByRole('heading',{name:'EXPLORATION MAP',exact:true}).waitFor();await btn('Return to world').tap();
+  await page.locator('#action').tap();await page.getByRole('heading',{name:'BROKEN CALCULATOR',exact:true}).waitFor();await btn('Return to world').tap();
+  await page.reload();await page.waitForFunction(()=>document.querySelector('#action').dataset.targetId==='mathCalculator');await inspect(true);
+  await page.locator('#steer-toggle').tap();await inspect(false);
+  // Rotate without reloading, keeping normal controls and current target.
+  await page.setViewportSize({width:height,height:width});await page.waitForTimeout(150);
+  assert(await page.locator('#journal').isVisible());assert(await page.locator('#action').isVisible());
+  await page.setViewportSize({width,height});await page.waitForTimeout(150);await inspect(false);
+  assert.deepEqual(errors,[]);console.log('PASS compact landscape',chapter,width,height,'44px controls, no clipping/overlap, manual toggle, actual panels, persistence, rotation');await context.close();
+ }
+}
+
 (async()=>{
  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
  const url='http://127.0.0.1:'+server.address().port+'/quiz/lost-signal/';
  const browser=await chromium.launch({headless:true});
  try{
+ await checkLandscape(browser,url);
  for(const chapter of [1,2])for(const [width,height] of [[320,568],[390,844],[768,1024],[1366,768],[844,390]]){
   const context=await browser.newContext({viewport:{width,height},hasTouch:width<850,reducedMotion:'reduce'});
   const page=await context.newPage(),errors=[];
