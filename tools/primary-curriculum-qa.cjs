@@ -143,6 +143,28 @@ for(const id of ["contentdescriptor-passive-verbs-affect-presentation-informatio
 }
 assert.match(ks2GrammarOld.find(r=>r.id==="contentdescriptor-indicating-possession-possessive-apostrophe-plural").review.notes,/transcription/);
 assert.match(ks2GrammarOld.find(r=>r.id==="contentdescriptor-brackets-dashes-commas-indicate-parenthesis").review.notes,/Dashes.*KS3/);
+
+// Languages partial audit: all 19 common outcomes and 28 BUILD grammar outcomes.
+const languages=read("data/languages.json"),langDraft=languages.draft.filter(r=>r.review),langOld=languages.old.filter(r=>r.review);
+const commonLangGroups=new Set(["Listening for understanding","Spoken production and interaction","Reading for understanding","Written production","Transcription and encoding","Language and culture"]);
+assert.equal(langDraft.length,47);assert.equal(langOld.length,12);
+assert.equal(langDraft.filter(r=>commonLangGroups.has(r.group.split(" - ").at(-1))).length,19);
+assert.equal(langDraft.filter(r=>r.text.endsWith("(BUILD)")).length,28);
+assert.equal(languages.audit.draftRows,47);assert.equal(languages.audit.currentRows,12);assert.equal(languages.audit.childRows,0);
+assert.equal(langDraft.reduce((a,r)=>a+r.kids.length,0),0);
+for(const r of languages.draft)assert.equal(!!r.review,commonLangGroups.has(r.group.split(" - ").at(-1))||r.text.endsWith("(BUILD)"),r.id);
+for(const [rows,target] of [[langDraft,langOld],[langOld,langDraft]])for(const r of rows){
+ assert.ok(r.review.type&&r.review.notes&&r.review.readiness,r.id);
+ assert.ok(r.review.authority.some(a=>a.url.startsWith("https://www.gov.uk/")),r.id);
+ assert.ok(r.review.authority.some(a=>a.url.startsWith("https://nationalcurriculum.uk/")),r.id);
+ for(const ref of r.review.refs)assert.ok(target.find(t=>t.id===ref)?.review.refs.includes(r.id),r.id+" missing reverse "+ref);
+}
+assert.match(langOld.find(r=>r.id==="contentdescriptor-broaden-vocabulary-ability-new-words").review.notes,/dictionary component is explicitly not required.*non-statutory guidance/);
+assert.match(langOld.find(r=>r.id==="contentdescriptor-write-phrases-memory-adapt-create").review.notes,/memory is explicitly in non-statutory guidance/);
+assert.match(langDraft.find(r=>r.id.endsWith("ef434917")).review.notes,/near future.*KS2/);
+assert.match(languages.audit.notes,/does not require all three/);
+assert.match(languages.audit.notes,/raw vocabulary child labels/);
+
 const server=http.createServer((req,res)=>{
   const name=decodeURIComponent(req.url.split("?")[0]).replace(/^\/+|\/+$/g,"")||"index.html";
   const f=path.resolve(root,name);
@@ -269,6 +291,26 @@ async function main(){
       assert.match(await lower.innerText(),/Draft reference, KS2 · Year 3, 4/);
       await page.locator("#query").fill("");
       await page.selectOption("#review","");
+      await page.selectOption("#subject","languages");
+      await page.selectOption("#view","draft");
+      await page.waitForFunction(()=>document.querySelector("#count").textContent.includes("175 of 175")&&document.querySelector("#count").textContent.includes("47 with reviewed"));
+      assert.match(await page.locator("#overview").innerText(),/47\/175 · 12 current bullets reviewed/);
+      await page.selectOption("#review","reviewed");
+      await page.waitForFunction(()=>document.querySelector("#count").textContent.includes("47 of 175"));
+      await page.locator("#query").fill("ef434917");
+      await page.waitForFunction(()=>document.querySelector("#count").textContent.includes("1 of 175"));
+      assert.match(await page.locator("#records tbody").innerText(),/near future/);
+      await page.locator("#query").fill("");
+      await page.selectOption("#review","unreviewed");
+      await page.waitForFunction(()=>document.querySelector("#count").textContent.includes("128 of 175"));
+      assert.match(await page.locator("#modeNotice").innerText(),/does not require all three/);
+      await page.selectOption("#review","");
+      await page.selectOption("#view","old");
+      await page.waitForFunction(()=>document.querySelector("#count").textContent.includes("12 of 12")&&document.querySelector("#count").textContent.includes("12 with reviewed"));
+      await page.locator("#query").fill("contentdescriptor-broaden-vocabulary-ability-new-words");
+      await page.waitForFunction(()=>document.querySelector("#count").textContent.includes("1 of 12"));
+      assert.match(await page.locator("#records tbody").innerText(),/dictionary component is explicitly not required/);
+      await page.locator("#query").fill("");
       await page.selectOption("#subject","mathematics");
       await page.waitForFunction(()=>document.querySelector("#count").textContent.includes("235 of 235"));
       assert.match(await page.locator("#records tbody").innerText(),/Awaiting review/);
