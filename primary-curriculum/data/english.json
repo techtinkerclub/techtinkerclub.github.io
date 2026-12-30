@@ -3138,7 +3138,44 @@
         }
       ],
       "source": "data/natcurric-2028/subjects/english/english-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Reorganised / expanded",
+        "notes": "All six children checked. Noun/pronoun choice and time/cause connections remain, with place explicitly included. Personal and possessive pronouns, varied descriptive choices, use of new vocabulary and synonyms/antonyms are explicitly developed. Expanded noun phrases (including noun and prepositional modifiers) and adverbials before or after the verb appear in non-statutory guidance; the current distinct fronted-adverbial and following-comma outcomes are not separately named. The proposed broad language-features outcome encourages thoughtful choices, with examples in guidance rather than a compulsory checklist.",
+        "refs": [
+          "contentdescriptor-choosing-nouns-pronouns-clarity-cohesion",
+          "contentdescriptor-conjunctions-adverbs-prepositions-express-time",
+          "contentdescriptor-using-fronted-adverbials",
+          "contentdescriptor-grammar-years-3-4",
+          "contentdescriptor-using-commas-after-fronted-adverbials"
+        ],
+        "readiness": "Compare two versions of a sentence for meaning, add detail appropriately and retain explicit practice of fronted adverbials and their commas under the current curriculum.",
+        "authority": [
+          {
+            "label": "DfE current: Years 3 and 4 programme",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#years-3-and-4-programme-of-study"
+          },
+          {
+            "label": "DfE current: Appendix 2 pp. 3–4",
+            "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/335190/English_Appendix_2_-_Vocabulary_grammar_and_punctuation.pdf#page=3"
+          },
+          {
+            "label": "DfE draft: Years 3–4",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4"
+          },
+          {
+            "label": "Draft lower KS2: noun phrase and adverbial guidance",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4/sub-content-descriptor/adding-information-and-description-to-nouns-and-verbs-in-99f4a5e3"
+          },
+          {
+            "label": "Draft lower KS2: time, place and cause",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4/sub-content-descriptor/using-conjunctions-adverbs-or-prepositions-expressing-time-f6db1e77"
+          },
+          {
+            "label": "Draft Years 5–6: all strands",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-use-sentence-structure-grammar-and-punctuation-by-5876ff8f",
@@ -3177,7 +3214,49 @@
         }
       ],
       "source": "data/natcurric-2028/subjects/english/english-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Partly retained",
+        "notes": "All five children checked. Combining and punctuating clauses, direct speech with the reporting clause on either side and a/an remain. Subject–verb agreement is explicit. Present/past consistency is required, but the current contrast between present perfect and simple past becomes non-statutory guidance on naturally occurring verb forms. Commas specifically after fronted adverbials are not separately required, though general accurate punctuation and an example remain. Plural possessive apostrophes are expressly retained in KS2 transcription, not removed.",
+        "refs": [
+          "contentdescriptor-extending-range-sentences-more-one",
+          "contentdescriptor-present-perfect-form-verbs-contrast",
+          "contentdescriptor-grammar-years-3-4",
+          "contentdescriptor-using-commas-after-fronted-adverbials",
+          "contentdescriptor-indicating-possession-possessive-apostrophe-plural",
+          "contentdescriptor-using-and-punctuating-direct-speech"
+        ],
+        "readiness": "Look for accurate clause boundaries, reporting-clause punctuation and agreement; keep the present-perfect contrast, fronted commas and both regular and irregular plural possessives while current duties apply.",
+        "authority": [
+          {
+            "label": "DfE current: Years 3 and 4 programme",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#years-3-and-4-programme-of-study"
+          },
+          {
+            "label": "DfE current: Appendix 2 pp. 3–4",
+            "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/335190/English_Appendix_2_-_Vocabulary_grammar_and_punctuation.pdf#page=3"
+          },
+          {
+            "label": "DfE draft: Years 3–4",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4"
+          },
+          {
+            "label": "Draft lower KS2: clauses and conjunctions",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4/sub-content-descriptor/combining-a-number-of-single-clauses-into-logically-e276e167"
+          },
+          {
+            "label": "Draft lower KS2: tense and perfect/progressive guidance",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4/sub-content-descriptor/maintaining-present-and-past-tense-consistently-and-6d6470a6"
+          },
+          {
+            "label": "Draft lower KS2: noun phrase and adverbial guidance",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4/sub-content-descriptor/adding-information-and-description-to-nouns-and-verbs-in-99f4a5e3"
+          },
+          {
+            "label": "Draft Years 3–4: all strands",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-use-the-following-terminology-in-discussing-writing-e5951ba2",
@@ -3190,7 +3269,45 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/english/english-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Reorganised / expanded",
+        "notes": "Year 3 and Year 4 Appendix 2 lists compared. Preposition, clause, subordinate clause, direct speech, inverted commas and possessive pronoun remain. The draft specifies subordinating conjunction; coordinating conjunction is named in Year 2. Prefix and consonant/vowel move earlier; pronoun is already named in Year 1. Noun phrase, paragraph and synonym/antonym are explicit here (synonyms/antonyms are already introduced through Year 1 and Year 2 activities). Word family, determiner and the exact consonant letter/vowel letter terms are not separately named; adverbial moves into Years 5–6 terminology. Discussion of writing is named, rather than both writing and reading.",
+        "refs": [
+          "contentdescriptor-grammar-years-3-4",
+          "contentdescriptor-grammatical-terminology-discussing-writing-reading"
+        ],
+        "readiness": "Use terms as tools to explain actual sentences, maintaining the current Appendix 2 vocabulary in reading and writing, including determiner and adverbial.",
+        "authority": [
+          {
+            "label": "DfE current: Years 3 and 4 programme",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#years-3-and-4-programme-of-study"
+          },
+          {
+            "label": "DfE current: Appendix 2 pp. 3–4",
+            "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/335190/English_Appendix_2_-_Vocabulary_grammar_and_punctuation.pdf#page=3"
+          },
+          {
+            "label": "DfE draft: Years 3–4",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4"
+          },
+          {
+            "label": "Draft lower KS2: terminology",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4/content-descriptor/use-the-following-terminology-in-discussing-writing-e5951ba2"
+          },
+          {
+            "label": "Draft Year 1: grammar terminology and sentence structure",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year1"
+          },
+          {
+            "label": "Draft Year 2: grammar and word-building",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year2"
+          },
+          {
+            "label": "Draft upper KS2: terminology",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6/content-descriptor/use-the-following-terminology-in-discussing-writing-19e43cb9"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-engage-in-and-sustain-talk-including-5a0a9096",
@@ -4374,7 +4491,54 @@
         }
       ],
       "source": "data/natcurric-2028/subjects/english/english-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Partly retained",
+        "notes": "All six children checked. Vocabulary, synonyms/antonyms, relative pronouns, suitable formal/informal wording, noun phrases and wider cohesive devices remain. Guidance names repeated phrases, adverbials, noun/pronoun links and synonyms but not the current explicit perfect-form time/cause choice. Current modal possibility and passive voice become named proposals at KS3; the broad language-features outcome does not substitute for them. Subjunctive forms are not specifically named within the primary formal/informal requirement. Upper composition retains organisation and further presentation devices.",
+        "refs": [
+          "contentdescriptor-vocabulary-structures-appropriate-formal-speech",
+          "contentdescriptor-passive-verbs-affect-presentation-information",
+          "contentdescriptor-perfect-form-verbs-mark-relationships",
+          "contentdescriptor-expanded-noun-phrases-convey-complicated",
+          "contentdescriptor-modal-verbs-adverbs-indicate-degrees",
+          "contentdescriptor-relative-clauses-beginning-implied-omitted",
+          "contentdescriptor-grammar-years-5-6"
+        ],
+        "readiness": "Compare formal and informal versions; use relative clauses and cohesive devices for meaning, and retain current practice of passive, modals, perfect verb forms and formal subjunctive examples.",
+        "authority": [
+          {
+            "label": "DfE current: Years 5 and 6 programme",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#years-5-and-6-programme-of-study"
+          },
+          {
+            "label": "DfE current: Appendix 2 pp. 5–6",
+            "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/335190/English_Appendix_2_-_Vocabulary_grammar_and_punctuation.pdf#page=5"
+          },
+          {
+            "label": "DfE draft: Years 5–6",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6"
+          },
+          {
+            "label": "Draft upper KS2: language features",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6/sub-content-descriptor/choosing-from-a-range-of-language-features-for-clarity-d9a54f8d"
+          },
+          {
+            "label": "Draft upper KS2: cohesive devices guidance",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6/sub-content-descriptor/using-a-wide-range-of-cohesive-devices-to-build-cohesion-59e97321"
+          },
+          {
+            "label": "Draft upper KS2: formal and informal language",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6/sub-content-descriptor/understanding-the-difference-between-vocabulary-and-456d9fab"
+          },
+          {
+            "label": "Draft lower KS2: tense and perfect/progressive guidance",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4/sub-content-descriptor/maintaining-present-and-past-tense-consistently-and-6d6470a6"
+          },
+          {
+            "label": "Draft KS3: explicit grammar and punctuation",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/ks3"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-use-sentence-structure-grammar-and-punctuation-by-18bf2f52",
@@ -4423,7 +4587,50 @@
         }
       ],
       "source": "data/natcurric-2028/subjects/english/english-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Partly retained",
+        "notes": "All seven children checked. Accurate earlier sentence patterns, consistent agreement, relative clauses (including omitted relative pronoun), direct speech, bracket/comma parenthesis, colon-led lists and bullet points are explicit. Commas in relative clauses and parenthesis are retained, but the broad current comma-for-ambiguity outcome is less directly named. Dashes for parenthesis, punctuation between independent clauses, semicolons within lists and hyphens to avoid ambiguity are expressly identified at proposed KS3. Current bullet punctuation consistency is not separately specified; accurate editing remains. Passive and modal verbs are also named at KS3 rather than here.",
+        "refs": [
+          "contentdescriptor-passive-verbs-affect-presentation-information",
+          "contentdescriptor-perfect-form-verbs-mark-relationships",
+          "contentdescriptor-modal-verbs-adverbs-indicate-degrees",
+          "contentdescriptor-relative-clauses-beginning-implied-omitted",
+          "contentdescriptor-grammar-years-5-6",
+          "contentdescriptor-commas-clarify-meaning-avoid-ambiguity",
+          "contentdescriptor-using-hyphens-to-avoid-ambiguity",
+          "contentdescriptor-brackets-dashes-commas-indicate-parenthesis",
+          "contentdescriptor-semicolons-colons-dashes-mark-boundaries",
+          "contentdescriptor-colon-introduce-list",
+          "contentdescriptor-punctuating-bullet-points-consistently"
+        ],
+        "readiness": "Teach the retained sentence and punctuation choices through editing and purposeful writing; keep all current higher-level punctuation, passive and modal practice until statutory requirements change.",
+        "authority": [
+          {
+            "label": "DfE current: Years 5 and 6 programme",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#years-5-and-6-programme-of-study"
+          },
+          {
+            "label": "DfE current: Appendix 2 pp. 5–6",
+            "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/335190/English_Appendix_2_-_Vocabulary_grammar_and_punctuation.pdf#page=5"
+          },
+          {
+            "label": "DfE draft: Years 5–6",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6"
+          },
+          {
+            "label": "Draft upper KS2: parenthesis",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6/sub-content-descriptor/using-brackets-or-commas-when-demarcating-parenthesis-336558d4"
+          },
+          {
+            "label": "Draft KS3: explicit grammar and punctuation",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/ks3"
+          },
+          {
+            "label": "Draft lower KS2: tense and perfect/progressive guidance",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4/sub-content-descriptor/maintaining-present-and-past-tense-consistently-and-6d6470a6"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-use-the-following-terminology-in-discussing-writing-19e43cb9",
@@ -4436,7 +4643,45 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/english/english-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Reorganised / expanded",
+        "notes": "Year 5 and 6 Appendix 2 terminology compared. Relative pronoun/clause, parenthesis, cohesion, colon and bullet point remain; adverbial moves from current Year 4. Synonym/antonym are already named in Years 3–4, with use from Year 1; subject/object appear in earlier sentence content but are not separately named here. Modal verb, bracket, dash, ambiguity, active/passive, ellipsis, hyphen and semicolon are not in the proposed upper-primary terminology list (several concepts become explicit content in KS3). The draft specifies discussion of writing rather than reading and writing.",
+        "refs": [
+          "contentdescriptor-grammar-years-5-6",
+          "contentdescriptor-grammatical-terminology-discussing-writing-reading"
+        ],
+        "readiness": "Retain the whole current technical vocabulary through real reading and editing, and plan transition to the broader KS3 grammar if the proposal is adopted.",
+        "authority": [
+          {
+            "label": "DfE current: Years 5 and 6 programme",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#years-5-and-6-programme-of-study"
+          },
+          {
+            "label": "DfE current: Appendix 2 pp. 5–6",
+            "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/335190/English_Appendix_2_-_Vocabulary_grammar_and_punctuation.pdf#page=5"
+          },
+          {
+            "label": "DfE draft: Years 5–6",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6"
+          },
+          {
+            "label": "Draft upper KS2: terminology",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6/content-descriptor/use-the-following-terminology-in-discussing-writing-19e43cb9"
+          },
+          {
+            "label": "Draft lower KS2: terminology",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4/content-descriptor/use-the-following-terminology-in-discussing-writing-e5951ba2"
+          },
+          {
+            "label": "Draft Year 1: grammar terminology and sentence structure",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year1"
+          },
+          {
+            "label": "Draft KS3: explicit grammar and punctuation",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/ks3"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-engage-in-and-sustain-talk-including-7f4b43b4",
@@ -8206,7 +8451,37 @@
       "year": "3-4",
       "group": "English Year Group 3 & 4 Vocabulary Grammar Punctuation",
       "text": "Extending the range of sentences with more than one clause by using a wider range of conjunctions, including: when, if, because, although.",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / clarified",
+        "notes": "Wider sentence conjunctions and subordination remain explicitly required in proposed Years 3–4. Non-statutory examples include a subordinate clause with although and time/cause connectors; the exact list is illustrative, not a new compulsory word list.",
+        "refs": [
+          "contentdescriptor-use-sentence-structure-grammar-and-punctuation-by-5876ff8f"
+        ],
+        "readiness": "Check that pupils connect clauses logically, punctuate them and choose suitable conjunctions.",
+        "authority": [
+          {
+            "label": "DfE current: Years 3 and 4 programme",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#years-3-and-4-programme-of-study"
+          },
+          {
+            "label": "DfE current: Appendix 2 pp. 3–4",
+            "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/335190/English_Appendix_2_-_Vocabulary_grammar_and_punctuation.pdf#page=3"
+          },
+          {
+            "label": "DfE draft: Years 3–4",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4"
+          },
+          {
+            "label": "Draft lower KS2: clauses and conjunctions",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4/sub-content-descriptor/combining-a-number-of-single-clauses-into-logically-e276e167"
+          },
+          {
+            "label": "Draft lower KS2: time, place and cause",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4/sub-content-descriptor/using-conjunctions-adverbs-or-prepositions-expressing-time-f6db1e77"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-present-perfect-form-verbs-contrast",
@@ -8215,7 +8490,33 @@
       "year": "3-4",
       "group": "English Year Group 3 & 4 Vocabulary Grammar Punctuation",
       "text": "Using the present perfect form of verbs in contrast to the past tense.",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Moved to proposed guidance",
+        "notes": "The current required contrast of present perfect and simple past is not an equivalent named statutory child in the proposed lower-KS2 grammar. Tense consistency remains mandatory; perfect and progressive forms appear in non-statutory guidance about forms children may use naturally.",
+        "refs": [
+          "contentdescriptor-use-sentence-structure-grammar-and-punctuation-by-5876ff8f"
+        ],
+        "readiness": "Keep explicit comparison of present perfect and simple past, including when the meaning differs.",
+        "authority": [
+          {
+            "label": "DfE current: Years 3 and 4 programme",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#years-3-and-4-programme-of-study"
+          },
+          {
+            "label": "DfE current: Appendix 2 pp. 3–4",
+            "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/335190/English_Appendix_2_-_Vocabulary_grammar_and_punctuation.pdf#page=3"
+          },
+          {
+            "label": "DfE draft: Years 3–4",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4"
+          },
+          {
+            "label": "Draft lower KS2: tense and perfect/progressive guidance",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4/sub-content-descriptor/maintaining-present-and-past-tense-consistently-and-6d6470a6"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-choosing-nouns-pronouns-clarity-cohesion",
@@ -8224,7 +8525,29 @@
       "year": "3-4",
       "group": "English Year Group 3 & 4 Vocabulary Grammar Punctuation",
       "text": "Choosing nouns or pronouns appropriately for clarity and cohesion and to avoid repetition.",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / clarified",
+        "notes": "Appropriate nouns and pronouns to support cohesion remain; the draft specifically consolidates personal and possessive pronouns. Broader cohesive choices remain in composition and later grammar.",
+        "refs": [
+          "contentdescriptor-express-themselves-clearly-and-effectively-using-a-range-of-e3f3dd6e"
+        ],
+        "readiness": "Review a paragraph for clear referents, purposeful repetition and fluent pronoun links.",
+        "authority": [
+          {
+            "label": "DfE current: Years 3 and 4 programme",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#years-3-and-4-programme-of-study"
+          },
+          {
+            "label": "DfE current: Appendix 2 pp. 3–4",
+            "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/335190/English_Appendix_2_-_Vocabulary_grammar_and_punctuation.pdf#page=3"
+          },
+          {
+            "label": "DfE draft: Years 3–4",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-conjunctions-adverbs-prepositions-express-time",
@@ -8233,7 +8556,33 @@
       "year": "3-4",
       "group": "English Year Group 3 & 4 Vocabulary Grammar Punctuation",
       "text": "Using conjunctions, adverbs and prepositions to express time and cause.",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / clarified",
+        "notes": "Conjunctions, adverbs and prepositions for time and cause remain expressly named, with place and detail to the main clause also explicit. The wider word examples are guidance.",
+        "refs": [
+          "contentdescriptor-express-themselves-clearly-and-effectively-using-a-range-of-e3f3dd6e"
+        ],
+        "readiness": "Ask pupils to explain the time, place or cause added by each connector.",
+        "authority": [
+          {
+            "label": "DfE current: Years 3 and 4 programme",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#years-3-and-4-programme-of-study"
+          },
+          {
+            "label": "DfE current: Appendix 2 pp. 3–4",
+            "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/335190/English_Appendix_2_-_Vocabulary_grammar_and_punctuation.pdf#page=3"
+          },
+          {
+            "label": "DfE draft: Years 3–4",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4"
+          },
+          {
+            "label": "Draft lower KS2: time, place and cause",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4/sub-content-descriptor/using-conjunctions-adverbs-or-prepositions-expressing-time-f6db1e77"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-using-fronted-adverbials",
@@ -8242,7 +8591,37 @@
       "year": "3-4",
       "group": "English Year Group 3 & 4 Vocabulary Grammar Punctuation",
       "text": "Using fronted adverbials.",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Moved to proposed guidance",
+        "notes": "Fronted adverbials are currently specifically required. The proposed lower-KS2 child broadly requires varied descriptive detail; its non-statutory guidance illustrates adverbials before and after the verb, including a fronted example. Upper KS2 names adverbials as language choices and terminology, not a specific fronting requirement.",
+        "refs": [
+          "contentdescriptor-express-themselves-clearly-and-effectively-using-a-range-of-e3f3dd6e"
+        ],
+        "readiness": "Retain intentional fronted-adverbial construction and discuss when it improves the sentence.",
+        "authority": [
+          {
+            "label": "DfE current: Years 3 and 4 programme",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#years-3-and-4-programme-of-study"
+          },
+          {
+            "label": "DfE current: Appendix 2 pp. 3–4",
+            "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/335190/English_Appendix_2_-_Vocabulary_grammar_and_punctuation.pdf#page=3"
+          },
+          {
+            "label": "DfE draft: Years 3–4",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4"
+          },
+          {
+            "label": "Draft lower KS2: noun phrase and adverbial guidance",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4/sub-content-descriptor/adding-information-and-description-to-nouns-and-verbs-in-99f4a5e3"
+          },
+          {
+            "label": "Draft upper KS2: terminology",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6/content-descriptor/use-the-following-terminology-in-discussing-writing-19e43cb9"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-grammar-years-3-4",
@@ -8251,7 +8630,47 @@
       "year": "3-4",
       "group": "English Year Group 3 & 4 Vocabulary Grammar Punctuation",
       "text": "Learning the grammar for years 3 and 4.",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Reorganised / expanded",
+        "notes": "All Year 3–4 Appendix 2 sections checked. Noun prefixes, word families and meaning relationships are broadly addressed through morphology in reading/transcription; explicit noun formation and word-family terminology are less exact. A/an remains, as do time/place/cause connectors, paragraphing, headings and speech punctuation. Plural versus possessive -s and plural apostrophes are addressed through transcription. Standard English inflections are represented by explicit agreement, though the current comparison with local spoken forms is less specifically stated in this strand; spoken dialect variation is proposed in oracy. Expanded noun phrases and fronting become guidance examples; the perfect-form contrast becomes guidance. Nouns/pronouns for cohesion remain, commas after fronting less specific; proposal adds clear sentence and vocabulary choices.",
+        "refs": [
+          "contentdescriptor-express-themselves-clearly-and-effectively-using-a-range-of-e3f3dd6e",
+          "contentdescriptor-use-sentence-structure-grammar-and-punctuation-by-5876ff8f",
+          "contentdescriptor-use-the-following-terminology-in-discussing-writing-e5951ba2"
+        ],
+        "readiness": "Map existing Appendix 2 word, sentence, text and punctuation content across transcription, composition and grammar; retain current details not explicitly repeated.",
+        "authority": [
+          {
+            "label": "DfE current: Years 3 and 4 programme",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#years-3-and-4-programme-of-study"
+          },
+          {
+            "label": "DfE current: Appendix 2 pp. 3–4",
+            "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/335190/English_Appendix_2_-_Vocabulary_grammar_and_punctuation.pdf#page=3"
+          },
+          {
+            "label": "DfE draft: Years 3–4",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4"
+          },
+          {
+            "label": "Draft lower KS2: noun phrase and adverbial guidance",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4/sub-content-descriptor/adding-information-and-description-to-nouns-and-verbs-in-99f4a5e3"
+          },
+          {
+            "label": "Draft lower KS2: tense and perfect/progressive guidance",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4/sub-content-descriptor/maintaining-present-and-past-tense-consistently-and-6d6470a6"
+          },
+          {
+            "label": "Draft lower KS2: time, place and cause",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4/sub-content-descriptor/using-conjunctions-adverbs-or-prepositions-expressing-time-f6db1e77"
+          },
+          {
+            "label": "Draft Years 3–4: all strands",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-using-commas-after-fronted-adverbials",
@@ -8260,7 +8679,38 @@
       "year": "3-4",
       "group": "English Year Group 3 & 4 Vocabulary Grammar Punctuation",
       "text": "Using commas after fronted adverbials.",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Partly retained",
+        "notes": "The current specific comma after a fronted adverbial is not an expressly named proposed requirement. Accurate multi-clause punctuation remains; non-statutory description guidance shows a fronted example with a comma. The general expectation does not make the exact comma rule a separately named outcome.",
+        "refs": [
+          "contentdescriptor-express-themselves-clearly-and-effectively-using-a-range-of-e3f3dd6e",
+          "contentdescriptor-use-sentence-structure-grammar-and-punctuation-by-5876ff8f"
+        ],
+        "readiness": "Continue checking the comma after a fronted adverbial in independent writing.",
+        "authority": [
+          {
+            "label": "DfE current: Years 3 and 4 programme",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#years-3-and-4-programme-of-study"
+          },
+          {
+            "label": "DfE current: Appendix 2 pp. 3–4",
+            "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/335190/English_Appendix_2_-_Vocabulary_grammar_and_punctuation.pdf#page=3"
+          },
+          {
+            "label": "DfE draft: Years 3–4",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4"
+          },
+          {
+            "label": "Draft lower KS2: noun phrase and adverbial guidance",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4/sub-content-descriptor/adding-information-and-description-to-nouns-and-verbs-in-99f4a5e3"
+          },
+          {
+            "label": "Draft lower KS2: clauses and conjunctions",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4/sub-content-descriptor/combining-a-number-of-single-clauses-into-logically-e276e167"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-indicating-possession-possessive-apostrophe-plural",
@@ -8269,7 +8719,33 @@
       "year": "3-4",
       "group": "English Year Group 3 & 4 Vocabulary Grammar Punctuation",
       "text": "Indicating possession by using the possessive apostrophe with plural nouns.",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Moved / reorganised",
+        "notes": "The exact plural possessive apostrophe requirement is explicitly retained in proposed Years 3–4 transcription, covering regular and irregular plurals. It is a relocation within writing, not an omission.",
+        "refs": [
+          "contentdescriptor-use-sentence-structure-grammar-and-punctuation-by-5876ff8f"
+        ],
+        "readiness": "Check whether pupils distinguish ordinary plurals from singular, regular plural and irregular plural possession.",
+        "authority": [
+          {
+            "label": "DfE current: Years 3 and 4 programme",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#years-3-and-4-programme-of-study"
+          },
+          {
+            "label": "DfE current: Appendix 2 pp. 3–4",
+            "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/335190/English_Appendix_2_-_Vocabulary_grammar_and_punctuation.pdf#page=3"
+          },
+          {
+            "label": "DfE draft: Years 3–4",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4"
+          },
+          {
+            "label": "Draft Years 3–4: all strands",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-using-and-punctuating-direct-speech",
@@ -8278,7 +8754,33 @@
       "year": "3-4",
       "group": "English Year Group 3 & 4 Vocabulary Grammar Punctuation",
       "text": "Using and punctuating direct speech.",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / clarified",
+        "notes": "Direct speech punctuation remains explicit, including both possible positions of the reporting clause. Upper KS2 additionally uses accurate dialogue to convey character and effect.",
+        "refs": [
+          "contentdescriptor-use-sentence-structure-grammar-and-punctuation-by-5876ff8f"
+        ],
+        "readiness": "Check speech marks and punctuation with the reporting clause before and after the quotation.",
+        "authority": [
+          {
+            "label": "DfE current: Years 3 and 4 programme",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#years-3-and-4-programme-of-study"
+          },
+          {
+            "label": "DfE current: Appendix 2 pp. 3–4",
+            "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/335190/English_Appendix_2_-_Vocabulary_grammar_and_punctuation.pdf#page=3"
+          },
+          {
+            "label": "DfE draft: Years 3–4",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4"
+          },
+          {
+            "label": "Draft Years 5–6: all strands",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-grammatical-terminology-discussing-writing-reading",
@@ -8287,7 +8789,45 @@
       "year": "3-4",
       "group": "English Year Group 3 & 4 Vocabulary Grammar Punctuation",
       "text": "Use and understand the grammatical terminology accurately and appropriately in discussing their writing and reading.",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Reorganised / expanded",
+        "notes": "Appendix 2 terminology checked. Clause, subordinate clause, preposition, direct speech, inverted commas and possessive pronoun remain; conjunction is differentiated earlier/later, and prefix, consonant/vowel and pronoun are introduced earlier. Adverbial moves to upper KS2. Word family, determiner and exact letter forms of consonant/vowel are not separately listed. Noun phrase, paragraph and synonym/antonym are expressly named. The proposed discussion context is writing rather than both reading and writing.",
+        "refs": [
+          "contentdescriptor-use-the-following-terminology-in-discussing-writing-e5951ba2"
+        ],
+        "readiness": "Retain the current full term list and discuss choices in both pupils’ writing and reading.",
+        "authority": [
+          {
+            "label": "DfE current: Years 3 and 4 programme",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#years-3-and-4-programme-of-study"
+          },
+          {
+            "label": "DfE current: Appendix 2 pp. 3–4",
+            "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/335190/English_Appendix_2_-_Vocabulary_grammar_and_punctuation.pdf#page=3"
+          },
+          {
+            "label": "DfE draft: Years 3–4",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4"
+          },
+          {
+            "label": "Draft lower KS2: terminology",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4/content-descriptor/use-the-following-terminology-in-discussing-writing-e5951ba2"
+          },
+          {
+            "label": "Draft Year 1: grammar terminology and sentence structure",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year1"
+          },
+          {
+            "label": "Draft Year 2: grammar and word-building",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year2"
+          },
+          {
+            "label": "Draft upper KS2: terminology",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6/content-descriptor/use-the-following-terminology-in-discussing-writing-19e43cb9"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-apply-growing-root-words-prefixes",
@@ -9030,7 +9570,33 @@
       "year": "5-6",
       "group": "English Year Group 5 & 6 Vocabulary Grammar Punctuation",
       "text": "Recognising vocabulary and structures that are appropriate for formal speech and writing, including subjunctive forms.",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Partly retained",
+        "notes": "The proposed upper-primary comparison of formal and informal speech and writing remains, with vocabulary examples in non-statutory material. Current formal subjunctive forms are not specifically named in that descriptor; question tags in current Appendix 2 also are not specifically named.",
+        "refs": [
+          "contentdescriptor-express-themselves-clearly-and-effectively-using-a-range-of-cf0b5ff0"
+        ],
+        "readiness": "Maintain formal/informal sentence comparisons, including current subjunctive examples when relevant to the intended register.",
+        "authority": [
+          {
+            "label": "DfE current: Years 5 and 6 programme",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#years-5-and-6-programme-of-study"
+          },
+          {
+            "label": "DfE current: Appendix 2 pp. 5–6",
+            "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/335190/English_Appendix_2_-_Vocabulary_grammar_and_punctuation.pdf#page=5"
+          },
+          {
+            "label": "DfE draft: Years 5–6",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6"
+          },
+          {
+            "label": "Draft upper KS2: formal and informal language",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6/sub-content-descriptor/understanding-the-difference-between-vocabulary-and-456d9fab"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-passive-verbs-affect-presentation-information",
@@ -9039,7 +9605,38 @@
       "year": "5-6",
       "group": "English Year Group 5 & 6 Vocabulary Grammar Punctuation",
       "text": "Using passive verbs to affect the presentation of information in a sentence.",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Moved / reorganised",
+        "notes": "Using passive verbs is a named current upper-primary requirement. The draft broad choices of grammatical structure do not explicitly require it in primary; it is expressly named in proposed KS3 academic writing.",
+        "refs": [
+          "contentdescriptor-express-themselves-clearly-and-effectively-using-a-range-of-cf0b5ff0",
+          "contentdescriptor-use-sentence-structure-grammar-and-punctuation-by-18bf2f52"
+        ],
+        "readiness": "Keep the current active/passive comparison in Years 5–6 and coordinate future transition if adopted.",
+        "authority": [
+          {
+            "label": "DfE current: Years 5 and 6 programme",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#years-5-and-6-programme-of-study"
+          },
+          {
+            "label": "DfE current: Appendix 2 pp. 5–6",
+            "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/335190/English_Appendix_2_-_Vocabulary_grammar_and_punctuation.pdf#page=5"
+          },
+          {
+            "label": "DfE draft: Years 5–6",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6"
+          },
+          {
+            "label": "Draft upper KS2: language features",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6/sub-content-descriptor/choosing-from-a-range-of-language-features-for-clarity-d9a54f8d"
+          },
+          {
+            "label": "Draft KS3: explicit grammar and punctuation",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/ks3"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-perfect-form-verbs-mark-relationships",
@@ -9048,7 +9645,38 @@
       "year": "5-6",
       "group": "English Year Group 5 & 6 Vocabulary Grammar Punctuation",
       "text": "Using the perfect form of verbs to mark relationships of time and cause.",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Less explicit",
+        "notes": "The current perfect form used to show relations of time and cause is not named as a required upper-primary form. Broad cohesive choices and earlier tense consistency remain; lower KS2 guidance recognises naturally occurring perfect forms. The upper KS2 cohesive-device guidance does not specifically require this tense choice.",
+        "refs": [
+          "contentdescriptor-express-themselves-clearly-and-effectively-using-a-range-of-cf0b5ff0",
+          "contentdescriptor-use-sentence-structure-grammar-and-punctuation-by-18bf2f52"
+        ],
+        "readiness": "Compare simple past, present perfect and past perfect in a text to show temporal relations and retain current practice.",
+        "authority": [
+          {
+            "label": "DfE current: Years 5 and 6 programme",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#years-5-and-6-programme-of-study"
+          },
+          {
+            "label": "DfE current: Appendix 2 pp. 5–6",
+            "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/335190/English_Appendix_2_-_Vocabulary_grammar_and_punctuation.pdf#page=5"
+          },
+          {
+            "label": "DfE draft: Years 5–6",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6"
+          },
+          {
+            "label": "Draft lower KS2: tense and perfect/progressive guidance",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4/sub-content-descriptor/maintaining-present-and-past-tense-consistently-and-6d6470a6"
+          },
+          {
+            "label": "Draft upper KS2: cohesive devices guidance",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6/sub-content-descriptor/using-a-wide-range-of-cohesive-devices-to-build-cohesion-59e97321"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-expanded-noun-phrases-convey-complicated",
@@ -9057,7 +9685,37 @@
       "year": "5-6",
       "group": "English Year Group 5 & 6 Vocabulary Grammar Punctuation",
       "text": "Using expanded noun phrases to convey complicated information concisely.",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Partly retained",
+        "notes": "Noun phrases remain expressly among upper-primary language choices for effect and clarity. Lower KS2 non-statutory guidance describes expanded noun phrases as efficient ways of adding information; the specific current requirement to convey complicated information concisely is less directly named.",
+        "refs": [
+          "contentdescriptor-express-themselves-clearly-and-effectively-using-a-range-of-cf0b5ff0"
+        ],
+        "readiness": "Ask pupils to refine an expanded noun phrase to convey information precisely and economically.",
+        "authority": [
+          {
+            "label": "DfE current: Years 5 and 6 programme",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#years-5-and-6-programme-of-study"
+          },
+          {
+            "label": "DfE current: Appendix 2 pp. 5–6",
+            "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/335190/English_Appendix_2_-_Vocabulary_grammar_and_punctuation.pdf#page=5"
+          },
+          {
+            "label": "DfE draft: Years 5–6",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6"
+          },
+          {
+            "label": "Draft lower KS2: noun phrase and adverbial guidance",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4/sub-content-descriptor/adding-information-and-description-to-nouns-and-verbs-in-99f4a5e3"
+          },
+          {
+            "label": "Draft upper KS2: language features",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6/sub-content-descriptor/choosing-from-a-range-of-language-features-for-clarity-d9a54f8d"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-modal-verbs-adverbs-indicate-degrees",
@@ -9066,7 +9724,38 @@
       "year": "5-6",
       "group": "English Year Group 5 & 6 Vocabulary Grammar Punctuation",
       "text": "Using modal verbs or adverbs to indicate degrees of possibility.",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Moved / reorganised",
+        "notes": "The current requirement to show degrees of possibility with modal verbs or adverbs is not a named primary draft requirement; modal verbs are explicitly used to indicate possibility under proposed KS3 academic writing. Related adverb and vocabulary choices remain in primary, but are not equivalent to the specific outcome.",
+        "refs": [
+          "contentdescriptor-express-themselves-clearly-and-effectively-using-a-range-of-cf0b5ff0",
+          "contentdescriptor-use-sentence-structure-grammar-and-punctuation-by-18bf2f52"
+        ],
+        "readiness": "Retain contrasts of possibility and certainty using modal verbs and adverbs in Years 5–6.",
+        "authority": [
+          {
+            "label": "DfE current: Years 5 and 6 programme",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#years-5-and-6-programme-of-study"
+          },
+          {
+            "label": "DfE current: Appendix 2 pp. 5–6",
+            "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/335190/English_Appendix_2_-_Vocabulary_grammar_and_punctuation.pdf#page=5"
+          },
+          {
+            "label": "DfE draft: Years 5–6",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6"
+          },
+          {
+            "label": "Draft upper KS2: language features",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6/sub-content-descriptor/choosing-from-a-range-of-language-features-for-clarity-d9a54f8d"
+          },
+          {
+            "label": "Draft KS3: explicit grammar and punctuation",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/ks3"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-relative-clauses-beginning-implied-omitted",
@@ -9075,7 +9764,30 @@
       "year": "5-6",
       "group": "English Year Group 5 & 6 Vocabulary Grammar Punctuation",
       "text": "Using relative clauses beginning with who, which, where, when, whose, that or with an implied (ie omitted) relative pronoun.",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / clarified",
+        "notes": "All current relative-clause opening words and the option of an omitted relative pronoun remain explicitly included; the draft additionally calls for appropriate commas and separately names relative-pronoun use.",
+        "refs": [
+          "contentdescriptor-express-themselves-clearly-and-effectively-using-a-range-of-cf0b5ff0",
+          "contentdescriptor-use-sentence-structure-grammar-and-punctuation-by-18bf2f52"
+        ],
+        "readiness": "Revise relative clauses for meaning, including an omitted pronoun and appropriate commas.",
+        "authority": [
+          {
+            "label": "DfE current: Years 5 and 6 programme",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#years-5-and-6-programme-of-study"
+          },
+          {
+            "label": "DfE current: Appendix 2 pp. 5–6",
+            "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/335190/English_Appendix_2_-_Vocabulary_grammar_and_punctuation.pdf#page=5"
+          },
+          {
+            "label": "DfE draft: Years 5–6",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-grammar-years-5-6",
@@ -9084,7 +9796,47 @@
       "year": "5-6",
       "group": "English Year Group 5 & 6 Vocabulary Grammar Punctuation",
       "text": "Learning the grammar for years 5 and 6.",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Reorganised / expanded",
+        "notes": "All Year 5–6 Appendix 2 sections checked. Verb-forming affixes remain in proposed transcription, formal/informal vocabulary and structures remain, and synonyms/antonyms become earlier. Relative clauses, paragraph cohesion, presentation devices, list colons and bullet points remain. Time/place/number links and repetition appear as guidance; perfect tense choices less explicit; ellipsis is named in KS3. Passive and modal possibility, independent-clause punctuation, parenthesis dashes, hyphens for ambiguity and semicolons within lists are explicit proposed KS3 content. Brackets/commas for parenthesis remain. Formal subjunctive forms and question tags, general commas avoiding ambiguity and consistent bullet punctuation are less specifically named in primary.",
+        "refs": [
+          "contentdescriptor-express-themselves-clearly-and-effectively-using-a-range-of-cf0b5ff0",
+          "contentdescriptor-use-sentence-structure-grammar-and-punctuation-by-18bf2f52",
+          "contentdescriptor-use-the-following-terminology-in-discussing-writing-19e43cb9"
+        ],
+        "readiness": "Map current Appendix 2 content across grammar, transcription and composition, retaining current duties while planning progression to revised KS3.",
+        "authority": [
+          {
+            "label": "DfE current: Years 5 and 6 programme",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#years-5-and-6-programme-of-study"
+          },
+          {
+            "label": "DfE current: Appendix 2 pp. 5–6",
+            "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/335190/English_Appendix_2_-_Vocabulary_grammar_and_punctuation.pdf#page=5"
+          },
+          {
+            "label": "DfE draft: Years 5–6",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6"
+          },
+          {
+            "label": "Draft upper KS2: formal and informal language",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6/sub-content-descriptor/understanding-the-difference-between-vocabulary-and-456d9fab"
+          },
+          {
+            "label": "Draft upper KS2: cohesive devices guidance",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6/sub-content-descriptor/using-a-wide-range-of-cohesive-devices-to-build-cohesion-59e97321"
+          },
+          {
+            "label": "Draft upper KS2: parenthesis",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6/sub-content-descriptor/using-brackets-or-commas-when-demarcating-parenthesis-336558d4"
+          },
+          {
+            "label": "Draft KS3: explicit grammar and punctuation",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/ks3"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-commas-clarify-meaning-avoid-ambiguity",
@@ -9093,7 +9845,33 @@
       "year": "5-6",
       "group": "English Year Group 5 & 6 Vocabulary Grammar Punctuation",
       "text": "Using commas to clarify meaning or avoid ambiguity in writing.",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Partly retained",
+        "notes": "Commas are specifically indicated with relative clauses and parenthesis in the proposal; earlier accurate punctuation and editing remain. The broad current requirement to use commas to clarify meaning or avoid ambiguity is not separately named.",
+        "refs": [
+          "contentdescriptor-use-sentence-structure-grammar-and-punctuation-by-18bf2f52"
+        ],
+        "readiness": "Use examples where punctuation changes intended meaning, not just a comma placement exercise.",
+        "authority": [
+          {
+            "label": "DfE current: Years 5 and 6 programme",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#years-5-and-6-programme-of-study"
+          },
+          {
+            "label": "DfE current: Appendix 2 pp. 5–6",
+            "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/335190/English_Appendix_2_-_Vocabulary_grammar_and_punctuation.pdf#page=5"
+          },
+          {
+            "label": "DfE draft: Years 5–6",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6"
+          },
+          {
+            "label": "Draft upper KS2: parenthesis",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6/sub-content-descriptor/using-brackets-or-commas-when-demarcating-parenthesis-336558d4"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-using-hyphens-to-avoid-ambiguity",
@@ -9102,7 +9880,33 @@
       "year": "5-6",
       "group": "English Year Group 5 & 6 Vocabulary Grammar Punctuation",
       "text": "Using hyphens to avoid ambiguity.",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Moved / reorganised",
+        "notes": "Current upper-primary hyphens to avoid ambiguity are not explicit in proposed primary grammar. The proposal expressly names them at KS3; upper primary transcription also no longer separately specifies the current prefix hyphen rule.",
+        "refs": [
+          "contentdescriptor-use-sentence-structure-grammar-and-punctuation-by-18bf2f52"
+        ],
+        "readiness": "Retain current hyphen meaning contrasts and spelling practice, and map the proposed KS3 content.",
+        "authority": [
+          {
+            "label": "DfE current: Years 5 and 6 programme",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#years-5-and-6-programme-of-study"
+          },
+          {
+            "label": "DfE current: Appendix 2 pp. 5–6",
+            "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/335190/English_Appendix_2_-_Vocabulary_grammar_and_punctuation.pdf#page=5"
+          },
+          {
+            "label": "DfE draft: Years 5–6",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6"
+          },
+          {
+            "label": "Draft KS3: explicit grammar and punctuation",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/ks3"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-brackets-dashes-commas-indicate-parenthesis",
@@ -9111,7 +9915,37 @@
       "year": "5-6",
       "group": "English Year Group 5 & 6 Vocabulary Grammar Punctuation",
       "text": "Using brackets, dashes or commas to indicate parenthesis.",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Partly retained",
+        "notes": "Brackets and commas for parenthesis remain expressly required, but dashes are not part of the proposed primary list. Dashes for parenthesis are explicitly named at proposed KS3.",
+        "refs": [
+          "contentdescriptor-use-sentence-structure-grammar-and-punctuation-by-18bf2f52"
+        ],
+        "readiness": "Compare all three current ways to mark parenthesis and when each is suitable.",
+        "authority": [
+          {
+            "label": "DfE current: Years 5 and 6 programme",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#years-5-and-6-programme-of-study"
+          },
+          {
+            "label": "DfE current: Appendix 2 pp. 5–6",
+            "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/335190/English_Appendix_2_-_Vocabulary_grammar_and_punctuation.pdf#page=5"
+          },
+          {
+            "label": "DfE draft: Years 5–6",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6"
+          },
+          {
+            "label": "Draft upper KS2: parenthesis",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6/sub-content-descriptor/using-brackets-or-commas-when-demarcating-parenthesis-336558d4"
+          },
+          {
+            "label": "Draft KS3: explicit grammar and punctuation",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/ks3"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-semicolons-colons-dashes-mark-boundaries",
@@ -9120,7 +9954,33 @@
       "year": "5-6",
       "group": "English Year Group 5 & 6 Vocabulary Grammar Punctuation",
       "text": "Using semicolons, colons or dashes to mark boundaries between independent clauses.",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Moved / reorganised",
+        "notes": "The current choice of semicolon, colon or dash between independent clauses is not separately required in proposed primary, where colons for lists remain. All three clause-boundary marks are explicitly named in proposed KS3; semicolons within lists are also there.",
+        "refs": [
+          "contentdescriptor-use-sentence-structure-grammar-and-punctuation-by-18bf2f52"
+        ],
+        "readiness": "Retain the current independent-clause punctuation contrasts, distinguishing a colon introducing a list.",
+        "authority": [
+          {
+            "label": "DfE current: Years 5 and 6 programme",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#years-5-and-6-programme-of-study"
+          },
+          {
+            "label": "DfE current: Appendix 2 pp. 5–6",
+            "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/335190/English_Appendix_2_-_Vocabulary_grammar_and_punctuation.pdf#page=5"
+          },
+          {
+            "label": "DfE draft: Years 5–6",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6"
+          },
+          {
+            "label": "Draft KS3: explicit grammar and punctuation",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/ks3"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-colon-introduce-list",
@@ -9129,7 +9989,33 @@
       "year": "5-6",
       "group": "English Year Group 5 & 6 Vocabulary Grammar Punctuation",
       "text": "Using a colon to introduce a list.",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / clarified",
+        "notes": "Colons introducing lists remain explicitly required in proposed Years 5–6. Current Appendix 2 also specifies semicolons within lists, which are named in proposed KS3 rather than upper primary.",
+        "refs": [
+          "contentdescriptor-use-sentence-structure-grammar-and-punctuation-by-18bf2f52"
+        ],
+        "readiness": "Check a colon-led list and retain current semicolon usage for complex list items.",
+        "authority": [
+          {
+            "label": "DfE current: Years 5 and 6 programme",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#years-5-and-6-programme-of-study"
+          },
+          {
+            "label": "DfE current: Appendix 2 pp. 5–6",
+            "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/335190/English_Appendix_2_-_Vocabulary_grammar_and_punctuation.pdf#page=5"
+          },
+          {
+            "label": "DfE draft: Years 5–6",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6"
+          },
+          {
+            "label": "Draft KS3: explicit grammar and punctuation",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/ks3"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-punctuating-bullet-points-consistently",
@@ -9138,7 +10024,33 @@
       "year": "5-6",
       "group": "English Year Group 5 & 6 Vocabulary Grammar Punctuation",
       "text": "Punctuating bullet points consistently.",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Partly retained",
+        "notes": "Bullet points to clarify and separate information are explicit. Consistent punctuation of bullet points is not separately specified in the new grammar child; the broad requirement for correcting punctuation remains in composition.",
+        "refs": [
+          "contentdescriptor-use-sentence-structure-grammar-and-punctuation-by-18bf2f52"
+        ],
+        "readiness": "Ask pupils to check parallel structure and consistent punctuation across their own bullet lists.",
+        "authority": [
+          {
+            "label": "DfE current: Years 5 and 6 programme",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#years-5-and-6-programme-of-study"
+          },
+          {
+            "label": "DfE current: Appendix 2 pp. 5–6",
+            "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/335190/English_Appendix_2_-_Vocabulary_grammar_and_punctuation.pdf#page=5"
+          },
+          {
+            "label": "DfE draft: Years 5–6",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6"
+          },
+          {
+            "label": "Draft Years 5–6: all strands",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-grammatical-terminology-discussing-writing-reading",
@@ -9147,7 +10059,45 @@
       "year": "5-6",
       "group": "English Year Group 5 & 6 Vocabulary Grammar Punctuation",
       "text": "Use and understand the grammatical terminology accurately and appropriately in discussing their writing and reading.",
-      "source": "data/subjects/english/english-knowledge-taxonomy.ttl"
+      "source": "data/subjects/english/english-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Reorganised / expanded",
+        "notes": "Current Year 5–6 terminology reviewed in full. Relative clause/pronoun, parenthesis, cohesion, colon and bullet point remain; adverbial is added from current Year 4. Synonym/antonym now appear earlier; subject/object are present in sentence content but not named in this list. Modal verb, bracket, dash, ambiguity, active/passive, ellipsis, hyphen and semicolon are not separately named upper-primary terms; many corresponding concepts are explicit proposed KS3 content. The draft specifies discussion of writing, whereas current main requirement includes reading.",
+        "refs": [
+          "contentdescriptor-use-the-following-terminology-in-discussing-writing-19e43cb9"
+        ],
+        "readiness": "Keep the current active vocabulary in discussions of reading and writing, even when the proposed subject content moves to KS3.",
+        "authority": [
+          {
+            "label": "DfE current: Years 5 and 6 programme",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#years-5-and-6-programme-of-study"
+          },
+          {
+            "label": "DfE current: Appendix 2 pp. 5–6",
+            "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/335190/English_Appendix_2_-_Vocabulary_grammar_and_punctuation.pdf#page=5"
+          },
+          {
+            "label": "DfE draft: Years 5–6",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6"
+          },
+          {
+            "label": "Draft upper KS2: terminology",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6/content-descriptor/use-the-following-terminology-in-discussing-writing-19e43cb9"
+          },
+          {
+            "label": "Draft lower KS2: terminology",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4/content-descriptor/use-the-following-terminology-in-discussing-writing-e5951ba2"
+          },
+          {
+            "label": "Draft Year 1: grammar terminology and sentence structure",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/year1"
+          },
+          {
+            "label": "Draft KS3: explicit grammar and punctuation",
+            "url": "https://nationalcurriculum.uk/subjects/english/by-keystage/ks3"
+          }
+        ]
+      }
     }
   ],
   "practice": [
@@ -9183,12 +10133,12 @@
     }
   ],
   "audit": {
-    "reviewedOn": "2026-12-29",
+    "reviewedOn": "2026-12-30",
     "draftRelease": "natcurric-2028/v0.1.0",
-    "draftRows": 82,
-    "childRows": 241,
-    "currentRows": 129,
-    "uniqueCurrentRequirements": 119,
+    "draftRows": 88,
+    "childRows": 265,
+    "currentRows": 153,
+    "uniqueCurrentRequirements": 141,
     "currentSource": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study",
     "draftSources": [
       "https://nationalcurriculum.uk/subjects/english/by-keystage/year1",
@@ -9196,6 +10146,6 @@
       "https://nationalcurriculum.uk/subjects/english/by-keystage/year3&4",
       "https://nationalcurriculum.uk/subjects/english/by-keystage/year5&6"
     ],
-    "notes": "Partial English audit: all KS1/KS2 reading, transcription and composition checked both ways: 82 draft parents, 241 children, 129 current extract occurrences (119 unique IDs). Full current statutory sub-bullets checked, including grouped or missing extract records. Transcription includes current Appendix 1 KS1/KS2 statutory pattern headings (pp.2–15,18–22), both KS2 statutory word lists (pp.16,23) and handwriting; lists become non-statutory examples, systematic spelling stays. Composition includes all six Year 1, eleven Year 2, ten Years 3–4 and fourteen Years 5–6 current sub-bullets (20 extract occurrences). Early writing stages become explicit; reading pupils’ own writing aloud shifts to guidance only in KS1, remains expressly required in KS2. KS2 model texts, audience/purpose, paragraphing, cohesion and editing retained or expanded; reviewing other pupils’ writing and upper KS2 use of research move to proposed guidance. Upper KS2 written précis of longer passages is not explicitly restated in composition; reading summaries remain, including longer passages in guidance. Current performance movement is less specifically prescribed, but proposed oracy retains performance and offers physical techniques in guidance. KS1 grammar now checked both directions, including current Appendix 2 pp.2–3 and all 14 current main programme extract clauses. Proposed Year 1 clause coordination and exclamation mark move to Year 2; Year 2 subordination becomes guidance with explicit KS2 progression, progressive verb forms become non-statutory guidance. Apostrophes and word spacing remain in transcription. Pronouns, synonyms/antonyms and sentence subject/verb knowledge become explicit earlier. KS2 detailed grammar/punctuation Appendix 2 and spoken-language/oracy remain outstanding. Year divisions guide teaching within KS1/KS2; current duties remain in force."
+    "notes": "Partial English audit: all KS1/KS2 reading, transcription and composition checked both ways: 88 draft parents, 265 children, 153 current extract occurrences (141 unique IDs). Full current statutory sub-bullets checked, including grouped or missing extract records. Transcription includes current Appendix 1 KS1/KS2 statutory pattern headings (pp.2–15,18–22), both KS2 statutory word lists (pp.16,23) and handwriting; lists become non-statutory examples, systematic spelling stays. Composition includes all six Year 1, eleven Year 2, ten Years 3–4 and fourteen Years 5–6 current sub-bullets (20 extract occurrences). Early writing stages become explicit; reading pupils’ own writing aloud shifts to guidance only in KS1, remains expressly required in KS2. KS2 model texts, audience/purpose, paragraphing, cohesion and editing retained or expanded; reviewing other pupils’ writing and upper KS2 use of research move to proposed guidance. Upper KS2 written précis of longer passages is not explicitly restated in composition; reading summaries remain, including longer passages in guidance. Current performance movement is less specifically prescribed, but proposed oracy retains performance and offers physical techniques in guidance. KS1 grammar now checked both directions, including current Appendix 2 pp.2–3 and all 14 current main programme extract clauses. Proposed Year 1 clause coordination and exclamation mark move to Year 2; Year 2 subordination becomes guidance with explicit KS2 progression, progressive verb forms become non-statutory guidance. Apostrophes and word spacing remain in transcription. Pronouns, synonyms/antonyms and sentence subject/verb knowledge become explicit earlier. KS2 grammar/punctuation now audited in both directions, including all 24 current extract clauses and Appendix 2 Years 3–6, pp.3–6. Current lower KS2 present-perfect contrast and fronting move to proposed guidance; specific fronted commas are less explicit, while plural possessive apostrophes remain in transcription. Current modal possibility, passive voice, hyphens for ambiguity, semicolons within lists and clause-boundary punctuation, including dashes, are explicitly named in proposed KS3; parenthesis brackets/commas, relative clauses, direct speech, list colons and bullet points remain in KS2. Formal subjunctive forms and general perfect-form time/cause choice are less explicit. All current extract rows are now reviewed, but 22 draft oracy parents and the 12 current statutory spoken-language bullets outside the extract still need separate bidirectional audit. Year divisions guide teaching within KS1/KS2; current duties remain in force."
   }
 }
