@@ -50,6 +50,39 @@ async function checkNewMath(page,key,chapter,width,height){
 }
 // Shared optional stations: normal game controls, a legacy save without the
 // new keys, no health penalty, one reward, and a new puzzle upon reopening.
+async function checkGems(page,key,chapter,width,height){
+ const dlg=page.locator('#dialog'),btn=name=>page.getByRole('button',{name,exact:true}),state=()=>page.evaluate(k=>JSON.parse(localStorage.getItem(k)),key);
+ await btn('Journal').click();await page.getByRole('heading',{name:'FIELD JOURNAL',exact:true}).waitFor();
+ const before=await page.evaluate(k=>{let s=JSON.parse(localStorage.getItem(k));Object.assign(s,{x:39,y:6,intro:true,io:true,source:'usb',storeConduit:true,storeVisited:true});delete s.math.mathGems;localStorage.setItem(k,JSON.stringify(s));return JSON.stringify(s.math)},key);
+ await page.reload();await page.waitForFunction(()=>document.querySelector('#action').dataset.targetId==='mathGems');
+ const xp=async()=>Number((await page.locator('#status').innerText()).match(/\d+/)[0]);let initial=await xp(),energy=(await state()).cells;
+ await btn('Maths challenge').click();await page.getByRole('heading',{name:'HIDDEN GEMS',exact:true}).waitFor();
+ let d=await dlg.evaluate(e=>({w:e.clientWidth,scroll:e.scrollWidth,r:e.getBoundingClientRect().toJSON()}));assert(d.scroll<=d.w+2&&d.r.left>=0&&d.r.right<=width+1&&d.r.top>=0&&d.r.bottom<=height+1,JSON.stringify(d));
+ const first=(await state()).math.mathGems,sig=JSON.parse(first.seen[0]),[kind,n,total,clues]=sig,map=new Map(clues);
+ assert.equal(kind,'mathsmines');assert.equal(n,5);assert.equal(total,chapter===1?4:chapter===2?6:8);
+ const all=Array.from({length:25},(_,i)=>Math.floor(i/5)+':'+(i%5)),free=all.filter(k=>!map.has(k));
+ const near=(a,b)=>{const [r,c]=a.split(':').map(Number),[x,y]=b.split(':').map(Number);return a!==b&&Math.abs(r-x)<=1&&Math.abs(c-y)<=1};
+ // Independent enumeration of every combination of the specified gem count.
+ const solutions=[];function solve(i,p){if(p.length===total){if(clues.every(([k,n])=>p.filter(g=>near(k,g)).length===n))solutions.push(p);return}if(free.length-i<total-p.length)return;for(let j=i;j<free.length;j++)solve(j+1,[...p,free[j]])}solve(0,[]);assert.equal(solutions.length,1);
+ const solution=solutions[0],cell=k=>page.locator('.gem-cell').nth(all.indexOf(k));
+ assert.equal(await page.locator('.gem-cell').count(),25);for(const b of await page.locator('.gem-cell,.gem-modes button').all()){let r=await b.boundingBox();assert(r.height>=44&&r.width>=44)}
+ let sensor=clues[0][0];await cell(sensor).click();assert.equal(await page.locator('.gem-cell.neighbour').count(),all.filter(k=>near(k,sensor)).length);
+ assert.match(await page.locator('.gem-clue-help').innerText(),/0 crystals currently marked/);
+ await btn('× Empty').click();let bad=free.find(k=>!solution.includes(k));await cell(bad).click();assert.match(await cell(bad).getAttribute('aria-label'),/empty$/);await btn('Undo').click();assert.match(await cell(bad).getAttribute('aria-label'),/unknown$/);
+ await btn('◆ Crystal').click();await cell(solution[0]).click();assert.match(await cell(solution[0]).getAttribute('aria-label'),/crystal$/);
+ await btn('· Clear').click();await cell(solution[0]).click();assert.match(await cell(solution[0]).getAttribute('aria-label'),/unknown$/);
+ await btn('Undo').click();assert.match(await cell(solution[0]).getAttribute('aria-label'),/crystal$/);
+ await btn('◆ Crystal').click();await cell(solution[0]).click();await cell(bad).click();for(let k of solution.slice(1))await cell(k).click();
+ await btn('Check puzzle').click();assert(!(await state()).math.mathGems.won);assert.equal(await xp(),initial);assert.match(await page.locator('#feedback').innerText(),/disagree/);
+ await cell(bad).click();await cell(solution[0]).click();assert.equal(await page.locator('#feedback').innerText(),'');await dlg.evaluate(e=>e.scrollTop=0);
+ await page.screenshot({path:path.join(out,chapter+'-'+width+'x'+height+'-hidden-gems.png')});
+ await btn('Check puzzle').click();assert((await state()).math.mathGems.won);assert.equal(await xp(),initial+25);assert.equal((await state()).cells,energy);
+ await btn('Return to world').click();await btn('Maths challenge').click();let second=(await state()).math.mathGems;assert(second.won&&second.seen.length===2&&second.seen[0]!==second.seen[1]);await btn('Return to world').click();assert.equal(await xp(),initial+25);
+ assert.deepEqual(Object.fromEntries(Object.entries((await state()).math).filter(([k])=>k!=='mathGems')),JSON.parse(before));
+ await page.reload();await page.waitForFunction(()=>document.querySelector('#action').dataset.targetId==='mathGems');assert((await state()).math.mathGems.won);
+ console.log('PASS Hidden Gems',chapter,width,height,'independent unique solution, clue neighbours, modes, undo, wrong/correct, 44px, replay, XP and save');
+}
+
 async function checkDiamonds(page,key,chapter,width,height){
  const dlg=page.locator('#dialog'),btn=name=>page.getByRole('button',{name,exact:true}),state=()=>page.evaluate(k=>JSON.parse(localStorage.getItem(k)),key);
  await btn('Journal').click();await page.getByRole('heading',{name:'FIELD JOURNAL',exact:true}).waitFor();
@@ -121,10 +154,11 @@ async function checkSharedMath(page,key,chapter,width,height){
  await btn('Check puzzle').click();assert(!(await state()).math.mathOperations.won);assert.equal(await xp(),initialXP);
  for(let op of arr)await keypad.getByRole('button',{name:op,exact:true}).click();await btn('Check puzzle').click();assert((await state()).math.mathOperations.won);assert.equal(await xp(),initialXP+25);assert.equal((await state()).cells,initialCells);
  await btn('Return to world').click();await btn('Maths challenge').click();let secondOps=(await state()).math.mathOperations;assert(secondOps.won&&secondOps.seen.length===2&&secondOps.seen[0]!==secondOps.seen[1]);await btn('Return to world').click();assert.equal(await xp(),initialXP+25);
- await page.reload();await page.waitForFunction(()=>typeof document.getElementById('journal').onclick==='function'&&Boolean(document.getElementById('journal').title));await btn('Journal').click();await page.getByRole('heading',{name:'FIELD JOURNAL',exact:true}).waitFor();assert.match(await dlg.innerText(),/MATHS CHALLENGES · \d+\/9/);
+ await page.reload();await page.waitForFunction(()=>typeof document.getElementById('journal').onclick==='function'&&Boolean(document.getElementById('journal').title));await btn('Journal').click();await page.getByRole('heading',{name:'FIELD JOURNAL',exact:true}).waitFor();assert.match(await dlg.innerText(),/MATHS CHALLENGES · \d+\/10/);
  await btn('Return to world').click();assert((await state()).math.mathOperations.won&&(await state()).math.mathCalculator.won);
  await checkDiamonds(page,key,chapter,width,height);
- console.log('PASS shared maths chapter',chapter,width+'x'+height,'both original engines, legacy save, fresh replay, 25 XP once, no health change, nine stations and responsive layout');
+ await checkGems(page,key,chapter,width,height);
+ console.log('PASS shared maths chapter',chapter,width+'x'+height,'both original engines, legacy save, fresh replay, 25 XP once, no health change, ten stations and responsive layout');
 }
 
 // Saved cabinets retain their assignments. Practice is accessible from an

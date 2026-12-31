@@ -319,22 +319,22 @@ const oldRepair=JSON.stringify(N.generate('hashi',{engineSettings:{hashi:{diffic
 vm.runInContext(read(mathEngineFile),repairVM);assert.equal(JSON.stringify(N.generate('hashi',{engineSettings:{hashi:{difficulty:'easy',islandCount:'7'}}},'unchanged-maths-test')),oldRepair);
 const mathVM={};vm.createContext(mathVM);vm.runInContext(vendor,mathVM);vm.runInContext(read(mathEngineFile),mathVM);
 vm.runInContext(game.slice(game.indexOf('const MATH_STATIONS='),game.indexOf('const MATH_BY_ID='))+game.slice(game.indexOf('const MATH_HISTORY_LIMIT='),game.indexOf('function fieldRecord('))+';this.specs=MATH_STATIONS;',mathVM);
-assert.equal(mathVM.specs.length,9);assert.equal(new Set(mathVM.specs.map(s=>s.id)).size,9);
+assert.equal(mathVM.specs.length,10);assert.equal(new Set(mathVM.specs.map(s=>s.id)).size,10);
 for (let chapter of [1,2,3,4])for(let spec of mathVM.specs){
- const board=chapter===1?cfg:chapter===2?chapter2:JSON.parse(game.match(new RegExp("const CHAPTER"+chapter+"_CFG=(.+?);\\n"))[1]);if(['brokencalc','operationgrid','numberwheels'].includes(spec.engine)){
+ const board=chapter===1?cfg:chapter===2?chapter2:JSON.parse(game.match(new RegExp("const CHAPTER"+chapter+"_CFG=(.+?);\\n"))[1]);if(['brokencalc','operationgrid','numberwheels','mathsmines'].includes(spec.engine)){
   assert(Object.hasOwn(board.floors,spec.x+','+spec.y));
   assert(!board.objects.some(o=>spec.x>=o.x&&spec.x<o.x+o.w&&spec.y>=o.y&&spec.y<o.y+o.h));
   assert(!board.gates.some(g=>g.cells.some(([x,y])=>x===spec.x&&y===spec.y)));
-  assert(game.includes("pickup:true});")&&game.includes("for(let o of MATH_STATIONS.slice(-3))CFG.objects.push"));
+  assert(game.includes("pickup:true});")&&game.includes("for(let o of MATH_STATIONS.slice(-4))CFG.objects.push"));
  }else assert(board.objects.some(o=>o.x===spec.x&&o.y===spec.y&&!o.id));
  for(let seed=1;seed<=32;seed++){
   let rec={seen:[],won:false};for(let visit=0;visit<4;visit++){
-   let p=mathVM.nextMathPuzzle(spec,chapter,seed,rec);assert(mathVM.mathValid(spec,p,chapter));assert.equal(new Set(rec.seen).size,visit+1);const a=mathVM.mathTargetValues(p);assert(mathVM.mathPassed(p,a));if(p.engineId==='numberwheels'&&chapter>=3){let swapped=a.flatMap((v,i)=>i%2===0?[a[i+1],v]:[]);assert(mathVM.mathPassed(p,swapped));}assert(!mathVM.mathPassed(p,a.map(()=>'')));assert(!mathVM.mathPassed(p,a.map(()=>null)));let wrong=[...a];wrong[0]=typeof wrong[0]==='number'?wrong[0]+1:'invalid';assert(!mathVM.mathPassed(p,wrong))
+   let p=mathVM.nextMathPuzzle(spec,chapter,seed,rec);assert(mathVM.mathValid(spec,p,chapter));if(p.engineId==='mathsmines'){const gems=new Set(p.solutionGems);for(const [k,n] of Object.entries(p.clues)){const [r,c]=k.split(':').map(Number);assert(!gems.has(k));assert.equal([...gems].filter(g=>{const [x,y]=g.split(':').map(Number);return Math.abs(x-r)<=1&&Math.abs(y-c)<=1}).length,n)}assert(!mathVM.mathPassed(p,Array(p.gemCount).fill(p.solutionGems[0])));assert(mathVM.TT99NumberLogicGames.V140.MINES.logic(p.size,p.clues,p.gemCount,gems).solved)}assert.equal(new Set(rec.seen).size,visit+1);const a=mathVM.mathTargetValues(p);assert(mathVM.mathPassed(p,a));if(p.engineId==='numberwheels'&&chapter>=3){let swapped=a.flatMap((v,i)=>i%2===0?[a[i+1],v]:[]);assert(mathVM.mathPassed(p,swapped));}assert(!mathVM.mathPassed(p,a.map(()=>'')));assert(!mathVM.mathPassed(p,a.map(()=>null)));let wrong=[...a];wrong[0]=typeof wrong[0]==='number'?wrong[0]+1:'invalid';assert(!mathVM.mathPassed(p,wrong))
   }
   const migrated=plain(mathVM.restoreMath({[spec.id]:{won:true,seen:rec.seen}}));assert(migrated[spec.id].won);assert.deepEqual(migrated[spec.id].seen,rec.seen);for(let other of mathVM.specs.filter(o=>o.id!==spec.id)){assert(!migrated[other.id].won);assert.deepEqual(migrated[other.id].seen,[])}
  }
 }
-console.log('Nine original Studio maths types in four chapters: 4,608 fresh unique visits, validation, old repair invariance, separate save and offline assets: PASS');
+console.log('Ten original Studio maths types in four chapters: 5,120 fresh unique visits, validation, old repair invariance, separate save and offline assets: PASS');
 
 // Cable multiplicity must remain readable at CSS-pixel scale, in both axes
 // and in the isolated practice example. 3 px traces with an 8 px clear gap.
