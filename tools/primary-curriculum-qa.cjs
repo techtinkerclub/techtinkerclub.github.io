@@ -144,15 +144,15 @@ for(const id of ["contentdescriptor-passive-verbs-affect-presentation-informatio
 assert.match(ks2GrammarOld.find(r=>r.id==="contentdescriptor-indicating-possession-possessive-apostrophe-plural").review.notes,/transcription/);
 assert.match(ks2GrammarOld.find(r=>r.id==="contentdescriptor-brackets-dashes-commas-indicate-parenthesis").review.notes,/Dashes.*KS3/);
 
-// Languages partial audit: all 19 common outcomes and 28 BUILD grammar outcomes.
+// Languages partial audit: common outcomes, BUILD grammar and all 77 phonology occurrences.
 const languages=read("data/languages.json"),langDraft=languages.draft.filter(r=>r.review),langOld=languages.old.filter(r=>r.review);
 const commonLangGroups=new Set(["Listening for understanding","Spoken production and interaction","Reading for understanding","Written production","Transcription and encoding","Language and culture"]);
-assert.equal(langDraft.length,47);assert.equal(langOld.length,12);
+assert.equal(langDraft.length,124);assert.equal(langOld.length,12);
 assert.equal(langDraft.filter(r=>commonLangGroups.has(r.group.split(" - ").at(-1))).length,19);
 assert.equal(langDraft.filter(r=>r.text.endsWith("(BUILD)")).length,28);
-assert.equal(languages.audit.draftRows,47);assert.equal(languages.audit.currentRows,12);assert.equal(languages.audit.childRows,0);
+assert.equal(languages.audit.draftRows,124);assert.equal(languages.audit.currentRows,12);assert.equal(languages.audit.childRows,0);
 assert.equal(langDraft.reduce((a,r)=>a+r.kids.length,0),0);
-for(const r of languages.draft)assert.equal(!!r.review,commonLangGroups.has(r.group.split(" - ").at(-1))||r.text.endsWith("(BUILD)"),r.id);
+for(const r of languages.draft)assert.equal(!!r.review,commonLangGroups.has(r.group.split(" - ").at(-1))||r.text.endsWith("(BUILD)")||!!r.phonics,r.id);
 for(const [rows,target] of [[langDraft,langOld],[langOld,langDraft]])for(const r of rows){
  assert.ok(r.review.type&&r.review.notes&&r.review.readiness,r.id);
  assert.ok(r.review.authority.some(a=>a.url.startsWith("https://www.gov.uk/")),r.id);
@@ -165,6 +165,15 @@ assert.match(langDraft.find(r=>r.id.endsWith("ef434917")).review.notes,/near fut
 assert.match(languages.audit.notes,/does not require all three/);
 assert.match(languages.audit.notes,/raw vocabulary child labels/);
 
+const phonics=langDraft.filter(r=>r.phonics);
+assert.equal(phonics.length,77);
+const groups={Vowels:24,Consonants:29,"Semi-vowels":3,"Consonant blends":6,"German Dipthongs":3,"Spanish Dipthongs":12};
+for(const [g,n] of Object.entries(groups))assert.equal(phonics.filter(r=>r.group.endsWith(" - "+g)).length,n,g);
+for(const [lang,n] of Object.entries({fr:40,es:39,de:48}))assert.equal(phonics.filter(r=>r.phonics.languages[lang]).length,n,lang);
+for(const r of phonics){assert.equal(r.phonics.ipa,r.text);assert.ok(Object.values(r.phonics.languages).every(v=>v.graphemes&&v.example&&v.exampleId.startsWith("example-")),r.id);assert.match(r.review.notes,/guidance/);}
+assert.equal(phonics.filter(r=>r.text.startsWith("/ʃ/")).length,2);
+assert.match(phonics.find(r=>r.id.endsWith("96d9820f")).review.notes,/Buch/);
+assert.match(phonics.find(r=>r.id.endsWith("939bc5fa")).phonics.languages.es.graphemes,/á/);
 const server=http.createServer((req,res)=>{
   const name=decodeURIComponent(req.url.split("?")[0]).replace(/^\/+|\/+$/g,"")||"index.html";
   const f=path.resolve(root,name);
@@ -293,18 +302,36 @@ async function main(){
       await page.selectOption("#review","");
       await page.selectOption("#subject","languages");
       await page.selectOption("#view","draft");
-      await page.waitForFunction(()=>document.querySelector("#count").textContent.includes("175 of 175")&&document.querySelector("#count").textContent.includes("47 with reviewed"));
-      assert.match(await page.locator("#overview").innerText(),/47\/175 · 12 current bullets reviewed/);
+      await page.waitForFunction(()=>document.querySelector("#count").textContent.includes("175 of 175")&&document.querySelector("#count").textContent.includes("124 with reviewed"));
+      assert.match(await page.locator("#overview").innerText(),/124\/175 · 12 current bullets reviewed/);
       await page.selectOption("#review","reviewed");
-      await page.waitForFunction(()=>document.querySelector("#count").textContent.includes("47 of 175"));
+      await page.waitForFunction(()=>document.querySelector("#count").textContent.includes("124 of 175"));
       await page.locator("#query").fill("ef434917");
       await page.waitForFunction(()=>document.querySelector("#count").textContent.includes("1 of 175"));
       assert.match(await page.locator("#records tbody").innerText(),/near future/);
       await page.locator("#query").fill("");
       await page.selectOption("#review","unreviewed");
-      await page.waitForFunction(()=>document.querySelector("#count").textContent.includes("128 of 175"));
+      await page.waitForFunction(()=>document.querySelector("#count").textContent.includes("51 of 175"));
       assert.match(await page.locator("#modeNotice").innerText(),/does not require all three/);
       await page.selectOption("#review","");
+      await page.selectOption("#review","");
+      await page.locator("#query").fill("939bc5fa");
+      await page.waitForFunction(()=>document.querySelector("#count").textContent.includes("1 of 175"));
+      const soundRow=page.locator("#records tbody");
+      assert.match(await soundRow.innerText(),/IPA above: teacher guidance/);
+      assert.match(await soundRow.innerText(),/French: a, à, â/);
+      assert.match(await soundRow.innerText(),/Spanish: a, á/);
+      assert.match(await soundRow.innerText(),/German: a \(followed by two consonants/);
+      assert.match(await soundRow.innerText(),/Non-statutory examples:/);
+      const soundDownloadPromise=page.waitForEvent("download");
+      await page.locator("#export").click();
+      const soundCsv=fs.readFileSync(await (await soundDownloadPromise).path(),"utf8");
+      assert.match(soundCsv,/language_sound_spelling_and_guidance/);
+      assert.match(soundCsv,/Spanish: a, á; guidance examples:/);
+      await page.locator("#query").fill("4387714d");
+      await page.waitForFunction(()=>document.querySelector("#count").textContent.includes("1 of 175")&&document.querySelector("#records tbody").textContent.includes("4387714d"));
+      assert.match(await soundRow.innerText(),/French: Not listed in this draft row/);
+      await page.locator("#query").fill("");
       await page.selectOption("#view","old");
       await page.waitForFunction(()=>document.querySelector("#count").textContent.includes("12 of 12")&&document.querySelector("#count").textContent.includes("12 with reviewed"));
       await page.locator("#query").fill("contentdescriptor-broaden-vocabulary-ability-new-words");
