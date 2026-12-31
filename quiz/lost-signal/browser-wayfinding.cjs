@@ -296,6 +296,20 @@ async function checkLandscape(browser,url){
   const btn=name=>page.getByRole('button',{name,exact:true});
   await page.goto(url+'?chapter='+chapter);
   await dlg.getByRole('button',{name:/^Enter (the micro:bit|Processor Core|the Control Room|Control Room|the Memory Vault)$/}).tap({timeout:30000});await dlg.waitFor({state:'hidden'});
+  const wings=page.locator('#expeditions');
+  assert.equal(await wings.innerText(),'Wings 0/2');
+  for(const [io,expected] of [[false,'Wings · 1 new'],[true,'Wings · 2 new']]){
+   await page.evaluate(({key,io})=>{let s=JSON.parse(localStorage.getItem(key));Object.assign(s,{intro:true,source:'usb',io});localStorage.setItem(key,JSON.stringify(s))},{key,io});
+   await page.reload();await page.waitForFunction(expected=>document.querySelector('#expeditions').textContent===expected,expected);
+   assert(await wings.evaluate(e=>e.scrollWidth<=e.clientWidth+1));
+   assert.match(await wings.getAttribute('title'),/Emergency Stores/);
+   await wings.tap();const store=page.locator('.expedition-card.store'),archive=page.locator('.expedition-card.archive');
+   assert.match(await store.innerText(),/Newly unlocked/);
+   assert(await store.getByRole('button',{name:'Walk to Emergency Stores',exact:true}).isEnabled());
+   assert.equal(await archive.getByRole('button',{name:'Walk to Signal Archive',exact:true}).isEnabled(),io);
+   await page.screenshot({path:path.join(out,'wing-discovery-'+chapter+'-'+io+'.png')});
+   await btn('Return to world').tap();
+  }
   await page.locator('#journal').tap();await page.getByRole('heading',{name:'FIELD JOURNAL',exact:true}).waitFor();
   await page.evaluate(key=>{let s=JSON.parse(localStorage.getItem(key));Object.assign(s,{x:36,y:4,intro:true,source:'usb',io:true,storeConduit:true,storeVisited:true});localStorage.setItem(key,JSON.stringify(s))},key);
   await page.reload();await page.waitForFunction(()=>document.querySelector('#action').dataset.targetId==='mathCalculator');
@@ -317,7 +331,13 @@ async function checkLandscape(browser,url){
   await page.locator('#steer-toggle').tap();await inspect(true);
   assert.equal(await page.locator('#steer-toggle').getAttribute('aria-pressed'),'true');
   await page.locator('#journal').tap();await page.getByRole('heading',{name:'FIELD JOURNAL',exact:true}).waitFor();await btn('Return to world').tap();
-  await page.locator('#expeditions').tap();await page.getByRole('heading',{name:'OPTIONAL EXPEDITIONS',exact:true}).waitFor();await btn('Return to world').tap();
+  await page.locator('#expeditions').tap();await page.getByRole('heading',{name:'OPTIONAL EXPEDITIONS',exact:true}).waitFor();
+  const storeCard=page.locator('.expedition-card.store'),archiveCard=page.locator('.expedition-card.archive');
+  assert(await storeCard.getByRole('button',{name:'Walk to next repair',exact:true}).isVisible());
+  assert(await storeCard.getByRole('button',{name:'Walk to exit',exact:true}).isVisible());
+  assert.match(await archiveCard.innerText(),/Newly unlocked/);
+  await btn('Return to world').tap();
+  await page.locator('#journal').tap();assert(await btn('Walk to station exit').isVisible());assert(await btn('Walk to next repair').isVisible());await btn('Return to world').tap();
   await page.locator('#map-button').tap();await page.getByRole('heading',{name:'EXPLORATION MAP',exact:true}).waitFor();await btn('Return to world').tap();
   await page.locator('#action').tap();await page.getByRole('heading',{name:'BROKEN CALCULATOR',exact:true}).waitFor();await btn('Return to world').tap();
   await page.reload();await page.waitForFunction(()=>document.querySelector('#action').dataset.targetId==='mathCalculator');await inspect(true);

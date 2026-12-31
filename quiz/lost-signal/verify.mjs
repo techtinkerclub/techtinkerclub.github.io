@@ -8,7 +8,23 @@ assert.equal(gameFile,'game-'+hash(gameFile)+'.js');assert.equal(artFile,'art-'+
 const bankPath=process.env.TTC_CANONICAL_BANK||path.join(root,'assets/quiz/questions.json'),bank=JSON.parse(fs.readFileSync(bankPath,'utf8'));
 assert(html.includes('rel="manifest"')&&html.includes('apple-touch-icon')&&html.includes('src="./'+gameFile+'"'));assert(manifest.start_url==='./'&&manifest.scope==='./'&&manifest.display==='standalone');
 for(const s of manifest.icons){assert(fs.existsSync(path.join(dir,s.src)));if(s.type==='image/png'){const b=fs.readFileSync(path.join(dir,s.src));assert(b.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10])));const n=parseInt(s.sizes);assert.equal(b.readUInt32BE(16),n);assert.equal(b.readUInt32BE(20),n)}}
-new vm.Script(game);new vm.Script(sw);assert(game.includes("fetch('/assets/quiz/questions.json'"));assert(!game.includes('data:image/png;base64,iVBOR'));assert(!html.includes('data:image/png;base64,iVBOR'));
+new vm.Script(game);new vm.Script(sw);
+// Optional-route discovery is based on existing gate and save flags. Never changes state.
+// Exhaust locked, newly unlocked, visited, partial/rewarded and inside-wing states.
+const discoveryModel=game.slice(game.indexOf('// WING DISCOVERY MODEL START'),game.indexOf('// WING DISCOVERY MODEL END'));
+const discover=vm.runInNewContext(discoveryModel+';wingDiscovery');
+for(let mask=0;mask<256;mask++){
+ const s={storeVisited:!!(mask&1),archiveVisited:!!(mask&2),storeReward:!!(mask&4),archiveReward:!!(mask&8),storeConduit:!!(mask&16),archiveConduit:!!(mask&32)};
+ const allow=k=>k==='store'?!!(mask&64):!!(mask&128),before=JSON.stringify(s);
+ const expected=['store','archive'].filter(k=>allow(k)&&!s[k+'Visited']&&!s[k+'Reward']&&!s[k+'Conduit']);
+ for(const here of [null,'store','archive']){
+  const r=discover(s,here,allow);
+  assert.deepEqual([...r.fresh],expected);assert.equal(r.completed,+s.storeReward + +s.archiveReward);
+  assert.equal(r.label,!here&&expected.length?'Wings · '+expected.length+' new':'Wings '+r.completed+'/2');
+  assert.equal(JSON.stringify(s),before);
+ }
+}
+assert(game.includes("fetch('/assets/quiz/questions.json'"));assert(!game.includes('data:image/png;base64,iVBOR'));assert(!html.includes('data:image/png;base64,iVBOR'));
 const ids=JSON.parse(game.match(/QUESTION_IDS=(\[[^;]+?\]), LOCAL_KEY/)[1]);const all=new Map(Object.values(bank.weeks).filter(x=>!x.locked).flatMap(w=>w.questions).map(q=>[q.id,q]));assert.equal(ids.length,7);assert.equal(new Set(ids).size,7);for(const id of ids){assert(all.has(id));assert(!game.includes(all.get(id).question),'question text duplicated in game source')}
 const keys=JSON.parse(game.match(/ART_KEYS=(\[[^;]+?\]), QUESTION_IDS/)[1]);assert(keys.every(k=>art[k]));for(const [k,v] of Object.entries(art)){assert(v.startsWith('data:image/png;base64,'),k);const b=Buffer.from(v.split(',')[1],'base64');assert(b.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10])),k)}
 for (const scene of ['story-intro','story-restored']) {assert(game.includes("picture('"+scene+"'"));const b=Buffer.from(art[scene].split(',')[1],'base64');assert.equal(b.readUInt32BE(16),400);assert.equal(b.readUInt32BE(20),224)}
