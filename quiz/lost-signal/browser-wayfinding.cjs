@@ -50,6 +50,30 @@ async function checkNewMath(page,key,chapter,width,height){
 }
 // Shared optional stations: normal game controls, a legacy save without the
 // new keys, no health penalty, one reward, and a new puzzle upon reopening.
+async function checkDiamonds(page,key,chapter,width,height){
+ const dlg=page.locator('#dialog'),btn=name=>page.getByRole('button',{name,exact:true}),state=()=>page.evaluate(k=>JSON.parse(localStorage.getItem(k)),key);
+ await btn('Journal').click();await page.getByRole('heading',{name:'FIELD JOURNAL',exact:true}).waitFor();
+ await page.evaluate(k=>{let s=JSON.parse(localStorage.getItem(k));Object.assign(s,{x:39,y:20,intro:true,io:true,source:'usb',archiveConduit:true,archiveVisited:true});delete s.math.mathDiamonds;localStorage.setItem(k,JSON.stringify(s))},key);
+ await page.reload();await page.waitForFunction(()=>document.querySelector('#action').dataset.targetId==='mathDiamonds');
+ const xp=async()=>Number((await page.locator('#status').innerText()).match(/\d+/)[0]);
+ let initial=await xp(),cells=(await state()).cells;
+ await btn('Maths challenge').click();await page.getByRole('heading',{name:'NUMBER CONNECTIONS',exact:true}).waitFor();
+ let d=await dlg.evaluate(e=>({w:e.clientWidth,scroll:e.scrollWidth,r:e.getBoundingClientRect().toJSON()}));assert(d.scroll<=d.w+2&&d.r.left>=0&&d.r.right<=width+1&&d.r.top>=0&&d.r.bottom<=height+1,JSON.stringify(d));
+ assert.equal(await page.locator('.math-diamond:visible').count(),1);
+ let first=(await state()).math.mathDiamonds,sig=JSON.parse(first.seen[0]);assert(!first.won);assert.equal(sig[1].length,3);
+ const solution=sig[1].flatMap(rec=>{for(let a=20;a>=1;a--)for(let b=1;b<=20;b++){let full=[a*b,a,b,a+b];if(rec.every((v,i)=>v===null||v===full[i]))return full.filter((_,i)=>rec[i]===null)}throw Error('no solution')});
+ let keypad=page.locator('.math-keypad');
+ for(let b of await page.locator('.math-diamond-nav button,.math-keypad button,.math-diamond:visible .blank').all()){let box=await b.boundingBox();assert(box.height>=44&&box.width>=44)}
+ await dlg.evaluate(e=>e.scrollTop=0);await page.screenshot({path:path.join(out,chapter+'-'+width+'x'+height+'-number-connections.png')});
+ await btn('Record 3').click();assert.equal(await btn('Record 3').getAttribute('aria-pressed'),'true');await btn('Record 1').click();
+ async function fill(a){for(let [i,v] of a.entries()){for(let n of String(v))await keypad.getByRole('button',{name:n,exact:true}).click();if(i<a.length-1)await keypad.getByRole('button',{name:'Next',exact:true}).click()}}
+ await fill(solution.map((v,i)=>i===0?v+1:v));await btn('Check puzzle').click();assert(!(await state()).math.mathDiamonds.won);assert.equal(await xp(),initial);
+ await btn('Clear all').click();await fill(solution);await btn('Check puzzle').click();assert((await state()).math.mathDiamonds.won);assert.equal(await xp(),initial+25);assert.equal((await state()).cells,cells);
+ await btn('Return to world').click();await btn('Maths challenge').click();let second=(await state()).math.mathDiamonds;assert(second.won&&second.seen.length===2&&second.seen[0]!==second.seen[1]);await btn('Return to world').click();assert.equal(await xp(),initial+25);
+ await page.reload();await page.waitForFunction(()=>document.querySelector('#action').dataset.targetId==='mathDiamonds');assert((await state()).math.mathDiamonds.won);
+ console.log('PASS Number Connections',chapter,width,height,'three records, both valid factor orders, 44px controls, wrong/correct, one reward, fresh replay and persistence');
+}
+
 async function checkSharedMath(page,key,chapter,width,height){
  const dlg=page.locator('#dialog'),btn=name=>page.getByRole('button',{name,exact:true});
  const state=()=>page.evaluate(k=>JSON.parse(localStorage.getItem(k)),key);
@@ -97,9 +121,10 @@ async function checkSharedMath(page,key,chapter,width,height){
  await btn('Check puzzle').click();assert(!(await state()).math.mathOperations.won);assert.equal(await xp(),initialXP);
  for(let op of arr)await keypad.getByRole('button',{name:op,exact:true}).click();await btn('Check puzzle').click();assert((await state()).math.mathOperations.won);assert.equal(await xp(),initialXP+25);assert.equal((await state()).cells,initialCells);
  await btn('Return to world').click();await btn('Maths challenge').click();let secondOps=(await state()).math.mathOperations;assert(secondOps.won&&secondOps.seen.length===2&&secondOps.seen[0]!==secondOps.seen[1]);await btn('Return to world').click();assert.equal(await xp(),initialXP+25);
- await page.reload();await page.waitForFunction(()=>typeof document.getElementById('journal').onclick==='function'&&Boolean(document.getElementById('journal').title));await btn('Journal').click();await page.getByRole('heading',{name:'FIELD JOURNAL',exact:true}).waitFor();assert.match(await dlg.innerText(),/MATHS CHALLENGES · \d+\/8/);
+ await page.reload();await page.waitForFunction(()=>typeof document.getElementById('journal').onclick==='function'&&Boolean(document.getElementById('journal').title));await btn('Journal').click();await page.getByRole('heading',{name:'FIELD JOURNAL',exact:true}).waitFor();assert.match(await dlg.innerText(),/MATHS CHALLENGES · \d+\/9/);
  await btn('Return to world').click();assert((await state()).math.mathOperations.won&&(await state()).math.mathCalculator.won);
- console.log('PASS shared maths chapter',chapter,width+'x'+height,'both original engines, legacy save, fresh replay, 25 XP once, no health change, eight stations and responsive layout');
+ await checkDiamonds(page,key,chapter,width,height);
+ console.log('PASS shared maths chapter',chapter,width+'x'+height,'both original engines, legacy save, fresh replay, 25 XP once, no health change, nine stations and responsive layout');
 }
 
 // Saved cabinets retain their assignments. Practice is accessible from an
