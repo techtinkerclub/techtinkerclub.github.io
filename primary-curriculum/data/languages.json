@@ -806,7 +806,40 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/languages/languages-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "More specific / named core",
+        "notes": "The current KS2 programme requires sound-pattern exploration and intelligible pronunciation, but does not prescribe this individual consonant blend or its spellings. The draft specifies the sound–spelling links shown for German; the IPA symbol and example words are guidance, not separate pupil targets. The draft flags this correspondence for explicit modelling and practice.",
+        "refs": [
+          "contentdescriptor-patterns-sounds-language-songs-rhymes",
+          "contentdescriptor-accurate-pronunciation-intonation-others-reading",
+          "contentdescriptor-read-words-phrases-simple-writing"
+        ],
+        "readiness": "For the school’s chosen language, check this correspondence in the scheme. Practise the listed cluster in a word, noticing whether its position changes pronunciation. Provide extra modelling where the draft flags explicit focus.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 foreign language",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-languages-progammes-of-study/national-curriculum-in-england-languages-progammes-of-study#key-stage-2-foreign-language"
+          },
+          {
+            "label": "DfE proposed: phonology and phonics tables",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/ks2"
+          },
+          {
+            "label": "DfE proposed: minimum core and IPA guidance",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/overview"
+          }
+        ]
+      },
+      "phonics": {
+        "ipa": "/kn/\n(explicit focus)",
+        "languages": {
+          "de": {
+            "graphemes": "kn",
+            "example": "Knie, Knopf - this phoneme is an onset starting a word or can be a medial syllable as in verknüpfen",
+            "exampleId": "example-a94bbefb"
+          }
+        }
+      }
     },
     {
       "id": "contentdescriptor-pf-explicit-focus-8573cc8f",
@@ -819,7 +852,40 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/languages/languages-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "More specific / named core",
+        "notes": "The current KS2 programme requires sound-pattern exploration and intelligible pronunciation, but does not prescribe this individual consonant blend or its spellings. The draft specifies the sound–spelling links shown for German; the IPA symbol and example words are guidance, not separate pupil targets. The draft flags this correspondence for explicit modelling and practice.",
+        "refs": [
+          "contentdescriptor-patterns-sounds-language-songs-rhymes",
+          "contentdescriptor-accurate-pronunciation-intonation-others-reading",
+          "contentdescriptor-read-words-phrases-simple-writing"
+        ],
+        "readiness": "For the school’s chosen language, check this correspondence in the scheme. Practise the listed cluster in a word, noticing whether its position changes pronunciation. Provide extra modelling where the draft flags explicit focus.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 foreign language",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-languages-progammes-of-study/national-curriculum-in-england-languages-progammes-of-study#key-stage-2-foreign-language"
+          },
+          {
+            "label": "DfE proposed: phonology and phonics tables",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/ks2"
+          },
+          {
+            "label": "DfE proposed: minimum core and IPA guidance",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/overview"
+          }
+        ]
+      },
+      "phonics": {
+        "ipa": "/p͡f/\n(explicit focus)",
+        "languages": {
+          "de": {
+            "graphemes": "pf",
+            "example": "Pferd, Pfeffer, Apfel, Kopf",
+            "exampleId": "example-a5a1f27f"
+          }
+        }
+      }
     },
     {
       "id": "contentdescriptor-s-explicit-focus-fea0549a",
@@ -832,7 +898,45 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/languages/languages-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "More specific / named core",
+        "notes": "The current KS2 programme requires sound-pattern exploration and intelligible pronunciation, but does not prescribe this individual consonant blend or its spellings. The draft specifies the sound–spelling links shown for French, German; the IPA symbol and example words are guidance, not separate pupil targets. The draft flags this correspondence for explicit modelling and practice. The /ʃ/ sound occurs in both consonant and consonant-blend tables. Count the source occurrences separately, not two independent learning targets.",
+        "refs": [
+          "contentdescriptor-patterns-sounds-language-songs-rhymes",
+          "contentdescriptor-accurate-pronunciation-intonation-others-reading",
+          "contentdescriptor-read-words-phrases-simple-writing"
+        ],
+        "readiness": "For the school’s chosen language, check this correspondence in the scheme. Practise the listed cluster in a word, noticing whether its position changes pronunciation. Provide extra modelling where the draft flags explicit focus.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 foreign language",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-languages-progammes-of-study/national-curriculum-in-england-languages-progammes-of-study#key-stage-2-foreign-language"
+          },
+          {
+            "label": "DfE proposed: phonology and phonics tables",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/ks2"
+          },
+          {
+            "label": "DfE proposed: minimum core and IPA guidance",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/overview"
+          }
+        ]
+      },
+      "phonics": {
+        "ipa": "/ʃ/\n(explicit focus)",
+        "languages": {
+          "fr": {
+            "graphemes": "ch",
+            "example": "chat, acheter",
+            "exampleId": "example-2552c721"
+          },
+          "de": {
+            "graphemes": "sch",
+            "example": "Schule, waschen, Fisch",
+            "exampleId": "example-510b1aa2"
+          }
+        }
+      }
     },
     {
       "id": "contentdescriptor-sp-sp-explicit-focus-87af3fee",
@@ -845,7 +949,40 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/languages/languages-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "More specific / named core",
+        "notes": "The current KS2 programme requires sound-pattern exploration and intelligible pronunciation, but does not prescribe this individual consonant blend or its spellings. The draft specifies the sound–spelling links shown for German; the IPA symbol and example words are guidance, not separate pupil targets. The draft flags this correspondence for explicit modelling and practice.",
+        "refs": [
+          "contentdescriptor-patterns-sounds-language-songs-rhymes",
+          "contentdescriptor-accurate-pronunciation-intonation-others-reading",
+          "contentdescriptor-read-words-phrases-simple-writing"
+        ],
+        "readiness": "For the school’s chosen language, check this correspondence in the scheme. Practise the listed cluster in a word, noticing whether its position changes pronunciation. Provide extra modelling where the draft flags explicit focus.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 foreign language",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-languages-progammes-of-study/national-curriculum-in-england-languages-progammes-of-study#key-stage-2-foreign-language"
+          },
+          {
+            "label": "DfE proposed: phonology and phonics tables",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/ks2"
+          },
+          {
+            "label": "DfE proposed: minimum core and IPA guidance",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/overview"
+          }
+        ]
+      },
+      "phonics": {
+        "ipa": "/ʃp/ - /sp/\n(explicit focus)",
+        "languages": {
+          "de": {
+            "graphemes": "sp",
+            "example": "sp is pronounced /ʃp/ when it begins a word e.g. Spiegel, Sport, spielen or inside compound words like Fußballspiel, or at the start of a root word after a prefix like versprechen. In the middle of a word, it is pronounced /sp/ like Wespe, Respekt, Espresso.",
+            "exampleId": "example-95caa8ca"
+          }
+        }
+      }
     },
     {
       "id": "contentdescriptor-st-st-explicit-focus-ed1fed3d",
@@ -858,7 +995,40 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/languages/languages-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "More specific / named core",
+        "notes": "The current KS2 programme requires sound-pattern exploration and intelligible pronunciation, but does not prescribe this individual consonant blend or its spellings. The draft specifies the sound–spelling links shown for German; the IPA symbol and example words are guidance, not separate pupil targets. The draft flags this correspondence for explicit modelling and practice.",
+        "refs": [
+          "contentdescriptor-patterns-sounds-language-songs-rhymes",
+          "contentdescriptor-accurate-pronunciation-intonation-others-reading",
+          "contentdescriptor-read-words-phrases-simple-writing"
+        ],
+        "readiness": "For the school’s chosen language, check this correspondence in the scheme. Practise the listed cluster in a word, noticing whether its position changes pronunciation. Provide extra modelling where the draft flags explicit focus.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 foreign language",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-languages-progammes-of-study/national-curriculum-in-england-languages-progammes-of-study#key-stage-2-foreign-language"
+          },
+          {
+            "label": "DfE proposed: phonology and phonics tables",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/ks2"
+          },
+          {
+            "label": "DfE proposed: minimum core and IPA guidance",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/overview"
+          }
+        ]
+      },
+      "phonics": {
+        "ipa": "/ʃt/ - /st/\n(explicit focus)",
+        "languages": {
+          "de": {
+            "graphemes": "st",
+            "example": "st is pronounced /ʃt/ when it begins a word e.g. Stuhl, Stadt or inside compound words like Hauptstadt, or at the start of a root word after a prefix like verstehen. Everywhere else in the middle or at the end of a word it is pronounced /st/ like gestern, Schwester, Gast.",
+            "exampleId": "example-732a8fa6"
+          }
+        }
+      }
     },
     {
       "id": "contentdescriptor-zw-explicit-focus-a0e913dc",
@@ -871,7 +1041,40 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/languages/languages-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "More specific / named core",
+        "notes": "The current KS2 programme requires sound-pattern exploration and intelligible pronunciation, but does not prescribe this individual consonant blend or its spellings. The draft specifies the sound–spelling links shown for German; the IPA symbol and example words are guidance, not separate pupil targets. The draft flags this correspondence for explicit modelling and practice.",
+        "refs": [
+          "contentdescriptor-patterns-sounds-language-songs-rhymes",
+          "contentdescriptor-accurate-pronunciation-intonation-others-reading",
+          "contentdescriptor-read-words-phrases-simple-writing"
+        ],
+        "readiness": "For the school’s chosen language, check this correspondence in the scheme. Practise the listed cluster in a word, noticing whether its position changes pronunciation. Provide extra modelling where the draft flags explicit focus.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 foreign language",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-languages-progammes-of-study/national-curriculum-in-england-languages-progammes-of-study#key-stage-2-foreign-language"
+          },
+          {
+            "label": "DfE proposed: phonology and phonics tables",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/ks2"
+          },
+          {
+            "label": "DfE proposed: minimum core and IPA guidance",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/overview"
+          }
+        ]
+      },
+      "phonics": {
+        "ipa": "/zw/\n(explicit focus)",
+        "languages": {
+          "de": {
+            "graphemes": "zw",
+            "example": "zwei, Zwilling- this phoneme is normally an onset starting a word.  It can also start a syllable e.g. dazwischen",
+            "exampleId": "example-a100c2bc"
+          }
+        }
+      }
     },
     {
       "id": "contentdescriptor-b-0c5b22c0",
@@ -884,7 +1087,50 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/languages/languages-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "More specific / named core",
+        "notes": "The current KS2 programme requires sound-pattern exploration and intelligible pronunciation, but does not prescribe this individual consonant or its spellings. The draft specifies the sound–spelling links shown for French, Spanish, German; the IPA symbol and example words are guidance, not separate pupil targets.",
+        "refs": [
+          "contentdescriptor-patterns-sounds-language-songs-rhymes",
+          "contentdescriptor-accurate-pronunciation-intonation-others-reading",
+          "contentdescriptor-read-words-phrases-simple-writing"
+        ],
+        "readiness": "For the school’s chosen language, check this correspondence in the scheme. Use familiar spoken and written words to practise the consonant and notice its spelling or position in the word.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 foreign language",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-languages-progammes-of-study/national-curriculum-in-england-languages-progammes-of-study#key-stage-2-foreign-language"
+          },
+          {
+            "label": "DfE proposed: phonology and phonics tables",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/ks2"
+          },
+          {
+            "label": "DfE proposed: minimum core and IPA guidance",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/overview"
+          }
+        ]
+      },
+      "phonics": {
+        "ipa": "/b/",
+        "languages": {
+          "fr": {
+            "graphemes": "b",
+            "example": "beau, table, robe",
+            "exampleId": "example-27a20302"
+          },
+          "es": {
+            "graphemes": "b, v",
+            "example": "bueno, abuelo",
+            "exampleId": "example-0fc42630"
+          },
+          "de": {
+            "graphemes": "b, bb",
+            "example": "Bruder, haben, Hobby (loanword), Final b devoiced to /p/ halb",
+            "exampleId": "example-fe9da967"
+          }
+        }
+      }
     },
     {
       "id": "contentdescriptor-c-explicit-focus-96d9820f",
@@ -897,7 +1143,40 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/languages/languages-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "More specific / named core",
+        "notes": "The current KS2 programme requires sound-pattern exploration and intelligible pronunciation, but does not prescribe this individual consonant or its spellings. The draft specifies the sound–spelling links shown for German; the IPA symbol and example words are guidance, not separate pupil targets. The draft flags this correspondence for explicit modelling and practice. Source caution: the example Buch is also listed under the German /x/ row. Verify this example against a reliable pronunciation model before teaching; the pinned wording is retained.",
+        "refs": [
+          "contentdescriptor-patterns-sounds-language-songs-rhymes",
+          "contentdescriptor-accurate-pronunciation-intonation-others-reading",
+          "contentdescriptor-read-words-phrases-simple-writing"
+        ],
+        "readiness": "For the school’s chosen language, check this correspondence in the scheme. Use familiar spoken and written words to practise the consonant and notice its spelling or position in the word. Provide extra modelling where the draft flags explicit focus.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 foreign language",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-languages-progammes-of-study/national-curriculum-in-england-languages-progammes-of-study#key-stage-2-foreign-language"
+          },
+          {
+            "label": "DfE proposed: phonology and phonics tables",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/ks2"
+          },
+          {
+            "label": "DfE proposed: minimum core and IPA guidance",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/overview"
+          }
+        ]
+      },
+      "phonics": {
+        "ipa": "/ç/\n(explicit focus)",
+        "languages": {
+          "de": {
+            "graphemes": "ch - Ich -laut, following front vowels i, e, ä, ö, ü",
+            "example": "Chemie, nicht, Buch, Mädchen, möchte, Küche",
+            "exampleId": "example-9136397e"
+          }
+        }
+      }
     },
     {
       "id": "contentdescriptor-d-fed00d87",
@@ -910,7 +1189,50 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/languages/languages-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "More specific / named core",
+        "notes": "The current KS2 programme requires sound-pattern exploration and intelligible pronunciation, but does not prescribe this individual consonant or its spellings. The draft specifies the sound–spelling links shown for French, Spanish, German; the IPA symbol and example words are guidance, not separate pupil targets.",
+        "refs": [
+          "contentdescriptor-patterns-sounds-language-songs-rhymes",
+          "contentdescriptor-accurate-pronunciation-intonation-others-reading",
+          "contentdescriptor-read-words-phrases-simple-writing"
+        ],
+        "readiness": "For the school’s chosen language, check this correspondence in the scheme. Use familiar spoken and written words to practise the consonant and notice its spelling or position in the word.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 foreign language",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-languages-progammes-of-study/national-curriculum-in-england-languages-progammes-of-study#key-stage-2-foreign-language"
+          },
+          {
+            "label": "DfE proposed: phonology and phonics tables",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/ks2"
+          },
+          {
+            "label": "DfE proposed: minimum core and IPA guidance",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/overview"
+          }
+        ]
+      },
+      "phonics": {
+        "ipa": "/d/",
+        "languages": {
+          "fr": {
+            "graphemes": "d, dd",
+            "example": "deux, aider",
+            "exampleId": "example-f6add773"
+          },
+          "es": {
+            "graphemes": "d",
+            "example": "dos, nada",
+            "exampleId": "example-7ccd1ed3"
+          },
+          "de": {
+            "graphemes": "d",
+            "example": "danke, oder, Final d devoiced to /t/ Kind",
+            "exampleId": "example-587c36a2"
+          }
+        }
+      }
     },
     {
       "id": "contentdescriptor-dz-88aff407",
@@ -923,7 +1245,40 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/languages/languages-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "More specific / named core",
+        "notes": "The current KS2 programme requires sound-pattern exploration and intelligible pronunciation, but does not prescribe this individual consonant or its spellings. The draft specifies the sound–spelling links shown for French; the IPA symbol and example words are guidance, not separate pupil targets.",
+        "refs": [
+          "contentdescriptor-patterns-sounds-language-songs-rhymes",
+          "contentdescriptor-accurate-pronunciation-intonation-others-reading",
+          "contentdescriptor-read-words-phrases-simple-writing"
+        ],
+        "readiness": "For the school’s chosen language, check this correspondence in the scheme. Use familiar spoken and written words to practise the consonant and notice its spelling or position in the word.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 foreign language",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-languages-progammes-of-study/national-curriculum-in-england-languages-progammes-of-study#key-stage-2-foreign-language"
+          },
+          {
+            "label": "DfE proposed: phonology and phonics tables",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/ks2"
+          },
+          {
+            "label": "DfE proposed: minimum core and IPA guidance",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/overview"
+          }
+        ]
+      },
+      "phonics": {
+        "ipa": "/dʒ/",
+        "languages": {
+          "fr": {
+            "graphemes": "dg",
+            "example": "jogging (loanword), gadget (loanword)",
+            "exampleId": "example-65bea568"
+          }
+        }
+      }
     },
     {
       "id": "contentdescriptor-f-3ec780d6",
@@ -936,7 +1291,50 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/languages/languages-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "More specific / named core",
+        "notes": "The current KS2 programme requires sound-pattern exploration and intelligible pronunciation, but does not prescribe this individual consonant or its spellings. The draft specifies the sound–spelling links shown for French, Spanish, German; the IPA symbol and example words are guidance, not separate pupil targets.",
+        "refs": [
+          "contentdescriptor-patterns-sounds-language-songs-rhymes",
+          "contentdescriptor-accurate-pronunciation-intonation-others-reading",
+          "contentdescriptor-read-words-phrases-simple-writing"
+        ],
+        "readiness": "For the school’s chosen language, check this correspondence in the scheme. Use familiar spoken and written words to practise the consonant and notice its spelling or position in the word.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 foreign language",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-languages-progammes-of-study/national-curriculum-in-england-languages-progammes-of-study#key-stage-2-foreign-language"
+          },
+          {
+            "label": "DfE proposed: phonology and phonics tables",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/ks2"
+          },
+          {
+            "label": "DfE proposed: minimum core and IPA guidance",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/overview"
+          }
+        ]
+      },
+      "phonics": {
+        "ipa": "/f/",
+        "languages": {
+          "fr": {
+            "graphemes": "f, ff, ph",
+            "example": "femme, enfant, chef",
+            "exampleId": "example-97684190"
+          },
+          "es": {
+            "graphemes": "f",
+            "example": "familia, difícil",
+            "exampleId": "example-1c6504e0"
+          },
+          "de": {
+            "graphemes": "f, ff, v",
+            "example": "Fisch, vier, offen",
+            "exampleId": "example-cb65f490"
+          }
+        }
+      }
     },
     {
       "id": "contentdescriptor-g-0ff22a48",
@@ -949,7 +1347,50 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/languages/languages-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "More specific / named core",
+        "notes": "The current KS2 programme requires sound-pattern exploration and intelligible pronunciation, but does not prescribe this individual consonant or its spellings. The draft specifies the sound–spelling links shown for French, Spanish, German; the IPA symbol and example words are guidance, not separate pupil targets.",
+        "refs": [
+          "contentdescriptor-patterns-sounds-language-songs-rhymes",
+          "contentdescriptor-accurate-pronunciation-intonation-others-reading",
+          "contentdescriptor-read-words-phrases-simple-writing"
+        ],
+        "readiness": "For the school’s chosen language, check this correspondence in the scheme. Use familiar spoken and written words to practise the consonant and notice its spelling or position in the word.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 foreign language",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-languages-progammes-of-study/national-curriculum-in-england-languages-progammes-of-study#key-stage-2-foreign-language"
+          },
+          {
+            "label": "DfE proposed: phonology and phonics tables",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/ks2"
+          },
+          {
+            "label": "DfE proposed: minimum core and IPA guidance",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/overview"
+          }
+        ]
+      },
+      "phonics": {
+        "ipa": "/g/",
+        "languages": {
+          "fr": {
+            "graphemes": "g, gu, gg",
+            "example": "grand, regarder, synagogue",
+            "exampleId": "example-4ca8fee9"
+          },
+          "es": {
+            "graphemes": "g, gu",
+            "example": "gato, guitarra, gustar",
+            "exampleId": "example-678644fe"
+          },
+          "de": {
+            "graphemes": "g, gg",
+            "example": "gut, Morgen, Final g devoiced to /k/ Tag",
+            "exampleId": "example-e414868e"
+          }
+        }
+      }
     },
     {
       "id": "contentdescriptor-h-65e5febd",
@@ -962,7 +1403,40 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/languages/languages-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "More specific / named core",
+        "notes": "The current KS2 programme requires sound-pattern exploration and intelligible pronunciation, but does not prescribe this individual consonant or its spellings. The draft specifies the sound–spelling links shown for German; the IPA symbol and example words are guidance, not separate pupil targets.",
+        "refs": [
+          "contentdescriptor-patterns-sounds-language-songs-rhymes",
+          "contentdescriptor-accurate-pronunciation-intonation-others-reading",
+          "contentdescriptor-read-words-phrases-simple-writing"
+        ],
+        "readiness": "For the school’s chosen language, check this correspondence in the scheme. Use familiar spoken and written words to practise the consonant and notice its spelling or position in the word.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 foreign language",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-languages-progammes-of-study/national-curriculum-in-england-languages-progammes-of-study#key-stage-2-foreign-language"
+          },
+          {
+            "label": "DfE proposed: phonology and phonics tables",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/ks2"
+          },
+          {
+            "label": "DfE proposed: minimum core and IPA guidance",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/overview"
+          }
+        ]
+      },
+      "phonics": {
+        "ipa": "/h/",
+        "languages": {
+          "de": {
+            "graphemes": "h",
+            "example": "haben, verheiratet",
+            "exampleId": "example-909987c2"
+          }
+        }
+      }
     },
     {
       "id": "contentdescriptor-j-explicit-focus-00c9af03",
@@ -975,7 +1449,40 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/languages/languages-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "More specific / named core",
+        "notes": "The current KS2 programme requires sound-pattern exploration and intelligible pronunciation, but does not prescribe this individual consonant or its spellings. The draft specifies the sound–spelling links shown for Spanish; the IPA symbol and example words are guidance, not separate pupil targets. The draft flags this correspondence for explicit modelling and practice.",
+        "refs": [
+          "contentdescriptor-patterns-sounds-language-songs-rhymes",
+          "contentdescriptor-accurate-pronunciation-intonation-others-reading",
+          "contentdescriptor-read-words-phrases-simple-writing"
+        ],
+        "readiness": "For the school’s chosen language, check this correspondence in the scheme. Use familiar spoken and written words to practise the consonant and notice its spelling or position in the word. Provide extra modelling where the draft flags explicit focus.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 foreign language",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-languages-progammes-of-study/national-curriculum-in-england-languages-progammes-of-study#key-stage-2-foreign-language"
+          },
+          {
+            "label": "DfE proposed: phonology and phonics tables",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/ks2"
+          },
+          {
+            "label": "DfE proposed: minimum core and IPA guidance",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/overview"
+          }
+        ]
+      },
+      "phonics": {
+        "ipa": "/ʝ/\n(explicit focus)",
+        "languages": {
+          "es": {
+            "graphemes": "y, ll",
+            "example": "yo, playa, ella, llamar, calle",
+            "exampleId": "example-76c238f0"
+          }
+        }
+      }
     },
     {
       "id": "contentdescriptor-k-8fa7fc07",
@@ -988,7 +1495,50 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/languages/languages-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "More specific / named core",
+        "notes": "The current KS2 programme requires sound-pattern exploration and intelligible pronunciation, but does not prescribe this individual consonant or its spellings. The draft specifies the sound–spelling links shown for French, Spanish, German; the IPA symbol and example words are guidance, not separate pupil targets.",
+        "refs": [
+          "contentdescriptor-patterns-sounds-language-songs-rhymes",
+          "contentdescriptor-accurate-pronunciation-intonation-others-reading",
+          "contentdescriptor-read-words-phrases-simple-writing"
+        ],
+        "readiness": "For the school’s chosen language, check this correspondence in the scheme. Use familiar spoken and written words to practise the consonant and notice its spelling or position in the word.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 foreign language",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-languages-progammes-of-study/national-curriculum-in-england-languages-progammes-of-study#key-stage-2-foreign-language"
+          },
+          {
+            "label": "DfE proposed: phonology and phonics tables",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/ks2"
+          },
+          {
+            "label": "DfE proposed: minimum core and IPA guidance",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/overview"
+          }
+        ]
+      },
+      "phonics": {
+        "ipa": "/k/",
+        "languages": {
+          "fr": {
+            "graphemes": "c, k, qu, q, cc",
+            "example": "qui, école, avec",
+            "exampleId": "example-30ef4ef2"
+          },
+          "es": {
+            "graphemes": "c, qu",
+            "example": "casa, aquí, qué",
+            "exampleId": "example-24b31305"
+          },
+          "de": {
+            "graphemes": "k, ck",
+            "example": "kein, danke, Musik",
+            "exampleId": "example-86190d52"
+          }
+        }
+      }
     },
     {
       "id": "contentdescriptor-kh-explicit-focus-4ad65fcb",
@@ -1001,7 +1551,45 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/languages/languages-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "More specific / named core",
+        "notes": "The current KS2 programme requires sound-pattern exploration and intelligible pronunciation, but does not prescribe this individual consonant or its spellings. The draft specifies the sound–spelling links shown for French, German; the IPA symbol and example words are guidance, not separate pupil targets. The draft flags this correspondence for explicit modelling and practice.",
+        "refs": [
+          "contentdescriptor-patterns-sounds-language-songs-rhymes",
+          "contentdescriptor-accurate-pronunciation-intonation-others-reading",
+          "contentdescriptor-read-words-phrases-simple-writing"
+        ],
+        "readiness": "For the school’s chosen language, check this correspondence in the scheme. Use familiar spoken and written words to practise the consonant and notice its spelling or position in the word. Provide extra modelling where the draft flags explicit focus.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 foreign language",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-languages-progammes-of-study/national-curriculum-in-england-languages-progammes-of-study#key-stage-2-foreign-language"
+          },
+          {
+            "label": "DfE proposed: phonology and phonics tables",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/ks2"
+          },
+          {
+            "label": "DfE proposed: minimum core and IPA guidance",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/overview"
+          }
+        ]
+      },
+      "phonics": {
+        "ipa": "[χ]\n(explicit focus)",
+        "languages": {
+          "fr": {
+            "graphemes": "r following voiceless consonants /p, t, k, f, c, s/",
+            "example": "trop, prendre, très, français, mettre",
+            "exampleId": "example-ae82a932"
+          },
+          "de": {
+            "graphemes": "r following voiceless consonants t, p, k, and f",
+            "example": "tragen, Preis, krank, froh",
+            "exampleId": "example-82ed4958"
+          }
+        }
+      }
     },
     {
       "id": "contentdescriptor-l-4eb686ae",
@@ -1014,7 +1602,50 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/languages/languages-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "More specific / named core",
+        "notes": "The current KS2 programme requires sound-pattern exploration and intelligible pronunciation, but does not prescribe this individual consonant or its spellings. The draft specifies the sound–spelling links shown for French, Spanish, German; the IPA symbol and example words are guidance, not separate pupil targets.",
+        "refs": [
+          "contentdescriptor-patterns-sounds-language-songs-rhymes",
+          "contentdescriptor-accurate-pronunciation-intonation-others-reading",
+          "contentdescriptor-read-words-phrases-simple-writing"
+        ],
+        "readiness": "For the school’s chosen language, check this correspondence in the scheme. Use familiar spoken and written words to practise the consonant and notice its spelling or position in the word.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 foreign language",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-languages-progammes-of-study/national-curriculum-in-england-languages-progammes-of-study#key-stage-2-foreign-language"
+          },
+          {
+            "label": "DfE proposed: phonology and phonics tables",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/ks2"
+          },
+          {
+            "label": "DfE proposed: minimum core and IPA guidance",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/overview"
+          }
+        ]
+      },
+      "phonics": {
+        "ipa": "/l/",
+        "languages": {
+          "fr": {
+            "graphemes": "l, ll",
+            "example": "lait, école, ville",
+            "exampleId": "example-248330ed"
+          },
+          "es": {
+            "graphemes": "l",
+            "example": "luz, sala, azul",
+            "exampleId": "example-8cce4767"
+          },
+          "de": {
+            "graphemes": "l,ll",
+            "example": "Land, alle, Fußball",
+            "exampleId": "example-979152d2"
+          }
+        }
+      }
     },
     {
       "id": "contentdescriptor-m-7d29d816",
@@ -1027,7 +1658,50 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/languages/languages-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "More specific / named core",
+        "notes": "The current KS2 programme requires sound-pattern exploration and intelligible pronunciation, but does not prescribe this individual consonant or its spellings. The draft specifies the sound–spelling links shown for French, Spanish, German; the IPA symbol and example words are guidance, not separate pupil targets.",
+        "refs": [
+          "contentdescriptor-patterns-sounds-language-songs-rhymes",
+          "contentdescriptor-accurate-pronunciation-intonation-others-reading",
+          "contentdescriptor-read-words-phrases-simple-writing"
+        ],
+        "readiness": "For the school’s chosen language, check this correspondence in the scheme. Use familiar spoken and written words to practise the consonant and notice its spelling or position in the word.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 foreign language",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-languages-progammes-of-study/national-curriculum-in-england-languages-progammes-of-study#key-stage-2-foreign-language"
+          },
+          {
+            "label": "DfE proposed: phonology and phonics tables",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/ks2"
+          },
+          {
+            "label": "DfE proposed: minimum core and IPA guidance",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/overview"
+          }
+        ]
+      },
+      "phonics": {
+        "ipa": "/m/",
+        "languages": {
+          "fr": {
+            "graphemes": "m, mm",
+            "example": "maman, comment, femme",
+            "exampleId": "example-5dd8d8b7"
+          },
+          "es": {
+            "graphemes": "m",
+            "example": "más, como",
+            "exampleId": "example-bfb00bd8"
+          },
+          "de": {
+            "graphemes": "m, mm",
+            "example": "Mutter, Zimmer, Problem",
+            "exampleId": "example-78e2c5e3"
+          }
+        }
+      }
     },
     {
       "id": "contentdescriptor-n-explicit-focus-04485fec",
@@ -1040,7 +1714,45 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/languages/languages-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "More specific / named core",
+        "notes": "The current KS2 programme requires sound-pattern exploration and intelligible pronunciation, but does not prescribe this individual consonant or its spellings. The draft specifies the sound–spelling links shown for French, Spanish; the IPA symbol and example words are guidance, not separate pupil targets. The draft flags this correspondence for explicit modelling and practice.",
+        "refs": [
+          "contentdescriptor-patterns-sounds-language-songs-rhymes",
+          "contentdescriptor-accurate-pronunciation-intonation-others-reading",
+          "contentdescriptor-read-words-phrases-simple-writing"
+        ],
+        "readiness": "For the school’s chosen language, check this correspondence in the scheme. Use familiar spoken and written words to practise the consonant and notice its spelling or position in the word. Provide extra modelling where the draft flags explicit focus.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 foreign language",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-languages-progammes-of-study/national-curriculum-in-england-languages-progammes-of-study#key-stage-2-foreign-language"
+          },
+          {
+            "label": "DfE proposed: phonology and phonics tables",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/ks2"
+          },
+          {
+            "label": "DfE proposed: minimum core and IPA guidance",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/overview"
+          }
+        ]
+      },
+      "phonics": {
+        "ipa": "/ɲ/\n(explicit focus)",
+        "languages": {
+          "fr": {
+            "graphemes": "gn",
+            "example": "montagne, ligne",
+            "exampleId": "example-57993753"
+          },
+          "es": {
+            "graphemes": "ñ",
+            "example": "niño, señor",
+            "exampleId": "example-63ffa8b5"
+          }
+        }
+      }
     },
     {
       "id": "contentdescriptor-n-f078e195",
@@ -1053,7 +1765,50 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/languages/languages-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "More specific / named core",
+        "notes": "The current KS2 programme requires sound-pattern exploration and intelligible pronunciation, but does not prescribe this individual consonant or its spellings. The draft specifies the sound–spelling links shown for French, Spanish, German; the IPA symbol and example words are guidance, not separate pupil targets.",
+        "refs": [
+          "contentdescriptor-patterns-sounds-language-songs-rhymes",
+          "contentdescriptor-accurate-pronunciation-intonation-others-reading",
+          "contentdescriptor-read-words-phrases-simple-writing"
+        ],
+        "readiness": "For the school’s chosen language, check this correspondence in the scheme. Use familiar spoken and written words to practise the consonant and notice its spelling or position in the word.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 foreign language",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-languages-progammes-of-study/national-curriculum-in-england-languages-progammes-of-study#key-stage-2-foreign-language"
+          },
+          {
+            "label": "DfE proposed: phonology and phonics tables",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/ks2"
+          },
+          {
+            "label": "DfE proposed: minimum core and IPA guidance",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/overview"
+          }
+        ]
+      },
+      "phonics": {
+        "ipa": "/n/",
+        "languages": {
+          "fr": {
+            "graphemes": "n, nn",
+            "example": "nous, année",
+            "exampleId": "example-ab338e47"
+          },
+          "es": {
+            "graphemes": "n",
+            "example": "nosotros, tener, con",
+            "exampleId": "example-8d1b09a1"
+          },
+          "de": {
+            "graphemes": "n, nn",
+            "example": "Name, kennen, gehen",
+            "exampleId": "example-38ac0eff"
+          }
+        }
+      }
     },
     {
       "id": "contentdescriptor-ng-064957c8",
@@ -1066,7 +1821,50 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/languages/languages-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "More specific / named core",
+        "notes": "The current KS2 programme requires sound-pattern exploration and intelligible pronunciation, but does not prescribe this individual consonant or its spellings. The draft specifies the sound–spelling links shown for French, Spanish, German; the IPA symbol and example words are guidance, not separate pupil targets.",
+        "refs": [
+          "contentdescriptor-patterns-sounds-language-songs-rhymes",
+          "contentdescriptor-accurate-pronunciation-intonation-others-reading",
+          "contentdescriptor-read-words-phrases-simple-writing"
+        ],
+        "readiness": "For the school’s chosen language, check this correspondence in the scheme. Use familiar spoken and written words to practise the consonant and notice its spelling or position in the word.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 foreign language",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-languages-progammes-of-study/national-curriculum-in-england-languages-progammes-of-study#key-stage-2-foreign-language"
+          },
+          {
+            "label": "DfE proposed: phonology and phonics tables",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/ks2"
+          },
+          {
+            "label": "DfE proposed: minimum core and IPA guidance",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/overview"
+          }
+        ]
+      },
+      "phonics": {
+        "ipa": "/ŋ/",
+        "languages": {
+          "fr": {
+            "graphemes": "ng",
+            "example": "camping, parking",
+            "exampleId": "example-b1d0b86a"
+          },
+          "es": {
+            "graphemes": "n",
+            "example": "When /n/ comes before /k /and /g/, e.g. tengo, cinco, /n/ becomes /ŋ/",
+            "exampleId": "example-d37f0b9b"
+          },
+          "de": {
+            "graphemes": "ng",
+            "example": "singen, Zeitung",
+            "exampleId": "example-232d7fe0"
+          }
+        }
+      }
     },
     {
       "id": "contentdescriptor-p-0d63deb1",
@@ -1079,7 +1877,50 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/languages/languages-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "More specific / named core",
+        "notes": "The current KS2 programme requires sound-pattern exploration and intelligible pronunciation, but does not prescribe this individual consonant or its spellings. The draft specifies the sound–spelling links shown for French, Spanish, German; the IPA symbol and example words are guidance, not separate pupil targets.",
+        "refs": [
+          "contentdescriptor-patterns-sounds-language-songs-rhymes",
+          "contentdescriptor-accurate-pronunciation-intonation-others-reading",
+          "contentdescriptor-read-words-phrases-simple-writing"
+        ],
+        "readiness": "For the school’s chosen language, check this correspondence in the scheme. Use familiar spoken and written words to practise the consonant and notice its spelling or position in the word.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 foreign language",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-languages-progammes-of-study/national-curriculum-in-england-languages-progammes-of-study#key-stage-2-foreign-language"
+          },
+          {
+            "label": "DfE proposed: phonology and phonics tables",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/ks2"
+          },
+          {
+            "label": "DfE proposed: minimum core and IPA guidance",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/overview"
+          }
+        ]
+      },
+      "phonics": {
+        "ipa": "/p/",
+        "languages": {
+          "fr": {
+            "graphemes": "p, pp",
+            "example": "pain, petit, appartement, jupe",
+            "exampleId": "example-76b3662b"
+          },
+          "es": {
+            "graphemes": "p",
+            "example": "pan, zapato",
+            "exampleId": "example-1f95de42"
+          },
+          "de": {
+            "graphemes": "p, pp",
+            "example": "Papa, Apfel, Stopp",
+            "exampleId": "example-1b524f3e"
+          }
+        }
+      }
     },
     {
       "id": "contentdescriptor-r-explicit-focus-a6b4750f",
@@ -1092,7 +1933,40 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/languages/languages-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "More specific / named core",
+        "notes": "The current KS2 programme requires sound-pattern exploration and intelligible pronunciation, but does not prescribe this individual consonant or its spellings. The draft specifies the sound–spelling links shown for Spanish; the IPA symbol and example words are guidance, not separate pupil targets. The draft flags this correspondence for explicit modelling and practice.",
+        "refs": [
+          "contentdescriptor-patterns-sounds-language-songs-rhymes",
+          "contentdescriptor-accurate-pronunciation-intonation-others-reading",
+          "contentdescriptor-read-words-phrases-simple-writing"
+        ],
+        "readiness": "For the school’s chosen language, check this correspondence in the scheme. Use familiar spoken and written words to practise the consonant and notice its spelling or position in the word. Provide extra modelling where the draft flags explicit focus.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 foreign language",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-languages-progammes-of-study/national-curriculum-in-england-languages-progammes-of-study#key-stage-2-foreign-language"
+          },
+          {
+            "label": "DfE proposed: phonology and phonics tables",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/ks2"
+          },
+          {
+            "label": "DfE proposed: minimum core and IPA guidance",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/overview"
+          }
+        ]
+      },
+      "phonics": {
+        "ipa": "/ɾ/\n(explicit focus)",
+        "languages": {
+          "es": {
+            "graphemes": "r - single r in the middle or end of a word are a tap",
+            "example": "pero, caro, hablar, hacer",
+            "exampleId": "example-ba3e0a71"
+          }
+        }
+      }
     },
     {
       "id": "contentdescriptor-r-explicit-focus-b7f73aba",
@@ -1105,7 +1979,45 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/languages/languages-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "More specific / named core",
+        "notes": "The current KS2 programme requires sound-pattern exploration and intelligible pronunciation, but does not prescribe this individual consonant or its spellings. The draft specifies the sound–spelling links shown for French, German; the IPA symbol and example words are guidance, not separate pupil targets. The draft flags this correspondence for explicit modelling and practice.",
+        "refs": [
+          "contentdescriptor-patterns-sounds-language-songs-rhymes",
+          "contentdescriptor-accurate-pronunciation-intonation-others-reading",
+          "contentdescriptor-read-words-phrases-simple-writing"
+        ],
+        "readiness": "For the school’s chosen language, check this correspondence in the scheme. Use familiar spoken and written words to practise the consonant and notice its spelling or position in the word. Provide extra modelling where the draft flags explicit focus.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 foreign language",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-languages-progammes-of-study/national-curriculum-in-england-languages-progammes-of-study#key-stage-2-foreign-language"
+          },
+          {
+            "label": "DfE proposed: phonology and phonics tables",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/ks2"
+          },
+          {
+            "label": "DfE proposed: minimum core and IPA guidance",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/overview"
+          }
+        ]
+      },
+      "phonics": {
+        "ipa": "/ʁ/\n(explicit focus)",
+        "languages": {
+          "fr": {
+            "graphemes": "r, rr",
+            "example": "rouge, arriver",
+            "exampleId": "example-1feb9080"
+          },
+          "de": {
+            "graphemes": "r",
+            "example": "rot, Bruder, r vocalises at the end of words /ɐ/ for example, Wasser",
+            "exampleId": "example-7554fb12"
+          }
+        }
+      }
     },
     {
       "id": "contentdescriptor-r-explicit-focus-d09c0032",
@@ -1118,7 +2030,40 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/languages/languages-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "More specific / named core",
+        "notes": "The current KS2 programme requires sound-pattern exploration and intelligible pronunciation, but does not prescribe this individual consonant or its spellings. The draft specifies the sound–spelling links shown for Spanish; the IPA symbol and example words are guidance, not separate pupil targets. The draft flags this correspondence for explicit modelling and practice.",
+        "refs": [
+          "contentdescriptor-patterns-sounds-language-songs-rhymes",
+          "contentdescriptor-accurate-pronunciation-intonation-others-reading",
+          "contentdescriptor-read-words-phrases-simple-writing"
+        ],
+        "readiness": "For the school’s chosen language, check this correspondence in the scheme. Use familiar spoken and written words to practise the consonant and notice its spelling or position in the word. Provide extra modelling where the draft flags explicit focus.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 foreign language",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-languages-progammes-of-study/national-curriculum-in-england-languages-progammes-of-study#key-stage-2-foreign-language"
+          },
+          {
+            "label": "DfE proposed: phonology and phonics tables",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/ks2"
+          },
+          {
+            "label": "DfE proposed: minimum core and IPA guidance",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/overview"
+          }
+        ]
+      },
+      "phonics": {
+        "ipa": "/r/\n(explicit focus)",
+        "languages": {
+          "es": {
+            "graphemes": "r, rr - single r at the beginning of a word and rr are always a trill",
+            "example": "rosa, rey, perro",
+            "exampleId": "example-a1b1e166"
+          }
+        }
+      }
     },
     {
       "id": "contentdescriptor-s-a8cbe41e",
@@ -1131,7 +2076,50 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/languages/languages-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "More specific / named core",
+        "notes": "The current KS2 programme requires sound-pattern exploration and intelligible pronunciation, but does not prescribe this individual consonant or its spellings. The draft specifies the sound–spelling links shown for French, Spanish, German; the IPA symbol and example words are guidance, not separate pupil targets.",
+        "refs": [
+          "contentdescriptor-patterns-sounds-language-songs-rhymes",
+          "contentdescriptor-accurate-pronunciation-intonation-others-reading",
+          "contentdescriptor-read-words-phrases-simple-writing"
+        ],
+        "readiness": "For the school’s chosen language, check this correspondence in the scheme. Use familiar spoken and written words to practise the consonant and notice its spelling or position in the word.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 foreign language",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-languages-progammes-of-study/national-curriculum-in-england-languages-progammes-of-study#key-stage-2-foreign-language"
+          },
+          {
+            "label": "DfE proposed: phonology and phonics tables",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/ks2"
+          },
+          {
+            "label": "DfE proposed: minimum core and IPA guidance",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/overview"
+          }
+        ]
+      },
+      "phonics": {
+        "ipa": "/s/",
+        "languages": {
+          "fr": {
+            "graphemes": "s, ss, c + e/i/y, ç",
+            "example": "samedi, cent, assez, sud",
+            "exampleId": "example-c7c305ed"
+          },
+          "es": {
+            "graphemes": "s",
+            "example": "si, casa, dos",
+            "exampleId": "example-cb515753"
+          },
+          "de": {
+            "graphemes": "s, ss, ß",
+            "example": "Haus, Wasser, Straße",
+            "exampleId": "example-10269f8f"
+          }
+        }
+      }
     },
     {
       "id": "contentdescriptor-s-explicit-focus-3c4155c6",
@@ -1144,7 +2132,45 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/languages/languages-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "More specific / named core",
+        "notes": "The current KS2 programme requires sound-pattern exploration and intelligible pronunciation, but does not prescribe this individual consonant or its spellings. The draft specifies the sound–spelling links shown for French, German; the IPA symbol and example words are guidance, not separate pupil targets. The draft flags this correspondence for explicit modelling and practice. The /ʃ/ sound occurs in both consonant and consonant-blend tables. Count the source occurrences separately, not two independent learning targets.",
+        "refs": [
+          "contentdescriptor-patterns-sounds-language-songs-rhymes",
+          "contentdescriptor-accurate-pronunciation-intonation-others-reading",
+          "contentdescriptor-read-words-phrases-simple-writing"
+        ],
+        "readiness": "For the school’s chosen language, check this correspondence in the scheme. Use familiar spoken and written words to practise the consonant and notice its spelling or position in the word. Provide extra modelling where the draft flags explicit focus.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 foreign language",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-languages-progammes-of-study/national-curriculum-in-england-languages-progammes-of-study#key-stage-2-foreign-language"
+          },
+          {
+            "label": "DfE proposed: phonology and phonics tables",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/ks2"
+          },
+          {
+            "label": "DfE proposed: minimum core and IPA guidance",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/overview"
+          }
+        ]
+      },
+      "phonics": {
+        "ipa": "/ʃ/\n(explicit focus)",
+        "languages": {
+          "fr": {
+            "graphemes": "ch",
+            "example": "chat, acheter",
+            "exampleId": "example-79346e79"
+          },
+          "de": {
+            "graphemes": "sch, s + p/t becomes /ʃ/ only at the beginning of words or syllables",
+            "example": "Schule, sprechen, Tasche, zwischen, Fisch",
+            "exampleId": "example-2de77866"
+          }
+        }
+      }
     },
     {
       "id": "contentdescriptor-t-5888d054",
@@ -1157,7 +2183,50 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/languages/languages-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "More specific / named core",
+        "notes": "The current KS2 programme requires sound-pattern exploration and intelligible pronunciation, but does not prescribe this individual consonant or its spellings. The draft specifies the sound–spelling links shown for French, Spanish, German; the IPA symbol and example words are guidance, not separate pupil targets.",
+        "refs": [
+          "contentdescriptor-patterns-sounds-language-songs-rhymes",
+          "contentdescriptor-accurate-pronunciation-intonation-others-reading",
+          "contentdescriptor-read-words-phrases-simple-writing"
+        ],
+        "readiness": "For the school’s chosen language, check this correspondence in the scheme. Use familiar spoken and written words to practise the consonant and notice its spelling or position in the word.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 foreign language",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-languages-progammes-of-study/national-curriculum-in-england-languages-progammes-of-study#key-stage-2-foreign-language"
+          },
+          {
+            "label": "DfE proposed: phonology and phonics tables",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/ks2"
+          },
+          {
+            "label": "DfE proposed: minimum core and IPA guidance",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/overview"
+          }
+        ]
+      },
+      "phonics": {
+        "ipa": "/t/",
+        "languages": {
+          "fr": {
+            "graphemes": "t, tt, th",
+            "example": "tête, thé, attention",
+            "exampleId": "example-3c1c1490"
+          },
+          "es": {
+            "graphemes": "t",
+            "example": "tarde, hasta",
+            "exampleId": "example-6632fba1"
+          },
+          "de": {
+            "graphemes": "t, tt, th",
+            "example": "Tag, bitte, Theater (loanword), mit",
+            "exampleId": "example-de0ae96a"
+          }
+        }
+      }
     },
     {
       "id": "contentdescriptor-th-explicit-focus-168afad3",
@@ -1170,7 +2239,40 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/languages/languages-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "More specific / named core",
+        "notes": "The current KS2 programme requires sound-pattern exploration and intelligible pronunciation, but does not prescribe this individual consonant or its spellings. The draft specifies the sound–spelling links shown for Spanish; the IPA symbol and example words are guidance, not separate pupil targets. The draft flags this correspondence for explicit modelling and practice.",
+        "refs": [
+          "contentdescriptor-patterns-sounds-language-songs-rhymes",
+          "contentdescriptor-accurate-pronunciation-intonation-others-reading",
+          "contentdescriptor-read-words-phrases-simple-writing"
+        ],
+        "readiness": "For the school’s chosen language, check this correspondence in the scheme. Use familiar spoken and written words to practise the consonant and notice its spelling or position in the word. Provide extra modelling where the draft flags explicit focus.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 foreign language",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-languages-progammes-of-study/national-curriculum-in-england-languages-progammes-of-study#key-stage-2-foreign-language"
+          },
+          {
+            "label": "DfE proposed: phonology and phonics tables",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/ks2"
+          },
+          {
+            "label": "DfE proposed: minimum core and IPA guidance",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/overview"
+          }
+        ]
+      },
+      "phonics": {
+        "ipa": "/θ/ \n(explicit focus)",
+        "languages": {
+          "es": {
+            "graphemes": "z, c + e/i",
+            "example": "zumo, azul, hacer, cinco",
+            "exampleId": "example-dfd44c3b"
+          }
+        }
+      }
     },
     {
       "id": "contentdescriptor-ts-explicit-focus-5b9f3cbb",
@@ -1183,7 +2285,50 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/languages/languages-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "More specific / named core",
+        "notes": "The current KS2 programme requires sound-pattern exploration and intelligible pronunciation, but does not prescribe this individual consonant or its spellings. The draft specifies the sound–spelling links shown for French, Spanish, German; the IPA symbol and example words are guidance, not separate pupil targets. The draft flags this correspondence for explicit modelling and practice.",
+        "refs": [
+          "contentdescriptor-patterns-sounds-language-songs-rhymes",
+          "contentdescriptor-accurate-pronunciation-intonation-others-reading",
+          "contentdescriptor-read-words-phrases-simple-writing"
+        ],
+        "readiness": "For the school’s chosen language, check this correspondence in the scheme. Use familiar spoken and written words to practise the consonant and notice its spelling or position in the word. Provide extra modelling where the draft flags explicit focus.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 foreign language",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-languages-progammes-of-study/national-curriculum-in-england-languages-progammes-of-study#key-stage-2-foreign-language"
+          },
+          {
+            "label": "DfE proposed: phonology and phonics tables",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/ks2"
+          },
+          {
+            "label": "DfE proposed: minimum core and IPA guidance",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/overview"
+          }
+        ]
+      },
+      "phonics": {
+        "ipa": "/tʃ/\n(explicit focus)",
+        "languages": {
+          "fr": {
+            "graphemes": "tch",
+            "example": "tchèque, match",
+            "exampleId": "example-987f616b"
+          },
+          "es": {
+            "graphemes": "ch",
+            "example": "chico, noche, escuchar",
+            "exampleId": "example-e82ecb9e"
+          },
+          "de": {
+            "graphemes": "tsch",
+            "example": "Tschüss, klatschen, Deutsch",
+            "exampleId": "example-265962ff"
+          }
+        }
+      }
     },
     {
       "id": "contentdescriptor-ts-explicit-focus-9673048a",
@@ -1196,7 +2341,40 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/languages/languages-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "More specific / named core",
+        "notes": "The current KS2 programme requires sound-pattern exploration and intelligible pronunciation, but does not prescribe this individual consonant or its spellings. The draft specifies the sound–spelling links shown for German; the IPA symbol and example words are guidance, not separate pupil targets. The draft flags this correspondence for explicit modelling and practice.",
+        "refs": [
+          "contentdescriptor-patterns-sounds-language-songs-rhymes",
+          "contentdescriptor-accurate-pronunciation-intonation-others-reading",
+          "contentdescriptor-read-words-phrases-simple-writing"
+        ],
+        "readiness": "For the school’s chosen language, check this correspondence in the scheme. Use familiar spoken and written words to practise the consonant and notice its spelling or position in the word. Provide extra modelling where the draft flags explicit focus.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 foreign language",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-languages-progammes-of-study/national-curriculum-in-england-languages-progammes-of-study#key-stage-2-foreign-language"
+          },
+          {
+            "label": "DfE proposed: phonology and phonics tables",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/ks2"
+          },
+          {
+            "label": "DfE proposed: minimum core and IPA guidance",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/overview"
+          }
+        ]
+      },
+      "phonics": {
+        "ipa": "/ts/\n(explicit focus)",
+        "languages": {
+          "de": {
+            "graphemes": "z",
+            "example": "Zeit, Katze, Herz",
+            "exampleId": "example-d602f097"
+          }
+        }
+      }
     },
     {
       "id": "contentdescriptor-v-d9f3bd1b",
@@ -1209,7 +2387,45 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/languages/languages-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "More specific / named core",
+        "notes": "The current KS2 programme requires sound-pattern exploration and intelligible pronunciation, but does not prescribe this individual consonant or its spellings. The draft specifies the sound–spelling links shown for French, German; the IPA symbol and example words are guidance, not separate pupil targets.",
+        "refs": [
+          "contentdescriptor-patterns-sounds-language-songs-rhymes",
+          "contentdescriptor-accurate-pronunciation-intonation-others-reading",
+          "contentdescriptor-read-words-phrases-simple-writing"
+        ],
+        "readiness": "For the school’s chosen language, check this correspondence in the scheme. Use familiar spoken and written words to practise the consonant and notice its spelling or position in the word.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 foreign language",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-languages-progammes-of-study/national-curriculum-in-england-languages-progammes-of-study#key-stage-2-foreign-language"
+          },
+          {
+            "label": "DfE proposed: phonology and phonics tables",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/ks2"
+          },
+          {
+            "label": "DfE proposed: minimum core and IPA guidance",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/overview"
+          }
+        ]
+      },
+      "phonics": {
+        "ipa": "/v/",
+        "languages": {
+          "fr": {
+            "graphemes": "v",
+            "example": "vous, avion, rêve",
+            "exampleId": "example-dd01dca2"
+          },
+          "de": {
+            "graphemes": "w",
+            "example": "Welt, Löwe",
+            "exampleId": "example-064048f4"
+          }
+        }
+      }
     },
     {
       "id": "contentdescriptor-x-explicit-focus-779b9f28",
@@ -1222,7 +2438,45 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/languages/languages-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "More specific / named core",
+        "notes": "The current KS2 programme requires sound-pattern exploration and intelligible pronunciation, but does not prescribe this individual consonant or its spellings. The draft specifies the sound–spelling links shown for Spanish, German; the IPA symbol and example words are guidance, not separate pupil targets. The draft flags this correspondence for explicit modelling and practice.",
+        "refs": [
+          "contentdescriptor-patterns-sounds-language-songs-rhymes",
+          "contentdescriptor-accurate-pronunciation-intonation-others-reading",
+          "contentdescriptor-read-words-phrases-simple-writing"
+        ],
+        "readiness": "For the school’s chosen language, check this correspondence in the scheme. Use familiar spoken and written words to practise the consonant and notice its spelling or position in the word. Provide extra modelling where the draft flags explicit focus.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 foreign language",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-languages-progammes-of-study/national-curriculum-in-england-languages-progammes-of-study#key-stage-2-foreign-language"
+          },
+          {
+            "label": "DfE proposed: phonology and phonics tables",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/ks2"
+          },
+          {
+            "label": "DfE proposed: minimum core and IPA guidance",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/overview"
+          }
+        ]
+      },
+      "phonics": {
+        "ipa": "/x/\n(explicit focus)",
+        "languages": {
+          "es": {
+            "graphemes": "j, g + e/i (Castilian Jota)",
+            "example": "jugar, trabajo, reloj (rare), gente, digital",
+            "exampleId": "example-b533b624"
+          },
+          "de": {
+            "graphemes": "ch - Ach-laut, following back vowels a, o, u, au",
+            "example": "Nacht, kochen, Buch, auch",
+            "exampleId": "example-6a248c01"
+          }
+        }
+      }
     },
     {
       "id": "contentdescriptor-z-7f372256",
@@ -1235,7 +2489,50 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/languages/languages-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "More specific / named core",
+        "notes": "The current KS2 programme requires sound-pattern exploration and intelligible pronunciation, but does not prescribe this individual consonant or its spellings. The draft specifies the sound–spelling links shown for French, Spanish, German; the IPA symbol and example words are guidance, not separate pupil targets.",
+        "refs": [
+          "contentdescriptor-patterns-sounds-language-songs-rhymes",
+          "contentdescriptor-accurate-pronunciation-intonation-others-reading",
+          "contentdescriptor-read-words-phrases-simple-writing"
+        ],
+        "readiness": "For the school’s chosen language, check this correspondence in the scheme. Use familiar spoken and written words to practise the consonant and notice its spelling or position in the word.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 foreign language",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-languages-progammes-of-study/national-curriculum-in-england-languages-progammes-of-study#key-stage-2-foreign-language"
+          },
+          {
+            "label": "DfE proposed: phonology and phonics tables",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/ks2"
+          },
+          {
+            "label": "DfE proposed: minimum core and IPA guidance",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/overview"
+          }
+        ]
+      },
+      "phonics": {
+        "ipa": "/z/",
+        "languages": {
+          "fr": {
+            "graphemes": "z, s",
+            "example": "zéro, maison, rose",
+            "exampleId": "example-89cc9dcd"
+          },
+          "es": {
+            "graphemes": "s only as an allophone when followed by voiced consonants m, d, b/v, l, n, y",
+            "example": "mismo, buenos días, mis manos grandes",
+            "exampleId": "example-7f12a290"
+          },
+          "de": {
+            "graphemes": "s pronounced /z/ at the beginning of a word and between vowels",
+            "example": "Sonne, Reise, Musik, Final s is voiceless /s/ Haus",
+            "exampleId": "example-25b638db"
+          }
+        }
+      }
     },
     {
       "id": "contentdescriptor-z-explicit-focus-cde6cec5",
@@ -1248,7 +2545,45 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/languages/languages-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "More specific / named core",
+        "notes": "The current KS2 programme requires sound-pattern exploration and intelligible pronunciation, but does not prescribe this individual consonant or its spellings. The draft specifies the sound–spelling links shown for French, German; the IPA symbol and example words are guidance, not separate pupil targets. The draft flags this correspondence for explicit modelling and practice.",
+        "refs": [
+          "contentdescriptor-patterns-sounds-language-songs-rhymes",
+          "contentdescriptor-accurate-pronunciation-intonation-others-reading",
+          "contentdescriptor-read-words-phrases-simple-writing"
+        ],
+        "readiness": "For the school’s chosen language, check this correspondence in the scheme. Use familiar spoken and written words to practise the consonant and notice its spelling or position in the word. Provide extra modelling where the draft flags explicit focus.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 foreign language",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-languages-progammes-of-study/national-curriculum-in-england-languages-progammes-of-study#key-stage-2-foreign-language"
+          },
+          {
+            "label": "DfE proposed: phonology and phonics tables",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/ks2"
+          },
+          {
+            "label": "DfE proposed: minimum core and IPA guidance",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/overview"
+          }
+        ]
+      },
+      "phonics": {
+        "ipa": "/ʒ/\n(explicit focus)",
+        "languages": {
+          "fr": {
+            "graphemes": "j, g + e/i/y",
+            "example": "jeune, gens, manger, rouge",
+            "exampleId": "example-e6b880c7"
+          },
+          "de": {
+            "graphemes": "g, j in loanwords",
+            "example": "Journalist, Garage",
+            "exampleId": "example-674ab7cd"
+          }
+        }
+      }
     },
     {
       "id": "contentdescriptor-articles-8141abcf",
@@ -1343,7 +2678,40 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/languages/languages-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "More specific / named core",
+        "notes": "The current KS2 programme requires sound-pattern exploration and intelligible pronunciation, but does not prescribe this individual German diphthong or its spellings. The draft specifies the sound–spelling links shown for German; the IPA symbol and example words are guidance, not separate pupil targets. The draft flags this correspondence for explicit modelling and practice.",
+        "refs": [
+          "contentdescriptor-patterns-sounds-language-songs-rhymes",
+          "contentdescriptor-accurate-pronunciation-intonation-others-reading",
+          "contentdescriptor-read-words-phrases-simple-writing"
+        ],
+        "readiness": "For the school’s chosen language, check this correspondence in the scheme. Model the movement between vowel sounds within one syllable and practise the listed spelling in familiar German words. Provide extra modelling where the draft flags explicit focus.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 foreign language",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-languages-progammes-of-study/national-curriculum-in-england-languages-progammes-of-study#key-stage-2-foreign-language"
+          },
+          {
+            "label": "DfE proposed: phonology and phonics tables",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/ks2"
+          },
+          {
+            "label": "DfE proposed: minimum core and IPA guidance",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/overview"
+          }
+        ]
+      },
+      "phonics": {
+        "ipa": "/aɪ̯/\n(explicit focus)",
+        "languages": {
+          "de": {
+            "graphemes": "ei",
+            "example": "ein, Freizeit, zwei",
+            "exampleId": "example-2154c10c"
+          }
+        }
+      }
     },
     {
       "id": "contentdescriptor-au-explicit-focus-7a1f3eeb",
@@ -1356,7 +2724,40 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/languages/languages-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "More specific / named core",
+        "notes": "The current KS2 programme requires sound-pattern exploration and intelligible pronunciation, but does not prescribe this individual German diphthong or its spellings. The draft specifies the sound–spelling links shown for German; the IPA symbol and example words are guidance, not separate pupil targets. The draft flags this correspondence for explicit modelling and practice.",
+        "refs": [
+          "contentdescriptor-patterns-sounds-language-songs-rhymes",
+          "contentdescriptor-accurate-pronunciation-intonation-others-reading",
+          "contentdescriptor-read-words-phrases-simple-writing"
+        ],
+        "readiness": "For the school’s chosen language, check this correspondence in the scheme. Model the movement between vowel sounds within one syllable and practise the listed spelling in familiar German words. Provide extra modelling where the draft flags explicit focus.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 foreign language",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-languages-progammes-of-study/national-curriculum-in-england-languages-progammes-of-study#key-stage-2-foreign-language"
+          },
+          {
+            "label": "DfE proposed: phonology and phonics tables",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/ks2"
+          },
+          {
+            "label": "DfE proposed: minimum core and IPA guidance",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/overview"
+          }
+        ]
+      },
+      "phonics": {
+        "ipa": "/aʊ̯/\n(explicit focus)",
+        "languages": {
+          "de": {
+            "graphemes": "au",
+            "example": "Auge, Haus, blau",
+            "exampleId": "example-3f60c66e"
+          }
+        }
+      }
     },
     {
       "id": "contentdescriptor-oy-explicit-focus-4102fa66",
@@ -1369,7 +2770,40 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/languages/languages-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "More specific / named core",
+        "notes": "The current KS2 programme requires sound-pattern exploration and intelligible pronunciation, but does not prescribe this individual German diphthong or its spellings. The draft specifies the sound–spelling links shown for German; the IPA symbol and example words are guidance, not separate pupil targets. The draft flags this correspondence for explicit modelling and practice.",
+        "refs": [
+          "contentdescriptor-patterns-sounds-language-songs-rhymes",
+          "contentdescriptor-accurate-pronunciation-intonation-others-reading",
+          "contentdescriptor-read-words-phrases-simple-writing"
+        ],
+        "readiness": "For the school’s chosen language, check this correspondence in the scheme. Model the movement between vowel sounds within one syllable and practise the listed spelling in familiar German words. Provide extra modelling where the draft flags explicit focus.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 foreign language",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-languages-progammes-of-study/national-curriculum-in-england-languages-progammes-of-study#key-stage-2-foreign-language"
+          },
+          {
+            "label": "DfE proposed: phonology and phonics tables",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/ks2"
+          },
+          {
+            "label": "DfE proposed: minimum core and IPA guidance",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/overview"
+          }
+        ]
+      },
+      "phonics": {
+        "ipa": "/ɔʏ̯/\n(explicit focus)",
+        "languages": {
+          "de": {
+            "graphemes": "äu, eu",
+            "example": "euer, Häuser, neu",
+            "exampleId": "example-b858e3fb"
+          }
+        }
+      }
     },
     {
       "id": "contentdescriptor-give-a-simple-reason-using-the-equivalent-of-because-build-34907fed",
@@ -3412,7 +4846,50 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/languages/languages-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "More specific / named core",
+        "notes": "The current KS2 programme requires sound-pattern exploration and intelligible pronunciation, but does not prescribe this individual semi-vowel or its spellings. The draft specifies the sound–spelling links shown for French, Spanish, German; the IPA symbol and example words are guidance, not separate pupil targets. The draft flags this correspondence for explicit modelling and practice.",
+        "refs": [
+          "contentdescriptor-patterns-sounds-language-songs-rhymes",
+          "contentdescriptor-accurate-pronunciation-intonation-others-reading",
+          "contentdescriptor-read-words-phrases-simple-writing"
+        ],
+        "readiness": "For the school’s chosen language, check this correspondence in the scheme. Model the glide in a familiar word; practise hearing it and reading the matching spelling. Provide extra modelling where the draft flags explicit focus.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 foreign language",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-languages-progammes-of-study/national-curriculum-in-england-languages-progammes-of-study#key-stage-2-foreign-language"
+          },
+          {
+            "label": "DfE proposed: phonology and phonics tables",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/ks2"
+          },
+          {
+            "label": "DfE proposed: minimum core and IPA guidance",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/overview"
+          }
+        ]
+      },
+      "phonics": {
+        "ipa": "/j/\n(explicit focus)",
+        "languages": {
+          "fr": {
+            "graphemes": "y, ll, ail, eil, i + e",
+            "example": "yeux, fille, travail, soleil, hier (silent h)",
+            "exampleId": "example-cef8ac13"
+          },
+          "es": {
+            "graphemes": "i and (final letter -y) ia, ie, iu, y, io, hie (silent h)",
+            "example": "gracias, tiempo, ciudad, adiós, hielo (silent h) and hoy (silent h)",
+            "exampleId": "example-37010245"
+          },
+          "de": {
+            "graphemes": "j",
+            "example": "jetzt, ja, jung, Projekt",
+            "exampleId": "example-5a7d06cf"
+          }
+        }
+      }
     },
     {
       "id": "contentdescriptor-w-explicit-focus-4670eee9",
@@ -3425,7 +4902,45 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/languages/languages-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "More specific / named core",
+        "notes": "The current KS2 programme requires sound-pattern exploration and intelligible pronunciation, but does not prescribe this individual semi-vowel or its spellings. The draft specifies the sound–spelling links shown for French, Spanish; the IPA symbol and example words are guidance, not separate pupil targets. The draft flags this correspondence for explicit modelling and practice.",
+        "refs": [
+          "contentdescriptor-patterns-sounds-language-songs-rhymes",
+          "contentdescriptor-accurate-pronunciation-intonation-others-reading",
+          "contentdescriptor-read-words-phrases-simple-writing"
+        ],
+        "readiness": "For the school’s chosen language, check this correspondence in the scheme. Model the glide in a familiar word; practise hearing it and reading the matching spelling. Provide extra modelling where the draft flags explicit focus.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 foreign language",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-languages-progammes-of-study/national-curriculum-in-england-languages-progammes-of-study#key-stage-2-foreign-language"
+          },
+          {
+            "label": "DfE proposed: phonology and phonics tables",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/ks2"
+          },
+          {
+            "label": "DfE proposed: minimum core and IPA guidance",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/overview"
+          }
+        ]
+      },
+      "phonics": {
+        "ipa": "/w/\n(explicit focus)",
+        "languages": {
+          "fr": {
+            "graphemes": "oi, ou + vowel, oin",
+            "example": "oiseau, moi, ouest, oui, jouer, coin",
+            "exampleId": "example-c04990a3"
+          },
+          "es": {
+            "graphemes": "u- ua, ue, ui, uo, uy and hue (silent h)",
+            "example": "agua, bueno, ruido, monstruo, muy, huevo (silent h)",
+            "exampleId": "example-8b1907e4"
+          }
+        }
+      }
     },
     {
       "id": "contentdescriptor-y-explicit-focus-8461e810",
@@ -3438,7 +4953,40 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/languages/languages-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "More specific / named core",
+        "notes": "The current KS2 programme requires sound-pattern exploration and intelligible pronunciation, but does not prescribe this individual semi-vowel or its spellings. The draft specifies the sound–spelling links shown for French; the IPA symbol and example words are guidance, not separate pupil targets. The draft flags this correspondence for explicit modelling and practice.",
+        "refs": [
+          "contentdescriptor-patterns-sounds-language-songs-rhymes",
+          "contentdescriptor-accurate-pronunciation-intonation-others-reading",
+          "contentdescriptor-read-words-phrases-simple-writing"
+        ],
+        "readiness": "For the school’s chosen language, check this correspondence in the scheme. Model the glide in a familiar word; practise hearing it and reading the matching spelling. Provide extra modelling where the draft flags explicit focus.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 foreign language",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-languages-progammes-of-study/national-curriculum-in-england-languages-progammes-of-study#key-stage-2-foreign-language"
+          },
+          {
+            "label": "DfE proposed: phonology and phonics tables",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/ks2"
+          },
+          {
+            "label": "DfE proposed: minimum core and IPA guidance",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/overview"
+          }
+        ]
+      },
+      "phonics": {
+        "ipa": "/ɥ/\n(explicit focus)",
+        "languages": {
+          "fr": {
+            "graphemes": "hui, ui",
+            "example": "huit, suis, aujourd'hui",
+            "exampleId": "example-14f2e85a"
+          }
+        }
+      }
     },
     {
       "id": "contentdescriptor-ai-162e58f4",
@@ -3451,7 +4999,40 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/languages/languages-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "More specific / named core",
+        "notes": "The current KS2 programme requires sound-pattern exploration and intelligible pronunciation, but does not prescribe this individual Spanish diphthong or its spellings. The draft specifies the sound–spelling links shown for Spanish; the IPA symbol and example words are guidance, not separate pupil targets.",
+        "refs": [
+          "contentdescriptor-patterns-sounds-language-songs-rhymes",
+          "contentdescriptor-accurate-pronunciation-intonation-others-reading",
+          "contentdescriptor-read-words-phrases-simple-writing"
+        ],
+        "readiness": "For the school’s chosen language, check this correspondence in the scheme. Practise the vowel combination in a familiar Spanish word, linking the spoken syllable to spelling.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 foreign language",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-languages-progammes-of-study/national-curriculum-in-england-languages-progammes-of-study#key-stage-2-foreign-language"
+          },
+          {
+            "label": "DfE proposed: phonology and phonics tables",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/ks2"
+          },
+          {
+            "label": "DfE proposed: minimum core and IPA guidance",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/overview"
+          }
+        ]
+      },
+      "phonics": {
+        "ipa": "/ai̯/",
+        "languages": {
+          "es": {
+            "graphemes": "ai, ay",
+            "example": "aire, bailar, hay",
+            "exampleId": "example-5a7d1fc0"
+          }
+        }
+      }
     },
     {
       "id": "contentdescriptor-au-06ff4841",
@@ -3464,7 +5045,40 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/languages/languages-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "More specific / named core",
+        "notes": "The current KS2 programme requires sound-pattern exploration and intelligible pronunciation, but does not prescribe this individual Spanish diphthong or its spellings. The draft specifies the sound–spelling links shown for Spanish; the IPA symbol and example words are guidance, not separate pupil targets.",
+        "refs": [
+          "contentdescriptor-patterns-sounds-language-songs-rhymes",
+          "contentdescriptor-accurate-pronunciation-intonation-others-reading",
+          "contentdescriptor-read-words-phrases-simple-writing"
+        ],
+        "readiness": "For the school’s chosen language, check this correspondence in the scheme. Practise the vowel combination in a familiar Spanish word, linking the spoken syllable to spelling.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 foreign language",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-languages-progammes-of-study/national-curriculum-in-england-languages-progammes-of-study#key-stage-2-foreign-language"
+          },
+          {
+            "label": "DfE proposed: phonology and phonics tables",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/ks2"
+          },
+          {
+            "label": "DfE proposed: minimum core and IPA guidance",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/overview"
+          }
+        ]
+      },
+      "phonics": {
+        "ipa": "/au̯/",
+        "languages": {
+          "es": {
+            "graphemes": "au",
+            "example": "autobús, dinosaurio",
+            "exampleId": "example-400b89ab"
+          }
+        }
+      }
     },
     {
       "id": "contentdescriptor-ei-f694d1e3",
@@ -3477,7 +5091,40 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/languages/languages-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "More specific / named core",
+        "notes": "The current KS2 programme requires sound-pattern exploration and intelligible pronunciation, but does not prescribe this individual Spanish diphthong or its spellings. The draft specifies the sound–spelling links shown for Spanish; the IPA symbol and example words are guidance, not separate pupil targets.",
+        "refs": [
+          "contentdescriptor-patterns-sounds-language-songs-rhymes",
+          "contentdescriptor-accurate-pronunciation-intonation-others-reading",
+          "contentdescriptor-read-words-phrases-simple-writing"
+        ],
+        "readiness": "For the school’s chosen language, check this correspondence in the scheme. Practise the vowel combination in a familiar Spanish word, linking the spoken syllable to spelling.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 foreign language",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-languages-progammes-of-study/national-curriculum-in-england-languages-progammes-of-study#key-stage-2-foreign-language"
+          },
+          {
+            "label": "DfE proposed: phonology and phonics tables",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/ks2"
+          },
+          {
+            "label": "DfE proposed: minimum core and IPA guidance",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/overview"
+          }
+        ]
+      },
+      "phonics": {
+        "ipa": "/ei̯/",
+        "languages": {
+          "es": {
+            "graphemes": "ei, ey",
+            "example": "seis, veinte, rey",
+            "exampleId": "example-e1b5ea8a"
+          }
+        }
+      }
     },
     {
       "id": "contentdescriptor-eu-0d1b2442",
@@ -3490,7 +5137,40 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/languages/languages-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "More specific / named core",
+        "notes": "The current KS2 programme requires sound-pattern exploration and intelligible pronunciation, but does not prescribe this individual Spanish diphthong or its spellings. The draft specifies the sound–spelling links shown for Spanish; the IPA symbol and example words are guidance, not separate pupil targets.",
+        "refs": [
+          "contentdescriptor-patterns-sounds-language-songs-rhymes",
+          "contentdescriptor-accurate-pronunciation-intonation-others-reading",
+          "contentdescriptor-read-words-phrases-simple-writing"
+        ],
+        "readiness": "For the school’s chosen language, check this correspondence in the scheme. Practise the vowel combination in a familiar Spanish word, linking the spoken syllable to spelling.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 foreign language",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-languages-progammes-of-study/national-curriculum-in-england-languages-progammes-of-study#key-stage-2-foreign-language"
+          },
+          {
+            "label": "DfE proposed: phonology and phonics tables",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/ks2"
+          },
+          {
+            "label": "DfE proposed: minimum core and IPA guidance",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/overview"
+          }
+        ]
+      },
+      "phonics": {
+        "ipa": "/eu̯/",
+        "languages": {
+          "es": {
+            "graphemes": "eu",
+            "example": "euro, Europa",
+            "exampleId": "example-9e6f6245"
+          }
+        }
+      }
     },
     {
       "id": "contentdescriptor-ja-c6e996ed",
@@ -3503,7 +5183,40 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/languages/languages-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "More specific / named core",
+        "notes": "The current KS2 programme requires sound-pattern exploration and intelligible pronunciation, but does not prescribe this individual Spanish diphthong or its spellings. The draft specifies the sound–spelling links shown for Spanish; the IPA symbol and example words are guidance, not separate pupil targets.",
+        "refs": [
+          "contentdescriptor-patterns-sounds-language-songs-rhymes",
+          "contentdescriptor-accurate-pronunciation-intonation-others-reading",
+          "contentdescriptor-read-words-phrases-simple-writing"
+        ],
+        "readiness": "For the school’s chosen language, check this correspondence in the scheme. Practise the vowel combination in a familiar Spanish word, linking the spoken syllable to spelling.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 foreign language",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-languages-progammes-of-study/national-curriculum-in-england-languages-progammes-of-study#key-stage-2-foreign-language"
+          },
+          {
+            "label": "DfE proposed: phonology and phonics tables",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/ks2"
+          },
+          {
+            "label": "DfE proposed: minimum core and IPA guidance",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/overview"
+          }
+        ]
+      },
+      "phonics": {
+        "ipa": "/ja/",
+        "languages": {
+          "es": {
+            "graphemes": "ia",
+            "example": "piano, lluvia",
+            "exampleId": "example-05f3a707"
+          }
+        }
+      }
     },
     {
       "id": "contentdescriptor-je-4e7ac4c1",
@@ -3516,7 +5229,40 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/languages/languages-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "More specific / named core",
+        "notes": "The current KS2 programme requires sound-pattern exploration and intelligible pronunciation, but does not prescribe this individual Spanish diphthong or its spellings. The draft specifies the sound–spelling links shown for Spanish; the IPA symbol and example words are guidance, not separate pupil targets.",
+        "refs": [
+          "contentdescriptor-patterns-sounds-language-songs-rhymes",
+          "contentdescriptor-accurate-pronunciation-intonation-others-reading",
+          "contentdescriptor-read-words-phrases-simple-writing"
+        ],
+        "readiness": "For the school’s chosen language, check this correspondence in the scheme. Practise the vowel combination in a familiar Spanish word, linking the spoken syllable to spelling.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 foreign language",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-languages-progammes-of-study/national-curriculum-in-england-languages-progammes-of-study#key-stage-2-foreign-language"
+          },
+          {
+            "label": "DfE proposed: phonology and phonics tables",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/ks2"
+          },
+          {
+            "label": "DfE proposed: minimum core and IPA guidance",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/overview"
+          }
+        ]
+      },
+      "phonics": {
+        "ipa": "/je/",
+        "languages": {
+          "es": {
+            "graphemes": "ie, hie",
+            "example": "tierra, fiesta, hielo (silent h)",
+            "exampleId": "example-4cfc011d"
+          }
+        }
+      }
     },
     {
       "id": "contentdescriptor-jo-a9f90361",
@@ -3529,7 +5275,40 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/languages/languages-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "More specific / named core",
+        "notes": "The current KS2 programme requires sound-pattern exploration and intelligible pronunciation, but does not prescribe this individual Spanish diphthong or its spellings. The draft specifies the sound–spelling links shown for Spanish; the IPA symbol and example words are guidance, not separate pupil targets.",
+        "refs": [
+          "contentdescriptor-patterns-sounds-language-songs-rhymes",
+          "contentdescriptor-accurate-pronunciation-intonation-others-reading",
+          "contentdescriptor-read-words-phrases-simple-writing"
+        ],
+        "readiness": "For the school’s chosen language, check this correspondence in the scheme. Practise the vowel combination in a familiar Spanish word, linking the spoken syllable to spelling.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 foreign language",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-languages-progammes-of-study/national-curriculum-in-england-languages-progammes-of-study#key-stage-2-foreign-language"
+          },
+          {
+            "label": "DfE proposed: phonology and phonics tables",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/ks2"
+          },
+          {
+            "label": "DfE proposed: minimum core and IPA guidance",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/overview"
+          }
+        ]
+      },
+      "phonics": {
+        "ipa": "/jo/",
+        "languages": {
+          "es": {
+            "graphemes": "io",
+            "example": "adiós, limpio",
+            "exampleId": "example-12e82cdf"
+          }
+        }
+      }
     },
     {
       "id": "contentdescriptor-ju-2551b360",
@@ -3542,7 +5321,40 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/languages/languages-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "More specific / named core",
+        "notes": "The current KS2 programme requires sound-pattern exploration and intelligible pronunciation, but does not prescribe this individual Spanish diphthong or its spellings. The draft specifies the sound–spelling links shown for Spanish; the IPA symbol and example words are guidance, not separate pupil targets.",
+        "refs": [
+          "contentdescriptor-patterns-sounds-language-songs-rhymes",
+          "contentdescriptor-accurate-pronunciation-intonation-others-reading",
+          "contentdescriptor-read-words-phrases-simple-writing"
+        ],
+        "readiness": "For the school’s chosen language, check this correspondence in the scheme. Practise the vowel combination in a familiar Spanish word, linking the spoken syllable to spelling.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 foreign language",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-languages-progammes-of-study/national-curriculum-in-england-languages-progammes-of-study#key-stage-2-foreign-language"
+          },
+          {
+            "label": "DfE proposed: phonology and phonics tables",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/ks2"
+          },
+          {
+            "label": "DfE proposed: minimum core and IPA guidance",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/overview"
+          }
+        ]
+      },
+      "phonics": {
+        "ipa": "/ju/",
+        "languages": {
+          "es": {
+            "graphemes": "iu",
+            "example": "ciudad, triunfo",
+            "exampleId": "example-7a363027"
+          }
+        }
+      }
     },
     {
       "id": "contentdescriptor-oi-c093e866",
@@ -3555,7 +5367,40 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/languages/languages-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "More specific / named core",
+        "notes": "The current KS2 programme requires sound-pattern exploration and intelligible pronunciation, but does not prescribe this individual Spanish diphthong or its spellings. The draft specifies the sound–spelling links shown for Spanish; the IPA symbol and example words are guidance, not separate pupil targets.",
+        "refs": [
+          "contentdescriptor-patterns-sounds-language-songs-rhymes",
+          "contentdescriptor-accurate-pronunciation-intonation-others-reading",
+          "contentdescriptor-read-words-phrases-simple-writing"
+        ],
+        "readiness": "For the school’s chosen language, check this correspondence in the scheme. Practise the vowel combination in a familiar Spanish word, linking the spoken syllable to spelling.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 foreign language",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-languages-progammes-of-study/national-curriculum-in-england-languages-progammes-of-study#key-stage-2-foreign-language"
+          },
+          {
+            "label": "DfE proposed: phonology and phonics tables",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/ks2"
+          },
+          {
+            "label": "DfE proposed: minimum core and IPA guidance",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/overview"
+          }
+        ]
+      },
+      "phonics": {
+        "ipa": "/oi̯/",
+        "languages": {
+          "es": {
+            "graphemes": "oi, oy",
+            "example": "oigo, hoy",
+            "exampleId": "example-fb8a04d4"
+          }
+        }
+      }
     },
     {
       "id": "contentdescriptor-wa-7ca8af4e",
@@ -3568,7 +5413,40 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/languages/languages-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "More specific / named core",
+        "notes": "The current KS2 programme requires sound-pattern exploration and intelligible pronunciation, but does not prescribe this individual Spanish diphthong or its spellings. The draft specifies the sound–spelling links shown for Spanish; the IPA symbol and example words are guidance, not separate pupil targets.",
+        "refs": [
+          "contentdescriptor-patterns-sounds-language-songs-rhymes",
+          "contentdescriptor-accurate-pronunciation-intonation-others-reading",
+          "contentdescriptor-read-words-phrases-simple-writing"
+        ],
+        "readiness": "For the school’s chosen language, check this correspondence in the scheme. Practise the vowel combination in a familiar Spanish word, linking the spoken syllable to spelling.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 foreign language",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-languages-progammes-of-study/national-curriculum-in-england-languages-progammes-of-study#key-stage-2-foreign-language"
+          },
+          {
+            "label": "DfE proposed: phonology and phonics tables",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/ks2"
+          },
+          {
+            "label": "DfE proposed: minimum core and IPA guidance",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/overview"
+          }
+        ]
+      },
+      "phonics": {
+        "ipa": "/wa/",
+        "languages": {
+          "es": {
+            "graphemes": "ua",
+            "example": "agua, cuatro",
+            "exampleId": "example-b75cd916"
+          }
+        }
+      }
     },
     {
       "id": "contentdescriptor-we-a69019d9",
@@ -3581,7 +5459,40 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/languages/languages-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "More specific / named core",
+        "notes": "The current KS2 programme requires sound-pattern exploration and intelligible pronunciation, but does not prescribe this individual Spanish diphthong or its spellings. The draft specifies the sound–spelling links shown for Spanish; the IPA symbol and example words are guidance, not separate pupil targets.",
+        "refs": [
+          "contentdescriptor-patterns-sounds-language-songs-rhymes",
+          "contentdescriptor-accurate-pronunciation-intonation-others-reading",
+          "contentdescriptor-read-words-phrases-simple-writing"
+        ],
+        "readiness": "For the school’s chosen language, check this correspondence in the scheme. Practise the vowel combination in a familiar Spanish word, linking the spoken syllable to spelling.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 foreign language",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-languages-progammes-of-study/national-curriculum-in-england-languages-progammes-of-study#key-stage-2-foreign-language"
+          },
+          {
+            "label": "DfE proposed: phonology and phonics tables",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/ks2"
+          },
+          {
+            "label": "DfE proposed: minimum core and IPA guidance",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/overview"
+          }
+        ]
+      },
+      "phonics": {
+        "ipa": "/we/",
+        "languages": {
+          "es": {
+            "graphemes": "ue, hue",
+            "example": "fuego, escuela, huevo (silent h)",
+            "exampleId": "example-4a7bed06"
+          }
+        }
+      }
     },
     {
       "id": "contentdescriptor-wi-8353fcca",
@@ -3594,7 +5505,40 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/languages/languages-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "More specific / named core",
+        "notes": "The current KS2 programme requires sound-pattern exploration and intelligible pronunciation, but does not prescribe this individual Spanish diphthong or its spellings. The draft specifies the sound–spelling links shown for Spanish; the IPA symbol and example words are guidance, not separate pupil targets.",
+        "refs": [
+          "contentdescriptor-patterns-sounds-language-songs-rhymes",
+          "contentdescriptor-accurate-pronunciation-intonation-others-reading",
+          "contentdescriptor-read-words-phrases-simple-writing"
+        ],
+        "readiness": "For the school’s chosen language, check this correspondence in the scheme. Practise the vowel combination in a familiar Spanish word, linking the spoken syllable to spelling.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 foreign language",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-languages-progammes-of-study/national-curriculum-in-england-languages-progammes-of-study#key-stage-2-foreign-language"
+          },
+          {
+            "label": "DfE proposed: phonology and phonics tables",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/ks2"
+          },
+          {
+            "label": "DfE proposed: minimum core and IPA guidance",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/overview"
+          }
+        ]
+      },
+      "phonics": {
+        "ipa": "/wi/",
+        "languages": {
+          "es": {
+            "graphemes": "ui",
+            "example": "ruido, cuidado",
+            "exampleId": "example-95bdaa51"
+          }
+        }
+      }
     },
     {
       "id": "contentdescriptor-articulate-words-and-simple-sentences-using-comprehensible-437e10fd",
@@ -4367,7 +6311,40 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/languages/languages-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "More specific / named core",
+        "notes": "The current KS2 programme requires sound-pattern exploration and intelligible pronunciation, but does not prescribe this individual vowel or its spellings. The draft specifies the sound–spelling links shown for German; the IPA symbol and example words are guidance, not separate pupil targets.",
+        "refs": [
+          "contentdescriptor-patterns-sounds-language-songs-rhymes",
+          "contentdescriptor-accurate-pronunciation-intonation-others-reading",
+          "contentdescriptor-read-words-phrases-simple-writing"
+        ],
+        "readiness": "For the school’s chosen language, check this correspondence in the scheme. Model the vowel in familiar words and compare it with a nearby sound. Ask pupils to read and spell a familiar word using the pattern.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 foreign language",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-languages-progammes-of-study/national-curriculum-in-england-languages-progammes-of-study#key-stage-2-foreign-language"
+          },
+          {
+            "label": "DfE proposed: phonology and phonics tables",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/ks2"
+          },
+          {
+            "label": "DfE proposed: minimum core and IPA guidance",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/overview"
+          }
+        ]
+      },
+      "phonics": {
+        "ipa": "/a:/",
+        "languages": {
+          "de": {
+            "graphemes": "a (followed by one consonant or 'h' or 'ß')",
+            "example": "aber, Straße, Bahn",
+            "exampleId": "example-679936a4"
+          }
+        }
+      }
     },
     {
       "id": "contentdescriptor-a-939bc5fa",
@@ -4380,7 +6357,50 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/languages/languages-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "More specific / named core",
+        "notes": "The current KS2 programme requires sound-pattern exploration and intelligible pronunciation, but does not prescribe this individual vowel or its spellings. The draft specifies the sound–spelling links shown for French, Spanish, German; the IPA symbol and example words are guidance, not separate pupil targets.",
+        "refs": [
+          "contentdescriptor-patterns-sounds-language-songs-rhymes",
+          "contentdescriptor-accurate-pronunciation-intonation-others-reading",
+          "contentdescriptor-read-words-phrases-simple-writing"
+        ],
+        "readiness": "For the school’s chosen language, check this correspondence in the scheme. Model the vowel in familiar words and compare it with a nearby sound. Ask pupils to read and spell a familiar word using the pattern.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 foreign language",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-languages-progammes-of-study/national-curriculum-in-england-languages-progammes-of-study#key-stage-2-foreign-language"
+          },
+          {
+            "label": "DfE proposed: phonology and phonics tables",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/ks2"
+          },
+          {
+            "label": "DfE proposed: minimum core and IPA guidance",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/overview"
+          }
+        ]
+      },
+      "phonics": {
+        "ipa": "/a/",
+        "languages": {
+          "fr": {
+            "graphemes": "a, à, â (unstressed syllable)",
+            "example": "avion, château, chat, voilà",
+            "exampleId": "example-d4e10237"
+          },
+          "es": {
+            "graphemes": "a, á",
+            "example": "agua, árbol, mamá",
+            "exampleId": "example-15a893b2"
+          },
+          "de": {
+            "graphemes": "a (followed by two consonants or consonant cluster, including 'ss')",
+            "example": "alle, Katze",
+            "exampleId": "example-ff506e5d"
+          }
+        }
+      }
     },
     {
       "id": "contentdescriptor-a-explicit-focus-43f72657",
@@ -4393,7 +6413,40 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/languages/languages-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "More specific / named core",
+        "notes": "The current KS2 programme requires sound-pattern exploration and intelligible pronunciation, but does not prescribe this individual vowel or its spellings. The draft specifies the sound–spelling links shown for French; the IPA symbol and example words are guidance, not separate pupil targets. The draft flags this correspondence for explicit modelling and practice.",
+        "refs": [
+          "contentdescriptor-patterns-sounds-language-songs-rhymes",
+          "contentdescriptor-accurate-pronunciation-intonation-others-reading",
+          "contentdescriptor-read-words-phrases-simple-writing"
+        ],
+        "readiness": "For the school’s chosen language, check this correspondence in the scheme. Model the vowel in familiar words and compare it with a nearby sound. Ask pupils to read and spell a familiar word using the pattern. Provide extra modelling where the draft flags explicit focus.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 foreign language",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-languages-progammes-of-study/national-curriculum-in-england-languages-progammes-of-study#key-stage-2-foreign-language"
+          },
+          {
+            "label": "DfE proposed: phonology and phonics tables",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/ks2"
+          },
+          {
+            "label": "DfE proposed: minimum core and IPA guidance",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/overview"
+          }
+        ]
+      },
+      "phonics": {
+        "ipa": "/ɑ̃/ \n(explicit focus)",
+        "languages": {
+          "fr": {
+            "graphemes": "am, an, em, en",
+            "example": "entrer, anglais, danser, maman, dent, temps",
+            "exampleId": "example-57308acb"
+          }
+        }
+      }
     },
     {
       "id": "contentdescriptor-e-157a41e1",
@@ -4406,7 +6459,45 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/languages/languages-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "More specific / named core",
+        "notes": "The current KS2 programme requires sound-pattern exploration and intelligible pronunciation, but does not prescribe this individual vowel or its spellings. The draft specifies the sound–spelling links shown for French, German; the IPA symbol and example words are guidance, not separate pupil targets.",
+        "refs": [
+          "contentdescriptor-patterns-sounds-language-songs-rhymes",
+          "contentdescriptor-accurate-pronunciation-intonation-others-reading",
+          "contentdescriptor-read-words-phrases-simple-writing"
+        ],
+        "readiness": "For the school’s chosen language, check this correspondence in the scheme. Model the vowel in familiar words and compare it with a nearby sound. Ask pupils to read and spell a familiar word using the pattern.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 foreign language",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-languages-progammes-of-study/national-curriculum-in-england-languages-progammes-of-study#key-stage-2-foreign-language"
+          },
+          {
+            "label": "DfE proposed: phonology and phonics tables",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/ks2"
+          },
+          {
+            "label": "DfE proposed: minimum core and IPA guidance",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/overview"
+          }
+        ]
+      },
+      "phonics": {
+        "ipa": "/ɛ/\n.",
+        "languages": {
+          "fr": {
+            "graphemes": "è, ê, ai, ei, e",
+            "example": "est, être, aimer, mère, neige, lait",
+            "exampleId": "example-007c4a37"
+          },
+          "de": {
+            "graphemes": "e, ä",
+            "example": "Äpfel, Herz, essen\nUnaccented final e = Schwa /ə/ e.g. Hilfe, bitte",
+            "exampleId": "example-eb856827"
+          }
+        }
+      }
     },
     {
       "id": "contentdescriptor-e-77a78d43",
@@ -4419,7 +6510,40 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/languages/languages-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "More specific / named core",
+        "notes": "The current KS2 programme requires sound-pattern exploration and intelligible pronunciation, but does not prescribe this individual vowel or its spellings. The draft specifies the sound–spelling links shown for German; the IPA symbol and example words are guidance, not separate pupil targets.",
+        "refs": [
+          "contentdescriptor-patterns-sounds-language-songs-rhymes",
+          "contentdescriptor-accurate-pronunciation-intonation-others-reading",
+          "contentdescriptor-read-words-phrases-simple-writing"
+        ],
+        "readiness": "For the school’s chosen language, check this correspondence in the scheme. Model the vowel in familiar words and compare it with a nearby sound. Ask pupils to read and spell a familiar word using the pattern.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 foreign language",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-languages-progammes-of-study/national-curriculum-in-england-languages-progammes-of-study#key-stage-2-foreign-language"
+          },
+          {
+            "label": "DfE proposed: phonology and phonics tables",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/ks2"
+          },
+          {
+            "label": "DfE proposed: minimum core and IPA guidance",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/overview"
+          }
+        ]
+      },
+      "phonics": {
+        "ipa": "/ɛ:/",
+        "languages": {
+          "de": {
+            "graphemes": "ä",
+            "example": "ähnlich, Käse, Mädchen",
+            "exampleId": "example-c7a1dd6e"
+          }
+        }
+      }
     },
     {
       "id": "contentdescriptor-e-eb9d53a2",
@@ -4432,7 +6556,40 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/languages/languages-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "More specific / named core",
+        "notes": "The current KS2 programme requires sound-pattern exploration and intelligible pronunciation, but does not prescribe this individual vowel or its spellings. The draft specifies the sound–spelling links shown for German; the IPA symbol and example words are guidance, not separate pupil targets.",
+        "refs": [
+          "contentdescriptor-patterns-sounds-language-songs-rhymes",
+          "contentdescriptor-accurate-pronunciation-intonation-others-reading",
+          "contentdescriptor-read-words-phrases-simple-writing"
+        ],
+        "readiness": "For the school’s chosen language, check this correspondence in the scheme. Model the vowel in familiar words and compare it with a nearby sound. Ask pupils to read and spell a familiar word using the pattern.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 foreign language",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-languages-progammes-of-study/national-curriculum-in-england-languages-progammes-of-study#key-stage-2-foreign-language"
+          },
+          {
+            "label": "DfE proposed: phonology and phonics tables",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/ks2"
+          },
+          {
+            "label": "DfE proposed: minimum core and IPA guidance",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/overview"
+          }
+        ]
+      },
+      "phonics": {
+        "ipa": "/e:/",
+        "languages": {
+          "de": {
+            "graphemes": "e, ee, eh",
+            "example": "eben, Tee, gehen,",
+            "exampleId": "example-46170c44"
+          }
+        }
+      }
     },
     {
       "id": "contentdescriptor-e-explicit-focus-4a4bc85e",
@@ -4445,7 +6602,45 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/languages/languages-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "More specific / named core",
+        "notes": "The current KS2 programme requires sound-pattern exploration and intelligible pronunciation, but does not prescribe this individual vowel or its spellings. The draft specifies the sound–spelling links shown for French, Spanish; the IPA symbol and example words are guidance, not separate pupil targets. The draft flags this correspondence for explicit modelling and practice.",
+        "refs": [
+          "contentdescriptor-patterns-sounds-language-songs-rhymes",
+          "contentdescriptor-accurate-pronunciation-intonation-others-reading",
+          "contentdescriptor-read-words-phrases-simple-writing"
+        ],
+        "readiness": "For the school’s chosen language, check this correspondence in the scheme. Model the vowel in familiar words and compare it with a nearby sound. Ask pupils to read and spell a familiar word using the pattern. Provide extra modelling where the draft flags explicit focus.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 foreign language",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-languages-progammes-of-study/national-curriculum-in-england-languages-progammes-of-study#key-stage-2-foreign-language"
+          },
+          {
+            "label": "DfE proposed: phonology and phonics tables",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/ks2"
+          },
+          {
+            "label": "DfE proposed: minimum core and IPA guidance",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/overview"
+          }
+        ]
+      },
+      "phonics": {
+        "ipa": "/e/\n(explicit focus)",
+        "languages": {
+          "fr": {
+            "graphemes": "é, es (in single syllable words), er, ez, ed, er (at the end of words)",
+            "example": "été, les, parler, écoutez, pied, vélo",
+            "exampleId": "example-e3be70f8"
+          },
+          "es": {
+            "graphemes": "e, é",
+            "example": "él, ella, leche",
+            "exampleId": "example-286e9cc0"
+          }
+        }
+      }
     },
     {
       "id": "contentdescriptor-e-explicit-focus-732d86e3",
@@ -4458,7 +6653,40 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/languages/languages-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "More specific / named core",
+        "notes": "The current KS2 programme requires sound-pattern exploration and intelligible pronunciation, but does not prescribe this individual vowel or its spellings. The draft specifies the sound–spelling links shown for French; the IPA symbol and example words are guidance, not separate pupil targets. The draft flags this correspondence for explicit modelling and practice.",
+        "refs": [
+          "contentdescriptor-patterns-sounds-language-songs-rhymes",
+          "contentdescriptor-accurate-pronunciation-intonation-others-reading",
+          "contentdescriptor-read-words-phrases-simple-writing"
+        ],
+        "readiness": "For the school’s chosen language, check this correspondence in the scheme. Model the vowel in familiar words and compare it with a nearby sound. Ask pupils to read and spell a familiar word using the pattern. Provide extra modelling where the draft flags explicit focus.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 foreign language",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-languages-progammes-of-study/national-curriculum-in-england-languages-progammes-of-study#key-stage-2-foreign-language"
+          },
+          {
+            "label": "DfE proposed: phonology and phonics tables",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/ks2"
+          },
+          {
+            "label": "DfE proposed: minimum core and IPA guidance",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/overview"
+          }
+        ]
+      },
+      "phonics": {
+        "ipa": "/ɛ̃/ \n(explicit focus)",
+        "languages": {
+          "fr": {
+            "graphemes": "im, in, aim, ain, ein, yn, ym",
+            "example": "important, inviter, sympa, peinture, pain, vin, chien, faim",
+            "exampleId": "example-320ae9cc"
+          }
+        }
+      }
     },
     {
       "id": "contentdescriptor-i-300134e7",
@@ -4471,7 +6699,40 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/languages/languages-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "More specific / named core",
+        "notes": "The current KS2 programme requires sound-pattern exploration and intelligible pronunciation, but does not prescribe this individual vowel or its spellings. The draft specifies the sound–spelling links shown for German; the IPA symbol and example words are guidance, not separate pupil targets.",
+        "refs": [
+          "contentdescriptor-patterns-sounds-language-songs-rhymes",
+          "contentdescriptor-accurate-pronunciation-intonation-others-reading",
+          "contentdescriptor-read-words-phrases-simple-writing"
+        ],
+        "readiness": "For the school’s chosen language, check this correspondence in the scheme. Model the vowel in familiar words and compare it with a nearby sound. Ask pupils to read and spell a familiar word using the pattern.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 foreign language",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-languages-progammes-of-study/national-curriculum-in-england-languages-progammes-of-study#key-stage-2-foreign-language"
+          },
+          {
+            "label": "DfE proposed: phonology and phonics tables",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/ks2"
+          },
+          {
+            "label": "DfE proposed: minimum core and IPA guidance",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/overview"
+          }
+        ]
+      },
+      "phonics": {
+        "ipa": "/ɪ/",
+        "languages": {
+          "de": {
+            "graphemes": "i",
+            "example": "ich, mit",
+            "exampleId": "example-f95a9f2d"
+          }
+        }
+      }
     },
     {
       "id": "contentdescriptor-i-edcfc511",
@@ -4484,7 +6745,45 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/languages/languages-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "More specific / named core",
+        "notes": "The current KS2 programme requires sound-pattern exploration and intelligible pronunciation, but does not prescribe this individual vowel or its spellings. The draft specifies the sound–spelling links shown for French, Spanish; the IPA symbol and example words are guidance, not separate pupil targets. Source caution: the Spanish example is written “acquí” here, while the /k/ row gives “aquí”; verify before teaching.",
+        "refs": [
+          "contentdescriptor-patterns-sounds-language-songs-rhymes",
+          "contentdescriptor-accurate-pronunciation-intonation-others-reading",
+          "contentdescriptor-read-words-phrases-simple-writing"
+        ],
+        "readiness": "For the school’s chosen language, check this correspondence in the scheme. Model the vowel in familiar words and compare it with a nearby sound. Ask pupils to read and spell a familiar word using the pattern.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 foreign language",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-languages-progammes-of-study/national-curriculum-in-england-languages-progammes-of-study#key-stage-2-foreign-language"
+          },
+          {
+            "label": "DfE proposed: phonology and phonics tables",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/ks2"
+          },
+          {
+            "label": "DfE proposed: minimum core and IPA guidance",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/overview"
+          }
+        ]
+      },
+      "phonics": {
+        "ipa": "/i/",
+        "languages": {
+          "fr": {
+            "graphemes": "i, î, y",
+            "example": "ici, île, il y a",
+            "exampleId": "example-e3811344"
+          },
+          "es": {
+            "graphemes": "i, í, y",
+            "example": "idea, amigo, allí, acquí, hoy",
+            "exampleId": "example-69c26993"
+          }
+        }
+      }
     },
     {
       "id": "contentdescriptor-i-ffa1a5c7",
@@ -4497,7 +6796,40 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/languages/languages-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "More specific / named core",
+        "notes": "The current KS2 programme requires sound-pattern exploration and intelligible pronunciation, but does not prescribe this individual vowel or its spellings. The draft specifies the sound–spelling links shown for German; the IPA symbol and example words are guidance, not separate pupil targets.",
+        "refs": [
+          "contentdescriptor-patterns-sounds-language-songs-rhymes",
+          "contentdescriptor-accurate-pronunciation-intonation-others-reading",
+          "contentdescriptor-read-words-phrases-simple-writing"
+        ],
+        "readiness": "For the school’s chosen language, check this correspondence in the scheme. Model the vowel in familiar words and compare it with a nearby sound. Ask pupils to read and spell a familiar word using the pattern.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 foreign language",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-languages-progammes-of-study/national-curriculum-in-england-languages-progammes-of-study#key-stage-2-foreign-language"
+          },
+          {
+            "label": "DfE proposed: phonology and phonics tables",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/ks2"
+          },
+          {
+            "label": "DfE proposed: minimum core and IPA guidance",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/overview"
+          }
+        ]
+      },
+      "phonics": {
+        "ipa": "/i:/",
+        "languages": {
+          "de": {
+            "graphemes": "i, ie, ih",
+            "example": "ihm, sieben, wie",
+            "exampleId": "example-667294a5"
+          }
+        }
+      }
     },
     {
       "id": "contentdescriptor-o-2324c64f",
@@ -4510,7 +6842,40 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/languages/languages-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "More specific / named core",
+        "notes": "The current KS2 programme requires sound-pattern exploration and intelligible pronunciation, but does not prescribe this individual vowel or its spellings. The draft specifies the sound–spelling links shown for French; the IPA symbol and example words are guidance, not separate pupil targets.",
+        "refs": [
+          "contentdescriptor-patterns-sounds-language-songs-rhymes",
+          "contentdescriptor-accurate-pronunciation-intonation-others-reading",
+          "contentdescriptor-read-words-phrases-simple-writing"
+        ],
+        "readiness": "For the school’s chosen language, check this correspondence in the scheme. Model the vowel in familiar words and compare it with a nearby sound. Ask pupils to read and spell a familiar word using the pattern.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 foreign language",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-languages-progammes-of-study/national-curriculum-in-england-languages-progammes-of-study#key-stage-2-foreign-language"
+          },
+          {
+            "label": "DfE proposed: phonology and phonics tables",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/ks2"
+          },
+          {
+            "label": "DfE proposed: minimum core and IPA guidance",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/overview"
+          }
+        ]
+      },
+      "phonics": {
+        "ipa": "/ø/",
+        "languages": {
+          "fr": {
+            "graphemes": "eu",
+            "example": "heureux, feu",
+            "exampleId": "example-c6039dab"
+          }
+        }
+      }
     },
     {
       "id": "contentdescriptor-o-4d8c2386",
@@ -4523,7 +6888,45 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/languages/languages-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "More specific / named core",
+        "notes": "The current KS2 programme requires sound-pattern exploration and intelligible pronunciation, but does not prescribe this individual vowel or its spellings. The draft specifies the sound–spelling links shown for French, German; the IPA symbol and example words are guidance, not separate pupil targets.",
+        "refs": [
+          "contentdescriptor-patterns-sounds-language-songs-rhymes",
+          "contentdescriptor-accurate-pronunciation-intonation-others-reading",
+          "contentdescriptor-read-words-phrases-simple-writing"
+        ],
+        "readiness": "For the school’s chosen language, check this correspondence in the scheme. Model the vowel in familiar words and compare it with a nearby sound. Ask pupils to read and spell a familiar word using the pattern.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 foreign language",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-languages-progammes-of-study/national-curriculum-in-england-languages-progammes-of-study#key-stage-2-foreign-language"
+          },
+          {
+            "label": "DfE proposed: phonology and phonics tables",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/ks2"
+          },
+          {
+            "label": "DfE proposed: minimum core and IPA guidance",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/overview"
+          }
+        ]
+      },
+      "phonics": {
+        "ipa": "/ɔ/",
+        "languages": {
+          "fr": {
+            "graphemes": "o",
+            "example": "homme, oreille",
+            "exampleId": "example-fed19932"
+          },
+          "de": {
+            "graphemes": "o (followed by two or more consonants)",
+            "example": "Ost, Tochter",
+            "exampleId": "example-52b922d3"
+          }
+        }
+      }
     },
     {
       "id": "contentdescriptor-o-da288e57",
@@ -4536,7 +6939,45 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/languages/languages-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "More specific / named core",
+        "notes": "The current KS2 programme requires sound-pattern exploration and intelligible pronunciation, but does not prescribe this individual vowel or its spellings. The draft specifies the sound–spelling links shown for French, Spanish; the IPA symbol and example words are guidance, not separate pupil targets.",
+        "refs": [
+          "contentdescriptor-patterns-sounds-language-songs-rhymes",
+          "contentdescriptor-accurate-pronunciation-intonation-others-reading",
+          "contentdescriptor-read-words-phrases-simple-writing"
+        ],
+        "readiness": "For the school’s chosen language, check this correspondence in the scheme. Model the vowel in familiar words and compare it with a nearby sound. Ask pupils to read and spell a familiar word using the pattern.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 foreign language",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-languages-progammes-of-study/national-curriculum-in-england-languages-progammes-of-study#key-stage-2-foreign-language"
+          },
+          {
+            "label": "DfE proposed: phonology and phonics tables",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/ks2"
+          },
+          {
+            "label": "DfE proposed: minimum core and IPA guidance",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/overview"
+          }
+        ]
+      },
+      "phonics": {
+        "ipa": "/o/",
+        "languages": {
+          "fr": {
+            "graphemes": "o, ô, au, eau",
+            "example": "aussi, hôtel, jaune, beau",
+            "exampleId": "example-a3f28494"
+          },
+          "es": {
+            "graphemes": "o, ó",
+            "example": "ojo, limón",
+            "exampleId": "example-790f2ce3"
+          }
+        }
+      }
     },
     {
       "id": "contentdescriptor-o-explicit-focus-b74c7a1b",
@@ -4549,7 +6990,40 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/languages/languages-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "More specific / named core",
+        "notes": "The current KS2 programme requires sound-pattern exploration and intelligible pronunciation, but does not prescribe this individual vowel or its spellings. The draft specifies the sound–spelling links shown for German; the IPA symbol and example words are guidance, not separate pupil targets. The draft flags this correspondence for explicit modelling and practice.",
+        "refs": [
+          "contentdescriptor-patterns-sounds-language-songs-rhymes",
+          "contentdescriptor-accurate-pronunciation-intonation-others-reading",
+          "contentdescriptor-read-words-phrases-simple-writing"
+        ],
+        "readiness": "For the school’s chosen language, check this correspondence in the scheme. Model the vowel in familiar words and compare it with a nearby sound. Ask pupils to read and spell a familiar word using the pattern. Provide extra modelling where the draft flags explicit focus.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 foreign language",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-languages-progammes-of-study/national-curriculum-in-england-languages-progammes-of-study#key-stage-2-foreign-language"
+          },
+          {
+            "label": "DfE proposed: phonology and phonics tables",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/ks2"
+          },
+          {
+            "label": "DfE proposed: minimum core and IPA guidance",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/overview"
+          }
+        ]
+      },
+      "phonics": {
+        "ipa": "/ø:/\n(explicit focus)",
+        "languages": {
+          "de": {
+            "graphemes": "ö",
+            "example": "schön",
+            "exampleId": "example-a661e932"
+          }
+        }
+      }
     },
     {
       "id": "contentdescriptor-o-explicit-focus-f0e2549c",
@@ -4562,7 +7036,40 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/languages/languages-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "More specific / named core",
+        "notes": "The current KS2 programme requires sound-pattern exploration and intelligible pronunciation, but does not prescribe this individual vowel or its spellings. The draft specifies the sound–spelling links shown for French; the IPA symbol and example words are guidance, not separate pupil targets. The draft flags this correspondence for explicit modelling and practice.",
+        "refs": [
+          "contentdescriptor-patterns-sounds-language-songs-rhymes",
+          "contentdescriptor-accurate-pronunciation-intonation-others-reading",
+          "contentdescriptor-read-words-phrases-simple-writing"
+        ],
+        "readiness": "For the school’s chosen language, check this correspondence in the scheme. Model the vowel in familiar words and compare it with a nearby sound. Ask pupils to read and spell a familiar word using the pattern. Provide extra modelling where the draft flags explicit focus.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 foreign language",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-languages-progammes-of-study/national-curriculum-in-england-languages-progammes-of-study#key-stage-2-foreign-language"
+          },
+          {
+            "label": "DfE proposed: phonology and phonics tables",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/ks2"
+          },
+          {
+            "label": "DfE proposed: minimum core and IPA guidance",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/overview"
+          }
+        ]
+      },
+      "phonics": {
+        "ipa": "/ɔ̃/\n(explicit focus)",
+        "languages": {
+          "fr": {
+            "graphemes": "om, on",
+            "example": "oncle, bonjour, combien",
+            "exampleId": "example-c69a75c2"
+          }
+        }
+      }
     },
     {
       "id": "contentdescriptor-o-fe99910c",
@@ -4575,7 +7082,40 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/languages/languages-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "More specific / named core",
+        "notes": "The current KS2 programme requires sound-pattern exploration and intelligible pronunciation, but does not prescribe this individual vowel or its spellings. The draft specifies the sound–spelling links shown for German; the IPA symbol and example words are guidance, not separate pupil targets.",
+        "refs": [
+          "contentdescriptor-patterns-sounds-language-songs-rhymes",
+          "contentdescriptor-accurate-pronunciation-intonation-others-reading",
+          "contentdescriptor-read-words-phrases-simple-writing"
+        ],
+        "readiness": "For the school’s chosen language, check this correspondence in the scheme. Model the vowel in familiar words and compare it with a nearby sound. Ask pupils to read and spell a familiar word using the pattern.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 foreign language",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-languages-progammes-of-study/national-curriculum-in-england-languages-progammes-of-study#key-stage-2-foreign-language"
+          },
+          {
+            "label": "DfE proposed: phonology and phonics tables",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/ks2"
+          },
+          {
+            "label": "DfE proposed: minimum core and IPA guidance",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/overview"
+          }
+        ]
+      },
+      "phonics": {
+        "ipa": "/o:/",
+        "languages": {
+          "de": {
+            "graphemes": "o, oh",
+            "example": "ohne, Brot",
+            "exampleId": "example-a3d73536"
+          }
+        }
+      }
     },
     {
       "id": "contentdescriptor-oe-explicit-focus-b661ade0",
@@ -4588,7 +7128,45 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/languages/languages-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "More specific / named core",
+        "notes": "The current KS2 programme requires sound-pattern exploration and intelligible pronunciation, but does not prescribe this individual vowel or its spellings. The draft specifies the sound–spelling links shown for French, German; the IPA symbol and example words are guidance, not separate pupil targets. The draft flags this correspondence for explicit modelling and practice.",
+        "refs": [
+          "contentdescriptor-patterns-sounds-language-songs-rhymes",
+          "contentdescriptor-accurate-pronunciation-intonation-others-reading",
+          "contentdescriptor-read-words-phrases-simple-writing"
+        ],
+        "readiness": "For the school’s chosen language, check this correspondence in the scheme. Model the vowel in familiar words and compare it with a nearby sound. Ask pupils to read and spell a familiar word using the pattern. Provide extra modelling where the draft flags explicit focus.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 foreign language",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-languages-progammes-of-study/national-curriculum-in-england-languages-progammes-of-study#key-stage-2-foreign-language"
+          },
+          {
+            "label": "DfE proposed: phonology and phonics tables",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/ks2"
+          },
+          {
+            "label": "DfE proposed: minimum core and IPA guidance",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/overview"
+          }
+        ]
+      },
+      "phonics": {
+        "ipa": "/œ/\n(explicit focus)",
+        "languages": {
+          "fr": {
+            "graphemes": "eu, oe, œu",
+            "example": "œuf, fleur, sœur",
+            "exampleId": "example-84ba57d2"
+          },
+          "de": {
+            "graphemes": "ö",
+            "example": "öffnen, Hölle",
+            "exampleId": "example-a67592df"
+          }
+        }
+      }
     },
     {
       "id": "contentdescriptor-oe-explicit-focus-c3835903",
@@ -4601,7 +7179,40 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/languages/languages-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "More specific / named core",
+        "notes": "The current KS2 programme requires sound-pattern exploration and intelligible pronunciation, but does not prescribe this individual vowel or its spellings. The draft specifies the sound–spelling links shown for French; the IPA symbol and example words are guidance, not separate pupil targets. The draft flags this correspondence for explicit modelling and practice. The source itself notes an ongoing pronunciation merger in modern European French; do not require a single accent to the exclusion of intelligibility.",
+        "refs": [
+          "contentdescriptor-patterns-sounds-language-songs-rhymes",
+          "contentdescriptor-accurate-pronunciation-intonation-others-reading",
+          "contentdescriptor-read-words-phrases-simple-writing"
+        ],
+        "readiness": "For the school’s chosen language, check this correspondence in the scheme. Model the vowel in familiar words and compare it with a nearby sound. Ask pupils to read and spell a familiar word using the pattern. Provide extra modelling where the draft flags explicit focus.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 foreign language",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-languages-progammes-of-study/national-curriculum-in-england-languages-progammes-of-study#key-stage-2-foreign-language"
+          },
+          {
+            "label": "DfE proposed: phonology and phonics tables",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/ks2"
+          },
+          {
+            "label": "DfE proposed: minimum core and IPA guidance",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/overview"
+          }
+        ]
+      },
+      "phonics": {
+        "ipa": "/œ̃/\n(explicit focus)",
+        "languages": {
+          "fr": {
+            "graphemes": "um, un*/œ̃/ is beginning to merge with /ɛ̃/ in modern European French",
+            "example": "un, humble, brun, quelqu'un",
+            "exampleId": "example-fd90a59d"
+          }
+        }
+      }
     },
     {
       "id": "contentdescriptor-schwa-46355310",
@@ -4614,7 +7225,45 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/languages/languages-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "More specific / named core",
+        "notes": "The current KS2 programme requires sound-pattern exploration and intelligible pronunciation, but does not prescribe this individual vowel or its spellings. The draft specifies the sound–spelling links shown for French, German; the IPA symbol and example words are guidance, not separate pupil targets.",
+        "refs": [
+          "contentdescriptor-patterns-sounds-language-songs-rhymes",
+          "contentdescriptor-accurate-pronunciation-intonation-others-reading",
+          "contentdescriptor-read-words-phrases-simple-writing"
+        ],
+        "readiness": "For the school’s chosen language, check this correspondence in the scheme. Model the vowel in familiar words and compare it with a nearby sound. Ask pupils to read and spell a familiar word using the pattern.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 foreign language",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-languages-progammes-of-study/national-curriculum-in-england-languages-progammes-of-study#key-stage-2-foreign-language"
+          },
+          {
+            "label": "DfE proposed: phonology and phonics tables",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/ks2"
+          },
+          {
+            "label": "DfE proposed: minimum core and IPA guidance",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/overview"
+          }
+        ]
+      },
+      "phonics": {
+        "ipa": "/ə/ Schwa/\n.",
+        "languages": {
+          "fr": {
+            "graphemes": "/ə/ mute (e )",
+            "example": "samedi, te, le",
+            "exampleId": "example-c7847ab1"
+          },
+          "de": {
+            "graphemes": "e",
+            "example": "bekommen, bitte, Tage",
+            "exampleId": "example-73ddd570"
+          }
+        }
+      }
     },
     {
       "id": "contentdescriptor-u-e0878d98",
@@ -4627,7 +7276,45 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/languages/languages-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "More specific / named core",
+        "notes": "The current KS2 programme requires sound-pattern exploration and intelligible pronunciation, but does not prescribe this individual vowel or its spellings. The draft specifies the sound–spelling links shown for French, Spanish; the IPA symbol and example words are guidance, not separate pupil targets.",
+        "refs": [
+          "contentdescriptor-patterns-sounds-language-songs-rhymes",
+          "contentdescriptor-accurate-pronunciation-intonation-others-reading",
+          "contentdescriptor-read-words-phrases-simple-writing"
+        ],
+        "readiness": "For the school’s chosen language, check this correspondence in the scheme. Model the vowel in familiar words and compare it with a nearby sound. Ask pupils to read and spell a familiar word using the pattern.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 foreign language",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-languages-progammes-of-study/national-curriculum-in-england-languages-progammes-of-study#key-stage-2-foreign-language"
+          },
+          {
+            "label": "DfE proposed: phonology and phonics tables",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/ks2"
+          },
+          {
+            "label": "DfE proposed: minimum core and IPA guidance",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/overview"
+          }
+        ]
+      },
+      "phonics": {
+        "ipa": "/u/",
+        "languages": {
+          "fr": {
+            "graphemes": "ou, où, oû",
+            "example": "ouvrir, où, coût",
+            "exampleId": "example-be547acf"
+          },
+          "es": {
+            "graphemes": "u, ú",
+            "example": "uno, menú",
+            "exampleId": "example-61d95fdd"
+          }
+        }
+      }
     },
     {
       "id": "contentdescriptor-u-e736b853",
@@ -4640,7 +7327,40 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/languages/languages-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "More specific / named core",
+        "notes": "The current KS2 programme requires sound-pattern exploration and intelligible pronunciation, but does not prescribe this individual vowel or its spellings. The draft specifies the sound–spelling links shown for German; the IPA symbol and example words are guidance, not separate pupil targets.",
+        "refs": [
+          "contentdescriptor-patterns-sounds-language-songs-rhymes",
+          "contentdescriptor-accurate-pronunciation-intonation-others-reading",
+          "contentdescriptor-read-words-phrases-simple-writing"
+        ],
+        "readiness": "For the school’s chosen language, check this correspondence in the scheme. Model the vowel in familiar words and compare it with a nearby sound. Ask pupils to read and spell a familiar word using the pattern.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 foreign language",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-languages-progammes-of-study/national-curriculum-in-england-languages-progammes-of-study#key-stage-2-foreign-language"
+          },
+          {
+            "label": "DfE proposed: phonology and phonics tables",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/ks2"
+          },
+          {
+            "label": "DfE proposed: minimum core and IPA guidance",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/overview"
+          }
+        ]
+      },
+      "phonics": {
+        "ipa": "/ʊ/",
+        "languages": {
+          "de": {
+            "graphemes": "u",
+            "example": "und, Mutter",
+            "exampleId": "example-60d2f5a5"
+          }
+        }
+      }
     },
     {
       "id": "contentdescriptor-y-explicit-focus-29d92e23",
@@ -4653,7 +7373,40 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/languages/languages-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "More specific / named core",
+        "notes": "The current KS2 programme requires sound-pattern exploration and intelligible pronunciation, but does not prescribe this individual vowel or its spellings. The draft specifies the sound–spelling links shown for German; the IPA symbol and example words are guidance, not separate pupil targets. The draft flags this correspondence for explicit modelling and practice.",
+        "refs": [
+          "contentdescriptor-patterns-sounds-language-songs-rhymes",
+          "contentdescriptor-accurate-pronunciation-intonation-others-reading",
+          "contentdescriptor-read-words-phrases-simple-writing"
+        ],
+        "readiness": "For the school’s chosen language, check this correspondence in the scheme. Model the vowel in familiar words and compare it with a nearby sound. Ask pupils to read and spell a familiar word using the pattern. Provide extra modelling where the draft flags explicit focus.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 foreign language",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-languages-progammes-of-study/national-curriculum-in-england-languages-progammes-of-study#key-stage-2-foreign-language"
+          },
+          {
+            "label": "DfE proposed: phonology and phonics tables",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/ks2"
+          },
+          {
+            "label": "DfE proposed: minimum core and IPA guidance",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/overview"
+          }
+        ]
+      },
+      "phonics": {
+        "ipa": "/y:/\n(explicit focus)",
+        "languages": {
+          "de": {
+            "graphemes": "ü (long - followed by a single consonant)",
+            "example": "über, grün",
+            "exampleId": "example-96f09f32"
+          }
+        }
+      }
     },
     {
       "id": "contentdescriptor-y-explicit-focus-659df288",
@@ -4666,7 +7419,45 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/languages/languages-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "More specific / named core",
+        "notes": "The current KS2 programme requires sound-pattern exploration and intelligible pronunciation, but does not prescribe this individual vowel or its spellings. The draft specifies the sound–spelling links shown for French, German; the IPA symbol and example words are guidance, not separate pupil targets. The draft flags this correspondence for explicit modelling and practice.",
+        "refs": [
+          "contentdescriptor-patterns-sounds-language-songs-rhymes",
+          "contentdescriptor-accurate-pronunciation-intonation-others-reading",
+          "contentdescriptor-read-words-phrases-simple-writing"
+        ],
+        "readiness": "For the school’s chosen language, check this correspondence in the scheme. Model the vowel in familiar words and compare it with a nearby sound. Ask pupils to read and spell a familiar word using the pattern. Provide extra modelling where the draft flags explicit focus.",
+        "authority": [
+          {
+            "label": "DfE current: KS2 foreign language",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-languages-progammes-of-study/national-curriculum-in-england-languages-progammes-of-study#key-stage-2-foreign-language"
+          },
+          {
+            "label": "DfE proposed: phonology and phonics tables",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/ks2"
+          },
+          {
+            "label": "DfE proposed: minimum core and IPA guidance",
+            "url": "https://nationalcurriculum.uk/subjects/languages/by-keystage/overview"
+          }
+        ]
+      },
+      "phonics": {
+        "ipa": "/y/\n(explicit focus)",
+        "languages": {
+          "fr": {
+            "graphemes": "u, û",
+            "example": "une, sûr",
+            "exampleId": "example-6109e11c"
+          },
+          "de": {
+            "graphemes": "ü (short - followed by double consonants or consonant blends)",
+            "example": "üppig, fünf",
+            "exampleId": "example-a68bebd6"
+          }
+        }
+      }
     },
     {
       "id": "contentdescriptor-use-sound-spelling-correspondences-for-writing-words-and-ee0fa189",
@@ -4747,16 +7538,93 @@
       "source": "data/subjects/languages/languages-knowledge-taxonomy.ttl",
       "review": {
         "type": "Retained / reorganised",
-        "notes": "Sound/spelling/meaning links remain explicit and are developed through a detailed phonics core. Songs and rhymes are named in the listening strand introduction as contexts rather than a separate sound-exploration requirement.",
+        "notes": "Sound/spelling/meaning links remain explicit and are developed through a detailed phonics core. Songs and rhymes are named in the listening strand introduction as contexts rather than a separate sound-exploration requirement. The 77 draft phonology-table rows now identify the chosen language’s specific sound–spelling correspondences; the current programme does not name those individual sounds. IPA notation and example words are non-statutory guidance.",
         "refs": [
+          "contentdescriptor-kn-explicit-focus-4da16fa6",
+          "contentdescriptor-pf-explicit-focus-8573cc8f",
+          "contentdescriptor-s-explicit-focus-fea0549a",
+          "contentdescriptor-sp-sp-explicit-focus-87af3fee",
+          "contentdescriptor-st-st-explicit-focus-ed1fed3d",
+          "contentdescriptor-zw-explicit-focus-a0e913dc",
+          "contentdescriptor-b-0c5b22c0",
+          "contentdescriptor-c-explicit-focus-96d9820f",
+          "contentdescriptor-d-fed00d87",
+          "contentdescriptor-dz-88aff407",
+          "contentdescriptor-f-3ec780d6",
+          "contentdescriptor-g-0ff22a48",
+          "contentdescriptor-h-65e5febd",
+          "contentdescriptor-j-explicit-focus-00c9af03",
+          "contentdescriptor-k-8fa7fc07",
+          "contentdescriptor-kh-explicit-focus-4ad65fcb",
+          "contentdescriptor-l-4eb686ae",
+          "contentdescriptor-m-7d29d816",
+          "contentdescriptor-n-explicit-focus-04485fec",
+          "contentdescriptor-n-f078e195",
+          "contentdescriptor-ng-064957c8",
+          "contentdescriptor-p-0d63deb1",
+          "contentdescriptor-r-explicit-focus-a6b4750f",
+          "contentdescriptor-r-explicit-focus-b7f73aba",
+          "contentdescriptor-r-explicit-focus-d09c0032",
+          "contentdescriptor-s-a8cbe41e",
+          "contentdescriptor-s-explicit-focus-3c4155c6",
+          "contentdescriptor-t-5888d054",
+          "contentdescriptor-th-explicit-focus-168afad3",
+          "contentdescriptor-ts-explicit-focus-5b9f3cbb",
+          "contentdescriptor-ts-explicit-focus-9673048a",
+          "contentdescriptor-v-d9f3bd1b",
+          "contentdescriptor-x-explicit-focus-779b9f28",
+          "contentdescriptor-z-7f372256",
+          "contentdescriptor-z-explicit-focus-cde6cec5",
+          "contentdescriptor-ai-explicit-focus-d993e508",
+          "contentdescriptor-au-explicit-focus-7a1f3eeb",
+          "contentdescriptor-oy-explicit-focus-4102fa66",
           "contentdescriptor-recognise-the-sounds-sentence-patterns-and-structures-of-ee95e478",
           "contentdescriptor-use-grapheme-phoneme-correspondences-together-with-db63b097",
+          "contentdescriptor-j-explicit-focus-bb54e246",
+          "contentdescriptor-w-explicit-focus-4670eee9",
+          "contentdescriptor-y-explicit-focus-8461e810",
+          "contentdescriptor-ai-162e58f4",
+          "contentdescriptor-au-06ff4841",
+          "contentdescriptor-ei-f694d1e3",
+          "contentdescriptor-eu-0d1b2442",
+          "contentdescriptor-ja-c6e996ed",
+          "contentdescriptor-je-4e7ac4c1",
+          "contentdescriptor-jo-a9f90361",
+          "contentdescriptor-ju-2551b360",
+          "contentdescriptor-oi-c093e866",
+          "contentdescriptor-wa-7ca8af4e",
+          "contentdescriptor-we-a69019d9",
+          "contentdescriptor-wi-8353fcca",
           "contentdescriptor-notice-areas-of-divergence-in-the-sound-system-of-the-19616406",
           "contentdescriptor-apply-knowledge-of-core-phonics-and-common-patterns-in-b1cc6774",
           "contentdescriptor-develop-phonics-knowledge-for-encoding-spoken-language-da396a32",
+          "contentdescriptor-a-4387714d",
+          "contentdescriptor-a-939bc5fa",
+          "contentdescriptor-a-explicit-focus-43f72657",
+          "contentdescriptor-e-157a41e1",
+          "contentdescriptor-e-77a78d43",
+          "contentdescriptor-e-eb9d53a2",
+          "contentdescriptor-e-explicit-focus-4a4bc85e",
+          "contentdescriptor-e-explicit-focus-732d86e3",
+          "contentdescriptor-i-300134e7",
+          "contentdescriptor-i-edcfc511",
+          "contentdescriptor-i-ffa1a5c7",
+          "contentdescriptor-o-2324c64f",
+          "contentdescriptor-o-4d8c2386",
+          "contentdescriptor-o-da288e57",
+          "contentdescriptor-o-explicit-focus-b74c7a1b",
+          "contentdescriptor-o-explicit-focus-f0e2549c",
+          "contentdescriptor-o-fe99910c",
+          "contentdescriptor-oe-explicit-focus-b661ade0",
+          "contentdescriptor-oe-explicit-focus-c3835903",
+          "contentdescriptor-schwa-46355310",
+          "contentdescriptor-u-e0878d98",
+          "contentdescriptor-u-e736b853",
+          "contentdescriptor-y-explicit-focus-29d92e23",
+          "contentdescriptor-y-explicit-focus-659df288",
           "contentdescriptor-use-sound-spelling-correspondences-for-writing-words-and-ee0fa189"
         ],
-        "readiness": "Keep songs and rhymes as meaningful contexts for exploring sound patterns.",
+        "readiness": "Keep songs and rhymes as meaningful contexts for exploring sound patterns. Compare the chosen language’s sound-spelling sequence against the draft list, or equivalent content for another language.",
         "authority": [
           {
             "label": "DfE current: KS2 foreign language",
@@ -4865,15 +7733,92 @@
       "source": "data/subjects/languages/languages-knowledge-taxonomy.ttl",
       "review": {
         "type": "Retained / more specific",
-        "notes": "Comprehensible pronunciation, stress and intonation and reading aloud remain, with a new explicit sound-spelling core. Current starred clause excludes ancient languages.",
+        "notes": "Comprehensible pronunciation, stress and intonation and reading aloud remain, with a new explicit sound-spelling core. Current starred clause excludes ancient languages. The 77 draft phonology-table rows now identify the chosen language’s specific sound–spelling correspondences; the current programme does not name those individual sounds. IPA notation and example words are non-statutory guidance.",
         "refs": [
+          "contentdescriptor-kn-explicit-focus-4da16fa6",
+          "contentdescriptor-pf-explicit-focus-8573cc8f",
+          "contentdescriptor-s-explicit-focus-fea0549a",
+          "contentdescriptor-sp-sp-explicit-focus-87af3fee",
+          "contentdescriptor-st-st-explicit-focus-ed1fed3d",
+          "contentdescriptor-zw-explicit-focus-a0e913dc",
+          "contentdescriptor-b-0c5b22c0",
+          "contentdescriptor-c-explicit-focus-96d9820f",
+          "contentdescriptor-d-fed00d87",
+          "contentdescriptor-dz-88aff407",
+          "contentdescriptor-f-3ec780d6",
+          "contentdescriptor-g-0ff22a48",
+          "contentdescriptor-h-65e5febd",
+          "contentdescriptor-j-explicit-focus-00c9af03",
+          "contentdescriptor-k-8fa7fc07",
+          "contentdescriptor-kh-explicit-focus-4ad65fcb",
+          "contentdescriptor-l-4eb686ae",
+          "contentdescriptor-m-7d29d816",
+          "contentdescriptor-n-explicit-focus-04485fec",
+          "contentdescriptor-n-f078e195",
+          "contentdescriptor-ng-064957c8",
+          "contentdescriptor-p-0d63deb1",
+          "contentdescriptor-r-explicit-focus-a6b4750f",
+          "contentdescriptor-r-explicit-focus-b7f73aba",
+          "contentdescriptor-r-explicit-focus-d09c0032",
+          "contentdescriptor-s-a8cbe41e",
+          "contentdescriptor-s-explicit-focus-3c4155c6",
+          "contentdescriptor-t-5888d054",
+          "contentdescriptor-th-explicit-focus-168afad3",
+          "contentdescriptor-ts-explicit-focus-5b9f3cbb",
+          "contentdescriptor-ts-explicit-focus-9673048a",
+          "contentdescriptor-v-d9f3bd1b",
+          "contentdescriptor-x-explicit-focus-779b9f28",
+          "contentdescriptor-z-7f372256",
+          "contentdescriptor-z-explicit-focus-cde6cec5",
+          "contentdescriptor-ai-explicit-focus-d993e508",
+          "contentdescriptor-au-explicit-focus-7a1f3eeb",
+          "contentdescriptor-oy-explicit-focus-4102fa66",
           "contentdescriptor-recognise-the-use-of-intonation-patterns-to-convey-meaning-4a760eb7",
           "contentdescriptor-use-grapheme-phoneme-correspondences-together-with-db63b097",
+          "contentdescriptor-j-explicit-focus-bb54e246",
+          "contentdescriptor-w-explicit-focus-4670eee9",
+          "contentdescriptor-y-explicit-focus-8461e810",
+          "contentdescriptor-ai-162e58f4",
+          "contentdescriptor-au-06ff4841",
+          "contentdescriptor-ei-f694d1e3",
+          "contentdescriptor-eu-0d1b2442",
+          "contentdescriptor-ja-c6e996ed",
+          "contentdescriptor-je-4e7ac4c1",
+          "contentdescriptor-jo-a9f90361",
+          "contentdescriptor-ju-2551b360",
+          "contentdescriptor-oi-c093e866",
+          "contentdescriptor-wa-7ca8af4e",
+          "contentdescriptor-we-a69019d9",
+          "contentdescriptor-wi-8353fcca",
           "contentdescriptor-articulate-words-and-simple-sentences-using-comprehensible-437e10fd",
           "contentdescriptor-notice-areas-of-divergence-in-the-sound-system-of-the-19616406",
-          "contentdescriptor-notice-how-stress-patterns-intonation-or-other-features-of-b72fd32a"
+          "contentdescriptor-notice-how-stress-patterns-intonation-or-other-features-of-b72fd32a",
+          "contentdescriptor-a-4387714d",
+          "contentdescriptor-a-939bc5fa",
+          "contentdescriptor-a-explicit-focus-43f72657",
+          "contentdescriptor-e-157a41e1",
+          "contentdescriptor-e-77a78d43",
+          "contentdescriptor-e-eb9d53a2",
+          "contentdescriptor-e-explicit-focus-4a4bc85e",
+          "contentdescriptor-e-explicit-focus-732d86e3",
+          "contentdescriptor-i-300134e7",
+          "contentdescriptor-i-edcfc511",
+          "contentdescriptor-i-ffa1a5c7",
+          "contentdescriptor-o-2324c64f",
+          "contentdescriptor-o-4d8c2386",
+          "contentdescriptor-o-da288e57",
+          "contentdescriptor-o-explicit-focus-b74c7a1b",
+          "contentdescriptor-o-explicit-focus-f0e2549c",
+          "contentdescriptor-o-fe99910c",
+          "contentdescriptor-oe-explicit-focus-b661ade0",
+          "contentdescriptor-oe-explicit-focus-c3835903",
+          "contentdescriptor-schwa-46355310",
+          "contentdescriptor-u-e0878d98",
+          "contentdescriptor-u-e736b853",
+          "contentdescriptor-y-explicit-focus-29d92e23",
+          "contentdescriptor-y-explicit-focus-659df288"
         ],
-        "readiness": "Observe intelligible pronunciation and intonation in familiar phrases and reading aloud.",
+        "readiness": "Observe intelligible pronunciation and intonation in familiar phrases and reading aloud. Model sounds rather than teach IPA symbols to pupils.",
         "authority": [
           {
             "label": "DfE current: KS2 foreign language",
@@ -4927,13 +7872,90 @@
       "source": "data/subjects/languages/languages-knowledge-taxonomy.ttl",
       "review": {
         "type": "Retained / more specific",
-        "notes": "Reading comprehension is explicit through decoding, prior vocabulary and conveying key information.",
+        "notes": "Reading comprehension is explicit through decoding, prior vocabulary and conveying key information. The 77 draft phonology-table rows now identify the chosen language’s specific sound–spelling correspondences; the current programme does not name those individual sounds. IPA notation and example words are non-statutory guidance.",
         "refs": [
+          "contentdescriptor-kn-explicit-focus-4da16fa6",
+          "contentdescriptor-pf-explicit-focus-8573cc8f",
+          "contentdescriptor-s-explicit-focus-fea0549a",
+          "contentdescriptor-sp-sp-explicit-focus-87af3fee",
+          "contentdescriptor-st-st-explicit-focus-ed1fed3d",
+          "contentdescriptor-zw-explicit-focus-a0e913dc",
+          "contentdescriptor-b-0c5b22c0",
+          "contentdescriptor-c-explicit-focus-96d9820f",
+          "contentdescriptor-d-fed00d87",
+          "contentdescriptor-dz-88aff407",
+          "contentdescriptor-f-3ec780d6",
+          "contentdescriptor-g-0ff22a48",
+          "contentdescriptor-h-65e5febd",
+          "contentdescriptor-j-explicit-focus-00c9af03",
+          "contentdescriptor-k-8fa7fc07",
+          "contentdescriptor-kh-explicit-focus-4ad65fcb",
+          "contentdescriptor-l-4eb686ae",
+          "contentdescriptor-m-7d29d816",
+          "contentdescriptor-n-explicit-focus-04485fec",
+          "contentdescriptor-n-f078e195",
+          "contentdescriptor-ng-064957c8",
+          "contentdescriptor-p-0d63deb1",
+          "contentdescriptor-r-explicit-focus-a6b4750f",
+          "contentdescriptor-r-explicit-focus-b7f73aba",
+          "contentdescriptor-r-explicit-focus-d09c0032",
+          "contentdescriptor-s-a8cbe41e",
+          "contentdescriptor-s-explicit-focus-3c4155c6",
+          "contentdescriptor-t-5888d054",
+          "contentdescriptor-th-explicit-focus-168afad3",
+          "contentdescriptor-ts-explicit-focus-5b9f3cbb",
+          "contentdescriptor-ts-explicit-focus-9673048a",
+          "contentdescriptor-v-d9f3bd1b",
+          "contentdescriptor-x-explicit-focus-779b9f28",
+          "contentdescriptor-z-7f372256",
+          "contentdescriptor-z-explicit-focus-cde6cec5",
+          "contentdescriptor-ai-explicit-focus-d993e508",
+          "contentdescriptor-au-explicit-focus-7a1f3eeb",
+          "contentdescriptor-oy-explicit-focus-4102fa66",
           "contentdescriptor-convey-key-information-from-simple-texts-in-the-target-222a7348",
           "contentdescriptor-use-grapheme-phoneme-correspondences-together-with-db63b097",
-          "contentdescriptor-use-prior-knowledge-of-vocabulary-including-high-utility-75bcd2eb"
+          "contentdescriptor-use-prior-knowledge-of-vocabulary-including-high-utility-75bcd2eb",
+          "contentdescriptor-j-explicit-focus-bb54e246",
+          "contentdescriptor-w-explicit-focus-4670eee9",
+          "contentdescriptor-y-explicit-focus-8461e810",
+          "contentdescriptor-ai-162e58f4",
+          "contentdescriptor-au-06ff4841",
+          "contentdescriptor-ei-f694d1e3",
+          "contentdescriptor-eu-0d1b2442",
+          "contentdescriptor-ja-c6e996ed",
+          "contentdescriptor-je-4e7ac4c1",
+          "contentdescriptor-jo-a9f90361",
+          "contentdescriptor-ju-2551b360",
+          "contentdescriptor-oi-c093e866",
+          "contentdescriptor-wa-7ca8af4e",
+          "contentdescriptor-we-a69019d9",
+          "contentdescriptor-wi-8353fcca",
+          "contentdescriptor-a-4387714d",
+          "contentdescriptor-a-939bc5fa",
+          "contentdescriptor-a-explicit-focus-43f72657",
+          "contentdescriptor-e-157a41e1",
+          "contentdescriptor-e-77a78d43",
+          "contentdescriptor-e-eb9d53a2",
+          "contentdescriptor-e-explicit-focus-4a4bc85e",
+          "contentdescriptor-e-explicit-focus-732d86e3",
+          "contentdescriptor-i-300134e7",
+          "contentdescriptor-i-edcfc511",
+          "contentdescriptor-i-ffa1a5c7",
+          "contentdescriptor-o-2324c64f",
+          "contentdescriptor-o-4d8c2386",
+          "contentdescriptor-o-da288e57",
+          "contentdescriptor-o-explicit-focus-b74c7a1b",
+          "contentdescriptor-o-explicit-focus-f0e2549c",
+          "contentdescriptor-o-fe99910c",
+          "contentdescriptor-oe-explicit-focus-b661ade0",
+          "contentdescriptor-oe-explicit-focus-c3835903",
+          "contentdescriptor-schwa-46355310",
+          "contentdescriptor-u-e0878d98",
+          "contentdescriptor-u-e736b853",
+          "contentdescriptor-y-explicit-focus-29d92e23",
+          "contentdescriptor-y-explicit-focus-659df288"
         ],
-        "readiness": "Use short texts and ask pupils to demonstrate meaning.",
+        "readiness": "Use short texts and ask pupils to demonstrate meaning. Apply phonics within meaningful reading rather than assess isolated sounds alone.",
         "authority": [
           {
             "label": "DfE current: KS2 foreign language",
@@ -5291,9 +8313,9 @@
     }
   ],
   "audit": {
-    "reviewedOn": "2026-12-30",
+    "reviewedOn": "2026-12-31",
     "draftRelease": "natcurric-2028/v0.1.0",
-    "draftRows": 47,
+    "draftRows": 124,
     "childRows": 0,
     "currentRows": 12,
     "uniqueCurrentRequirements": 12,
@@ -5302,6 +8324,6 @@
       "https://nationalcurriculum.uk/subjects/languages/by-keystage/ks2",
       "https://nationalcurriculum.uk/subjects/languages/by-keystage/overview"
     ],
-    "notes": "Partial Languages audit: all 19 spoken, written and cultural outcomes and 28 BUILD grammar outcomes (47 parents, no children), plus all 12 current statutory KS2 extract bullets compared both ways at outcome level. The detailed phonology/phonics and essential vocabulary tables (128 remaining parent occurrences) are not yet audited; linked current comparisons will be extended during that work. Current maintained-school language duty starts at KS2; schools choose a modern or ancient language and the starred current speaking clauses do not apply to ancient languages. The proposal retains language choice, with equivalent content if a language other than French, German or Spanish is selected; it does not require all three. The IPA symbols guide teachers, not pupils. Some raw vocabulary child labels in the pinned extract are arbitrary single-language values rather than the complete multilingual table; use the authoritative draft tables and do not treat these unaudited displayed labels as a complete language-specific list. Dictionary use and independent writing from memory are now in proposed non-statutory writing guidance; clarification also appears in guidance for longer exchanges. Literary forms are less separately specified as KS2 outcomes. Cultural comparison, transcription and a near-future structure are more explicit. Draft remains consultation material, not current law."
+    "notes": "Partial Languages audit: all 19 common spoken/written/cultural outcomes, 28 BUILD grammar outcomes and 77 phonology table occurrences (127 listed language-specific entries: French 40, Spanish 39, German 48), plus all 12 current statutory KS2 bullets. The 51 essential vocabulary parents and their 298 children remain unaudited. The 77 phonology rows cover vowels, consonants, semi-vowels, consonant blends and German and Spanish diphthongs, with sound-spelling links taken from the pinned source, not a new test of IPA symbols. The source repeats /ʃ/ in two groups; these are occurrences, not two separate pupil requirements. IPA and examples are teacher guidance; a language with no entry is not listed for that row. The proposal retains language choice and equivalent core content in other languages; it does not require all three. Current maintained-school duty starts at KS2, with modern or ancient language choice; starred oral clauses do not apply to ancient languages. Some raw vocabulary child labels remain arbitrary single-language values; use the authoritative draft tables until the vocabulary audit is complete. Dictionary use, independent memory writing and clarification now appear in proposed non-statutory writing or spoken guidance; cultural comparison, transcription and near future are more explicit. Draft remains consultation material, not law."
   }
 }
