@@ -1829,7 +1829,7 @@ function drawPortal(o){
 function wingDiscovery(s,here,canEnter){
  const fresh=['store','archive'].filter(k=>canEnter(k)&&!s[k+'Visited']&&!s[k+'Reward']&&!s[k+'Conduit']&&!s[k+'Logic']&&!s[k+'Bot']);
  const completed=Number(!!s.storeReward)+Number(!!s.archiveReward);
- return {fresh,completed,label:!here&&fresh.length?'Wings · '+fresh.length+' new':'Wings '+completed+'/2'}
+ return {fresh,completed,label:!here&&fresh.length?'Wings '+fresh.length+' new':'Wings '+completed+'/2'}
 }
 // WING DISCOVERY MODEL END
 function wingAccess(){return wingDiscovery(state,dungeonAt(),k=>available(k+'Enter'))}

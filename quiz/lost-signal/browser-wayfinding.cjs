@@ -298,7 +298,7 @@ async function checkLandscape(browser,url){
   await dlg.getByRole('button',{name:/^Enter (the micro:bit|Processor Core|the Control Room|Control Room|the Memory Vault)$/}).tap({timeout:30000});await dlg.waitFor({state:'hidden'});
   const wings=page.locator('#expeditions');
   assert.equal(await wings.innerText(),'Wings 0/2');
-  for(const [io,expected] of [[false,'Wings · 1 new'],[true,'Wings · 2 new']]){
+  for(const [io,expected] of [[false,'Wings 1 new'],[true,'Wings 2 new']]){
    await page.evaluate(({key,io})=>{let s=JSON.parse(localStorage.getItem(key));Object.assign(s,{intro:true,source:'usb',io});localStorage.setItem(key,JSON.stringify(s))},{key,io});
    await page.reload();await page.waitForFunction(expected=>document.querySelector('#expeditions').textContent===expected,expected);
    assert(await wings.evaluate(e=>e.scrollWidth<=e.clientWidth+1));

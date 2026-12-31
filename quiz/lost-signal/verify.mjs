@@ -20,7 +20,7 @@ for(let mask=0;mask<256;mask++){
  for(const here of [null,'store','archive']){
   const r=discover(s,here,allow);
   assert.deepEqual([...r.fresh],expected);assert.equal(r.completed,+s.storeReward + +s.archiveReward);
-  assert.equal(r.label,!here&&expected.length?'Wings · '+expected.length+' new':'Wings '+r.completed+'/2');
+  assert.equal(r.label,!here&&expected.length?'Wings '+expected.length+' new':'Wings '+r.completed+'/2');
   assert.equal(JSON.stringify(s),before);
  }
 }
