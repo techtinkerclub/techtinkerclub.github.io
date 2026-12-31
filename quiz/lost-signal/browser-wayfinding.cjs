@@ -74,7 +74,7 @@ async function checkGems(page,key,chapter,width,height){
  await btn('Undo').click();assert.match(await cell(solution[0]).getAttribute('aria-label'),/crystal$/);
  await btn('◆ Crystal').click();await cell(solution[0]).click();await cell(bad).click();for(let k of solution.slice(1))await cell(k).click();
  await btn('Check puzzle').click();assert(!(await state()).math.mathGems.won);assert.equal(await xp(),initial);assert.match(await page.locator('#feedback').innerText(),/disagree/);
- await cell(bad).click();await cell(solution[0]).click();await dlg.evaluate(e=>e.scrollTop=0);
+ await cell(bad).click();await cell(solution[0]).click();assert.equal(await page.locator('#feedback').innerText(),'');await dlg.evaluate(e=>e.scrollTop=0);
  await page.screenshot({path:path.join(out,chapter+'-'+width+'x'+height+'-hidden-gems.png')});
  await btn('Check puzzle').click();assert((await state()).math.mathGems.won);assert.equal(await xp(),initial+25);assert.equal((await state()).cells,energy);
  await btn('Return to world').click();await btn('Maths challenge').click();let second=(await state()).math.mathGems;assert(second.won&&second.seen.length===2&&second.seen[0]!==second.seen[1]);await btn('Return to world').click();assert.equal(await xp(),initial+25);
