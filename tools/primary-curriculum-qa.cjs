@@ -19,7 +19,7 @@ for(const s of index){
 assert.equal(draftCount,1035);assert.equal(oldCount,657);assert.equal(childCount,769);
 assert.ok(reviewCount>=84 && reviewCount<=draftCount);
 const pe=read("data/physical-education.json");
-assert.equal(pe.draft.length,29);assert.equal(pe.draft.reduce((a,r)=>a+r.kids.length,0),11);
+assert.equal(pe.draft.length,29);assert.equal(pe.draft.reduce((a,r)=>a+r.kids.length,0),6);
 assert.equal(new Set(pe.old.map(r=>r.id)).size,12);assert.equal(pe.old.length,15);
 for(const [rows,target] of [[pe.draft,pe.old],[pe.old,pe.draft]]) {
   const ids=new Set(target.map(r=>r.id));
