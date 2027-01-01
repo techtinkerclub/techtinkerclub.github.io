@@ -189,6 +189,19 @@ for(const r of phonics){assert.equal(r.phonics.ipa,r.text);assert.ok(Object.valu
 assert.equal(phonics.filter(r=>r.text.startsWith("/ʃ/")).length,2);
 assert.match(phonics.find(r=>r.id.endsWith("96d9820f")).review.notes,/Buch/);
 assert.match(phonics.find(r=>r.id.endsWith("939bc5fa")).phonics.languages.es.graphemes,/á/);
+// KS1 mathematics: complete number, calculation and money, including reverse fractions and cross-stage targets.
+const mathematics=read("data/mathematics.json"),mathD=mathematics.draft.filter(r=>r.review),mathO=mathematics.old.filter(r=>r.review);
+assert.equal(mathD.length,32);assert.equal(mathO.length,34);
+assert.equal(mathD.reduce((n,r)=>n+r.kids.length,0),2);
+assert.equal(mathematics.audit.draftRows,32);assert.equal(mathematics.audit.currentRows,34);
+for(const r of mathematics.draft)assert.equal(!!r.review,r.ks==="1"&&/ - (Calculation|Number and place value)$/.test(r.group),r.id);
+for(const r of mathD){assert.ok(r.review.notes&&r.review.readiness&&r.review.authority.length>=2,r.id);for(const id of r.review.refs)assert.ok(mathO.find(x=>x.id===id)?.review.refs.includes(r.id),r.id+" "+id);}
+for(const r of mathO){assert.ok(r.review.notes&&r.review.readiness&&r.review.authority.length>=2,r.id);for(const id of r.review.refs){const t=mathematics.draft.find(x=>x.id===id);assert.ok(t,r.id+" "+id);if(t.ks==="1")assert.ok(t.review?.refs.includes(r.id),r.id+" "+id);else assert.ok(!t.review&&r.review.authority.some(a=>a.url.endsWith("/year"+t.year)),r.id);}}
+assert.match(mathO.find(r=>r.id==="contentdescriptor-recall-addition-subtraction-facts-20").review.notes,/proposed Year 3/);
+assert.match(mathO.find(r=>r.id==="contentdescriptor-find-name-write-fractions-length").review.notes,/Year 5/);
+assert.match(mathO.find(r=>r.id==="contentdescriptor-read-write-numbers-least-100").review.notes,/number-word/);
+assert.match(mathD.find(r=>r.id.endsWith("85c03654")).review.notes,/two draft child/);
+
 const server=http.createServer((req,res)=>{
   const name=decodeURIComponent(req.url.split("?")[0]).replace(/^\/+|\/+$/g,"")||"index.html";
   const f=path.resolve(root,name);
@@ -365,8 +378,25 @@ async function main(){
       assert.match(await page.locator("#records tbody").innerText(),/dictionary component is explicitly not required/);
       await page.locator("#query").fill("");
       await page.selectOption("#subject","mathematics");
-      await page.waitForFunction(()=>document.querySelector("#count").textContent.includes("235 of 235"));
+      await page.waitForFunction(()=>document.querySelector("#count").textContent.includes("235 of 235")&&document.querySelector("#count").textContent.includes("34 with reviewed"));
       assert.match(await page.locator("#records tbody").innerText(),/Awaiting review/);
+      await page.locator("#query").fill("contentdescriptor-recall-addition-subtraction-facts-20");
+      await page.waitForFunction(()=>document.querySelector("#count").textContent.includes("1 of 235"));
+      assert.match(await page.locator("#records tbody").innerText(),/proposed Year 3/);
+      await page.locator("#query").fill("contentdescriptor-find-name-write-fractions-length");
+      await page.waitForFunction(()=>document.querySelector("#records tbody").textContent.includes("contentdescriptor-find-name-write-fractions-length"));
+      assert.match(await page.locator("#records tbody").innerText(),/Year 5/);
+      await page.locator("#query").fill("");
+      await page.selectOption("#view","draft");
+      await page.selectOption("#review","reviewed");
+      await page.waitForFunction(()=>document.querySelector("#count").textContent.includes("32 of 244"));
+      await page.locator("#query").fill("85c03654");
+      await page.waitForFunction(()=>document.querySelector("#count").textContent.includes("1 of 244")&&document.querySelector("#records tbody").textContent.includes("85c03654"));
+      assert.match(await page.locator("#records tbody").innerText(),/two draft child requirements/);
+      assert.equal(await page.locator("#records tbody .child li").count(),2);
+      const moneyDownloadPromise=page.waitForEvent("download");await page.locator("#export").click();
+      const moneyCSV=fs.readFileSync(await (await moneyDownloadPromise).path(),"utf8");assert.match(moneyCSV,/add and subtract to find money totals, differences and change/);
+      await page.locator("#query").fill("");await page.selectOption("#review","");
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true,"page width "+width);
       assert.deepEqual(failures,[]);
       await page.close();
