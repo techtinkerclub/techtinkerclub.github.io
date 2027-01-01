@@ -189,18 +189,27 @@ for(const r of phonics){assert.equal(r.phonics.ipa,r.text);assert.ok(Object.valu
 assert.equal(phonics.filter(r=>r.text.startsWith("/ʃ/")).length,2);
 assert.match(phonics.find(r=>r.id.endsWith("96d9820f")).review.notes,/Buch/);
 assert.match(phonics.find(r=>r.id.endsWith("939bc5fa")).phonics.languages.es.graphemes,/á/);
-// KS1 mathematics: complete number, calculation and money, including reverse fractions and cross-stage targets.
+// KS1 mathematics: all strands, reverse audit and verified later-year targets.
 const mathematics=read("data/mathematics.json"),mathD=mathematics.draft.filter(r=>r.review),mathO=mathematics.old.filter(r=>r.review);
-assert.equal(mathD.length,32);assert.equal(mathO.length,34);
+assert.equal(mathD.length,64);assert.equal(mathO.length,62);
 assert.equal(mathD.reduce((n,r)=>n+r.kids.length,0),2);
-assert.equal(mathematics.audit.draftRows,32);assert.equal(mathematics.audit.currentRows,34);
-for(const r of mathematics.draft)assert.equal(!!r.review,r.ks==="1"&&/ - (Calculation|Number and place value)$/.test(r.group),r.id);
+assert.equal(mathematics.audit.draftRows,64);assert.equal(mathematics.audit.currentRows,62);
+for(const r of mathematics.draft)assert.equal(!!r.review,r.ks==="1",r.id);
 for(const r of mathD){assert.ok(r.review.notes&&r.review.readiness&&r.review.authority.length>=2,r.id);for(const id of r.review.refs)assert.ok(mathO.find(x=>x.id===id)?.review.refs.includes(r.id),r.id+" "+id);}
-for(const r of mathO){assert.ok(r.review.notes&&r.review.readiness&&r.review.authority.length>=2,r.id);for(const id of r.review.refs){const t=mathematics.draft.find(x=>x.id===id);assert.ok(t,r.id+" "+id);if(t.ks==="1")assert.ok(t.review?.refs.includes(r.id),r.id+" "+id);else assert.ok(!t.review&&r.review.authority.some(a=>a.url.endsWith("/year"+t.year)),r.id);}}
+for(const r of mathO){assert.ok(r.review.notes&&r.review.readiness&&r.review.authority.length>=2,r.id);for(const id of r.review.refs){const t=mathematics.draft.find(x=>x.id===id);assert.ok(t,r.id+" "+id);if(t.review)assert.ok(t.review.refs.includes(r.id),r.id+" "+id);else assert.ok(t.ks==="2"&&r.review.authority.some(a=>a.url.endsWith("/year"+t.year)),r.id);}}
 assert.match(mathO.find(r=>r.id==="contentdescriptor-recall-addition-subtraction-facts-20").review.notes,/proposed Year 3/);
 assert.match(mathO.find(r=>r.id==="contentdescriptor-find-name-write-fractions-length").review.notes,/Year 5/);
 assert.match(mathO.find(r=>r.id==="contentdescriptor-read-write-numbers-least-100").review.notes,/number-word/);
 assert.match(mathD.find(r=>r.id.endsWith("85c03654")).review.notes,/two draft child/);
+assert.ok(mathematics.old.every(r=>!!r.review===(r.ks==="1")));
+const oldClock=mathO.find(r=>r.id==="contentdescriptor-tell-write-time-five-minutes");
+assert.match(oldClock.review.notes,/quarters and half-hours Year 3, nearest five minutes and minute Year 4/);
+assert.ok(oldClock.review.refs.some(id=>mathematics.draft.some(r=>r.id===id&&r.year==="4"&&r.text.includes("nearest five minutes"))));
+const oldTurns=mathO.find(r=>r.id==="contentdescriptor-mathematical-vocabulary-describe-position-direction");
+assert.ok(oldTurns.review.refs.some(id=>mathematics.draft.some(r=>r.id===id&&r.year==="3"&&r.text.includes("rotation as a turn"))));
+assert.equal(mathD.filter(r=>r.year==="1"&&r.group.endsWith("Statistics")).length,2);
+assert.equal(mathD.filter(r=>r.year==="2"&&r.group.endsWith("Statistics")).length,4);
+assert.match(mathD.find(r=>r.year==="2"&&r.text.includes("fairly represents")).review.notes,/fairly/);
 
 const server=http.createServer((req,res)=>{
   const name=decodeURIComponent(req.url.split("?")[0]).replace(/^\/+|\/+$/g,"")||"index.html";
@@ -378,18 +387,22 @@ async function main(){
       assert.match(await page.locator("#records tbody").innerText(),/dictionary component is explicitly not required/);
       await page.locator("#query").fill("");
       await page.selectOption("#subject","mathematics");
-      await page.waitForFunction(()=>document.querySelector("#count").textContent.includes("235 of 235")&&document.querySelector("#count").textContent.includes("34 with reviewed"));
+      await page.waitForFunction(()=>document.querySelector("#count").textContent.includes("235 of 235")&&document.querySelector("#count").textContent.includes("62 with reviewed"));
       assert.match(await page.locator("#records tbody").innerText(),/Awaiting review/);
       await page.locator("#query").fill("contentdescriptor-recall-addition-subtraction-facts-20");
       await page.waitForFunction(()=>document.querySelector("#count").textContent.includes("1 of 235"));
       assert.match(await page.locator("#records tbody").innerText(),/proposed Year 3/);
+      await page.locator("#query").fill("contentdescriptor-tell-write-time-five-minutes");
+      await page.waitForFunction(()=>document.querySelector("#count").textContent.includes("1 of 235")&&document.querySelector("#records tbody").textContent.includes("contentdescriptor-tell-write-time-five-minutes"));
+      assert.match(await page.locator("#records tbody").innerText(),/nearest five minutes and minute Year 4/);
+      assert.match(await page.locator("#records tbody").innerText(),/proposed: Year 4/);
       await page.locator("#query").fill("contentdescriptor-find-name-write-fractions-length");
       await page.waitForFunction(()=>document.querySelector("#records tbody").textContent.includes("contentdescriptor-find-name-write-fractions-length"));
       assert.match(await page.locator("#records tbody").innerText(),/Year 5/);
       await page.locator("#query").fill("");
       await page.selectOption("#view","draft");
       await page.selectOption("#review","reviewed");
-      await page.waitForFunction(()=>document.querySelector("#count").textContent.includes("32 of 244"));
+      await page.waitForFunction(()=>document.querySelector("#count").textContent.includes("64 of 244"));
       await page.locator("#query").fill("85c03654");
       await page.waitForFunction(()=>document.querySelector("#count").textContent.includes("1 of 244")&&document.querySelector("#records tbody").textContent.includes("85c03654"));
       assert.match(await page.locator("#records tbody").innerText(),/two draft child requirements/);
