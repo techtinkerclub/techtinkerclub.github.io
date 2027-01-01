@@ -346,6 +346,15 @@ async function checkLandscape(browser,url){
   await page.setViewportSize({width:height,height:width});await page.waitForTimeout(150);
   assert(await page.locator('#journal').isVisible());assert(await page.locator('#action').isVisible());
   await page.setViewportSize({width,height});await page.waitForTimeout(150);await inspect(false);
+  // The real entry point must render both authored wings on compact screens,
+  // preserve repair flags and permit the existing Journal exit route.
+  for(const [wing,x,y,id] of [['store',36,4,'mathCalculator'],['archive',36,18,'mathOperations']]){
+   await page.evaluate(({key,wing,x,y})=>{let s=JSON.parse(localStorage.getItem(key));Object.assign(s,{x,y,[wing+'Visited']:true,[wing+'Conduit']:true});localStorage.setItem(key,JSON.stringify(s))},{key,wing,x,y});
+   await page.reload();await page.waitForFunction(id=>document.querySelector('#action').dataset.targetId===id,id);
+   await page.screenshot({path:path.join(out,'authored-wing-'+chapter+'-'+wing+'.png')});
+   let s=await page.evaluate(key=>JSON.parse(localStorage.getItem(key)),key);assert.equal(s.x,x);assert.equal(s.y,y);assert(s[wing+'Conduit']&&s[wing+'Visited']);
+   await btn('Journal').tap();assert(await btn('Walk to station exit').isVisible());await btn('Return to world').tap();
+  }
   assert.deepEqual(errors,[]);console.log('PASS compact landscape',chapter,width,height,'44px controls, no clipping/overlap, manual toggle, actual panels, persistence, rotation');await context.close();
  }
 }

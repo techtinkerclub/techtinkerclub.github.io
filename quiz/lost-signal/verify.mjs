@@ -679,3 +679,19 @@ for(const id of codingIds){const q=all.get(id);assert(!game.includes(q.question)
  assert(codingVM.codeCheckCorrect(q,good));assert(!codingVM.codeCheckCorrect(q,bad));
 }
 console.log('Six bank-only interactive coding checks: correct and incorrect answers, distinct chapter-appropriate pools: PASS');
+
+// Authored wing landmarks are a pure rendering layer. Each room has a unique
+// role; all serialized room coordinates, gates, fixtures and floor cells stay exact.
+const priorWing=read('game-41e04ae148c9.js');
+const wingModel=vm.runInNewContext(game.slice(game.indexOf('const WING_LANDMARKS='),game.indexOf('function wingLandmark('))+';WING_LANDMARKS');
+assert.equal(Object.keys(wingModel).length,12);assert.equal(new Set(Object.values(wingModel)).size,12);
+for(let ch=1;ch<=4;ch++){
+ const board=chapterCFG(game,ch);assert.deepEqual(board,chapterCFG(priorWing,ch));
+ assert.deepEqual(Object.keys(wingModel).sort(),board.rooms.filter(r=>r.r[0]>=32).map(r=>r.id).sort());
+ for(let wing of ['store','archive'])for(let role of ['Conduit','Logic','Reward']){
+  const o=board.objects.find(o=>o.id===wing+role);assert(o&&o.w===2&&o.h===2&&o.x>=32);
+ }
+}
+assert(game.includes('if(k)return wingDeck();')&&game.includes('if(!custom)ctx.drawImage(wingFixture(o,live)||'));
+assert.deepEqual(game.match(/const MATH_STATIONS=\[[\s\S]*?\];/)[0],priorWing.match(/const MATH_STATIONS=\[[\s\S]*?\];/)[0]);
+console.log('Authored wing landmarks: 12 distinct room roles; all four serialized boards/fixtures and maths stations unchanged; private artwork override retained: PASS');
