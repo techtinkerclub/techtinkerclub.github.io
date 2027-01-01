@@ -695,3 +695,28 @@ for(let ch=1;ch<=4;ch++){
 assert(game.includes('if(k)return wingDeck();')&&game.includes('if(!custom)ctx.drawImage(wingFixture(o,live)||'));
 assert.deepEqual(game.match(/const MATH_STATIONS=\[[\s\S]*?\];/)[0],priorWing.match(/const MATH_STATIONS=\[[\s\S]*?\];/)[0]);
 console.log('Authored wing landmarks: 12 distinct room roles; all four serialized boards/fixtures and maths stations unchanged; private artwork override retained: PASS');
+
+// Privately installed equipment is selected by station role, not simply colour.
+// The same public bank and level geometry are retained; optional sprites are
+// allow-listed but never appear as distributable image bytes in the public art.
+const ownedKeys=JSON.parse(game.match(/const OPTIONAL_ART_KEYS=(\[[^;]+\]);/)[1]);
+assert.equal(new Set(ownedKeys).size,22);assert(ownedKeys.every(k=>!Object.hasOwn(art,k)));
+const ownedVM=vm.runInNewContext(game.slice(game.indexOf('// OWNED EQUIPMENT MODEL START'),game.indexOf('// OWNED EQUIPMENT MODEL END'))+';({ownedEquipmentKey,ownedArcadeKey})');
+const installed=new Set([...keys,...ownedKeys]),use=k=>installed.has(k),selected=new Set();
+for(let ch=1;ch<=4;ch++){
+ const board=chapterCFG(game,ch);assert.deepEqual(board,chapterCFG(read('game-9f405051415a.js'),ch));
+ for(let o of board.objects){let k=ownedVM.ownedEquipmentKey(o,ch,use,o.sprite);if(k)selected.add(k);assert(!ownedVM.ownedEquipmentKey(o,ch,()=>false,o.sprite))}
+ assert.equal(ownedVM.ownedEquipmentKey({id:'storeReward',x:54},ch,use,'orange_crate'),'owned_stage_light');
+ assert.equal(ownedVM.ownedEquipmentKey({id:'archiveSpare',x:48},ch,use,'mini_box'),'owned_ssd_m2');
+ assert.equal(ownedVM.ownedEquipmentKey({id:'storeParts',x:39},ch,use,'mini_box'),'owned_battery_aa');
+ assert.equal(ownedVM.ownedEquipmentKey({id:'archiveConduit',x:38},ch,k=>keys.includes(k),'control_console'),'control_console');
+ assert.equal(ownedVM.ownedEquipmentKey({id:'target',x:22},1,use,'control_console'),null);
+ assert.equal(ownedVM.ownedEquipmentKey({id:'mathGems',x:39,math:true},ch,use,'mini_box'),null);
+}
+for(let i=0;i<2;i++){selected.add(ownedVM.ownedArcadeKey(i,use));assert.equal(ownedVM.ownedArcadeKey(i,()=>false),null)}
+assert.deepEqual(ownedKeys.filter(k=>!selected.has(k)),[],'Every new purchased object must have a use');
+const picker=vm.runInNewContext(game.slice(game.indexOf('function safeSprites('),game.indexOf('function checkPng('))+';safeSprites',{ART_KEYS:keys,OPTIONAL_ART_KEYS:ownedKeys});
+const oldPack=Object.fromEntries(keys.map(k=>[k,art[k]])),expanded={...oldPack,...Object.fromEntries(ownedKeys.map(k=>[k,art[keys[0]]])),untrusted:'data:image/png;base64,AAAA'};
+assert.equal(Object.keys(picker(oldPack)).length,21);assert.equal(Object.keys(picker(expanded)).length,43);assert(!Object.hasOwn(picker(expanded),'untrusted'));
+assert(game.includes('ART_KEYS.every(k=>Object.hasOwn(clean,k))'));
+console.log('Purchased equipment: 22 semantic role keys, old 21-entry import compatible, 22 new entries mapped and 43 total allow-listed, public art contains no owned entries: PASS');
