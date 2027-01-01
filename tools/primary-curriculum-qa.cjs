@@ -189,19 +189,19 @@ for(const r of phonics){assert.equal(r.phonics.ipa,r.text);assert.ok(Object.valu
 assert.equal(phonics.filter(r=>r.text.startsWith("/ʃ/")).length,2);
 assert.match(phonics.find(r=>r.id.endsWith("96d9820f")).review.notes,/Buch/);
 assert.match(phonics.find(r=>r.id.endsWith("939bc5fa")).phonics.languages.es.graphemes,/á/);
-// KS1 and Year 3 mathematics: forward/reverse audit with occurrence-aware cross-year targets.
+// KS1, Year 3 and Year 4 mathematics: forward/reverse audit with occurrence-aware cross-year targets.
 const mathematics=read("data/mathematics.json"),mathD=mathematics.draft.filter(r=>r.review),mathO=mathematics.old.filter(r=>r.review);
-assert.equal(mathD.length,101);assert.equal(mathO.length,95);
-assert.equal(mathD.reduce((n,r)=>n+r.kids.length,0),6);
-assert.equal(mathematics.audit.draftRows,101);assert.equal(mathematics.audit.currentRows,95);
-for(const r of mathematics.draft)assert.equal(!!r.review,r.ks==="1"||r.year==="3",r.id);
+assert.equal(mathD.length,143);assert.equal(mathO.length,137);
+assert.equal(mathD.reduce((n,r)=>n+r.kids.length,0),11);
+assert.equal(mathematics.audit.draftRows,143);assert.equal(mathematics.audit.currentRows,137);
+for(const r of mathematics.draft)assert.equal(!!r.review,r.ks==="1"||r.year==="3"||r.year==="4",r.id);
 for(const r of mathD){assert.ok(r.review.notes&&r.review.readiness&&r.review.authority.length>=2,r.id);for(const id of r.review.refs){const matches=mathematics.old.filter(x=>x.id===id);const t=matches.find(x=>x.year===r.year&&x.ks===r.ks)||matches.find(x=>x.ks===r.ks)||matches[0];assert.ok(t,r.id+" "+id);if(t.review)assert.ok(t.review.refs.includes(r.id),r.id+" "+id);else assert.ok(t.ks==="2"&&r.review.authority.some(a=>a.url.endsWith("#year-"+t.year+"-programme-of-study")),r.id+" "+id);}}
 for(const r of mathO){assert.ok(r.review.notes&&r.review.readiness&&r.review.authority.length>=2,r.id);for(const id of r.review.refs){const t=mathematics.draft.find(x=>x.id===id);assert.ok(t,r.id+" "+id);if(t.review)assert.ok(t.review.refs.includes(r.id),r.id+" "+id);else assert.ok(t.ks==="2"&&r.review.authority.some(a=>a.url.endsWith("/year"+t.year)),r.id);}}
 assert.match(mathO.find(r=>r.id==="contentdescriptor-recall-addition-subtraction-facts-20").review.notes,/proposed Year 3/);
 assert.match(mathO.find(r=>r.id==="contentdescriptor-find-name-write-fractions-length").review.notes,/Year 5/);
 assert.match(mathO.find(r=>r.id==="contentdescriptor-read-write-numbers-least-100").review.notes,/number-word/);
 assert.match(mathD.find(r=>r.id.endsWith("85c03654")).review.notes,/two draft child/);
-assert.ok(mathematics.old.every(r=>!!r.review===(r.ks==="1"||r.year==="3")));
+assert.ok(mathematics.old.every(r=>!!r.review===(r.ks==="1"||r.year==="3"||r.year==="4")));
 const oldClock=mathO.find(r=>r.id==="contentdescriptor-tell-write-time-five-minutes");
 assert.match(oldClock.review.notes,/quarters and half-hours Year 3, nearest five minutes and minute Year 4/);
 assert.ok(oldClock.review.refs.some(id=>mathematics.draft.some(r=>r.id===id&&r.year==="4"&&r.text.includes("nearest five minutes"))));
@@ -211,7 +211,7 @@ assert.equal(mathD.filter(r=>r.year==="1"&&r.group.endsWith("Statistics")).lengt
 assert.equal(mathD.filter(r=>r.year==="2"&&r.group.endsWith("Statistics")).length,4);
 assert.match(mathD.find(r=>r.year==="2"&&r.text.includes("fairly represents")).review.notes,/fairly/);
 
-assert.equal(mathematics.audit.uniqueCurrentRequirements,94);
+assert.equal(mathematics.audit.uniqueCurrentRequirements,134);
 assert.equal(mathD.filter(r=>r.year==="3").length,37);
 assert.equal(mathO.filter(r=>r.year==="3").length,33);
 const mental=mathD.find(r=>r.id.endsWith("1e6ff6a4"));
@@ -224,6 +224,26 @@ assert.ok(area.review.refs.some(id=>mathematics.old.some(r=>r.id===id&&r.year===
 const fractions=mathO.find(r=>r.id==="contentdescriptor-fractions-add-subtract-fractions-same-denominator"&&r.year==="3");
 assert.ok(fractions.review.refs.some(id=>mathematics.draft.some(r=>r.id===id&&r.year==="4"&&r.text.includes("add and subtract fractions"))));
 assert.ok(mathematics.old.filter(r=>r.id==="contentdescriptor-identify-represent-estimate-numbers-different").map(r=>r.year).join(",")==="2,3,4");
+
+
+assert.equal(mathD.filter(r=>r.year==="4").length,42);
+assert.equal(mathO.filter(r=>r.year==="4").length,42);
+const tables=mathD.find(r=>r.id.endsWith("d949eefa"));
+assert.equal(tables.kids.length,5);assert.ok(tables.kids.every(k=>k.status==="DraftStatutoryContent"));
+assert.ok(tables.kids.every(k=>new RegExp("deriving facts for (6|7|9|11|12)").test(k.text)));
+assert.match(tables.review.notes,/five statutory child strategies/);
+const binary=mathD.find(r=>r.id.endsWith("0dae193f"));
+assert.equal(binary.review.type,"Added / more explicit");assert.deepEqual(binary.review.refs,[]);
+const probability=mathD.find(r=>r.id.endsWith("7b881a51"));
+assert.equal(probability.review.type,"Added / more explicit");assert.match(probability.review.notes,/not numerical probability/);
+const negative=mathO.find(r=>r.id==="contentdescriptor-count-0-negative-numbers");
+assert.match(negative.review.notes,/proposed Year 6/);
+assert.equal(negative.review.refs.length,2);
+assert.ok(negative.review.refs.every(id=>mathematics.draft.find(r=>r.id===id).year==="6"));
+assert.match(mathO.find(r=>r.id==="contentdescriptor-read-roman-numerals-100-c").review.notes,/not repeated/);
+assert.match(mathO.find(r=>r.id==="contentdescriptor-complete-simple-symmetric-figure-respect").review.notes,/not separately named/);
+assert.match(mathO.find(r=>r.id==="contentdescriptor-multiply-two-digit-three-digit").review.notes,/proposed Year 5/);
+assert.match(mathO.find(r=>r.id==="contentdescriptor-round-decimals-1-decimal-place").review.notes,/Year 5/);
 
 const server=http.createServer((req,res)=>{
   const name=decodeURIComponent(req.url.split("?")[0]).replace(/^\/+|\/+$/g,"")||"index.html";
@@ -401,7 +421,7 @@ async function main(){
       assert.match(await page.locator("#records tbody").innerText(),/dictionary component is explicitly not required/);
       await page.locator("#query").fill("");
       await page.selectOption("#subject","mathematics");
-      await page.waitForFunction(()=>document.querySelector("#count").textContent.includes("235 of 235")&&document.querySelector("#count").textContent.includes("95 with reviewed"));
+      await page.waitForFunction(()=>document.querySelector("#count").textContent.includes("235 of 235")&&document.querySelector("#count").textContent.includes("137 with reviewed"));
       assert.match(await page.locator("#records tbody").innerText(),/Awaiting review/);
       await page.locator("#query").fill("contentdescriptor-recall-addition-subtraction-facts-20");
       await page.waitForFunction(()=>document.querySelector("#count").textContent.includes("1 of 235"));
@@ -416,7 +436,7 @@ async function main(){
       await page.locator("#query").fill("");
       await page.selectOption("#view","draft");
       await page.selectOption("#review","reviewed");
-      await page.waitForFunction(()=>document.querySelector("#count").textContent.includes("101 of 244"));
+      await page.waitForFunction(()=>document.querySelector("#count").textContent.includes("143 of 244"));
       await page.locator("#query").fill("85c03654");
       await page.waitForFunction(()=>document.querySelector("#count").textContent.includes("1 of 244")&&document.querySelector("#records tbody").textContent.includes("85c03654"));
       assert.match(await page.locator("#records tbody").innerText(),/two draft child requirements/);
@@ -440,6 +460,26 @@ async function main(){
       await page.locator("#query").fill("contentdescriptor-fractions-add-subtract-fractions-same-denominator");
       await page.waitForFunction(()=>document.querySelector("#records tbody").textContent.includes("contentdescriptor-fractions-add-subtract-fractions-same-denominator"));
       assert.match(await page.locator("#records tbody").innerText(),/Same-denominator addition\/subtraction moves to proposed Year 4/);
+
+      await page.locator("#query").fill("contentdescriptor-count-0-negative-numbers");
+      await page.waitForFunction(()=>document.querySelector("#records tbody").textContent.includes("contentdescriptor-count-0-negative-numbers"));
+      assert.match(await page.locator("#records tbody").innerText(),/proposed Year 6/);
+      assert.match(await page.locator("#records tbody").innerText(),/Draft reference, KS2 · Year 6/);
+      await page.locator("#query").fill("contentdescriptor-read-roman-numerals-100-c");
+      await page.waitForFunction(()=>document.querySelector("#records tbody").textContent.includes("contentdescriptor-read-roman-numerals-100-c"));
+      assert.match(await page.locator("#records tbody").innerText(),/not repeated/);
+      await page.locator("#query").fill("");
+      await page.selectOption("#view","draft");
+      await page.locator("#query").fill("d949eefa");
+      await page.waitForFunction(()=>document.querySelector("#records tbody").textContent.includes("d949eefa"));
+      assert.equal(await page.locator("#records tbody .child li").count(),5);
+      assert.match(await page.locator("#records tbody").innerText(),/five statutory child strategies/);
+      await page.locator("#query").fill("0dae193f");
+      await page.waitForFunction(()=>document.querySelector("#records tbody").textContent.includes("0dae193f"));
+      assert.match(await page.locator("#records tbody").innerText(),/newly explicit in primary mathematics/);
+      await page.locator("#query").fill("7b881a51");
+      await page.waitForFunction(()=>document.querySelector("#records tbody").textContent.includes("7b881a51"));
+      assert.match(await page.locator("#records tbody").innerText(),/not numerical probability/);
       await page.locator("#query").fill("");
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true,"page width "+width);
       assert.deepEqual(failures,[]);
