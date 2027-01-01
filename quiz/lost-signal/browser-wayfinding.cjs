@@ -63,14 +63,14 @@ async function checkGems(page,key,chapter,width,height){
  const all=Array.from({length:25},(_,i)=>Math.floor(i/5)+':'+(i%5)),free=all.filter(k=>!map.has(k));
  const near=(a,b)=>{const [r,c]=a.split(':').map(Number),[x,y]=b.split(':').map(Number);return a!==b&&Math.abs(r-x)<=1&&Math.abs(c-y)<=1};
  // Independent enumeration of every combination of the specified gem count.
- const solutions=[];function solve(i,p){if(p.length===total){if(clues.every(([k,n])=>p.filter(g=>near(k,g)).length===n))solutions.push(p);return}if(free.length-i<total-p.length)return;for(let j=i;j<free.length;j++)solve(j+1,[...p,free[j]])}solve(0,[]);assert.equal(solutions.length,1);
+ const solutions=[];function solve(i,p){if(p.length===total){if(clues.every(([k,n])=>p.filter(g=>near(k,g)).length===n))solutions.push(p);return}if(free.length-i<total-p.length)return;for(let j=i;j<free.length;j++)solve(j+1,[...p,free[j]])}solve(0,[]);assert.equal(solutions.length,1);assert(free.length-total>=(chapter===1?3:chapter===2?5:6));
  const solution=solutions[0],cell=k=>page.locator('.gem-cell').nth(all.indexOf(k));
  assert.equal(await page.locator('.gem-cell').count(),25);for(const b of await page.locator('.gem-cell,.gem-modes button').all()){let r=await b.boundingBox();assert(r.height>=44&&r.width>=44)}
  let sensor=clues[0][0];await cell(sensor).click();assert.equal(await page.locator('.gem-cell.neighbour').count(),all.filter(k=>near(k,sensor)).length);
  assert.match(await page.locator('.gem-clue-help').innerText(),/0 crystals currently marked/);
- // A valid 8-crystal record can contain clues on every non-crystal tile.
- // Exercise empty/undo on any unnumbered cell when no extra empty cell exists.
- await btn('× Empty').click();let bad=free.find(k=>!solution.includes(k)),markTarget=bad??solution[0];await cell(markTarget).click();assert.match(await cell(markTarget).getAttribute('aria-label'),/empty$/);await btn('Undo').click();assert.match(await cell(markTarget).getAttribute('aria-label'),/unknown$/);
+ await btn('Hint').click();assert.match(await page.locator('#feedback').innerText(),/highlighted sensor|Compare the total/);assert.equal(await page.locator('.gem-cell.gem,.gem-cell.empty').count(),0);
+ // Exercise the guaranteed hidden empty space and undo.
+ await btn('× Empty').click();let bad=free.find(k=>!solution.includes(k)),markTarget=bad;assert(bad!==undefined);await cell(markTarget).click();assert.match(await cell(markTarget).getAttribute('aria-label'),/empty$/);await btn('Undo').click();assert.match(await cell(markTarget).getAttribute('aria-label'),/unknown$/);
  await btn('◆ Crystal').click();await cell(solution[0]).click();assert.match(await cell(solution[0]).getAttribute('aria-label'),/crystal$/);
  await btn('· Clear').click();await cell(solution[0]).click();assert.match(await cell(solution[0]).getAttribute('aria-label'),/unknown$/);
  await btn('Undo').click();assert.match(await cell(solution[0]).getAttribute('aria-label'),/crystal$/);
