@@ -1782,7 +1782,8 @@
         "refs": [
           "contentdescriptor-name-common-2-d-shapes",
           "contentdescriptor-name-common-3-d-shapes",
-          "contentdescriptor-compare-sort-common-2-d"
+          "contentdescriptor-compare-sort-common-2-d",
+          "contentdescriptor-draw-2-d-shapes-3"
         ],
         "readiness": "Rotate familiar shapes and models rather than relying on upright textbook pictures.",
         "authority": [
@@ -1797,6 +1798,10 @@
           {
             "label": "DfE proposed: Year 2",
             "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year2"
+          },
+          {
+            "label": "DfE current: Year 3",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-3-programme-of-study"
           }
         ]
       }
@@ -2023,7 +2028,8 @@
           "contentdescriptor-number-minutes-hour-number-hours",
           "contentdescriptor-sequence-events-chronological-order-language",
           "contentdescriptor-language-relating-dates-days-week",
-          "contentdescriptor-measure-begin-record-time-hours"
+          "contentdescriptor-measure-begin-record-time-hours",
+          "contentdescriptor-estimate-read-time-increasing-accuracy"
         ],
         "readiness": "Connect time units to daily schedules and interpret a.m. and p.m. without requiring 24-hour notation at this point.",
         "authority": [
@@ -2038,6 +2044,10 @@
           {
             "label": "DfE proposed: Year 2",
             "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year2"
+          },
+          {
+            "label": "DfE current: Year 3",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-3-programme-of-study"
           }
         ]
       }
@@ -2102,7 +2112,8 @@
         "notes": "Measuring time and sequencing intervals are current content; device-based measurement and estimation of durations are more explicit in the draft.",
         "refs": [
           "contentdescriptor-measure-begin-record-time-hours",
-          "contentdescriptor-compare-sequence-intervals-time"
+          "contentdescriptor-compare-sequence-intervals-time",
+          "contentdescriptor-compare-durations-events-example-calculate"
         ],
         "readiness": "Use a timer or stopwatch to estimate, measure and compare two practical activities.",
         "authority": [
@@ -2117,6 +2128,10 @@
           {
             "label": "DfE proposed: Year 2",
             "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year2"
+          },
+          {
+            "label": "DfE current: Year 3",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-3-programme-of-study"
           }
         ]
       }
@@ -2153,7 +2168,25 @@
         }
       ],
       "source": "data/natcurric-2028/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Retained / more specific",
+        "notes": "The existing mental addition/subtraction with ones, tens and hundreds is retained as a more structured strategy progression. All four statutory child strategies checked: bridging multiples of ten using bonds to ten; unitising tens; scaling known facts through ten and complements to 100; and maintaining a difference by changing both operands equally. The present main clause lists operand sizes rather than these four named strategies.",
+        "refs": [
+          "contentdescriptor-add-subtract-numbers-three-digit",
+          "contentdescriptor-addition-and-subtraction-solve-problems-missing-number-problems"
+        ],
+        "readiness": "Ask pupils to explain and compare two mental methods, including why equal adjustment preserves a difference. Retain practice with three-digit numbers and 1s, 10s and 100s.",
+        "authority": [
+          {
+            "label": "DfE current: Year 3",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-3-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 3",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year3"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-add-and-subtract-up-to-three-digit-numbers-using-formal-ede3ad8f",
@@ -2166,7 +2199,24 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Retained / more specific",
+        "notes": "Formal methods up to three digits remain. Explaining regrouping through place value becomes explicit rather than only part of current practice guidance.",
+        "refs": [
+          "contentdescriptor-add-subtract-numbers-3-digits"
+        ],
+        "readiness": "Use manipulatives to explain exchanges before using the aligned column method.",
+        "authority": [
+          {
+            "label": "DfE current: Year 3",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-3-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 3",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year3"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-calculate-change-by-counting-on-and-bridging-to-the-next-099413bb",
@@ -2179,7 +2229,24 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Retained / more specific",
+        "notes": "Current Year 3 money/change outcome remains, with the counting-on and bridging-to-the-pound strategy separately named in the proposal.",
+        "refs": [
+          "contentdescriptor-add-subtract-amounts-money-give"
+        ],
+        "readiness": "Role-play paying for an item and count up from its cost to the amount tendered.",
+        "authority": [
+          {
+            "label": "DfE current: Year 3",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-3-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 3",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year3"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-derive-recall-and-use-multiplication-facts-for-3-and-4dfa52c1",
@@ -2192,7 +2259,29 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Retained / more specific",
+        "notes": "The three-times table and related division facts remain. Deriving facts via neighbouring multiples, arrays, commutativity and distribution is expressly required; current guidance describes connected facts and mental methods. Current Year 2 step counting in threes is linked here, not an exact replacement for counting practice.",
+        "refs": [
+          "contentdescriptor-count-steps-2-3-5",
+          "contentdescriptor-multiplication-tables-3-4-8"
+        ],
+        "readiness": "Build three-times facts by adding a group or decomposing a known product, and use them in inverse divisions.",
+        "authority": [
+          {
+            "label": "DfE current: Year 2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-2-programme-of-study"
+          },
+          {
+            "label": "DfE current: Year 3",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-3-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 3",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year3"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-derive-recall-and-use-multiplication-facts-for-4-and-8-and-8a275acb",
@@ -2205,7 +2294,26 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Retained / more specific",
+        "notes": "Tables for four and eight remain, now with an explicit derivation chain through doubling the two-times table. Current Year 3 counting from zero in fours/eights relates to the products; the current guidance already connects 2, 4 and 8.",
+        "refs": [
+          "contentdescriptor-count-0-multiples-4-8",
+          "contentdescriptor-multiplication-tables-3-4-8",
+          "contentdescriptor-multiplication-and-division-solve-problems-missing-number-problems"
+        ],
+        "readiness": "Show successive doublings using arrays and connect each product to both a multiple and a division fact.",
+        "authority": [
+          {
+            "label": "DfE current: Year 3",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-3-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 3",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year3"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-estimate-and-check-results-using-inverse-operations-known-e5450be6",
@@ -2218,7 +2326,24 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Retained / more specific",
+        "notes": "Checking with inverse operations and estimation remains, with explicit use of known facts and explanation of the reasonableness of the answer.",
+        "refs": [
+          "contentdescriptor-estimate-answer-calculation-inverse-operations"
+        ],
+        "readiness": "Ask for both an estimated magnitude and an inverse check, explaining what each can tell us.",
+        "authority": [
+          {
+            "label": "DfE current: Year 3",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-3-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 3",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year3"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-find-frac-1-2-frac-1-4-frac-1-5-and-frac-1-10-of-a-quantity-edb2af51",
@@ -2231,7 +2356,46 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Moved / reorganised",
+        "notes": "Specific unit fractions of quantities are named in Year 3; current Year 3 includes both unit and non-unit fractions of sets. The draft includes halves, quarters, fifths and tenths here; general unit fractions in Year 4 and non-unit fractions of quantities in Year 5. Current KS1 simple fractions of quantities also connect to this progression; the draft does not preserve all earlier-year expectations.",
+        "refs": [
+          "contentdescriptor-find-name-half-1-2",
+          "contentdescriptor-find-name-quarter-1-4",
+          "contentdescriptor-find-name-write-fractions-length",
+          "contentdescriptor-write-simple-fractions",
+          "contentdescriptor-count-tenths-tenths-arise-dividing",
+          "contentdescriptor-find-write-fractions-discrete-set",
+          "contentdescriptor-solve-problems-involve-above"
+        ],
+        "readiness": "Use equal sharing of manipulatives to connect denominator and division. Retain current KS1 fractions and current Year 3 non-unit fraction work.",
+        "authority": [
+          {
+            "label": "DfE current: Year 1",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-1-programme-of-study"
+          },
+          {
+            "label": "DfE current: Year 2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-2-programme-of-study"
+          },
+          {
+            "label": "DfE current: Year 3",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-3-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 3",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year3"
+          },
+          {
+            "label": "DfE proposed: Year 4",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year4"
+          },
+          {
+            "label": "DfE proposed: Year 5",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year5"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-interpret-one-and-two-step-additive-situations-represent-85118fb7",
@@ -2244,7 +2408,25 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Retained / more specific",
+        "notes": "Current missing-number and additive problem solving remains; the new heading explicitly requires structurally chosen equations for total, part and difference and one- or two-step contexts.",
+        "refs": [
+          "contentdescriptor-solve-number-problems-practical-problems",
+          "contentdescriptor-addition-and-subtraction-solve-problems-missing-number-problems"
+        ],
+        "readiness": "Use the same numbers in different missing-part and comparison contexts; ask why the operation fits.",
+        "authority": [
+          {
+            "label": "DfE current: Year 3",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-3-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 3",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year3"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-recall-and-use-all-addition-and-subtraction-facts-within-20-38aa3955",
@@ -2257,7 +2439,24 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Moved / reorganised",
+        "notes": "The current Year 2 statutory recall of addition and subtraction facts within 20 is now explicit in Year 3, following the draft Year 2 facts within ten. Larger calculation and checking with these facts become explicit. This is a timing shift, not a reason to reduce current Year 2 fluency.",
+        "refs": [
+          "contentdescriptor-recall-addition-subtraction-facts-20"
+        ],
+        "readiness": "Maintain current end-of-KS1 fluent addition and subtraction facts to 20, then revisit them in increasingly large calculations.",
+        "authority": [
+          {
+            "label": "DfE current: Year 2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-2-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 3",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year3"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-recall-and-use-multiplication-facts-for-2-5-and-10-and-65efd51b",
@@ -2270,7 +2469,24 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Moved / reorganised",
+        "notes": "Explicit recall/use of multiplication and associated division facts for 2, 5 and 10 is currently in Year 2; the draft moves that named fluency expectation to Year 3, with spatial reasoning and deriving relationships. Draft Year 2 still uses those facts in calculation.",
+        "refs": [
+          "contentdescriptor-multiplication-tables-2-5-10"
+        ],
+        "readiness": "Retain current Year 2 table recall and then deepen reasoning with arrays and inverses in Year 3.",
+        "authority": [
+          {
+            "label": "DfE current: Year 2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-2-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 3",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year3"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-recognise-and-represent-multiplication-as-groups-of-equal-745cd7ec",
@@ -2283,7 +2499,24 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Retained / more specific",
+        "notes": "Equal-sized groups and repeated addition make the structure of multiplication explicit. Current Year 3 multiplication statements using known facts remain connected, and current KS1 already introduces practical multiplication. The draft heading is not equivalent to current two-digit-by-one-digit written methods.",
+        "refs": [
+          "contentdescriptor-write-calculate-mathematical-statements-multiplication"
+        ],
+        "readiness": "Have pupils build arrays and interpret the factors before calculating; retain current written multiplication progression.",
+        "authority": [
+          {
+            "label": "DfE current: Year 3",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-3-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 3",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year3"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-recognise-and-use-commutativity-to-reorganise-37aef4a4",
@@ -2296,7 +2529,30 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Moved / reorganised",
+        "notes": "Commutativity of multiplication and non-commutativity of division are explicitly contrasted and symbols used accurately. The contrast is currently statutory in Year 2 and commutativity also appears in Year 3 guidance.",
+        "refs": [
+          "contentdescriptor-multiplication-2-numbers-done-order",
+          "contentdescriptor-multiplication-tables-3-4-8",
+          "contentdescriptor-write-calculate-mathematical-statements-multiplication"
+        ],
+        "readiness": "Compare reversed multiplication and division statements using the same quantities and model why only one is interchangeable.",
+        "authority": [
+          {
+            "label": "DfE current: Year 2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-2-programme-of-study"
+          },
+          {
+            "label": "DfE current: Year 3",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-3-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 3",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year3"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-represent-division-as-finding-how-many-groups-of-equal-unit-ad057931",
@@ -2309,7 +2565,25 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Retained / more specific",
+        "notes": "Equal-size grouping, related equations, and missing factors make the present multiplication/division statement and missing-number work more explicit. The draft heading does not independently require current two-digit-by-one-digit written calculation or all correspondence situations.",
+        "refs": [
+          "contentdescriptor-write-calculate-mathematical-statements-multiplication",
+          "contentdescriptor-multiplication-and-division-solve-problems-missing-number-problems"
+        ],
+        "readiness": "Use grouping and sharing models, invert the multiplication equation, and retain current broader division problems.",
+        "authority": [
+          {
+            "label": "DfE current: Year 3",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-3-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 3",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year3"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-use-addition-and-subtraction-with-amounts-written-in-pounds-bd57dbd7",
@@ -2322,7 +2596,28 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Retained / more specific",
+        "notes": "Practical additions/subtractions and change in pounds and pence remain; decimal-free recording matches current Year 3 guidance and comparison of options/reasonableness becomes explicit. Decimal money calculation appears in proposed Year 4.",
+        "refs": [
+          "contentdescriptor-add-subtract-amounts-money-give"
+        ],
+        "readiness": "Compare two realistic shopping choices, record pounds and pence, and check totals/change.",
+        "authority": [
+          {
+            "label": "DfE current: Year 3",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-3-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 3",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year3"
+          },
+          {
+            "label": "DfE proposed: Year 4",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year4"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-estimate-the-area-of-irregular-shapes-and-rectilinear-b207ac19",
@@ -2335,7 +2630,24 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Moved / reorganised",
+        "notes": "Square-counting area currently appears in Year 4 for rectilinear shapes. The draft places it in Year 3 and adds irregular-shape estimation; the current Year 3 perimeter outcome is separately moved to proposed Year 4.",
+        "refs": [
+          "contentdescriptor-find-area-rectilinear-shapes-counting"
+        ],
+        "readiness": "Use a square grid to count whole squares and estimate part-squares, distinguishing area from perimeter.",
+        "authority": [
+          {
+            "label": "DfE current: Year 4",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-4-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 3",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year3"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-measure-compare-add-and-subtract-lengths-mass-and-volume-4a38a016",
@@ -2348,7 +2660,28 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Retained / more specific",
+        "notes": "Practical measure comparison and arithmetic remain, with selected conversions specified in draft Year 3 rather than just current guidance. The current clause includes millimetres, which are not explicitly named in this draft heading; full metric conversions including mm appear in Year 5.",
+        "refs": [
+          "contentdescriptor-measure-compare-add-subtract-lengths"
+        ],
+        "readiness": "Measure with appropriate instruments and retain millimetres; express the same length, mass and capacity in suitable units.",
+        "authority": [
+          {
+            "label": "DfE current: Year 3",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-3-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 3",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year3"
+          },
+          {
+            "label": "DfE proposed: Year 5",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year5"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-compare-and-order-unit-fractions-and-fractions-with-the-f78679ef",
@@ -2361,7 +2694,25 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Retained",
+        "notes": "Comparing unit fractions and fractions with common denominators remains a directly named Year 3 outcome.",
+        "refs": [
+          "contentdescriptor-compare-order-unit-fractions-fractions",
+          "contentdescriptor-solve-problems-involve-above"
+        ],
+        "readiness": "Ask pupils to justify order using equal-sized wholes and fraction strips, then number lines.",
+        "authority": [
+          {
+            "label": "DfE current: Year 3",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-3-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 3",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year3"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-count-forwards-and-backwards-in-multiples-of-20-25-50-and-6e283f4d",
@@ -2374,7 +2725,29 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Retained / more specific",
+        "notes": "Counting in fifties and hundreds remains, with twenties and twenty-fives newly named for Year 3; twenty-fives currently appear in Year 4. Fours and eights occur through related multiplication/multiples in draft Year 3 rather than this particular sequence heading.",
+        "refs": [
+          "contentdescriptor-count-0-multiples-4-8",
+          "contentdescriptor-count-multiples-6-7-9"
+        ],
+        "readiness": "Practise forward and backward sequences in 20, 25, 50 and 100 as well as current multiples of four and eight.",
+        "authority": [
+          {
+            "label": "DfE current: Year 3",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-3-programme-of-study"
+          },
+          {
+            "label": "DfE current: Year 4",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-4-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 3",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year3"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-explain-and-justify-generalisations-about-the-structure-of-2bba0af1",
@@ -2387,7 +2760,27 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Added / more explicit",
+        "notes": "Current problem solving and arithmetic understanding provide the foundation. The draft makes explaining and justifying generalisations about place value and operations a separately named Year 3 expectation.",
+        "refs": [
+          "contentdescriptor-solve-number-problems-practical-problems",
+          "contentdescriptor-add-subtract-numbers-three-digit",
+          "contentdescriptor-addition-and-subtraction-solve-problems-missing-number-problems",
+          "contentdescriptor-write-calculate-mathematical-statements-multiplication"
+        ],
+        "readiness": "Ask pupils to test a general statement using examples, then explain why it holds.",
+        "authority": [
+          {
+            "label": "DfE current: Year 3",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-3-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 3",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year3"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-find-10-or-100-more-or-less-than-any-given-number-1e2053fa",
@@ -2400,7 +2793,24 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Retained",
+        "notes": "Finding ten or one hundred more or less remains directly named.",
+        "refs": [
+          "contentdescriptor-count-0-multiples-4-8"
+        ],
+        "readiness": "Use a place-value grid and examples crossing decade and hundred boundaries.",
+        "authority": [
+          {
+            "label": "DfE current: Year 3",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-3-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 3",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year3"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-identify-and-describe-patterns-and-relationships-in-numbers-f07c7c62",
@@ -2413,7 +2823,26 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Added / more explicit",
+        "notes": "Relationships across numbers and operations extend current sequences and problem solving; a separately named Year 3 outcome now foregrounds identifying and describing patterns.",
+        "refs": [
+          "contentdescriptor-count-0-multiples-4-8",
+          "contentdescriptor-solve-number-problems-practical-problems",
+          "contentdescriptor-multiplication-tables-3-4-8"
+        ],
+        "readiness": "Investigate a number pattern, describe its rule and test with a new example.",
+        "authority": [
+          {
+            "label": "DfE current: Year 3",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-3-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 3",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year3"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-recognise-unit-and-non-unit-fractions-as-numbers-with-a-fe4a409c",
@@ -2426,7 +2855,30 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Retained / more specific",
+        "notes": "Fractions as numbers remain, with location on number lines, equal intervals and fractions with numerator equal to denominator representing one now explicit. The current tentative number-line connections occur in non-statutory guidance; tenths counting is a separate current duty.",
+        "refs": [
+          "contentdescriptor-find-name-write-fractions-length",
+          "contentdescriptor-count-tenths-tenths-arise-dividing",
+          "contentdescriptor-fractions-numbers-unit-fractions-non"
+        ],
+        "readiness": "Mark fractions of a unit on a number line and justify why equal distances represent equal quantities.",
+        "authority": [
+          {
+            "label": "DfE current: Year 2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-2-programme-of-study"
+          },
+          {
+            "label": "DfE current: Year 3",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-3-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 3",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year3"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-recognise-unit-fractions-as-equal-parts-of-a-whole-and-non-86917250",
@@ -2439,7 +2891,36 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Retained / more specific",
+        "notes": "Unit and non-unit fractions remain, now with explicit numerator/denominator reasoning using fraction strips or shapes. Current Year 3 fractions of discrete sets are broader; keep set-based representations too. Earlier KS1 simple fraction content is reorganised here.",
+        "refs": [
+          "contentdescriptor-find-name-half-1-2",
+          "contentdescriptor-find-name-quarter-1-4",
+          "contentdescriptor-find-name-write-fractions-length",
+          "contentdescriptor-find-write-fractions-discrete-set",
+          "contentdescriptor-fractions-numbers-unit-fractions-non"
+        ],
+        "readiness": "Represent a fraction with strips, shapes and discrete objects; explain what each part of its notation tells us.",
+        "authority": [
+          {
+            "label": "DfE current: Year 1",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-1-programme-of-study"
+          },
+          {
+            "label": "DfE current: Year 2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-2-programme-of-study"
+          },
+          {
+            "label": "DfE current: Year 3",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-3-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 3",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year3"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-use-multiplicative-structure-to-divide-100-and-1000-into-2-72764921",
@@ -2452,7 +2933,26 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Added / more explicit",
+        "notes": "Current place-value representations and dividing quantities into equal parts provide foundations. Explicitly partitioning 100 and 1,000 into 2, 4, 5 or 10 equal parts and interpreting scaled intervals is a newly named Year 3 application; it does not substitute for the separate current tenths-counting requirement.",
+        "refs": [
+          "contentdescriptor-place-value-digit-3-digit",
+          "contentdescriptor-identify-represent-estimate-numbers-different",
+          "contentdescriptor-count-tenths-tenths-arise-dividing"
+        ],
+        "readiness": "Show four equal intervals between 0 and 100 and five between 0 and 1,000; justify each interval value.",
+        "authority": [
+          {
+            "label": "DfE current: Year 3",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-3-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 3",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year3"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-use-standard-and-non-standard-partitioning-of-three-digit-4734fac3",
@@ -2465,7 +2965,26 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Retained / more specific",
+        "notes": "Standard and flexible partitioning of three-digit numbers are now explicit; current Year 3 place value is statutory while non-standard partitioning examples occur in guidance.",
+        "refs": [
+          "contentdescriptor-place-value-digit-3-digit",
+          "contentdescriptor-identify-represent-estimate-numbers-different",
+          "contentdescriptor-solve-number-problems-practical-problems"
+        ],
+        "readiness": "Represent the same three-digit value in conventional and regrouped forms, explaining equivalence.",
+        "authority": [
+          {
+            "label": "DfE current: Year 3",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-3-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 3",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year3"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-use-the-place-value-of-each-digit-in-a-three-digit-number-2f57382c",
@@ -2478,7 +2997,31 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Partly retained / less explicit",
+        "notes": "Place value, numeral reading/writing, comparing, ordering and representations within 1,000 remain. Explicit reading/writing number words and estimation in this current year are not repeated in this Year 3 heading; number estimation becomes explicit in Year 4 and should remain in Year 3 teaching.",
+        "refs": [
+          "contentdescriptor-place-value-digit-3-digit",
+          "contentdescriptor-compare-order-numbers-1000",
+          "contentdescriptor-identify-represent-estimate-numbers-different",
+          "contentdescriptor-read-write-numbers-1000-numerals"
+        ],
+        "readiness": "Retain number names in words and estimate positions/quantities as well as reading, ordering and representing numerals.",
+        "authority": [
+          {
+            "label": "DfE current: Year 3",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-3-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 3",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year3"
+          },
+          {
+            "label": "DfE proposed: Year 4",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year4"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-draw-and-describe-2d-shapes-and-make-and-describe-3d-shapes-b7011d74",
@@ -2491,7 +3034,24 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Partly retained / less explicit",
+        "notes": "Drawing and making/describing shapes remain. Recognising solids in different orientations is not repeated in this Year 3 heading, but is explicitly introduced in draft Year 2.",
+        "refs": [
+          "contentdescriptor-draw-2-d-shapes-3"
+        ],
+        "readiness": "Keep drawing and model construction as well as recognising solids after rotation.",
+        "authority": [
+          {
+            "label": "DfE current: Year 3",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-3-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 3",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year3"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-identify-right-angles-88fcb2ba",
@@ -2504,7 +3064,24 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Retained",
+        "notes": "Identifying right angles remains a separately named outcome; their relation to turns is covered by the adjacent movement heading.",
+        "refs": [
+          "contentdescriptor-identify-right-angles-2-right"
+        ],
+        "readiness": "Identify right angles in different orientations using a corner guide.",
+        "authority": [
+          {
+            "label": "DfE current: Year 3",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-3-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 3",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year3"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-identify-whether-angles-are-greater-than-or-less-than-a-e7e67583",
@@ -2517,7 +3094,29 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Retained / more specific",
+        "notes": "Current Year 3 comparison with a right angle remains. Acute and obtuse are currently Year 3 guidance and become statutory named terms in Year 4; the draft elevates these terms into Year 3 content.",
+        "refs": [
+          "contentdescriptor-identify-right-angles-2-right",
+          "contentdescriptor-identify-acute-obtuse-angles-compare"
+        ],
+        "readiness": "Compare angles to a right angle, then name acute or obtuse examples without conflating angle with side length.",
+        "authority": [
+          {
+            "label": "DfE current: Year 3",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-3-programme-of-study"
+          },
+          {
+            "label": "DfE current: Year 4",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-4-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 3",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year3"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-recognise-angles-both-as-a-property-of-shapes-and-as-a-a958e2a0",
@@ -2530,7 +3129,24 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Retained",
+        "notes": "Recognising an angle in a shape or as a measure of turning remains closely aligned.",
+        "refs": [
+          "contentdescriptor-angles-property-shape-description-turn"
+        ],
+        "readiness": "Connect the same angle represented on a shape and as a movement.",
+        "authority": [
+          {
+            "label": "DfE current: Year 3",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-3-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 3",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year3"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-use-mathematical-vocabulary-to-describe-position-direction-5b3abc97",
@@ -2543,7 +3159,34 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Moved / reorganised",
+        "notes": "The current KS1 direction/rotation clauses move explicitly into proposed Year 3; current Year 3 right-angle turn relationships also align. The draft joins straight movement, fractional turns and clockwise/anticlockwise language.",
+        "refs": [
+          "contentdescriptor-describe-position-direction-movement-whole",
+          "contentdescriptor-mathematical-vocabulary-describe-position-direction",
+          "contentdescriptor-identify-right-angles-2-right"
+        ],
+        "readiness": "Program and describe routes with right-angle turns; retain current KS1 movement teaching.",
+        "authority": [
+          {
+            "label": "DfE current: Year 1",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-1-programme-of-study"
+          },
+          {
+            "label": "DfE current: Year 2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-2-programme-of-study"
+          },
+          {
+            "label": "DfE current: Year 3",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-3-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 3",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year3"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-work-systematically-to-explore-possible-shapes-or-b0f6ee37",
@@ -2556,7 +3199,24 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Added / more explicit",
+        "notes": "Current Year 3 drawing and building shapes are a foundation, but systematically generating configurations under constraints becomes a separate named outcome.",
+        "refs": [
+          "contentdescriptor-draw-2-d-shapes-3"
+        ],
+        "readiness": "Give a fixed number of tiles and constraints; ask pupils how they know they have considered all possibilities.",
+        "authority": [
+          {
+            "label": "DfE current: Year 3",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-3-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 3",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year3"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-collect-data-including-measurements-to-answer-questions-37683792",
@@ -2569,7 +3229,24 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Added / more explicit",
+        "notes": "Current Year 3 interpretation and presentation of data are statutory; current KS1 statistics guidance describes recording and collating observations. Draft Year 3 makes collecting data including measurements to investigate a question explicit.",
+        "refs": [
+          "contentdescriptor-interpret-present-data-bar-charts"
+        ],
+        "readiness": "Start a simple enquiry with a question, gather actual measurements and agree how to record them.",
+        "authority": [
+          {
+            "label": "DfE current: Year 3",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-3-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 3",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year3"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-represent-and-interpret-data-using-tally-charts-lists-3adbb4f0",
@@ -2582,7 +3259,30 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Retained / more specific",
+        "notes": "Bar charts, pictograms, tables and scaled questions remain. The proposal names additional representations, 2, 5 and 10 scales (currently illustrative guidance), and comparing representations of the same data. It also builds on current Year 2 pictograms and scaled guidance.",
+        "refs": [
+          "contentdescriptor-interpret-construct-simple-pictograms-tally",
+          "contentdescriptor-interpret-present-data-bar-charts",
+          "contentdescriptor-solve-one-step-two-step"
+        ],
+        "readiness": "Represent one dataset two ways, label scales and answer both simple comparison and two-step questions.",
+        "authority": [
+          {
+            "label": "DfE current: Year 2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-2-programme-of-study"
+          },
+          {
+            "label": "DfE current: Year 3",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-3-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 3",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year3"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-sort-and-classify-objects-numbers-and-shapes-using-carroll-a51ffc1c",
@@ -2595,7 +3295,24 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Added / more explicit",
+        "notes": "Structured categorical organisation builds on current data work and earlier shape sorting, but using both Carroll and Venn diagrams to classify objects, numbers and shapes is newly named in Year 3.",
+        "refs": [
+          "contentdescriptor-interpret-present-data-bar-charts"
+        ],
+        "readiness": "Classify the same objects in two intersecting sets and by a pair of yes/no attributes.",
+        "authority": [
+          {
+            "label": "DfE current: Year 3",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-3-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 3",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year3"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-summarise-and-compare-categorical-data-combining-categories-b257e893",
@@ -2608,7 +3325,25 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Added / more explicit",
+        "notes": "Current comparison and simple two-step statistical questions remain connected; explicitly combining categories, describing patterns and drawing conclusions is a separate proposed outcome.",
+        "refs": [
+          "contentdescriptor-interpret-present-data-bar-charts",
+          "contentdescriptor-solve-one-step-two-step"
+        ],
+        "readiness": "Ask pupils when combining two categories is meaningful and what conclusion follows from the totals.",
+        "authority": [
+          {
+            "label": "DfE current: Year 3",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-3-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 3",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year3"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-read-and-show-the-time-on-analogue-and-digital-clocks-to-3dfab670",
@@ -2621,7 +3356,43 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Moved / reorganised",
+        "notes": "Quarter/half-hour reading and showing time move to proposed Year 3 from the current KS1 clock progression. Current Year 3 minute accuracy, Roman numerals and 12/24-hour clocks become explicit in Year 4, while duration comparison occurs in Year 5. The new heading explicitly covers analogue and digital clocks.",
+        "refs": [
+          "contentdescriptor-tell-time-hour-half-hour",
+          "contentdescriptor-tell-write-time-five-minutes",
+          "contentdescriptor-tell-write-time-analogue-clock",
+          "contentdescriptor-estimate-read-time-increasing-accuracy"
+        ],
+        "readiness": "Keep current KS1 and Year 3 clock fluency including minute accuracy, Roman numeral faces and 12/24-hour notation.",
+        "authority": [
+          {
+            "label": "DfE current: Year 1",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-1-programme-of-study"
+          },
+          {
+            "label": "DfE current: Year 2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-2-programme-of-study"
+          },
+          {
+            "label": "DfE current: Year 3",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-3-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 3",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year3"
+          },
+          {
+            "label": "DfE proposed: Year 4",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year4"
+          },
+          {
+            "label": "DfE proposed: Year 5",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year5"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-add-and-subtract-decimals-in-tenths-and-hundredths-3cdd9526",
@@ -6591,7 +7362,28 @@
       "year": "3",
       "group": "Mathematics Year Group 3 Number and place value",
       "text": "Count from 0 in multiples of 4, 8, 50 and 100; find 10 or 100 more or less than a given number.",
-      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl"
+      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Partly retained / less explicit",
+        "notes": "Fifties/hundreds and ten/hundred more or less remain explicitly in proposed Year 3. Fours/eights are embedded in the multiplication-facts outcomes rather than explicitly listed for that sequence heading, which adds twenties and twenty-fives.",
+        "refs": [
+          "contentdescriptor-derive-recall-and-use-multiplication-facts-for-4-and-8-and-8a275acb",
+          "contentdescriptor-count-forwards-and-backwards-in-multiples-of-20-25-50-and-6e283f4d",
+          "contentdescriptor-find-10-or-100-more-or-less-than-any-given-number-1e2053fa",
+          "contentdescriptor-identify-and-describe-patterns-and-relationships-in-numbers-f07c7c62"
+        ],
+        "readiness": "Retain counting from zero in fours and eights as well as the new forward/backward sequence steps.",
+        "authority": [
+          {
+            "label": "DfE current: Year 3",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-3-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 3",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year3"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-place-value-digit-3-digit",
@@ -6600,7 +7392,27 @@
       "year": "3",
       "group": "Mathematics Year Group 3 Number and place value",
       "text": "Recognise the place value of each digit in a 3-digit number (100s, 10s, 1s).",
-      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl"
+      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / more specific",
+        "notes": "Three-digit place value remains, with numeral use, role of each digit and flexible partitioning explicitly connected.",
+        "refs": [
+          "contentdescriptor-use-multiplicative-structure-to-divide-100-and-1000-into-2-72764921",
+          "contentdescriptor-use-standard-and-non-standard-partitioning-of-three-digit-4734fac3",
+          "contentdescriptor-use-the-place-value-of-each-digit-in-a-three-digit-number-2f57382c"
+        ],
+        "readiness": "Ask pupils to explain the contribution of each digit and regroup the same value.",
+        "authority": [
+          {
+            "label": "DfE current: Year 3",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-3-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 3",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year3"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-compare-order-numbers-1000",
@@ -6609,7 +7421,25 @@
       "year": "3",
       "group": "Mathematics Year Group 3 Number and place value",
       "text": "Compare and order numbers up to 1,000.",
-      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl"
+      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained",
+        "notes": "Ordering and comparison within 1,000 remain explicitly named.",
+        "refs": [
+          "contentdescriptor-use-the-place-value-of-each-digit-in-a-three-digit-number-2f57382c"
+        ],
+        "readiness": "Order numbers with identical digits in different places and justify differences.",
+        "authority": [
+          {
+            "label": "DfE current: Year 3",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-3-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 3",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year3"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-identify-represent-estimate-numbers-different",
@@ -6618,7 +7448,32 @@
       "year": "3",
       "group": "Mathematics Year Group 3 Number and place value",
       "text": "Identify, represent and estimate numbers using different representations.",
-      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl"
+      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Partly retained / less explicit",
+        "notes": "Representing numbers remains in Year 3; estimating numbers using different representations is explicitly named in proposed Year 4. Year 3 estimate/check calculation is not the same as estimating represented numbers.",
+        "refs": [
+          "contentdescriptor-use-multiplicative-structure-to-divide-100-and-1000-into-2-72764921",
+          "contentdescriptor-use-standard-and-non-standard-partitioning-of-three-digit-4734fac3",
+          "contentdescriptor-use-the-place-value-of-each-digit-in-a-three-digit-number-2f57382c",
+          "contentdescriptor-identify-represent-and-estimate-numbers-using-different-6fefb401"
+        ],
+        "readiness": "Retain Year 3 estimation using number lines, objects and other representations.",
+        "authority": [
+          {
+            "label": "DfE current: Year 3",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-3-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 3",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year3"
+          },
+          {
+            "label": "DfE proposed: Year 4",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year4"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-read-write-numbers-1000-numerals",
@@ -6627,7 +7482,25 @@
       "year": "3",
       "group": "Mathematics Year Group 3 Number and place value",
       "text": "Read and write numbers up to 1,000 in numerals and in words.",
-      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl"
+      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Partly retained / less explicit",
+        "notes": "Reading/writing numerals within 1,000 remains explicit, but the old separate requirement to read and write number words is not named in the draft Year 3 heading. Retain it; no inference of legal removal.",
+        "refs": [
+          "contentdescriptor-use-the-place-value-of-each-digit-in-a-three-digit-number-2f57382c"
+        ],
+        "readiness": "Practise moving between numerals, number words and place-value models.",
+        "authority": [
+          {
+            "label": "DfE current: Year 3",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-3-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 3",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year3"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-solve-number-problems-practical-problems",
@@ -6636,7 +7509,28 @@
       "year": "3",
       "group": "Mathematics Year Group 3 Number and place value",
       "text": "Solve number problems and practical problems involving these ideas.",
-      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl"
+      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / more specific",
+        "notes": "Practical number problems remain connected through place value, flexible partitioning, additive structures and explicit reasoning. The draft foregrounds patterns and explanation.",
+        "refs": [
+          "contentdescriptor-interpret-one-and-two-step-additive-situations-represent-85118fb7",
+          "contentdescriptor-explain-and-justify-generalisations-about-the-structure-of-2bba0af1",
+          "contentdescriptor-identify-and-describe-patterns-and-relationships-in-numbers-f07c7c62",
+          "contentdescriptor-use-standard-and-non-standard-partitioning-of-three-digit-4734fac3"
+        ],
+        "readiness": "Use practical problems and ask pupils to justify representations, not just obtain answers.",
+        "authority": [
+          {
+            "label": "DfE current: Year 3",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-3-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 3",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year3"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-add-subtract-numbers-three-digit",
@@ -6645,7 +7539,26 @@
       "year": "3",
       "group": "Mathematics Year Group 3 Addition and subtraction",
       "text": "Add and subtract numbers mentally [a three-digit number and 1s, a three-digit number and 10s, a three-digit number and 100s].",
-      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl"
+      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / more specific",
+        "notes": "All three current mental operand-size cases (three-digit plus/minus ones, tens and hundreds) connect to the draft strategy-focused progression; it separately names bridge, unitising, scaling and compensation rather than listing those three cases.",
+        "refs": [
+          "contentdescriptor-add-and-subtract-mentally-by-applying-known-facts-including-1e6ff6a4",
+          "contentdescriptor-explain-and-justify-generalisations-about-the-structure-of-2bba0af1"
+        ],
+        "readiness": "Maintain fluency with each operand size and ask pupils to select an efficient mental method.",
+        "authority": [
+          {
+            "label": "DfE current: Year 3",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-3-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 3",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year3"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-add-subtract-numbers-3-digits",
@@ -6654,7 +7567,25 @@
       "year": "3",
       "group": "Mathematics Year Group 3 Addition and subtraction",
       "text": "Add and subtract numbers with up to 3 digits, using formal written methods of columnar addition and subtraction.",
-      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl"
+      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / more specific",
+        "notes": "Formal up-to-three-digit addition and subtraction remain, with the place-value meaning of regrouping now specified. Current Appendix 1 examples and guidance illustrate columnar methods.",
+        "refs": [
+          "contentdescriptor-add-and-subtract-up-to-three-digit-numbers-using-formal-ede3ad8f"
+        ],
+        "readiness": "Keep accurate columnar methods grounded in exchange models.",
+        "authority": [
+          {
+            "label": "DfE current: Year 3",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-3-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 3",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year3"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-estimate-answer-calculation-inverse-operations",
@@ -6663,7 +7594,25 @@
       "year": "3",
       "group": "Mathematics Year Group 3 Addition and subtraction",
       "text": "Estimate the answer to a calculation and use inverse operations to check answers.",
-      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl"
+      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / more specific",
+        "notes": "Estimation and inverse checking are retained with explanation of why the estimate/check supports confidence.",
+        "refs": [
+          "contentdescriptor-estimate-and-check-results-using-inverse-operations-known-e5450be6"
+        ],
+        "readiness": "Estimate before calculating and use the inverse afterwards.",
+        "authority": [
+          {
+            "label": "DfE current: Year 3",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-3-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 3",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year3"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-addition-and-subtraction-solve-problems-missing-number-problems",
@@ -6672,7 +7621,27 @@
       "year": "3",
       "group": "Mathematics Year Group 3 Addition and subtraction",
       "text": "Solve problems, including missing number problems, using number facts, place value, and more complex addition and subtraction.",
-      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl"
+      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / more specific",
+        "notes": "Missing-number and additive problems remain; unknown part/total/difference and equation structure and one/two steps are made more specific.",
+        "refs": [
+          "contentdescriptor-add-and-subtract-mentally-by-applying-known-facts-including-1e6ff6a4",
+          "contentdescriptor-interpret-one-and-two-step-additive-situations-represent-85118fb7",
+          "contentdescriptor-explain-and-justify-generalisations-about-the-structure-of-2bba0af1"
+        ],
+        "readiness": "Use varied additive contexts and an unknown in different equation positions.",
+        "authority": [
+          {
+            "label": "DfE current: Year 3",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-3-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 3",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year3"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-multiplication-tables-3-4-8",
@@ -6681,7 +7650,28 @@
       "year": "3",
       "group": "Mathematics Year Group 3 Multiplication and division",
       "text": "Recall and use multiplication and division facts for the 3, 4 and 8 multiplication tables.",
-      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl"
+      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / more specific",
+        "notes": "All three tables and related division facts remain, with explicit derivation and representation strategies.",
+        "refs": [
+          "contentdescriptor-derive-recall-and-use-multiplication-facts-for-3-and-4dfa52c1",
+          "contentdescriptor-derive-recall-and-use-multiplication-facts-for-4-and-8-and-8a275acb",
+          "contentdescriptor-recognise-and-use-commutativity-to-reorganise-37aef4a4",
+          "contentdescriptor-identify-and-describe-patterns-and-relationships-in-numbers-f07c7c62"
+        ],
+        "readiness": "Assess recall and how a known fact can support an unknown fact.",
+        "authority": [
+          {
+            "label": "DfE current: Year 3",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-3-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 3",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year3"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-write-calculate-mathematical-statements-multiplication",
@@ -6690,7 +7680,39 @@
       "year": "3",
       "group": "Mathematics Year Group 3 Multiplication and division",
       "text": "Write and calculate mathematical statements for multiplication and division using the multiplication tables that they know, including for two-digit numbers times one-digit numbers, using mental and progressing to formal written methods.",
-      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl"
+      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Moved / reorganised",
+        "notes": "Writing and calculating multiplication/division statements remains in the Year 3 grouping and related facts headings. The specific two-digit-by-one-digit mental-to-formal written progression is not restated at Year 3; draft Year 4 names mental methods and Year 5 names formal multidigit multiplication/division.",
+        "refs": [
+          "contentdescriptor-recognise-and-represent-multiplication-as-groups-of-equal-745cd7ec",
+          "contentdescriptor-recognise-and-use-commutativity-to-reorganise-37aef4a4",
+          "contentdescriptor-represent-division-as-finding-how-many-groups-of-equal-unit-ad057931",
+          "contentdescriptor-explain-and-justify-generalisations-about-the-structure-of-2bba0af1",
+          "contentdescriptor-add-subtract-multiply-and-divide-mentally-by-applying-known-371bf950",
+          "contentdescriptor-divide-multi-digit-whole-numbers-by-a-one-digit-whole-72a2b9a0",
+          "contentdescriptor-multiply-multi-digit-integers-by-a-one-or-two-digit-whole-bb37e119"
+        ],
+        "readiness": "Retain current Year 3 mental and written progression, including two-digit by one-digit products and related divisions.",
+        "authority": [
+          {
+            "label": "DfE current: Year 3",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-3-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 3",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year3"
+          },
+          {
+            "label": "DfE proposed: Year 4",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year4"
+          },
+          {
+            "label": "DfE proposed: Year 5",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year5"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-multiplication-and-division-solve-problems-missing-number-problems",
@@ -6699,7 +7721,36 @@
       "year": "3",
       "group": "Mathematics Year Group 3 Multiplication and division",
       "text": "Solve problems, including missing number problems, involving multiplication and division, including positive integer scaling problems and correspondence problems in which n objects are connected to m objects.",
-      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl"
+      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Partly retained / less explicit",
+        "notes": "Missing factor and equal-group structure remain in Year 3. Scaling is explicit in the 4/8 facts heading and further in proposed Year 5. General additive/multiplicative problem structures appear in Year 4; the old correspondence (n-to-m object combinations) examples are less directly named in the draft headings.",
+        "refs": [
+          "contentdescriptor-derive-recall-and-use-multiplication-facts-for-4-and-8-and-8a275acb",
+          "contentdescriptor-represent-division-as-finding-how-many-groups-of-equal-unit-ad057931",
+          "contentdescriptor-identify-and-use-additive-and-multiplicative-structures-to-e2a9357c",
+          "contentdescriptor-interpret-and-represent-multiplication-as-scaling-using-7e01248e"
+        ],
+        "readiness": "Keep missing-number, positive-integer scaling and correspondence problems as distinct types.",
+        "authority": [
+          {
+            "label": "DfE current: Year 3",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-3-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 3",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year3"
+          },
+          {
+            "label": "DfE proposed: Year 4",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year4"
+          },
+          {
+            "label": "DfE proposed: Year 5",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year5"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-count-tenths-tenths-arise-dividing",
@@ -6708,7 +7759,34 @@
       "year": "3",
       "group": "Mathematics Year Group 3 Fractions",
       "text": "Count up and down in tenths; recognise that tenths arise from dividing an object into 10 equal parts and in dividing one-digit numbers or quantities by 10.",
-      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl"
+      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Moved / reorganised",
+        "notes": "Year 3 names equal tenths as a unit fraction of quantities and fractions on number lines, but explicit counted tenths and tenths as decimal place value are developed in proposed Year 4. Counting up/down in tenths is not repeated verbatim in the Year 3 headings.",
+        "refs": [
+          "contentdescriptor-find-frac-1-2-frac-1-4-frac-1-5-and-frac-1-10-of-a-quantity-edb2af51",
+          "contentdescriptor-recognise-unit-and-non-unit-fractions-as-numbers-with-a-fe4a409c",
+          "contentdescriptor-use-multiplicative-structure-to-divide-100-and-1000-into-2-72764921",
+          "contentdescriptor-represent-and-compare-fractions-including-tenths-and-c06d454a",
+          "contentdescriptor-represent-tenths-and-hundredths-as-fractions-and-as-decimals-c2d847ad",
+          "contentdescriptor-use-the-place-value-of-tenths-and-hundredths-to-represent-b03bea7c"
+        ],
+        "readiness": "Keep counting in tenths, partitioning into ten and connecting division by ten to place value.",
+        "authority": [
+          {
+            "label": "DfE current: Year 3",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-3-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 3",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year3"
+          },
+          {
+            "label": "DfE proposed: Year 4",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year4"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-find-write-fractions-discrete-set",
@@ -6717,7 +7795,36 @@
       "year": "3",
       "group": "Mathematics Year Group 3 Fractions",
       "text": "Recognise, find and write fractions of a discrete set of objects: unit fractions and non-unit fractions with small denominators.",
-      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl"
+      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Moved / reorganised",
+        "notes": "The draft Year 3 uses unit/non-unit fraction representations but only specific unit fractions of quantities; general unit fractions are named in Year 4 and non-unit fractions of quantities in Year 5. Current discrete-set and non-unit calculation remain required.",
+        "refs": [
+          "contentdescriptor-find-frac-1-2-frac-1-4-frac-1-5-and-frac-1-10-of-a-quantity-edb2af51",
+          "contentdescriptor-recognise-unit-fractions-as-equal-parts-of-a-whole-and-non-86917250",
+          "contentdescriptor-find-unit-fractions-of-quantities-and-explain-how-the-f90ed83e",
+          "contentdescriptor-find-non-unit-fractions-of-quantities-where-the-denominator-ba103fe9"
+        ],
+        "readiness": "Continue finding and writing non-unit fractions of discrete sets, not only unit fractions of shapes.",
+        "authority": [
+          {
+            "label": "DfE current: Year 3",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-3-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 3",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year3"
+          },
+          {
+            "label": "DfE proposed: Year 4",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year4"
+          },
+          {
+            "label": "DfE proposed: Year 5",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year5"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-fractions-numbers-unit-fractions-non",
@@ -6726,7 +7833,26 @@
       "year": "3",
       "group": "Mathematics Year Group 3 Fractions",
       "text": "Recognise and use fractions as numbers: unit fractions and non-unit fractions with small denominators.",
-      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl"
+      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / more specific",
+        "notes": "Unit and non-unit fractions as numbers and their representation remain; magnitude, equal intervals and fractions equal to one become explicit.",
+        "refs": [
+          "contentdescriptor-recognise-unit-and-non-unit-fractions-as-numbers-with-a-fe4a409c",
+          "contentdescriptor-recognise-unit-fractions-as-equal-parts-of-a-whole-and-non-86917250"
+        ],
+        "readiness": "Use numbers beyond zero to one when developmentally appropriate and keep varied fraction representations.",
+        "authority": [
+          {
+            "label": "DfE current: Year 3",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-3-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 3",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year3"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-diagrams-equivalent-fractions-small-denominators",
@@ -6735,7 +7861,25 @@
       "year": "3",
       "group": "Mathematics Year Group 3 Fractions",
       "text": "Recognise and show, using diagrams, equivalent fractions with small denominators.",
-      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl"
+      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Moved / reorganised",
+        "notes": "Visual equivalent fractions are now separately explicit in proposed Year 4. The draft Year 3 includes only a specific equality to one, not the same general equivalence requirement.",
+        "refs": [
+          "contentdescriptor-recognise-and-represent-equivalent-fractions-using-diagrams-d6bcc4cc"
+        ],
+        "readiness": "Keep visual equivalences such as one half and two quarters in Year 3.",
+        "authority": [
+          {
+            "label": "DfE current: Year 3",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-3-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 4",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year4"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-fractions-add-subtract-fractions-same-denominator",
@@ -6744,7 +7888,25 @@
       "year": "3",
       "group": "Mathematics Year Group 3 Fractions",
       "text": "Add and subtract fractions with the same denominator within one whole [for example, [Fraction:5/7]+[Fraction:1/7] = [Fraction:6/7]].",
-      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl"
+      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Moved / reorganised",
+        "notes": "Same-denominator addition/subtraction moves to proposed Year 4, including sums/differences crossing one whole. Current Year 3 specifically requires operation within one whole.",
+        "refs": [
+          "contentdescriptor-add-and-subtract-fractions-with-the-same-denominator-03940f73"
+        ],
+        "readiness": "Retain the current within-one-whole fraction calculations, then extend when secure.",
+        "authority": [
+          {
+            "label": "DfE current: Year 3",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-3-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 4",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year4"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-compare-order-unit-fractions-fractions",
@@ -6753,7 +7915,25 @@
       "year": "3",
       "group": "Mathematics Year Group 3 Fractions",
       "text": "Compare and order unit fractions, and fractions with the same denominators.",
-      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl"
+      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained",
+        "notes": "Unit fraction and equal-denominator comparisons remain directly named in proposed Year 3.",
+        "refs": [
+          "contentdescriptor-compare-and-order-unit-fractions-and-fractions-with-the-f78679ef"
+        ],
+        "readiness": "Use the same whole when comparing fractions and justify order visually.",
+        "authority": [
+          {
+            "label": "DfE current: Year 3",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-3-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 3",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year3"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-solve-problems-involve-above",
@@ -6762,7 +7942,37 @@
       "year": "3",
       "group": "Mathematics Year Group 3 Fractions",
       "text": "Solve problems that involve all of the above.",
-      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl"
+      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Moved / reorganised",
+        "notes": "Year 3 retains parts of the fraction problem-solving progression, but related general equivalence, same-denominator arithmetic and non-unit quantity problems are named in later years. The broad current solve-all-above bullet is not repeated separately.",
+        "refs": [
+          "contentdescriptor-find-frac-1-2-frac-1-4-frac-1-5-and-frac-1-10-of-a-quantity-edb2af51",
+          "contentdescriptor-compare-and-order-unit-fractions-and-fractions-with-the-f78679ef",
+          "contentdescriptor-add-and-subtract-fractions-with-the-same-denominator-03940f73",
+          "contentdescriptor-recognise-and-represent-equivalent-fractions-using-diagrams-d6bcc4cc",
+          "contentdescriptor-find-non-unit-fractions-of-quantities-where-the-denominator-ba103fe9"
+        ],
+        "readiness": "Keep current varied fraction problems, including discrete sets, equivalence and calculations.",
+        "authority": [
+          {
+            "label": "DfE current: Year 3",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-3-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 3",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year3"
+          },
+          {
+            "label": "DfE proposed: Year 4",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year4"
+          },
+          {
+            "label": "DfE proposed: Year 5",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year5"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-measure-compare-add-subtract-lengths",
@@ -6771,7 +7981,30 @@
       "year": "3",
       "group": "Mathematics Year Group 3 Measurement",
       "text": "Measure, compare, add and subtract: lengths (m/cm/mm); mass (kg/g); volume/capacity (l/ml).",
-      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl"
+      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Partly retained / less explicit",
+        "notes": "Measure, compare, add and subtract length, mass, capacity/volume remain; specified unit conversions become explicit. Millimetres are no longer named in proposed Year 3 but appear in Year 5 metric conversions.",
+        "refs": [
+          "contentdescriptor-measure-compare-add-and-subtract-lengths-mass-and-volume-4a38a016",
+          "contentdescriptor-convert-between-different-units-of-metric-measure-km-m-cm-b3ca7783"
+        ],
+        "readiness": "Retain practical millimetre, centimetre and metre work and other current units.",
+        "authority": [
+          {
+            "label": "DfE current: Year 3",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-3-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 3",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year3"
+          },
+          {
+            "label": "DfE proposed: Year 5",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year5"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-measure-perimeter-simple-2-d",
@@ -6780,7 +8013,25 @@
       "year": "3",
       "group": "Mathematics Year Group 3 Measurement",
       "text": "Measure the perimeter of simple 2-D shapes.",
-      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl"
+      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Moved / reorganised",
+        "notes": "Simple-shape perimeter is not a proposed Year 3 mensuration heading; measuring and calculating perimeter is explicit in Year 4. Year 3 now introduces square-counting area.",
+        "refs": [
+          "contentdescriptor-measure-and-calculate-the-perimeter-of-2d-shapes-including-b17bee64"
+        ],
+        "readiness": "Keep Year 3 perimeter work using measured sides and contrast perimeter with area.",
+        "authority": [
+          {
+            "label": "DfE current: Year 3",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-3-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 4",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year4"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-add-subtract-amounts-money-give",
@@ -6789,7 +8040,26 @@
       "year": "3",
       "group": "Mathematics Year Group 3 Measurement",
       "text": "Add and subtract amounts of money to give change, using both £ and p in practical contexts.",
-      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl"
+      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / more specific",
+        "notes": "Adding and subtracting money/change remain, with two distinct proposed Year 3 headings for counting-on and separately written pounds/pence.",
+        "refs": [
+          "contentdescriptor-calculate-change-by-counting-on-and-bridging-to-the-next-099413bb",
+          "contentdescriptor-use-addition-and-subtraction-with-amounts-written-in-pounds-bd57dbd7"
+        ],
+        "readiness": "Keep practical shopping/change problems with both units and check reasonableness.",
+        "authority": [
+          {
+            "label": "DfE current: Year 3",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-3-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 3",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year3"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-tell-write-time-analogue-clock",
@@ -6798,7 +8068,30 @@
       "year": "3",
       "group": "Mathematics Year Group 3 Measurement",
       "text": "Tell and write the time from an analogue clock, including using Roman numerals from I to XII, and 12-hour and 24-hour clocks.",
-      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl"
+      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Moved / reorganised",
+        "notes": "Quarter/half-hour reading remains earlier in KS2; Roman numeral faces and reading/writing/conversion of 12- and 24-hour clocks are named in proposed Year 4.",
+        "refs": [
+          "contentdescriptor-read-and-show-the-time-on-analogue-and-digital-clocks-to-3dfab670",
+          "contentdescriptor-read-write-and-convert-time-between-analogue-and-digital-12-b53668d7"
+        ],
+        "readiness": "Keep current Year 3 analogue, Roman numeral and 12/24-hour practice.",
+        "authority": [
+          {
+            "label": "DfE current: Year 3",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-3-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 3",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year3"
+          },
+          {
+            "label": "DfE proposed: Year 4",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year4"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-estimate-read-time-increasing-accuracy",
@@ -6807,7 +8100,36 @@
       "year": "3",
       "group": "Mathematics Year Group 3 Measurement",
       "text": "Estimate and read time with increasing accuracy to the nearest minute; record and compare time in terms of seconds, minutes and hours; use vocabulary such as o’clock, am/pm, morning, afternoon, noon and midnight.",
-      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl"
+      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Moved / reorganised",
+        "notes": "Proposed Year 3 names quarter/half-hour time; minute accuracy and recording/comparing seconds, minutes, hours move to Year 4. Time-of-day terminology is named in earlier proposed Year 2 headings.",
+        "refs": [
+          "contentdescriptor-know-the-number-of-minutes-in-an-hour-and-hours-in-a-day-963c5a18",
+          "contentdescriptor-read-and-show-the-time-on-analogue-and-digital-clocks-to-3dfab670",
+          "contentdescriptor-estimate-and-read-the-time-to-the-nearest-five-minutes-and-8774e55d",
+          "contentdescriptor-record-and-compare-times-in-seconds-minutes-and-hours-3536a6ea"
+        ],
+        "readiness": "Keep current Year 3 nearest-minute reading, units and time-of-day vocabulary.",
+        "authority": [
+          {
+            "label": "DfE current: Year 3",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-3-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 2",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year2"
+          },
+          {
+            "label": "DfE proposed: Year 3",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year3"
+          },
+          {
+            "label": "DfE proposed: Year 4",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year4"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-number-seconds-minute-number-days",
@@ -6816,7 +8138,25 @@
       "year": "3",
       "group": "Mathematics Year Group 3 Measurement",
       "text": "Know the number of seconds in a minute and the number of days in each month, year and leap year.",
-      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl"
+      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Moved / reorganised",
+        "notes": "The facts about seconds per minute and days in each month, including leap years, appear explicitly in proposed Year 4.",
+        "refs": [
+          "contentdescriptor-know-the-number-of-seconds-in-a-minute-and-the-number-of-3fe3a7a4"
+        ],
+        "readiness": "Keep these calendar and time-unit facts in Year 3.",
+        "authority": [
+          {
+            "label": "DfE current: Year 3",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-3-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 4",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year4"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-compare-durations-events-example-calculate",
@@ -6825,7 +8165,30 @@
       "year": "3",
       "group": "Mathematics Year Group 3 Measurement",
       "text": "Compare durations of events [for example, to calculate the time taken by particular events or tasks].",
-      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl"
+      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Moved / reorganised",
+        "notes": "Comparing durations is explicit in the earlier proposed Year 2 practical time outcomes and in Year 5. Proposed Year 3 only names reading/showing time to quarters/half-hours.",
+        "refs": [
+          "contentdescriptor-use-timing-devices-to-measure-periods-of-time-estimate-time-0533f40b",
+          "contentdescriptor-compare-the-duration-of-events-2b2a84b4"
+        ],
+        "readiness": "Retain calculating and comparing event durations in current Year 3.",
+        "authority": [
+          {
+            "label": "DfE current: Year 3",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-3-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 2",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year2"
+          },
+          {
+            "label": "DfE proposed: Year 5",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year5"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-draw-2-d-shapes-3",
@@ -6834,7 +8197,31 @@
       "year": "3",
       "group": "Mathematics Year Group 3 Properties of shape",
       "text": "Draw 2-D shapes and make 3-D shapes using modelling materials; recognise 3-D shapes in different orientations and describe them.",
-      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl"
+      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Partly retained / less explicit",
+        "notes": "Drawing flat shapes and building/describing solids remain, while varied orientation recognition is explicit earlier in proposed Year 2, rather than repeated in the Year 3 heading.",
+        "refs": [
+          "contentdescriptor-recognise-2d-and-3d-shapes-in-different-orientations-3de5ded1",
+          "contentdescriptor-draw-and-describe-2d-shapes-and-make-and-describe-3d-shapes-b7011d74",
+          "contentdescriptor-work-systematically-to-explore-possible-shapes-or-b0f6ee37"
+        ],
+        "readiness": "Use rotated models and drawings, and have pupils describe their properties.",
+        "authority": [
+          {
+            "label": "DfE current: Year 3",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-3-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 2",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year2"
+          },
+          {
+            "label": "DfE proposed: Year 3",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year3"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-angles-property-shape-description-turn",
@@ -6843,7 +8230,25 @@
       "year": "3",
       "group": "Mathematics Year Group 3 Properties of shape",
       "text": "Recognise angles as a property of shape or a description of a turn.",
-      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl"
+      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained",
+        "notes": "Angle as a feature of a shape and magnitude of a turn remains directly named.",
+        "refs": [
+          "contentdescriptor-recognise-angles-both-as-a-property-of-shapes-and-as-a-a958e2a0"
+        ],
+        "readiness": "Show both physical turns and corners in diagrams.",
+        "authority": [
+          {
+            "label": "DfE current: Year 3",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-3-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 3",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year3"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-identify-right-angles-2-right",
@@ -6852,7 +8257,27 @@
       "year": "3",
       "group": "Mathematics Year Group 3 Properties of shape",
       "text": "Identify right angles, recognise that 2 right angles make a half-turn, 3 make three-quarters of a turn and 4 a complete turn; identify whether angles are greater than or less than a right angle.",
-      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl"
+      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / more specific",
+        "notes": "Right angles and relationships between turns remain, with comparison to a right angle and acute/obtuse vocabulary separately named. The latter vocabulary is current Year 3 guidance.",
+        "refs": [
+          "contentdescriptor-identify-right-angles-88fcb2ba",
+          "contentdescriptor-identify-whether-angles-are-greater-than-or-less-than-a-e7e67583",
+          "contentdescriptor-use-mathematical-vocabulary-to-describe-position-direction-5b3abc97"
+        ],
+        "readiness": "Continue identifying and composing right-angle turns in multiple orientations.",
+        "authority": [
+          {
+            "label": "DfE current: Year 3",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-3-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 3",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year3"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-identify-horizontal-vertical-lines-pairs",
@@ -6861,7 +8286,25 @@
       "year": "3",
       "group": "Mathematics Year Group 3 Properties of shape",
       "text": "Identify horizontal and vertical lines and pairs of perpendicular and parallel lines.",
-      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl"
+      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Moved / reorganised",
+        "notes": "Four named line relationships (horizontal, vertical, perpendicular, parallel) are explicitly moved from current Year 3 to proposed Year 4.",
+        "refs": [
+          "contentdescriptor-identify-horizontal-and-vertical-lines-and-perpendicular-3b87f977"
+        ],
+        "readiness": "Retain all four line relationships and use them when drawing shapes.",
+        "authority": [
+          {
+            "label": "DfE current: Year 3",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-3-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 4",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year4"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-interpret-present-data-bar-charts",
@@ -6870,7 +8313,28 @@
       "year": "3",
       "group": "Mathematics Year Group 3 Statistics",
       "text": "Interpret and present data using bar charts, pictograms and tables.",
-      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl"
+      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / more specific",
+        "notes": "Bar charts, pictograms and tables remain; explicit collection and more chart types, scales and comparisons of representations broaden the scope.",
+        "refs": [
+          "contentdescriptor-collect-data-including-measurements-to-answer-questions-37683792",
+          "contentdescriptor-represent-and-interpret-data-using-tally-charts-lists-3adbb4f0",
+          "contentdescriptor-sort-and-classify-objects-numbers-and-shapes-using-carroll-a51ffc1c",
+          "contentdescriptor-summarise-and-compare-categorical-data-combining-categories-b257e893"
+        ],
+        "readiness": "Gather data and represent it with appropriate labels and scales.",
+        "authority": [
+          {
+            "label": "DfE current: Year 3",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-3-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 3",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year3"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-solve-one-step-two-step",
@@ -6879,7 +8343,26 @@
       "year": "3",
       "group": "Mathematics Year Group 3 Statistics",
       "text": "Solve one-step and two-step questions [for example ‘How many more?’ and ‘How many fewer?’] using information presented in scaled bar charts and pictograms and tables.",
-      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl"
+      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / more specific",
+        "notes": "Current scaled one- and two-step questions remain connected to the explicit proposed representations, comparisons, sums and differences. The draft additionally asks pupils to compare representations and draw conclusions.",
+        "refs": [
+          "contentdescriptor-represent-and-interpret-data-using-tally-charts-lists-3adbb4f0",
+          "contentdescriptor-summarise-and-compare-categorical-data-combining-categories-b257e893"
+        ],
+        "readiness": "Continue one- and two-step chart questions while also discussing the resulting patterns.",
+        "authority": [
+          {
+            "label": "DfE current: Year 3",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-3-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 3",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year3"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-count-multiples-6-7-9",
@@ -8243,10 +9726,10 @@
   "audit": {
     "reviewedOn": "2027-01-01",
     "draftRelease": "natcurric-2028/v0.1.0",
-    "draftRows": 64,
-    "childRows": 2,
-    "currentRows": 62,
-    "uniqueCurrentRequirements": 62,
+    "draftRows": 101,
+    "childRows": 6,
+    "currentRows": 95,
+    "uniqueCurrentRequirements": 94,
     "currentSource": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study",
     "draftSources": [
       "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year1",
@@ -8255,6 +9738,6 @@
       "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year4",
       "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year5"
     ],
-    "notes": "Complete KS1 mathematics forward and reverse audit: all 64 draft headings, including two statutory money children, and all 62 current extract clauses checked against the current Year 1/2 programme and pinned proposal. Draft worked examples are non-statutory. Main changes: proposed Year 2 fluent facts within 10 instead of 20 (all 20 in Year 3); formal fractions in KS2; number words and step counting in 3s less explicit at KS1; money reorganised into calculation; early practical standard units and geometry construction made explicit; 2D surfaces of solids in Year 1 instead of Year 2; formal turns in Year 3; half/quarter-hour clock reading in Year 3, nearest five minutes in Year 4, and whole hours in Year 2 rather than Year 1; Year 1 statistics and Year 2 data representativeness explicit. Weeks less explicit in KS1 date vocabulary and symmetry no longer limited to vertical in the Year 2 wording. Cross-stage reverse references identify later targets not yet fully audited. Year divisions are guidance within a key stage; current law remains. All KS2 forward and reverse coverage remains outstanding."
+    "notes": "Complete KS1 mathematics forward and reverse audit: all 64 draft headings, including two statutory money children, and all 62 current extract clauses checked against the current Year 1/2 programme and pinned proposal. Draft worked examples are non-statutory. Main changes: proposed Year 2 fluent facts within 10 instead of 20 (all 20 in Year 3); formal fractions in KS2; number words and step counting in 3s less explicit at KS1; money reorganised into calculation; early practical standard units and geometry construction made explicit; 2D surfaces of solids in Year 1 instead of Year 2; formal turns in Year 3; half/quarter-hour clock reading in Year 3, nearest five minutes in Year 4, and whole hours in Year 2 rather than Year 1; Year 1 statistics and Year 2 data representativeness explicit. Weeks less explicit in KS1 date vocabulary and symmetry no longer limited to vertical in the Year 2 wording. Cross-stage reverse references identify later targets not yet fully audited. Year divisions are guidance within a key stage; current law remains. Year 3 mathematics now also audited: 37 proposed headings, four statutory mental-calculation children, and 33 current clauses (including grouped mental-addition sub-bullets). Explicit mental strategies, fraction number lines, deriving multiplication facts, collecting/classifying data, and area by squares in Year 3 are more prominent. Current Year 3 formal written multiplication/division moves towards named Year 5 methods; perimeter, line relationships, equivalent fractions, same-denominator fraction arithmetic, and minute-accurate time move to proposed Year 4, non-unit fractions of quantities to Year 5. Preserve current numeral-in-words, counting in tenths, mm and correspondence contexts even when less explicit. Exact current and proposed year boundaries cited; further Years 4–6 and their reverse mapping remain outstanding."
   }
 }
