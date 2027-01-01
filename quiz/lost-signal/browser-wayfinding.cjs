@@ -68,13 +68,15 @@ async function checkGems(page,key,chapter,width,height){
  assert.equal(await page.locator('.gem-cell').count(),25);for(const b of await page.locator('.gem-cell,.gem-modes button').all()){let r=await b.boundingBox();assert(r.height>=44&&r.width>=44)}
  let sensor=clues[0][0];await cell(sensor).click();assert.equal(await page.locator('.gem-cell.neighbour').count(),all.filter(k=>near(k,sensor)).length);
  assert.match(await page.locator('.gem-clue-help').innerText(),/0 crystals currently marked/);
- await btn('× Empty').click();let bad=free.find(k=>!solution.includes(k));await cell(bad).click();assert.match(await cell(bad).getAttribute('aria-label'),/empty$/);await btn('Undo').click();assert.match(await cell(bad).getAttribute('aria-label'),/unknown$/);
+ // A valid 8-crystal record can contain clues on every non-crystal tile.
+ // Exercise empty/undo on any unnumbered cell when no extra empty cell exists.
+ await btn('× Empty').click();let bad=free.find(k=>!solution.includes(k)),markTarget=bad??solution[0];await cell(markTarget).click();assert.match(await cell(markTarget).getAttribute('aria-label'),/empty$/);await btn('Undo').click();assert.match(await cell(markTarget).getAttribute('aria-label'),/unknown$/);
  await btn('◆ Crystal').click();await cell(solution[0]).click();assert.match(await cell(solution[0]).getAttribute('aria-label'),/crystal$/);
  await btn('· Clear').click();await cell(solution[0]).click();assert.match(await cell(solution[0]).getAttribute('aria-label'),/unknown$/);
  await btn('Undo').click();assert.match(await cell(solution[0]).getAttribute('aria-label'),/crystal$/);
- await btn('◆ Crystal').click();await cell(solution[0]).click();await cell(bad).click();for(let k of solution.slice(1))await cell(k).click();
+ await btn('◆ Crystal').click();await cell(solution[0]).click();if(bad!==undefined)await cell(bad).click();for(let k of solution.slice(1))await cell(k).click();
  await btn('Check puzzle').click();assert(!(await state()).math.mathGems.won);assert.equal(await xp(),initial);assert.match(await page.locator('#feedback').innerText(),/disagree/);
- await cell(bad).click();await cell(solution[0]).click();assert.equal(await page.locator('#feedback').innerText(),'');await dlg.evaluate(e=>e.scrollTop=0);
+ if(bad!==undefined)await cell(bad).click();await cell(solution[0]).click();assert.equal(await page.locator('#feedback').innerText(),'');await dlg.evaluate(e=>e.scrollTop=0);
  await page.screenshot({path:path.join(out,chapter+'-'+width+'x'+height+'-hidden-gems.png')});
  await btn('Check puzzle').click();assert((await state()).math.mathGems.won);assert.equal(await xp(),initial+25);assert.equal((await state()).cells,energy);
  await btn('Return to world').click();await btn('Maths challenge').click();let second=(await state()).math.mathGems;assert(second.won&&second.seen.length===2&&second.seen[0]!==second.seen[1]);await btn('Return to world').click();assert.equal(await xp(),initial+25);
