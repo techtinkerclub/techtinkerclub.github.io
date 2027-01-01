@@ -137,7 +137,27 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Retained",
+        "notes": "The current Year 1 practical comparison outcomes span length, mass, capacity and time; the draft brings them together. Vocabulary and context examples are illustrative rather than separate new requirements.",
+        "refs": [
+          "contentdescriptor-practical-problems-lengths-heights",
+          "contentdescriptor-practical-problems-mass-weight",
+          "contentdescriptor-practical-problems-capacity-volume",
+          "contentdescriptor-practical-problems-time"
+        ],
+        "readiness": "Have pupils choose and compare real objects and quantities, not just answer written questions.",
+        "authority": [
+          {
+            "label": "DfE current: Year 1",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-1-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 1",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year1"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-develop-the-comparative-language-of-length-mass-weight-b441f8c5",
@@ -150,7 +170,29 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Retained / more specific",
+        "notes": "Current comparison language and initial measurement recording are combined, with their development explicitly named together.",
+        "refs": [
+          "contentdescriptor-practical-problems-lengths-heights",
+          "contentdescriptor-practical-problems-mass-weight",
+          "contentdescriptor-practical-problems-capacity-volume",
+          "contentdescriptor-measure-begin-record-lengths-heights",
+          "contentdescriptor-measure-begin-record-mass-weight",
+          "contentdescriptor-measure-begin-record-capacity-volume"
+        ],
+        "readiness": "Ask pupils to record an observed measurement and explain a comparison in words.",
+        "authority": [
+          {
+            "label": "DfE current: Year 1",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-1-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 1",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year1"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-measure-lengths-and-heights-mass-weight-capacity-and-volume-5bf197dd",
@@ -163,7 +205,31 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "More specific / named outcome",
+        "notes": "The current Year 1 measurement bullets specify measuring and recording, while standard units and tools are developed in guidance. The draft makes initial cm, g and ml use and practical instruments explicit in Year 1; the existing Year 2 outcome still requires choosing units and tools. Temperature measurement is explicit in Year 2; the Year 1 list mentions thermometers but no temperature unit or separate temperature outcome.",
+        "refs": [
+          "contentdescriptor-measure-begin-record-lengths-heights",
+          "contentdescriptor-measure-begin-record-mass-weight",
+          "contentdescriptor-measure-begin-record-capacity-volume",
+          "contentdescriptor-choose-appropriate-standard-units-estimate"
+        ],
+        "readiness": "Ensure pupils have practical access to rulers, scales and vessels and early opportunities to read a thermometer.",
+        "authority": [
+          {
+            "label": "DfE current: Year 1",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-1-programme-of-study"
+          },
+          {
+            "label": "DfE current: Year 2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-2-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 1",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year1"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-compose-and-decompose-numbers-within-20-including-f31c74e3",
@@ -462,7 +528,25 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "More specific / named outcome",
+        "notes": "Current Year 1 naming and handling shapes provides a foundation, but constructing and taking apart flat and solid shapes using materials is not a separate statutory outcome.",
+        "refs": [
+          "contentdescriptor-name-common-2-d-shapes",
+          "contentdescriptor-name-common-3-d-shapes"
+        ],
+        "readiness": "Use pattern blocks, cubes and construction materials to make a whole in more than one way.",
+        "authority": [
+          {
+            "label": "DfE current: Year 1",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-1-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 1",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year1"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-identify-2d-shapes-on-the-surface-of-3d-shapes-37a4ee5f",
@@ -475,7 +559,24 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Moved / reorganised",
+        "notes": "Identifying flat faces of solid shapes is explicit in the current Year 2 programme; the draft puts this outcome in Year 1.",
+        "refs": [
+          "contentdescriptor-identify-2-d-shapes-surface"
+        ],
+        "readiness": "Check whether Year 1 pupils can recognise the circle made by a cylinder end or square from a cube face.",
+        "authority": [
+          {
+            "label": "DfE current: Year 2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-2-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 1",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year1"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-notice-and-describe-properties-of-shapes-and-patterns-in-5ad5d32a",
@@ -488,7 +589,30 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "More specific / named outcome",
+        "notes": "The existing programme names familiar shapes in Year 1 and arranges patterns in Year 2; the draft explicitly brings property and pattern description into Year 1. The repeating sequence is a non-statutory example.",
+        "refs": [
+          "contentdescriptor-name-common-2-d-shapes",
+          "contentdescriptor-name-common-3-d-shapes",
+          "contentdescriptor-order-arrange-combinations-mathematical-objects"
+        ],
+        "readiness": "Ask pupils to explain the next shape and why, not only complete a repeating pattern.",
+        "authority": [
+          {
+            "label": "DfE current: Year 1",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-1-programme-of-study"
+          },
+          {
+            "label": "DfE current: Year 2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-2-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 1",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year1"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-recognise-name-and-represent-common-2d-and-3d-shapes-in-8e4fba73",
@@ -501,7 +625,25 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Retained / more specific",
+        "notes": "The same named figures remain. Recognising varied orientations currently appears in Year 1 guidance; the draft explicitly requires recognition and representation through objects, drawings and diagrams.",
+        "refs": [
+          "contentdescriptor-name-common-2-d-shapes",
+          "contentdescriptor-name-common-3-d-shapes"
+        ],
+        "readiness": "Use rotated and differently sized triangles, rectangles and models; ask pupils to represent a real object.",
+        "authority": [
+          {
+            "label": "DfE current: Year 1",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-1-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 1",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year1"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-use-positional-language-such-as-under-on-top-of-behind-next-df968431",
@@ -514,7 +656,33 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Partly retained / less explicit",
+        "notes": "This retains the positional language element of the current Year 1 direction and movement requirement. The draft explicitly applies it to objects and pictures; formal movement and fractional turns are not equivalent and reappear in proposed Year 3.",
+        "refs": [
+          "contentdescriptor-describe-position-direction-movement-whole",
+          "contentdescriptor-mathematical-vocabulary-describe-position-direction"
+        ],
+        "readiness": "Keep practical movement and turns in KS1 alongside positional language while current requirements apply.",
+        "authority": [
+          {
+            "label": "DfE current: Year 1",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-1-programme-of-study"
+          },
+          {
+            "label": "DfE current: Year 2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-2-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 1",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year1"
+          },
+          {
+            "label": "DfE proposed: Year 3",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year3"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-collect-sort-and-organise-data-to-solve-problems-b2fd34aa",
@@ -527,7 +695,26 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Added / more explicit",
+        "notes": "There is no separate statutory Year 1 statistics section at present. Simple data enquiry enters the draft in Year 1, ahead of the existing Year 2 representation and question outcomes.",
+        "refs": [
+          "contentdescriptor-interpret-construct-simple-pictograms-tally",
+          "contentdescriptor-ask-answer-simple-questions-counting",
+          "contentdescriptor-ask-answer-questions-totalling-comparing"
+        ],
+        "readiness": "Let pupils gather a small class dataset and answer a question using their own organisation.",
+        "authority": [
+          {
+            "label": "DfE current: Year 2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-2-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 1",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year1"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-sort-objects-and-shapes-and-answer-questions-about-sorted-41de4817",
@@ -540,7 +727,26 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Added / more explicit",
+        "notes": "Sorting shapes and counting categories overlap current Year 2 geometry and statistics. The draft introduces classification and questions explicitly in Year 1.",
+        "refs": [
+          "contentdescriptor-compare-sort-common-2-d",
+          "contentdescriptor-ask-answer-simple-questions-counting",
+          "contentdescriptor-ask-answer-questions-totalling-comparing"
+        ],
+        "readiness": "Sort real objects or shapes in two ways, count each group and explain the result.",
+        "authority": [
+          {
+            "label": "DfE current: Year 2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-2-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 1",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year1"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-pace-off-time-and-compare-and-sequence-common-intervals-of-5fa83545",
@@ -553,7 +759,29 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Moved / reorganised",
+        "notes": "Current Year 1 measurement covers recording duration in hours, minutes and seconds; sequencing intervals is explicit in Year 2. The draft foregrounds estimating, pacing and sequencing time in Year 1. Seconds occur in a non-statutory example, not a prescribed list of units in this heading.",
+        "refs": [
+          "contentdescriptor-measure-begin-record-time-hours",
+          "contentdescriptor-compare-sequence-intervals-time"
+        ],
+        "readiness": "Time a short activity and order several durations; retain vocabulary for hours, minutes and seconds.",
+        "authority": [
+          {
+            "label": "DfE current: Year 1",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-1-programme-of-study"
+          },
+          {
+            "label": "DfE current: Year 2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-2-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 1",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year1"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-recognise-and-use-the-names-of-the-days-of-the-week-months-fe14c638",
@@ -566,7 +794,28 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Partly retained / less explicit",
+        "notes": "Naming days, months and years is retained, and times of day become explicit. The current Year 1 list also names weeks; the draft Year 1/2 headings do not explicitly name weeks. Later Year 5 conversion includes weeks to days.",
+        "refs": [
+          "contentdescriptor-language-relating-dates-days-week"
+        ],
+        "readiness": "Keep weeks, dates and daily routines together on a classroom calendar.",
+        "authority": [
+          {
+            "label": "DfE current: Year 1",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-1-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 1",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year1"
+          },
+          {
+            "label": "DfE proposed: Year 5",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year5"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-sequence-events-in-chronological-order-using-the-correct-508b8d65",
@@ -579,7 +828,24 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Retained",
+        "notes": "The chronological sequence and vocabulary from the current Year 1 clause are maintained.",
+        "refs": [
+          "contentdescriptor-sequence-events-chronological-order-language"
+        ],
+        "readiness": "Sequence familiar daily events and explain the order in spoken and written language.",
+        "authority": [
+          {
+            "label": "DfE current: Year 1",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-1-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 1",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year1"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-use-vocabulary-to-describe-and-compare-times-in-different-d774971b",
@@ -592,7 +858,24 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Retained",
+        "notes": "The current Year 1 time comparison terms remain explicit as a separate time outcome; the draft example involves timing an activity twice.",
+        "refs": [
+          "contentdescriptor-practical-problems-time"
+        ],
+        "readiness": "Compare two timings using relative language and distinguish earlier from quicker.",
+        "authority": [
+          {
+            "label": "DfE current: Year 1",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-1-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 1",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year1"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-add-and-subtract-across-10-including-adding-three-one-digit-e31036ab",
@@ -1022,7 +1305,24 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Retained",
+        "notes": "The units and estimation/measurement choice remain explicit; the current clause specifies several instruments here, which the draft has already introduced in Year 1.",
+        "refs": [
+          "contentdescriptor-choose-appropriate-standard-units-estimate"
+        ],
+        "readiness": "Ask pupils to select the unit and instrument before estimating and measuring.",
+        "authority": [
+          {
+            "label": "DfE current: Year 2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-2-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 2",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year2"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-compare-and-order-lengths-mass-volume-capacity-and-9bb209da",
@@ -1035,7 +1335,25 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Retained / more specific",
+        "notes": "The existing comparison outcome covers length, mass and volume/capacity with comparison symbols. Temperature comparison is explicitly added to this list (temperature measurement is already in current Year 2). The draft decimal-temperature example is non-statutory and not a new Year 2 decimal objective.",
+        "refs": [
+          "contentdescriptor-compare-order-lengths-mass-volume",
+          "contentdescriptor-choose-appropriate-standard-units-estimate"
+        ],
+        "readiness": "Compare readings from a whole-degree thermometer and use the correct symbol.",
+        "authority": [
+          {
+            "label": "DfE current: Year 2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-2-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 2",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year2"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-use-standard-abbreviations-in-their-recording-aa2abb0c",
@@ -1048,7 +1366,24 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "More specific / named outcome",
+        "notes": "Standard abbreviations are currently in Year 2 non-statutory guidance; the draft elevates them to a named content outcome.",
+        "refs": [
+          "contentdescriptor-choose-appropriate-standard-units-estimate"
+        ],
+        "readiness": "Include correct unit symbols in measurement records and explain why units matter.",
+        "authority": [
+          {
+            "label": "DfE current: Year 2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-2-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 2",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year2"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-compose-and-decompose-two-digit-numbers-into-tens-and-ones-0bcf030d",
@@ -1289,7 +1624,25 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "More specific / named outcome",
+        "notes": "Current Year 2 arranges mathematical objects into patterns and names properties; the draft explicitly explores configurations using joined flat shapes, with quadrilaterals and regular polygons named.",
+        "refs": [
+          "contentdescriptor-order-arrange-combinations-mathematical-objects",
+          "contentdescriptor-identify-describe-properties-2-d"
+        ],
+        "readiness": "Join the same two triangles in different ways, describe resulting outlines and check configurations.",
+        "authority": [
+          {
+            "label": "DfE current: Year 2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-2-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 2",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year2"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-compare-properties-and-sort-common-2d-and-3d-shapes-and-7305166d",
@@ -1302,7 +1655,24 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Retained",
+        "notes": "The current Year 2 comparison and sorting outcome is retained, with properties explicitly named as the basis.",
+        "refs": [
+          "contentdescriptor-compare-sort-common-2-d"
+        ],
+        "readiness": "Provide shapes and everyday objects with more than one possible sorting criterion.",
+        "authority": [
+          {
+            "label": "DfE current: Year 2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-2-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 2",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year2"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-compose-and-decompose-combinations-of-common-3d-shapes-c6b1adab",
@@ -1315,7 +1685,25 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "More specific / named outcome",
+        "notes": "The current Year 2 statutory content describes and sorts solid shapes; current guidance includes prisms and cones. The draft adds a separate constructive outcome for combinations of solids, not just naming and classifying them.",
+        "refs": [
+          "contentdescriptor-identify-describe-properties-3-d",
+          "contentdescriptor-compare-sort-common-2-d"
+        ],
+        "readiness": "Join and separate cubes, cuboids or suitable solids and describe the resulting shape.",
+        "authority": [
+          {
+            "label": "DfE current: Year 2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-2-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 2",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year2"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-identify-and-describe-the-properties-of-2d-shapes-including-61a30e61",
@@ -1328,7 +1716,24 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Retained / more specific",
+        "notes": "Sides and symmetry are retained; the current Year 2 clause specifies a vertical line, while the draft does not restrict orientation. Explicit recognition of symmetry in varied orientations also appears in Year 4.",
+        "refs": [
+          "contentdescriptor-identify-describe-properties-2-d"
+        ],
+        "readiness": "Use folding and mirrors with vertical and other simple orientations; retain current vertical symmetry competence.",
+        "authority": [
+          {
+            "label": "DfE current: Year 2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-2-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 2",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year2"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-identify-and-describe-the-properties-of-3d-shapes-including-a715aa15",
@@ -1341,7 +1746,24 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Retained",
+        "notes": "The named properties of solids are unchanged.",
+        "refs": [
+          "contentdescriptor-identify-describe-properties-3-d"
+        ],
+        "readiness": "Use physical models to count edges, vertices and faces accurately.",
+        "authority": [
+          {
+            "label": "DfE current: Year 2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-2-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 2",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year2"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-recognise-2d-and-3d-shapes-in-different-orientations-3de5ded1",
@@ -1354,7 +1776,30 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "More specific / named outcome",
+        "notes": "Recognition in varied orientations currently appears in Year 1 guidance and Year 2 pattern guidance. The draft makes it explicit for both flat and solid shapes in Year 2, building on Year 1.",
+        "refs": [
+          "contentdescriptor-name-common-2-d-shapes",
+          "contentdescriptor-name-common-3-d-shapes",
+          "contentdescriptor-compare-sort-common-2-d"
+        ],
+        "readiness": "Rotate familiar shapes and models rather than relying on upright textbook pictures.",
+        "authority": [
+          {
+            "label": "DfE current: Year 1",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-1-programme-of-study"
+          },
+          {
+            "label": "DfE current: Year 2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-2-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 2",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year2"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-collect-sort-and-organise-data-to-address-questions-about-6e200c7a",
@@ -1367,7 +1812,26 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Added / more explicit",
+        "notes": "The current Year 2 requirements cover interpreting charts and answering category questions. The draft explicitly adds gathering data about real situations and judging whether the sample represents them fairly.",
+        "refs": [
+          "contentdescriptor-interpret-construct-simple-pictograms-tally",
+          "contentdescriptor-ask-answer-simple-questions-counting",
+          "contentdescriptor-ask-answer-questions-totalling-comparing"
+        ],
+        "readiness": "Take a small class survey and discuss whether a different group or collection time could alter the result.",
+        "authority": [
+          {
+            "label": "DfE current: Year 2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-2-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 2",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year2"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-collect-sort-count-and-record-categorical-data-f2ed69a8",
@@ -1380,7 +1844,25 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Retained / more specific",
+        "notes": "Counting categories and chart construction are current content; collecting and recording categorical observations are explicitly foregrounded in the draft.",
+        "refs": [
+          "contentdescriptor-interpret-construct-simple-pictograms-tally",
+          "contentdescriptor-ask-answer-simple-questions-counting"
+        ],
+        "readiness": "Gather original observations and agree categories before recording counts.",
+        "authority": [
+          {
+            "label": "DfE current: Year 2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-2-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 2",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year2"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-represent-and-interpret-data-using-pictograms-tally-charts-0f7c0d0c",
@@ -1393,7 +1875,30 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Retained / more specific",
+        "notes": "Existing chart and table types remain; lists and purposeful category ordering are explicitly named. The current guidance example of scaled pictograms is guidance, with marked scales explicitly appearing in proposed Year 3.",
+        "refs": [
+          "contentdescriptor-interpret-construct-simple-pictograms-tally",
+          "contentdescriptor-ask-answer-simple-questions-counting",
+          "contentdescriptor-ask-answer-questions-totalling-comparing"
+        ],
+        "readiness": "Make a pictogram or tally chart from observations and reorder the categories to answer a different question.",
+        "authority": [
+          {
+            "label": "DfE current: Year 2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-2-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 2",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year2"
+          },
+          {
+            "label": "DfE proposed: Year 3",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year3"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-sort-and-classify-categorical-data-including-numbers-and-8769b909",
@@ -1406,7 +1911,26 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Retained / more specific",
+        "notes": "Current category counts, sorting by quantity and totals/comparisons remain. The draft explicitly permits different classifications of numbers and shapes, with most and least common categories named.",
+        "refs": [
+          "contentdescriptor-ask-answer-simple-questions-counting",
+          "contentdescriptor-ask-answer-questions-totalling-comparing",
+          "contentdescriptor-compare-sort-common-2-d"
+        ],
+        "readiness": "Classify the same items by two rules and compare the resulting totals.",
+        "authority": [
+          {
+            "label": "DfE current: Year 2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-2-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 2",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year2"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-know-and-use-oclock-and-know-the-time-for-noon-and-midnight-a9b98fef",
@@ -1419,7 +1943,37 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Retained / more specific",
+        "notes": "Reading whole hours is retained but starts explicitly in proposed Year 2 rather than current Year 1. Noon and midnight are separately named in the draft. Half-hours and quarters occur in Year 3; finer times in Year 4.",
+        "refs": [
+          "contentdescriptor-tell-time-hour-half-hour",
+          "contentdescriptor-tell-write-time-five-minutes"
+        ],
+        "readiness": "Keep the current Year 1 and 2 clock progression, and teach noon and midnight in everyday context.",
+        "authority": [
+          {
+            "label": "DfE current: Year 1",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-1-programme-of-study"
+          },
+          {
+            "label": "DfE current: Year 2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-2-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 2",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year2"
+          },
+          {
+            "label": "DfE proposed: Year 3",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year3"
+          },
+          {
+            "label": "DfE proposed: Year 4",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year4"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-know-the-names-and-order-of-the-seasons-months-and-days-of-9bda7251",
@@ -1432,7 +1986,24 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Retained / more specific",
+        "notes": "Days and months are developed from the current Year 1 calendar vocabulary. Ordering seasons is explicit in draft mathematics Year 2; the current Year 1 mathematics bullet includes weeks and years but not seasons.",
+        "refs": [
+          "contentdescriptor-language-relating-dates-days-week"
+        ],
+        "readiness": "Use the calendar to order weekdays, months and seasons; maintain the concept of weeks.",
+        "authority": [
+          {
+            "label": "DfE current: Year 1",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-1-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 2",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year2"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-know-the-number-of-minutes-in-an-hour-and-hours-in-a-day-963c5a18",
@@ -1445,7 +2016,31 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Retained / more specific",
+        "notes": "The current Year 2 facts about hours and minutes remain explicit, with the addition of a.m./p.m. and time-of-day vocabulary.",
+        "refs": [
+          "contentdescriptor-number-minutes-hour-number-hours",
+          "contentdescriptor-sequence-events-chronological-order-language",
+          "contentdescriptor-language-relating-dates-days-week",
+          "contentdescriptor-measure-begin-record-time-hours"
+        ],
+        "readiness": "Connect time units to daily schedules and interpret a.m. and p.m. without requiring 24-hour notation at this point.",
+        "authority": [
+          {
+            "label": "DfE current: Year 1",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-1-programme-of-study"
+          },
+          {
+            "label": "DfE current: Year 2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-2-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 2",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year2"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-tell-and-record-the-time-in-hours-on-analogue-and-digital-c3d2dfa6",
@@ -1458,7 +2053,38 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Partly retained / moved to KS2",
+        "notes": "The draft explicitly requires both analogue and digital clocks, at whole-hour resolution in Year 2. Current Year 1 half-hours and current Year 2 quarter/five-minute reading are postponed to explicit Year 3 and Year 4 outcomes respectively. Drawing hands at whole hours is a draft example, not separately named in the heading.",
+        "refs": [
+          "contentdescriptor-tell-time-hour-half-hour",
+          "contentdescriptor-tell-write-time-five-minutes",
+          "contentdescriptor-measure-begin-record-time-hours"
+        ],
+        "readiness": "Retain analogue clock-hand drawing and current KS1 half-hour, quarter-hour and five-minute teaching.",
+        "authority": [
+          {
+            "label": "DfE current: Year 1",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-1-programme-of-study"
+          },
+          {
+            "label": "DfE current: Year 2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-2-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 2",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year2"
+          },
+          {
+            "label": "DfE proposed: Year 3",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year3"
+          },
+          {
+            "label": "DfE proposed: Year 4",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year4"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-use-timing-devices-to-measure-periods-of-time-estimate-time-0533f40b",
@@ -1471,7 +2097,29 @@
       "tier": "ContentForAllPupils",
       "kids": [],
       "source": "data/natcurric-2028/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
-      "review": null
+      "review": {
+        "type": "Retained / more specific",
+        "notes": "Measuring time and sequencing intervals are current content; device-based measurement and estimation of durations are more explicit in the draft.",
+        "refs": [
+          "contentdescriptor-measure-begin-record-time-hours",
+          "contentdescriptor-compare-sequence-intervals-time"
+        ],
+        "readiness": "Use a timer or stopwatch to estimate, measure and compare two practical activities.",
+        "authority": [
+          {
+            "label": "DfE current: Year 1",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-1-programme-of-study"
+          },
+          {
+            "label": "DfE current: Year 2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-2-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 2",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year2"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-add-and-subtract-mentally-by-applying-known-facts-including-1e6ff6a4",
@@ -4290,7 +4938,26 @@
       "year": "1",
       "group": "Mathematics Year Group 1 Measurement",
       "text": "Compare, describe and solve practical problems for lengths and heights [for example, long/short, longer/shorter, tall/short, double/half].",
-      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl"
+      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained",
+        "notes": "Length and height comparison remains in proposed Year 1, integrated with comparative language and practical measurement. The old double/half wording is an example, not a standalone outcome.",
+        "readiness": "Use practical comparisons rather than only unit conversions.",
+        "refs": [
+          "contentdescriptor-compare-and-describe-measurements-of-length-height-mass-8a0d5d60",
+          "contentdescriptor-develop-the-comparative-language-of-length-mass-weight-b441f8c5"
+        ],
+        "authority": [
+          {
+            "label": "DfE current: Year 1",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-1-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 1",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year1"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-practical-problems-mass-weight",
@@ -4299,7 +4966,26 @@
       "year": "1",
       "group": "Mathematics Year Group 1 Measurement",
       "text": "Compare, describe and solve practical problems for mass/weight [for example, heavy/light, heavier than, lighter than].",
-      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl"
+      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained",
+        "notes": "Mass comparison and language are carried into combined measures outcomes in proposed Year 1.",
+        "readiness": "Use a balance or scales and compare with verbal descriptions.",
+        "refs": [
+          "contentdescriptor-compare-and-describe-measurements-of-length-height-mass-8a0d5d60",
+          "contentdescriptor-develop-the-comparative-language-of-length-mass-weight-b441f8c5"
+        ],
+        "authority": [
+          {
+            "label": "DfE current: Year 1",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-1-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 1",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year1"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-practical-problems-capacity-volume",
@@ -4308,7 +4994,26 @@
       "year": "1",
       "group": "Mathematics Year Group 1 Measurement",
       "text": "Compare, describe and solve practical problems for capacity and volume [for example, full/empty, more than, less than, half, half full, quarter].",
-      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl"
+      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained",
+        "notes": "Capacity/volume comparison remains; sample terms such as half full are not all named in the draft heading.",
+        "readiness": "Keep practical pouring, estimation and vocabulary practice.",
+        "refs": [
+          "contentdescriptor-compare-and-describe-measurements-of-length-height-mass-8a0d5d60",
+          "contentdescriptor-develop-the-comparative-language-of-length-mass-weight-b441f8c5"
+        ],
+        "authority": [
+          {
+            "label": "DfE current: Year 1",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-1-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 1",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year1"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-practical-problems-time",
@@ -4317,7 +5022,26 @@
       "year": "1",
       "group": "Mathematics Year Group 1 Measurement",
       "text": "Compare, describe and solve practical problems for time [for example, quicker, slower, earlier, later].",
-      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl"
+      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained",
+        "notes": "The four example time-comparison words appear explicitly in the new Year 1 time outcome; measurement comparison also mentions time.",
+        "readiness": "Compare timings in real routines.",
+        "refs": [
+          "contentdescriptor-compare-and-describe-measurements-of-length-height-mass-8a0d5d60",
+          "contentdescriptor-use-vocabulary-to-describe-and-compare-times-in-different-d774971b"
+        ],
+        "authority": [
+          {
+            "label": "DfE current: Year 1",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-1-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 1",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year1"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-measure-begin-record-lengths-heights",
@@ -4326,7 +5050,26 @@
       "year": "1",
       "group": "Mathematics Year Group 1 Measurement",
       "text": "Measure and begin to record lengths and heights.",
-      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl"
+      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / more specific",
+        "notes": "Recording length and height is retained, with early standard units and tools made explicit in draft Year 1 rather than only guidance.",
+        "readiness": "Check ruler use and recording with cm.",
+        "refs": [
+          "contentdescriptor-develop-the-comparative-language-of-length-mass-weight-b441f8c5",
+          "contentdescriptor-measure-lengths-and-heights-mass-weight-capacity-and-volume-5bf197dd"
+        ],
+        "authority": [
+          {
+            "label": "DfE current: Year 1",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-1-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 1",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year1"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-measure-begin-record-mass-weight",
@@ -4335,7 +5078,26 @@
       "year": "1",
       "group": "Mathematics Year Group 1 Measurement",
       "text": "Measure and begin to record mass/weight.",
-      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl"
+      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / more specific",
+        "notes": "Recording mass remains; using scales and early g measurement is explicitly included.",
+        "readiness": "Check scale reading and meaningful recording.",
+        "refs": [
+          "contentdescriptor-develop-the-comparative-language-of-length-mass-weight-b441f8c5",
+          "contentdescriptor-measure-lengths-and-heights-mass-weight-capacity-and-volume-5bf197dd"
+        ],
+        "authority": [
+          {
+            "label": "DfE current: Year 1",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-1-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 1",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year1"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-measure-begin-record-capacity-volume",
@@ -4344,7 +5106,26 @@
       "year": "1",
       "group": "Mathematics Year Group 1 Measurement",
       "text": "Measure and begin to record capacity and volume.",
-      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl"
+      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / more specific",
+        "notes": "Capacity/volume recording remains; the draft specifies ml and practical vessels earlier.",
+        "readiness": "Use measuring vessels with realistic quantities.",
+        "refs": [
+          "contentdescriptor-develop-the-comparative-language-of-length-mass-weight-b441f8c5",
+          "contentdescriptor-measure-lengths-and-heights-mass-weight-capacity-and-volume-5bf197dd"
+        ],
+        "authority": [
+          {
+            "label": "DfE current: Year 1",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-1-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 1",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year1"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-measure-begin-record-time-hours",
@@ -4353,7 +5134,37 @@
       "year": "1",
       "group": "Mathematics Year Group 1 Measurement",
       "text": "Measure and begin to record time (hours, minutes, seconds).",
-      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl"
+      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Partly retained / less explicit",
+        "notes": "Year 1 measurement and time-interval practice remain, but the draft heading does not list hours, minutes and seconds together. Seconds appear in an illustrative Year 1 example, hours/minutes in Year 2 clock/unit outcomes, and recording/comparing all three in Year 4.",
+        "readiness": "Retain teaching and recording the three time units at KS1.",
+        "refs": [
+          "contentdescriptor-pace-off-time-and-compare-and-sequence-common-intervals-of-5fa83545",
+          "contentdescriptor-know-the-number-of-minutes-in-an-hour-and-hours-in-a-day-963c5a18",
+          "contentdescriptor-tell-and-record-the-time-in-hours-on-analogue-and-digital-c3d2dfa6",
+          "contentdescriptor-use-timing-devices-to-measure-periods-of-time-estimate-time-0533f40b",
+          "contentdescriptor-record-and-compare-times-in-seconds-minutes-and-hours-3536a6ea"
+        ],
+        "authority": [
+          {
+            "label": "DfE current: Year 1",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-1-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 1",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year1"
+          },
+          {
+            "label": "DfE proposed: Year 2",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year2"
+          },
+          {
+            "label": "DfE proposed: Year 4",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year4"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-value-different-denominations-coins-notes",
@@ -4393,7 +5204,30 @@
       "year": "1",
       "group": "Mathematics Year Group 1 Measurement",
       "text": "Sequence events in chronological order using language [for example, before and after, next, first, today, yesterday, tomorrow, morning, afternoon and evening].",
-      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl"
+      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained",
+        "notes": "Chronological vocabulary remains directly in Year 1; daily contexts recur in Year 2.",
+        "readiness": "Retain event-order tasks with precise language.",
+        "refs": [
+          "contentdescriptor-sequence-events-in-chronological-order-using-the-correct-508b8d65",
+          "contentdescriptor-know-the-number-of-minutes-in-an-hour-and-hours-in-a-day-963c5a18"
+        ],
+        "authority": [
+          {
+            "label": "DfE current: Year 1",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-1-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 1",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year1"
+          },
+          {
+            "label": "DfE proposed: Year 2",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year2"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-language-relating-dates-days-week",
@@ -4402,7 +5236,36 @@
       "year": "1",
       "group": "Mathematics Year Group 1 Measurement",
       "text": "Recognise and use language relating to dates, including days of the week, weeks, months and years.",
-      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl"
+      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Partly retained / less explicit",
+        "notes": "Days, months and years remain in Year 1; ordered days, months and seasons are in Year 2. Weeks are not explicitly named in these draft KS1 headings, though converting weeks to days appears in Year 5.",
+        "readiness": "Keep a weekly calendar, dates, months and years in KS1.",
+        "refs": [
+          "contentdescriptor-recognise-and-use-the-names-of-the-days-of-the-week-months-fe14c638",
+          "contentdescriptor-know-the-names-and-order-of-the-seasons-months-and-days-of-9bda7251",
+          "contentdescriptor-know-the-number-of-minutes-in-an-hour-and-hours-in-a-day-963c5a18",
+          "contentdescriptor-convert-hours-to-minutes-minutes-to-seconds-years-to-months-a9a2da34"
+        ],
+        "authority": [
+          {
+            "label": "DfE current: Year 1",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-1-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 1",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year1"
+          },
+          {
+            "label": "DfE proposed: Year 2",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year2"
+          },
+          {
+            "label": "DfE proposed: Year 5",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year5"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-tell-time-hour-half-hour",
@@ -4411,7 +5274,31 @@
       "year": "1",
       "group": "Mathematics Year Group 1 Measurement",
       "text": "Tell the time to the hour and half past the hour and draw the hands on a clock face to show these times.",
-      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl"
+      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Partly retained / moved to KS2",
+        "notes": "Current Year 1 whole-hour and half-hour clock reading and hand drawing become split: whole hours in draft Year 2 and half-hours in Year 3. Year 2 hand drawing occurs in a non-statutory example; digital clocks are explicitly included.",
+        "readiness": "Continue all current Year 1 analogue-clock skills while the current curriculum applies.",
+        "refs": [
+          "contentdescriptor-know-and-use-oclock-and-know-the-time-for-noon-and-midnight-a9b98fef",
+          "contentdescriptor-tell-and-record-the-time-in-hours-on-analogue-and-digital-c3d2dfa6",
+          "contentdescriptor-read-and-show-the-time-on-analogue-and-digital-clocks-to-3dfab670"
+        ],
+        "authority": [
+          {
+            "label": "DfE current: Year 1",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-1-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 2",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year2"
+          },
+          {
+            "label": "DfE proposed: Year 3",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year3"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-name-common-2-d-shapes",
@@ -4420,7 +5307,32 @@
       "year": "1",
       "group": "Mathematics Year Group 1 Properties of shape",
       "text": "Recognise and name common 2-D shapes [for example, rectangles (including squares), circles and triangles].",
-      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl"
+      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / more specific",
+        "notes": "Common flat shapes are retained in Year 1, with representation and varied orientation explicitly required; recognition is reinforced in Year 2.",
+        "readiness": "Use objects, drawings and rotated examples.",
+        "refs": [
+          "contentdescriptor-compose-and-decompose-2d-and-3d-shapes-using-practical-1f69f360",
+          "contentdescriptor-notice-and-describe-properties-of-shapes-and-patterns-in-5ad5d32a",
+          "contentdescriptor-recognise-name-and-represent-common-2d-and-3d-shapes-in-8e4fba73",
+          "contentdescriptor-recognise-2d-and-3d-shapes-in-different-orientations-3de5ded1"
+        ],
+        "authority": [
+          {
+            "label": "DfE current: Year 1",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-1-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 1",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year1"
+          },
+          {
+            "label": "DfE proposed: Year 2",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year2"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-name-common-3-d-shapes",
@@ -4429,7 +5341,32 @@
       "year": "1",
       "group": "Mathematics Year Group 1 Properties of shape",
       "text": "Recognise and name common 3-D shapes [for example, cuboids (including cubes), pyramids and spheres].",
-      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl"
+      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / more specific",
+        "notes": "Common solids remain in Year 1; representation and varied orientation become explicit.",
+        "readiness": "Use solid models in unfamiliar orientations.",
+        "refs": [
+          "contentdescriptor-compose-and-decompose-2d-and-3d-shapes-using-practical-1f69f360",
+          "contentdescriptor-notice-and-describe-properties-of-shapes-and-patterns-in-5ad5d32a",
+          "contentdescriptor-recognise-name-and-represent-common-2d-and-3d-shapes-in-8e4fba73",
+          "contentdescriptor-recognise-2d-and-3d-shapes-in-different-orientations-3de5ded1"
+        ],
+        "authority": [
+          {
+            "label": "DfE current: Year 1",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-1-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 1",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year1"
+          },
+          {
+            "label": "DfE proposed: Year 2",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year2"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-describe-position-direction-movement-whole",
@@ -4438,7 +5375,30 @@
       "year": "1",
       "group": "Mathematics Year Group 1 Position and direction",
       "text": "Describe position, direction and movement, including whole, half, quarter and three-quarter turns.",
-      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl"
+      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Partly retained / moved to KS2",
+        "notes": "Relative position remains in proposed Year 1. Formal movement and whole, half, quarter and three-quarter turns occur in proposed Year 3, rather than the current Year 1 clause.",
+        "readiness": "Retain movement commands and fractional turns in KS1, including practical robot routes.",
+        "refs": [
+          "contentdescriptor-use-positional-language-such-as-under-on-top-of-behind-next-df968431",
+          "contentdescriptor-use-mathematical-vocabulary-to-describe-position-direction-5b3abc97"
+        ],
+        "authority": [
+          {
+            "label": "DfE current: Year 1",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-1-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 1",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year1"
+          },
+          {
+            "label": "DfE proposed: Year 3",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year3"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-count-steps-2-3-5",
@@ -5082,7 +6042,32 @@
       "year": "2",
       "group": "Mathematics Year Group 2 Measurement",
       "text": "Choose and use appropriate standard units to estimate and measure length/height in any direction (m/cm); mass (kg/g); temperature (°C); capacity (litres/ml) to the nearest appropriate unit, using rulers, scales, thermometers and measuring vessels.",
-      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl"
+      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained",
+        "notes": "The same standard units and nearest appropriate unit remain in proposed Year 2, with instrument familiarity introduced explicitly in Year 1. Temperature comparison and recording abbreviations are separate draft Year 2 outcomes.",
+        "readiness": "Keep practical selection of units, instruments and estimation.",
+        "refs": [
+          "contentdescriptor-measure-lengths-and-heights-mass-weight-capacity-and-volume-5bf197dd",
+          "contentdescriptor-choose-appropriate-standard-units-to-estimate-and-measure-ac8e9912",
+          "contentdescriptor-compare-and-order-lengths-mass-volume-capacity-and-9bb209da",
+          "contentdescriptor-use-standard-abbreviations-in-their-recording-aa2abb0c"
+        ],
+        "authority": [
+          {
+            "label": "DfE current: Year 2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-2-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 1",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year1"
+          },
+          {
+            "label": "DfE proposed: Year 2",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year2"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-compare-order-lengths-mass-volume",
@@ -5091,7 +6076,25 @@
       "year": "2",
       "group": "Mathematics Year Group 2 Measurement",
       "text": "Compare and order lengths, mass, volume/capacity and record the results using >, < and =.",
-      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl"
+      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / more specific",
+        "notes": "The measure comparison symbols and quantities remain; temperature is newly named in the comparison list.",
+        "readiness": "Use the comparison signs for measured quantities, including temperatures.",
+        "refs": [
+          "contentdescriptor-compare-and-order-lengths-mass-volume-capacity-and-9bb209da"
+        ],
+        "authority": [
+          {
+            "label": "DfE current: Year 2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-2-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 2",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year2"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-symbols-pounds-pence-p-combine",
@@ -5193,7 +6196,30 @@
       "year": "2",
       "group": "Mathematics Year Group 2 Measurement",
       "text": "Compare and sequence intervals of time.",
-      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl"
+      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Moved / reorganised",
+        "notes": "Sequencing intervals is named in draft Year 1 and duration comparison/device-based estimation in Year 2.",
+        "readiness": "Retain both ordering and measuring periods of time.",
+        "refs": [
+          "contentdescriptor-pace-off-time-and-compare-and-sequence-common-intervals-of-5fa83545",
+          "contentdescriptor-use-timing-devices-to-measure-periods-of-time-estimate-time-0533f40b"
+        ],
+        "authority": [
+          {
+            "label": "DfE current: Year 2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-2-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 1",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year1"
+          },
+          {
+            "label": "DfE proposed: Year 2",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year2"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-tell-write-time-five-minutes",
@@ -5202,7 +6228,37 @@
       "year": "2",
       "group": "Mathematics Year Group 2 Measurement",
       "text": "Tell and write the time to five minutes, including quarter past/to the hour and draw the hands on a clock face to show these times.",
-      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl"
+      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Partly retained / moved to KS2",
+        "notes": "Current Year 2 five-minute and quarter past/to clock reading and recording is split in the proposal: whole hours Year 2, quarters and half-hours Year 3, nearest five minutes and minute Year 4. Hand drawing in Year 2 is a whole-hour example, not an equivalent five-minute requirement. Year 4 clock conversion also explicitly includes reading and writing.",
+        "readiness": "Keep current analogue quarter-hour and five-minute reading and drawing hands.",
+        "refs": [
+          "contentdescriptor-know-and-use-oclock-and-know-the-time-for-noon-and-midnight-a9b98fef",
+          "contentdescriptor-tell-and-record-the-time-in-hours-on-analogue-and-digital-c3d2dfa6",
+          "contentdescriptor-read-and-show-the-time-on-analogue-and-digital-clocks-to-3dfab670",
+          "contentdescriptor-estimate-and-read-the-time-to-the-nearest-five-minutes-and-8774e55d",
+          "contentdescriptor-read-write-and-convert-time-between-analogue-and-digital-12-b53668d7"
+        ],
+        "authority": [
+          {
+            "label": "DfE current: Year 2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-2-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 2",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year2"
+          },
+          {
+            "label": "DfE proposed: Year 3",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year3"
+          },
+          {
+            "label": "DfE proposed: Year 4",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year4"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-number-minutes-hour-number-hours",
@@ -5211,7 +6267,25 @@
       "year": "2",
       "group": "Mathematics Year Group 2 Measurement",
       "text": "Know the number of minutes in an hour and the number of hours in a day.",
-      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl"
+      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / more specific",
+        "notes": "Both conversion facts remain in proposed Year 2, together with a.m./p.m. language.",
+        "readiness": "Use hours and minutes in the context of routines.",
+        "refs": [
+          "contentdescriptor-know-the-number-of-minutes-in-an-hour-and-hours-in-a-day-963c5a18"
+        ],
+        "authority": [
+          {
+            "label": "DfE current: Year 2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-2-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 2",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year2"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-identify-describe-properties-2-d",
@@ -5220,7 +6294,31 @@
       "year": "2",
       "group": "Mathematics Year Group 2 Properties of shape",
       "text": "Identify and describe the properties of 2-D shapes, including the number of sides, and line symmetry in a vertical line.",
-      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl"
+      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / more specific",
+        "notes": "The Year 2 properties and symmetry outcome remains but the vertical-only wording is removed; Year 4 explicitly covers lines of symmetry in different orientations.",
+        "readiness": "Keep vertical lines and explore other orientations without making later content a KS1 requirement.",
+        "refs": [
+          "contentdescriptor-combine-and-arrange-common-2d-shapes-including-triangles-1a9a97bb",
+          "contentdescriptor-identify-and-describe-the-properties-of-2d-shapes-including-61a30e61",
+          "contentdescriptor-identify-lines-of-symmetry-in-2d-shapes-presented-in-57a5c06c"
+        ],
+        "authority": [
+          {
+            "label": "DfE current: Year 2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-2-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 2",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year2"
+          },
+          {
+            "label": "DfE proposed: Year 4",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year4"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-identify-describe-properties-3-d",
@@ -5229,7 +6327,26 @@
       "year": "2",
       "group": "Mathematics Year Group 2 Properties of shape",
       "text": "Identify and describe the properties of 3-D shapes, including the number of edges, vertices and faces.",
-      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl"
+      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained",
+        "notes": "Counting edges, vertices and faces remains explicit in proposed Year 2; constructing solid combinations broadens the related content.",
+        "readiness": "Use accurate vocabulary with tangible models.",
+        "refs": [
+          "contentdescriptor-compose-and-decompose-combinations-of-common-3d-shapes-c6b1adab",
+          "contentdescriptor-identify-and-describe-the-properties-of-3d-shapes-including-a715aa15"
+        ],
+        "authority": [
+          {
+            "label": "DfE current: Year 2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-2-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 2",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year2"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-identify-2-d-shapes-surface",
@@ -5238,7 +6355,25 @@
       "year": "2",
       "group": "Mathematics Year Group 2 Properties of shape",
       "text": "Identify 2-D shapes on the surface of 3-D shapes, [for example, a circle on a cylinder and a triangle on a pyramid].",
-      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl"
+      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Moved / reorganised",
+        "notes": "Recognising flat shapes on the surfaces of solids is moved from current Year 2 to draft Year 1.",
+        "readiness": "Introduce this practical understanding earlier but continue revisiting it.",
+        "refs": [
+          "contentdescriptor-identify-2d-shapes-on-the-surface-of-3d-shapes-37a4ee5f"
+        ],
+        "authority": [
+          {
+            "label": "DfE current: Year 2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-2-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 1",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year1"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-compare-sort-common-2-d",
@@ -5247,7 +6382,33 @@
       "year": "2",
       "group": "Mathematics Year Group 2 Properties of shape",
       "text": "Compare and sort common 2-D and 3-D shapes and everyday objects.",
-      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl"
+      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / more specific",
+        "notes": "Comparison and sorting remain in proposed Year 2 and are complemented by construction and classification tasks; sorting objects and shapes appears explicitly in Year 1 statistics.",
+        "readiness": "Sort by properties, then explain an alternative way to classify.",
+        "refs": [
+          "contentdescriptor-sort-objects-and-shapes-and-answer-questions-about-sorted-41de4817",
+          "contentdescriptor-compare-properties-and-sort-common-2d-and-3d-shapes-and-7305166d",
+          "contentdescriptor-compose-and-decompose-combinations-of-common-3d-shapes-c6b1adab",
+          "contentdescriptor-recognise-2d-and-3d-shapes-in-different-orientations-3de5ded1",
+          "contentdescriptor-sort-and-classify-categorical-data-including-numbers-and-8769b909"
+        ],
+        "authority": [
+          {
+            "label": "DfE current: Year 2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-2-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 1",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year1"
+          },
+          {
+            "label": "DfE proposed: Year 2",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year2"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-order-arrange-combinations-mathematical-objects",
@@ -5256,7 +6417,30 @@
       "year": "2",
       "group": "Mathematics Year Group 2 Position and direction",
       "text": "Order and arrange combinations of mathematical objects in patterns and sequences.",
-      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl"
+      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Moved / reorganised",
+        "notes": "The current Year 2 pattern and sequence requirement is represented in Year 1 shape patterns, Year 2 arranging flat shapes, and the separate number-sequence outcomes. The proposed shape clauses do not repeat every mathematical-object sequence explicitly.",
+        "readiness": "Keep repeating patterns with varied objects, not just shape constructions.",
+        "refs": [
+          "contentdescriptor-notice-and-describe-properties-of-shapes-and-patterns-in-5ad5d32a",
+          "contentdescriptor-combine-and-arrange-common-2d-shapes-including-triangles-1a9a97bb"
+        ],
+        "authority": [
+          {
+            "label": "DfE current: Year 2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-2-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 1",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year1"
+          },
+          {
+            "label": "DfE proposed: Year 2",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year2"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-mathematical-vocabulary-describe-position-direction",
@@ -5265,7 +6449,30 @@
       "year": "2",
       "group": "Mathematics Year Group 2 Position and direction",
       "text": "Use mathematical vocabulary to describe position, direction and movement, including movement in a straight line and distinguishing between rotation as a turn and in terms of right angles for quarter, half and three-quarter turns (clockwise and anti-clockwise).",
-      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl"
+      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Partly retained / moved to KS2",
+        "notes": "The current Year 2 straight-line movement and right-angle/quarter/half/three-quarter rotation, including clockwise and anticlockwise, are explicitly in proposed Year 3. Year 1 positional language remains a foundation.",
+        "readiness": "Retain KS1 practical directions and turns while the current programme applies.",
+        "refs": [
+          "contentdescriptor-use-positional-language-such-as-under-on-top-of-behind-next-df968431",
+          "contentdescriptor-use-mathematical-vocabulary-to-describe-position-direction-5b3abc97"
+        ],
+        "authority": [
+          {
+            "label": "DfE current: Year 2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-2-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 1",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year1"
+          },
+          {
+            "label": "DfE proposed: Year 3",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year3"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-interpret-construct-simple-pictograms-tally",
@@ -5274,7 +6481,37 @@
       "year": "2",
       "group": "Mathematics Year Group 2 Statistics",
       "text": "Interpret and construct simple pictograms, tally charts, block diagrams and tables.",
-      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl"
+      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / more specific",
+        "notes": "Chart construction and interpretation are retained in Year 2; lists and purposeful ordering are added, and collection begins in Year 1. Scaled pictograms in current Year 2 guidance become explicit in draft Year 3.",
+        "readiness": "Keep simple pictograms, tally charts, block diagrams and tables; build toward scales.",
+        "refs": [
+          "contentdescriptor-collect-sort-and-organise-data-to-solve-problems-b2fd34aa",
+          "contentdescriptor-collect-sort-and-organise-data-to-address-questions-about-6e200c7a",
+          "contentdescriptor-collect-sort-count-and-record-categorical-data-f2ed69a8",
+          "contentdescriptor-represent-and-interpret-data-using-pictograms-tally-charts-0f7c0d0c",
+          "contentdescriptor-represent-and-interpret-data-using-tally-charts-lists-3adbb4f0"
+        ],
+        "authority": [
+          {
+            "label": "DfE current: Year 2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-2-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 1",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year1"
+          },
+          {
+            "label": "DfE proposed: Year 2",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year2"
+          },
+          {
+            "label": "DfE proposed: Year 3",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year3"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-ask-answer-simple-questions-counting",
@@ -5283,7 +6520,34 @@
       "year": "2",
       "group": "Mathematics Year Group 2 Statistics",
       "text": "Ask and answer simple questions by counting the number of objects in each category and sorting the categories by quantity.",
-      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl"
+      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / more specific",
+        "notes": "Counting, sorting and answering categorical questions remain; Year 1 prepares pupils, and Year 2 explicitly asks for alternative classifications.",
+        "readiness": "Compare category counts and order categories for a reason.",
+        "refs": [
+          "contentdescriptor-collect-sort-and-organise-data-to-solve-problems-b2fd34aa",
+          "contentdescriptor-sort-objects-and-shapes-and-answer-questions-about-sorted-41de4817",
+          "contentdescriptor-collect-sort-and-organise-data-to-address-questions-about-6e200c7a",
+          "contentdescriptor-collect-sort-count-and-record-categorical-data-f2ed69a8",
+          "contentdescriptor-represent-and-interpret-data-using-pictograms-tally-charts-0f7c0d0c",
+          "contentdescriptor-sort-and-classify-categorical-data-including-numbers-and-8769b909"
+        ],
+        "authority": [
+          {
+            "label": "DfE current: Year 2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-2-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 1",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year1"
+          },
+          {
+            "label": "DfE proposed: Year 2",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year2"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-ask-answer-questions-totalling-comparing",
@@ -5292,7 +6556,33 @@
       "year": "2",
       "group": "Mathematics Year Group 2 Statistics",
       "text": "Ask and answer questions about totalling and comparing categorical data.",
-      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl"
+      "source": "data/subjects/mathematics/mathematics-knowledge-taxonomy.ttl",
+      "review": {
+        "type": "Retained / more specific",
+        "notes": "Totals and comparisons of categorical data remain in Year 2; Year 1 enquiry and judging representation fairly in Year 2 make the progression more explicit.",
+        "readiness": "Use totals and comparisons to answer the original data question.",
+        "refs": [
+          "contentdescriptor-collect-sort-and-organise-data-to-solve-problems-b2fd34aa",
+          "contentdescriptor-sort-objects-and-shapes-and-answer-questions-about-sorted-41de4817",
+          "contentdescriptor-collect-sort-and-organise-data-to-address-questions-about-6e200c7a",
+          "contentdescriptor-represent-and-interpret-data-using-pictograms-tally-charts-0f7c0d0c",
+          "contentdescriptor-sort-and-classify-categorical-data-including-numbers-and-8769b909"
+        ],
+        "authority": [
+          {
+            "label": "DfE current: Year 2",
+            "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#year-2-programme-of-study"
+          },
+          {
+            "label": "DfE proposed: Year 1",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year1"
+          },
+          {
+            "label": "DfE proposed: Year 2",
+            "url": "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year2"
+          }
+        ]
+      }
     },
     {
       "id": "contentdescriptor-count-0-multiples-4-8",
@@ -6951,12 +8241,12 @@
     }
   ],
   "audit": {
-    "reviewedOn": "2026-12-31",
+    "reviewedOn": "2027-01-01",
     "draftRelease": "natcurric-2028/v0.1.0",
-    "draftRows": 32,
+    "draftRows": 64,
     "childRows": 2,
-    "currentRows": 34,
-    "uniqueCurrentRequirements": 34,
+    "currentRows": 62,
+    "uniqueCurrentRequirements": 62,
     "currentSource": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study",
     "draftSources": [
       "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year1",
@@ -6965,6 +8255,6 @@
       "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year4",
       "https://nationalcurriculum.uk/subjects/mathematics/by-keystage/year5"
     ],
-    "notes": "Partial mathematics audit: all 32 KS1 Number and place value and Calculation headings, including both money children, and 34 current number, calculation, fractions and money extract clauses checked against the statutory Year 1/2 programme and the pinned proposal. Draft examples are non-statutory, not extra requirements. Main differences: proposed Year 2 all addition/subtraction facts within 10 fluently versus current to 20 (all 20 explicitly in Year 3); formal fraction content in Years 3–5 rather than KS1; step counting in 3s and number words less explicit at KS1; multiplication/division commutativity contrast in draft Year 3; stronger explicit mathematical representation, explanation, systematic search and number structure. Money moved from measurement to calculation. Cross-stage draft references are identified here from the current side; those KS2 records have not yet received their own full review. Year subdivisions are guidance within a key stage; current requirements remain in force. Geometry, measures (apart from money), time, statistics and all KS2 forward audit remain outstanding."
+    "notes": "Complete KS1 mathematics forward and reverse audit: all 64 draft headings, including two statutory money children, and all 62 current extract clauses checked against the current Year 1/2 programme and pinned proposal. Draft worked examples are non-statutory. Main changes: proposed Year 2 fluent facts within 10 instead of 20 (all 20 in Year 3); formal fractions in KS2; number words and step counting in 3s less explicit at KS1; money reorganised into calculation; early practical standard units and geometry construction made explicit; 2D surfaces of solids in Year 1 instead of Year 2; formal turns in Year 3; half/quarter-hour clock reading in Year 3, nearest five minutes in Year 4, and whole hours in Year 2 rather than Year 1; Year 1 statistics and Year 2 data representativeness explicit. Weeks less explicit in KS1 date vocabulary and symmetry no longer limited to vertical in the Year 2 wording. Cross-stage reverse references identify later targets not yet fully audited. Year divisions are guidance within a key stage; current law remains. All KS2 forward and reverse coverage remains outstanding."
   }
 }
