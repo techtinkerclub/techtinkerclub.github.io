@@ -355,6 +355,25 @@ async function checkLandscape(browser,url){
    let s=await page.evaluate(key=>JSON.parse(localStorage.getItem(key)),key);assert.equal(s.x,x);assert.equal(s.y,y);assert(s[wing+'Conduit']&&s[wing+'Visited']);
    await btn('Journal').tap();assert(await btn('Walk to station exit').isVisible());await btn('Return to world').tap();
   }
+  if(chapter===1){
+   // Exercise the installer with public-placeholder PNG bytes, never paid assets.
+   const html=fs.readFileSync(path.join(root,'quiz/lost-signal/index.html'),'utf8'),gameFile=html.match(/src="\.\/(game-[a-f0-9]{12}\.js)"/)[1];
+   const game=fs.readFileSync(path.join(root,'quiz/lost-signal',gameFile),'utf8'),legacy=JSON.parse(game.match(/ART_KEYS=(\[[^;]+?\]), QUESTION_IDS/)[1]),optional=JSON.parse(game.match(/const OPTIONAL_ART_KEYS=(\[[^;]+\]);/)[1]);
+   const art=JSON.parse(fs.readFileSync(path.join(root,'quiz/lost-signal/art-72756492e0df.json'),'utf8'));
+   const old=Object.fromEntries(legacy.map(k=>[k,art[k]])),plus={...old,...Object.fromEntries(optional.map(k=>[k,art[legacy[0]]]))};
+   const saved=await page.evaluate(key=>JSON.parse(localStorage.getItem(key)),key);
+   for(const sprites of [old,plus]){
+    await page.locator('.local-settings summary').click();
+    await page.locator('#art-file').setInputFiles({name:'test-art.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify({format:'ttc-lost-signal-local-art-v1',sprites}))});
+    await page.waitForFunction(()=>!document.querySelector('#art-reload').hidden);
+    await page.locator('#art-reload').click();
+    await page.waitForFunction(n=>Object.keys(JSON.parse(localStorage.getItem('ttc-lost-signal-art-v1')).sprites).length===n,Object.keys(sprites).length);
+    await page.waitForFunction(()=>!document.querySelector('#journal').disabled);
+    let restored=await page.evaluate(key=>JSON.parse(localStorage.getItem(key)),key);assert.equal(restored.x,saved.x);assert.equal(restored.y,saved.y);assert.equal(restored.cells,saved.cells);
+   }
+   await page.locator('.local-settings summary').click();await page.locator('#art-clear').click();await page.waitForFunction(()=>localStorage.getItem('ttc-lost-signal-art-v1')===null);
+   console.log('PASS legacy and expanded private import, persistence, clear and campaign save unchanged (public test PNGs only)');
+  }
   assert.deepEqual(errors,[]);console.log('PASS compact landscape',chapter,width,height,'44px controls, no clipping/overlap, manual toggle, actual panels, persistence, rotation');await context.close();
  }
 }
