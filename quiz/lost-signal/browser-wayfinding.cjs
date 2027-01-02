@@ -288,6 +288,34 @@ async function checkCoding(page,key,chapter,width,height){
 }
 
 
+// Repaired bots are interactable, optional characters. Use real saved positions
+// and normal controls, not an exposed testing API.
+async function checkFriendlyRobots(browser,url){
+ for(const [chapter,x,y,width,height] of [[1,15,13,320,568],[2,16,12,768,1024],[3,23,32,844,390],[4,7,18,1366,768]]){
+  const context=await browser.newContext({viewport:{width,height},hasTouch:width<850,reducedMotion:'reduce'});
+  const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
+  const key=['','ttc-lostsignal-chapter1-expanded-v2','ttc-lostsignal-chapter2-v1','ttc-lostsignal-chapter3-v1','ttc-lostsignal-chapter4-v1'][chapter],btn=n=>page.getByRole('button',{name:n,exact:true});
+  const get=()=>page.evaluate(k=>JSON.parse(localStorage.getItem(k)),key);
+  const xp=async()=>Number((await page.locator('#status').innerText()).match(/\d+/)[0]);
+  async function place(a,b,flags){await page.evaluate(({key,a,b,flags})=>{const s=JSON.parse(localStorage.getItem(key));Object.assign(s,{x:a,y:b,intro:true,toolkit:true,bridge:true,source:'usb',io:true,...flags});localStorage.setItem(key,JSON.stringify(s))},{key,a,b,flags});await page.reload()}
+  await page.goto(url+'?chapter='+chapter);
+  await page.locator('#dialog').getByRole('button',{name:/^Enter (the micro:bit|Processor Core|the Control Room|Control Room|the Memory Vault)$/}).click({timeout:30000});
+  await place(x,y,{botA:false});await page.waitForFunction(()=>document.querySelector('#action').dataset.targetId==='botA');
+  await btn('Repair robot').click();await page.getByRole('heading',{name:'ROBOT MEMORY REPAIR'}).waitFor();await btn('Return to world').click();
+  await place(x,y,{botA:true});await page.waitForFunction(()=>document.querySelector('#action').dataset.targetId==='botA');
+  assert(!/FAULTY/.test(await page.locator('#action-target').innerText()));const before=await get(),points=await xp();
+  await btn('Talk to robot').click();assert.match(await page.locator('#mission').innerText(),/Thanks!.*is open/);assert(await page.locator('#dialog').isHidden());assert.equal(await xp(),points);assert.deepEqual(await get(),before);
+  await page.screenshot({path:path.join(out,'friendly-robot-'+chapter+'.png')});
+  await page.waitForFunction(()=>!document.querySelector('#mission').textContent.includes('Thanks!'),null,{timeout:9000});
+  await place(43,8,{storeConduit:true,storeLogic:true,storeBot:true,storeVisited:true});
+  await page.waitForFunction(()=>document.querySelector('#action').dataset.targetId==='storeBot');const wing=await get(),wingXP=await xp();
+  await btn('Talk to robot').click();assert.match(await page.locator('#mission').innerText(),/Both locks are clear/);assert.equal(await xp(),wingXP);assert.deepEqual(await get(),wing);
+  await page.reload();await page.waitForFunction(()=>document.querySelector('#action').dataset.targetId==='storeBot');assert(!/Both locks are clear/.test(await page.locator('#mission').innerText()));await btn('Talk to robot').click();assert.match(await page.locator('#mission').innerText(),/Both locks are clear/);
+  assert.deepEqual(errors,[]);await context.close();
+  console.log('PASS friendly robots',chapter,width,height,'original fault repair, main/wing dialogue, no save or XP changes, expiry and reload');
+ }
+}
+
 // Real touch layouts at compact landscape sizes (including mobile device emulation).
 // A paused synthetic save selects an existing machine without modifying the real quiz bank.
 async function checkLandscape(browser,url){
@@ -385,6 +413,7 @@ async function checkLandscape(browser,url){
  const url='http://127.0.0.1:'+server.address().port+'/quiz/lost-signal/';
  const browser=await chromium.launch({headless:true});
  try{
+ await checkFriendlyRobots(browser,url);
  await checkLandscape(browser,url);
  for(const chapter of [1,2])for(const [width,height] of [[320,568],[390,844],[768,1024],[1366,768],[844,390]]){
   const context=await browser.newContext({viewport:{width,height},hasTouch:width<850,reducedMotion:'reduce'});

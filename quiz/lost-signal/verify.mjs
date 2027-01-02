@@ -9,6 +9,24 @@ const bankPath=process.env.TTC_CANONICAL_BANK||path.join(root,'assets/quiz/quest
 assert(html.includes('rel="manifest"')&&html.includes('apple-touch-icon')&&html.includes('src="./'+gameFile+'"'));assert(manifest.start_url==='./'&&manifest.scope==='./'&&manifest.display==='standalone');
 for(const s of manifest.icons){assert(fs.existsSync(path.join(dir,s.src)));if(s.type==='image/png'){const b=fs.readFileSync(path.join(dir,s.src));assert(b.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10])));const n=parseInt(s.sizes);assert.equal(b.readUInt32BE(16),n);assert.equal(b.readUInt32BE(20),n)}}
 new vm.Script(game);new vm.Script(sw);
+// Repaired robots are optional characters, never new puzzles or reward flags.
+const robotModel=game.slice(game.indexOf('// FRIENDLY ROBOT MODEL START'),game.indexOf('// FRIENDLY ROBOT MODEL END'));
+const {robotRepaired,robotReply}=vm.runInNewContext(robotModel+';({robotRepaired,robotReply})');
+const labels={selector:'test console',rail:'test lock'};
+for(const id of ['botA','botB','botC','storeBot','archiveBot','unknown']){
+ for(let bits=0;bits<64;bits++){
+  const s={[id]:!!(bits&1),selector:!!(bits&2),rail:!!(bits&4),storeLogic:!!(bits&8),storeConduit:!!(bits&16),storeReward:!!(bits&32),archiveLogic:!!(bits&8),archiveConduit:!!(bits&16),archiveReward:!!(bits&32)};
+  const before=JSON.stringify(s);
+  assert.equal(robotRepaired(id,s),id!=='unknown'&&!!(bits&1));
+  const reply=robotReply(id,s,labels);
+  assert.equal(!!reply,robotRepaired(id,s));assert.equal(JSON.stringify(s),before);
+  if(reply&&id==='botA')assert.equal(reply.includes('test console'),!s.selector);
+  if(reply&&id==='botB')assert.equal(reply.includes('test lock'),!s.rail);
+  if(reply&&id.endsWith('Bot')&&id!=='unknown')assert.equal(reply.includes('Collect the upgrade'),!!(bits&8)&&!!(bits&16)&&!(bits&32));
+ }
+}
+assert(game.includes("robotRepaired(id,state))talkToRobot(bot);else openBot(id)"));
+assert(game.includes("!available(id)||robotRepaired(id,state)"));
 // Optional-route discovery is based on existing gate and save flags. Never changes state.
 // Exhaust locked, newly unlocked, visited, partial/rewarded and inside-wing states.
 const discoveryModel=game.slice(game.indexOf('// WING DISCOVERY MODEL START'),game.indexOf('// WING DISCOVERY MODEL END'));
